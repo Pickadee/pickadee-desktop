@@ -1,7 +1,7 @@
-//! The engine host (spec §11.2, §16.1). It starts the worker (this exe with `--engine-worker`) at
-//! below-normal priority and feeds it photos that are still waiting for the current engine
-//! version. The photo on screen goes first, then the rest of its event, then other events. It
-//! saves each result and restarts the worker if it dies or hangs; a photo it was on counts a
+//! The engine host (spec §11.2, §16.1). It starts the worker (this exe with `--engine-worker`), at
+//! below-normal priority once it has loaded, and feeds it photos that are still waiting
+//! for the current engine version. The photo on screen goes first, then the rest of its event, then
+//! other events. It saves each result and restarts the worker if it dies or hangs; a photo it was on counts a
 //! crash, and the second crash marks it failed. When the graphics card fails, the next worker runs
 //! on the CPU and the photo counts nothing. Photos are measured without their species: when
 //! a burst's last photo has its result, the species model looks at the frames with the largest
@@ -39,10 +39,12 @@ use tauri::{AppHandle, Emitter, Manager, Runtime};
 use crate::problems::Problem;
 use crate::state::AppState;
 
-/// Longest one photo may take before the worker counts as hung.
+/// Longest one photo may take before the worker counts as hung, as `Worker::next_line` counts it.
 const PHOTO_TIMEOUT: Duration = Duration::from_secs(120);
-/// Longest the worker may take to say it is ready (it runs the GPU check first).
+/// Longest the worker may take to say it is ready (it runs the GPU check first), counted the same way.
 const START_TIMEOUT: Duration = Duration::from_secs(60);
+/// How many times its limit a worker gets while other programs keep the processor full.
+const FULL_TIMES: u32 = 10;
 const IDLE: Duration = Duration::from_secs(1);
 const RETRY: Duration = Duration::from_secs(10);
 
@@ -273,8 +275,6 @@ impl Worker {
         #[cfg(windows)]
         use std::os::windows::process::CommandExt;
         #[cfg(windows)]
-        const BELOW_NORMAL_PRIORITY_CLASS: u32 = 0x0000_4000;
-        #[cfg(windows)]
         const CREATE_NO_WINDOW: u32 = 0x0800_0000;
         let mut command = Command::new(std::env::current_exe()?);
         command.arg("--engine-worker").stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
@@ -287,13 +287,19 @@ impl Worker {
             command.env("PICKADEE_ENGINE_CPU", "1");
         }
         #[cfg(windows)]
-        command.creation_flags(BELOW_NORMAL_PRIORITY_CLASS | CREATE_NO_WINDOW);
+        command.creation_flags(CREATE_NO_WINDOW);
         let mut child = command.spawn().context("starting the engine worker")?;
         let stdin = child.stdin.take().context("no stdin")?;
         let stdout = child.stdout.take().context("no stdout")?;
         engine.stop_worker(Duration::ZERO);
         *engine.child.lock().unwrap() = Some(child);
-        Worker::connect(engine, data, stdin, stdout)
+        let started = Worker::connect(engine, data, stdin, stdout)?;
+        // Not before: a PC busy with ordinary programs gives a below-normal one next to nothing, and
+        // loading takes 9 s of processor time (0.1 s in 41 s, measured).
+        if let Some(child) = engine.child.lock().unwrap().as_ref() {
+            crate::platform::below_normal_process(child);
+        }
+        Ok(started)
     }
 
     /// Waits for the worker behind these pipes to say it is ready.
@@ -312,7 +318,7 @@ impl Worker {
             }
         });
         let mut worker = Worker { stdin: Box::new(stdin), lines, on_gpu: false, lost: None };
-        let first = worker.lines.recv_timeout(START_TIMEOUT);
+        let first = worker.next_line(START_TIMEOUT, crate::platform::processor_full());
         match first.ok().and_then(|l| serde_json::from_str::<Message>(&l).ok()) {
             Some(Message::Ready {
                 device,
@@ -347,13 +353,40 @@ impl Worker {
         }
     }
 
+    /// The worker's next line. It counts as hung (`Timeout`) after `limit`, not counting the time when
+    /// `full` says the processor was full: other programs then leave the worker next to nothing, and
+    /// stopping it would only lose what it has done. On a PC that stays full, a hung worker
+    /// is stopped after `FULL_TIMES` its limit.
+    fn next_line(
+        &self,
+        limit: Duration,
+        mut full: impl FnMut() -> bool,
+    ) -> std::result::Result<String, RecvTimeoutError> {
+        let since = Instant::now();
+        let (mut looked, mut waited) = (since, Duration::ZERO);
+        loop {
+            match self.lines.recv_timeout(limit / 60) {
+                Err(RecvTimeoutError::Timeout) => {}
+                line => return line,
+            }
+            let now = Instant::now();
+            if !full() {
+                waited += now - looked;
+            }
+            looked = now;
+            if waited >= limit || now - since >= limit * FULL_TIMES {
+                return Err(RecvTimeoutError::Timeout);
+            }
+        }
+    }
+
     /// Sends one job and waits for the answer; None if the worker died, hung, never answered or
     /// lost the graphics card (`lost` says which).
     fn ask(&mut self, job: &Job) -> Option<Message> {
         let line = serde_json::to_string(job).ok()?;
         self.lost = Some(Lost::Ended);
         writeln!(self.stdin, "{line}").and_then(|_| self.stdin.flush()).ok()?;
-        let reply = match self.lines.recv_timeout(PHOTO_TIMEOUT) {
+        let reply = match self.next_line(PHOTO_TIMEOUT, crate::platform::processor_full()) {
             Ok(reply) => reply,
             Err(RecvTimeoutError::Disconnected) => return None,
             Err(RecvTimeoutError::Timeout) => {
@@ -1265,6 +1298,31 @@ mod tests {
             assert_eq!(gpu_reason(&run(code)), "The graphics card stopped working");
         }
         assert_eq!(gpu_reason("Invalid input"), "The graphics card failed: Invalid input");
+    }
+
+    /// A worker is given its limit, and longer only while other programs keep the processor full.
+    /// One that has ended, as Quit ends it, is not waited for.
+    #[test]
+    fn a_starved_worker_is_waited_for_and_a_hung_one_is_stopped() {
+        const LIMIT: Duration = Duration::from_millis(120);
+        let worker = |lines| Worker { stdin: Box::new(std::io::sink()), lines, on_gpu: false, lost: None };
+        let (tx, lines) = channel();
+        std::thread::spawn(move || {
+            std::thread::sleep(LIMIT * 4);
+            tx.send("ready".to_string())
+        });
+        assert_eq!(worker(lines).next_line(LIMIT, || true).as_deref(), Ok("ready"), "starved: past its limit");
+
+        for (full, times) in [(false, 1), (true, FULL_TIMES)] {
+            let (_tx, lines) = channel();
+            let since = Instant::now();
+            assert_eq!(worker(lines).next_line(LIMIT, || full), Err(RecvTimeoutError::Timeout), "hung");
+            assert!(since.elapsed() >= LIMIT * times, "full {full}: {:?}", since.elapsed());
+        }
+
+        let (tx, lines) = channel();
+        drop(tx);
+        assert_eq!(worker(lines).next_line(LIMIT * 1000, || true), Err(RecvTimeoutError::Disconnected), "ended");
     }
 
     /// What a worker of the tests does with a job: answer it, say the graphics card failed, or end.

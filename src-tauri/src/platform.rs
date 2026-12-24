@@ -74,6 +74,49 @@ pub fn below_normal() {
     }
 }
 
+/// `child` gives way to other programs from now on: the engine's worker (engine.rs).
+pub fn below_normal_process(child: &std::process::Child) {
+    #[cfg(windows)]
+    {
+        use std::os::windows::io::AsRawHandle;
+        use windows::Win32::Foundation::HANDLE;
+        use windows::Win32::System::Threading::{BELOW_NORMAL_PRIORITY_CLASS, SetPriorityClass};
+        // SAFETY: `child` owns the handle past the call. Refused, the process only keeps its priority.
+        let _ = unsafe { SetPriorityClass(HANDLE(child.as_raw_handle()), BELOW_NORMAL_PRIORITY_CLASS) };
+    }
+    #[cfg(not(windows))]
+    let _ = child;
+}
+
+/// Tells, at each call, whether the processor was full (under 5% idle) since the call before: what runs
+/// below normal priority then gets next to nothing. Never full where that can't be read (macOS).
+pub fn processor_full() -> impl FnMut() -> bool {
+    let mut last = processor_times();
+    move || {
+        let now = processor_times();
+        let (idle, all) = (now.0.saturating_sub(last.0), now.1.saturating_sub(last.1));
+        last = now;
+        idle * 20 < all
+    }
+}
+
+/// The time every processor of the PC has been idle since it started, and all their time.
+fn processor_times() -> (u64, u64) {
+    #[cfg(windows)]
+    {
+        use windows::Win32::Foundation::FILETIME;
+        use windows::Win32::System::Threading::GetSystemTimes;
+        let [mut idle, mut kernel, mut user] = [FILETIME::default(); 3];
+        // SAFETY: the three times outlive the call. Failed, they stay at zero, as on macOS.
+        let _ = unsafe { GetSystemTimes(Some(&mut idle), Some(&mut kernel), Some(&mut user)) };
+        let ticks = |t: FILETIME| u64::from(t.dwHighDateTime) << 32 | u64::from(t.dwLowDateTime);
+        // Windows counts the idle time in the kernel's.
+        (ticks(idle), ticks(kernel) + ticks(user))
+    }
+    #[cfg(not(windows))]
+    (0, 0)
+}
+
 /// Opens `target` (a folder, a file or a web link) as a double-click would: a folder in Explorer or
 /// Finder, a file in its default program, a link in the browser.
 pub fn open(target: &std::ffi::OsStr) -> Result<()> {
@@ -183,6 +226,17 @@ mod tests {
         assert_eq!(config_dir(&var), PathBuf::from("/Users/u/Library/Application Support/Pickadee"));
         assert_eq!(data_dir(&var), config_dir(&var));
         assert_eq!(lightroom_data(&var), None);
+    }
+
+    /// The engine tells a starved worker from a hung one by this (`Worker::next_line`).
+    #[cfg(windows)]
+    #[test]
+    fn the_processors_times_are_read() {
+        let before = processor_times();
+        std::thread::sleep(std::time::Duration::from_millis(200));
+        let after = processor_times();
+        let (idle, all) = (after.0 - before.0, after.1 - before.1);
+        assert!(before.0 > 0 && all > 0 && idle <= all, "{idle} of {all}");
     }
 
     #[test]
