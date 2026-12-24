@@ -1,8 +1,8 @@
 # Screen sweep and proof page
 
 Checks the drawn screens before any build, on the mock UI, and writes a page that shows the maintainer what
-was built. Spec: `docs/superpowers/specs/2026-12-18-verification-workflow.md`. No packages: headless Edge over
-the DevTools protocol, from Node 22.
+was built. Spec: `docs/superpowers/specs/2026-12-18-verification-workflow.md`. No packages: the default
+browser, headless, over the DevTools protocol, from Node 22. It must be built on Chromium.
 
 ```powershell
 python tools\ui-sweep\real_photos.py samples               # once: real photos for the mock (git-ignored)

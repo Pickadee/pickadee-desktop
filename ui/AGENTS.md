@@ -66,6 +66,8 @@ to `tools/scenarios/mock-cull-commands.txt`. The tests fail on a key used twice,
 ## Checking a visible change
 
 - **Look at visible changes rendered,** in the mock or the real app, at 1440x900 and at the 1024x700 minimum. Passing tests don't show a broken screen.
+- **Never open Edge: use the default browser.** A tool that needs one gets it from `defaultBrowser()` in
+  [tools/ui-sweep/cdp.mjs](../tools/ui-sweep/cdp.mjs), headless and with a profile of its own. No script names a browser's path.
 - **Proof before a build.** For a visible change, write the request's parts to `data\dev\ui-sweep\request.json`
   (format in [tools/ui-sweep/README.md](../tools/ui-sweep/README.md)), run the sweep, and send the maintainer its proof
   page: each part beside the screen that shows it, what changed since the approved screens, faults, keyboard

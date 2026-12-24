@@ -22,7 +22,7 @@ at ISO 10000 and DSC09546 at ISO 640.
 ## 2. Open the rig
 
 Run
-`node node_modules/vite/bin/vite.js --config tools/denoise-rig/vite.config.mjs`. Then open:
+`node node_modules/vite/bin/vite.js --config tools/denoise-rig/vite.config.mjs --bypass-lock`. Then open:
 
 ```
 http://127.0.0.1:1431/?f=2026-11-07_073107_DSC09521&x=0.675&y=0.483&s=1&w=640&h=440&v=off,chroma,default&save

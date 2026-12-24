@@ -1,5 +1,5 @@
-// The screen sweep (spec 2026-12-18-verification-workflow): opens every screen of the mock UI in headless
-// Edge, at each size, with real photos when data\dev\ui-photos has them, and writes a proof page:
+// The screen sweep (spec 2026-12-18-verification-workflow): opens every screen of the mock UI in the
+// default browser, headless, at each size, with real photos when data\dev\ui-photos has them, and writes a proof page:
 // the request's parts beside the screens that show them, what changed since the approved set, the
 // layout faults, the screens' checklists (screens.json) and recordings of keyboard flows. No packages:
 // the DevTools protocol over Node's own WebSocket. See README.md.
@@ -12,7 +12,7 @@ import { spawn, execSync } from "node:child_process";
 import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, copyFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { tmpdir } from "node:os";
-import { connect } from "./cdp.mjs";
+import { connect, defaultBrowser } from "./cdp.mjs";
 
 const repo = resolve(import.meta.dirname, "..", "..");
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? d : process.argv[i + 1]; };
@@ -50,13 +50,11 @@ const liveUrl = (s) => {
 rmSync(latest, { recursive: true, force: true });
 mkdirSync(join(latest, "frames"), { recursive: true });
 
-// ---- Edge and the DevTools protocol ----
-const edge = ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",
-  "C:/Program Files/Microsoft/Edge/Application/msedge.exe"].find(existsSync);
-if (!edge) { console.error("Microsoft Edge not found."); process.exit(2); }
+// ---- The browser and the DevTools protocol ----
+const browser = defaultBrowser();
 try { await fetch(base); } catch { console.error(`Nothing at ${base}: start the mock (npm run dev, or preview pickadee-ui-mock).`); process.exit(2); }
 const port = 9333 + Math.floor(Math.random() * 500);
-const proc = spawn(edge, ["--headless=new", `--remote-debugging-port=${port}`, "--hide-scrollbars", "--mute-audio",
+const proc = spawn(browser, ["--headless=new", "--no-first-run", `--remote-debugging-port=${port}`, "--hide-scrollbars", "--mute-audio",
   `--user-data-dir=${join(tmpdir(), "pickadee-sweep-" + port)}`, "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let page;
@@ -64,7 +62,7 @@ for (let i = 0; i < 60 && !page; i++) {
   try { page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page"); }
   catch { await sleep(200); }
 }
-if (!page) { proc.kill(); console.error("Edge did not start."); process.exit(2); }
+if (!page) { proc.kill(); console.error(`${browser} did not start, or is not built on Chromium.`); process.exit(2); }
 const { send, on, evaluate, click, key, diff, listeners, close } = await connect(page.webSocketDebuggerUrl);
 const consoleErrors = [];
 on("Runtime.exceptionThrown", (p) => consoleErrors.push(p.exceptionDetails?.exception?.description?.split("\n")[0] ?? "exception"));
@@ -141,7 +139,7 @@ for (const [w, h] of config.sizes) {
         return { file, ms: Math.round((f.t - t0) * 1000) };
       }) });
     }
-    // Headless Edge draws a frame only for a screenshot, so a transition would be measured at its start.
+    // A headless browser draws a frame only for a screenshot, so a transition would be measured at its start.
     await evaluate("document.getAnimations().forEach((a) => a instanceof CSSTransition && a.finish())");
     let found;
     try { found = await evaluate(CHECK); } catch (e) { found = { faults: [["error", "the page checks failed: " + e.message]], words: 0, numbers: [] }; }

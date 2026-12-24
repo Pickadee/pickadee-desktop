@@ -60,9 +60,10 @@ if ($Full -or $ui) {
     Invoke-Check 'npm run check' 'npm run check'
     Invoke-Check 'UI tests' 'cd ui && node --experimental-strip-types --test tests/*.test.ts'
     if (-not $NoSweep) {
-        # The sweep needs the mock on a port of its own; it is started here and stopped after.
+        # The sweep needs the mock on a port of its own; it is started here and stopped after. Without
+        # --bypass-lock, Vite refuses to start beside another dev server of this project.
         $port = 1437
-        $vite = Start-Process -FilePath 'node' -ArgumentList 'node_modules\vite\bin\vite.js', '--host', '127.0.0.1', '--port', $port, '--strictPort' -PassThru -WindowStyle Hidden -RedirectStandardOutput (Join-Path $out 'vite.log') -RedirectStandardError (Join-Path $out 'vite-err.log')
+        $vite = Start-Process -FilePath 'node' -ArgumentList 'node_modules\vite\bin\vite.js', '--host', '127.0.0.1', '--port', $port, '--strictPort', '--bypass-lock' -PassThru -WindowStyle Hidden -RedirectStandardOutput (Join-Path $out 'vite.log') -RedirectStandardError (Join-Path $out 'vite-err.log')
         try {
             $up = $false
             for ($i = 0; $i -lt 60 -and -not $up; $i++) {

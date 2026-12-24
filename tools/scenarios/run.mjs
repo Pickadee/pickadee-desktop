@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, copyFileSync, rmSync, globSync, statSync, unlinkSync } from "node:fs";
 import { join, resolve, basename, relative } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { connect } from "../ui-sweep/cdp.mjs";
+import { connect, defaultBrowser } from "../ui-sweep/cdp.mjs";
 
 const repo = resolve(import.meta.dirname, "..", "..");
 const out = join(repo, "data", "dev", "scenarios");
@@ -269,15 +269,13 @@ let mock, browser;
 const MOCK = "http://127.0.0.1:1436";
 async function startMock(scenario, run) {
   if (!browser) {
-    mock = spawn(process.execPath, [vite, "--host", "127.0.0.1", "--port", "1436", "--strictPort"], { cwd: repo, stdio: "ignore" });
+    mock = spawn(process.execPath, [vite, "--host", "127.0.0.1", "--port", "1436", "--strictPort", "--bypass-lock"], { cwd: repo, stdio: "ignore" });
     for (let i = 0; i < 150; i++) {
       if (mock.exitCode !== null) throw new Error("the mock's server did not start: is port 1436 taken?");
       try { await fetch(MOCK); break; } catch { await sleep(200); }
     }
-    const edge = ["C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe", "C:/Program Files/Microsoft/Edge/Application/msedge.exe"].find(existsSync);
-    if (!edge) throw new Error("Microsoft Edge not found");
     const port = 9950 + Math.floor(Math.random() * 40);
-    browser = spawn(edge, ["--headless=new", `--remote-debugging-port=${port}`, "--hide-scrollbars", `--user-data-dir=${join(out, "edge")}`, "about:blank"], { stdio: "ignore" });
+    browser = spawn(defaultBrowser(), ["--headless=new", "--no-first-run", `--remote-debugging-port=${port}`, "--hide-scrollbars", `--user-data-dir=${join(out, "browser")}`, "about:blank"], { stdio: "ignore" });
     browser.port = port;
   }
   run.page = await attach(browser.port, browser, "");

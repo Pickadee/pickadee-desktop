@@ -1,6 +1,19 @@
-// One page over the DevTools protocol: Edge showing the mock (sweep.mjs) or the app's own web view
+// One page over the DevTools protocol: the default browser showing the mock (sweep.mjs) or the app's own web view
 // (tools/scenarios). No packages: Node's own WebSocket.
+import { execFileSync } from "node:child_process";
+
 const KEYS = { ArrowRight: 39, ArrowLeft: 37, ArrowUp: 38, ArrowDown: 40, Enter: 13, Escape: 27, " ": 32, Tab: 9, Backspace: 8, F11: 122 };
+
+/** The user's default browser, never another one that happens to be installed. It must be built on Chromium:
+ * the others don't answer the DevTools protocol. */
+export function defaultBrowser() {
+  const value = (...query) => /REG_(?:EXPAND_)?SZ\s+(.+)/.exec(execFileSync("reg", ["query", ...query], { encoding: "utf8" }))?.[1].trim();
+  const id = value("HKCU\\Software\\Microsoft\\Windows\\Shell\\Associations\\UrlAssociations\\http\\UserChoice", "/v", "ProgId");
+  const command = id && value(`HKCR\\${id}\\shell\\open\\command`, "/ve");
+  const exe = /^"([^"]+)"|^(\S+)/.exec(command ?? "");
+  if (!exe) throw new Error("No default browser found in Windows' settings.");
+  return exe[1] ?? exe[2];
+}
 
 export async function connect(url) {
   const ws = new WebSocket(url);

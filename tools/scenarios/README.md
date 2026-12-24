@@ -11,7 +11,7 @@ node tools\scenarios\run.mjs --accept cull-keys # after looking: its screenshots
 ```
 
 Needs Node 22, Python with Pillow (it draws the fixture card, `fixture_card.py`) and, for mock scenarios,
-Microsoft Edge. Each run gets fresh data, library and card folders under `data\dev\scenarios\runs\<name>`,
+a default browser built on Chromium. Each run gets fresh data, library and card folders under `data\dev\scenarios\runs\<name>`,
 never a configured or installed Pickadee's; the app is asked where it is before anything is touched. It runs
 with `PICKADEE_ENGINE_CPU`, `PICKADEE_DEV_OFFLINE` and no models.
 
