@@ -1,0 +1,45 @@
+{
+ "batchcomplete": true,
+ "query": {
+  "redirects": [
+   {
+    "from": "Egretta eulophotes",
+    "to": "Chinese egret"
+   }
+  ],
+  "pages": [
+   {
+    "pageid": 4379403,
+    "ns": 0,
+    "title": "Chinese egret",
+    "pageprops": {
+     "wikibase_item": "Q392152"
+    },
+    "fullurl": "https://en.wikipedia.org/wiki/Chinese_egret",
+    "langlinks": [
+     {
+      "lang": "de",
+      "url": "https://de.wikipedia.org/wiki/Schneereiher",
+      "title": "Schneereiher"
+     },
+     {
+      "lang": "es",
+      "url": "https://es.wikipedia.org/wiki/Egretta_eulophotes",
+      "title": "Egretta eulophotes"
+     },
+     {
+      "lang": "fr",
+      "url": "https://fr.wikipedia.org/wiki/Aigrette_de_Chine",
+      "title": "Aigrette de Chine"
+     },
+     {
+      "lang": "zh",
+      "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E5%98%B4%E7%99%BD%E9%B9%AD",
+      "title": "黄嘴白鹭"
+     }
+    ],
+    "extract": "The Chinese egret or Swinhoe's egret (Egretta eulophotes) is a threatened species of egret from east Asia, first described by Robert Swinhoe in 1860.\n\n\n== Description ==\n\nThe Chinese egret averages 68 cm in height. The plumage is white throughout the bird's life and resembles the little egret (Egretta garzetta). Outside the breeding season the bill is dusky with the basal portion being tannish peach and the lores and legs yellow green, while the iris is yellow. All individuals are similar in this season. In the breeding season the adults develop a luxuriant crest which is sometimes over 11 cm long. It also develops long lanceolate plumes on its breast and dorsal plumes extending beyond the tail, called aigrettes and similar to those of little egret. The bare parts change too, the bill becomes a bright, almost orange, yellow while the lores turn bright blue and the legs black with yellow feet.\n\n\n== Distribution and population ==\nThe Chinese egret breeds on small islands off the coasts of far eastern Russia, North Korea, South Korea and mainland China. It formerly bred in Taiwan and the…\n\n\n== Habitat ==\nOutside the breeding season the Chinese egret occurs in shallow tidal estuaries, mudflats and bays, occasionally visiting rice fields and fish ponds. All recent…\n\n\n== Behavior ==\nIn South Korea the first returning Chinese egrets, almost always already in full-breeding plumage, start to arrive back in mid-April. Their first appearance is…\n\n\n== Conservation ==\nThe nuptial plumes of the Chinese egret, like other egrets, were in demand for decorating hats. They had been used for this purpose since at least the 17th cent…\n\n\n== References ==\n\n\n== External links ==\n Media related to Egretta eulophotes at Wikimedia Commons"
+   }
+  ]
+ }
+}

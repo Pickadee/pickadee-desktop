@@ -1,0 +1,42 @@
+# The checks that need neither models nor photos: neither is in the repository, so the tests that use
+# them skip here. scripts\verify.ps1 runs the rest on the maintainer's PC.
+name: Checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  interface:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: node --experimental-strip-types --test tests/*.test.ts
+        working-directory: ui
+        shell: bash
+      - run: npm run build
+  rust:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      # The app's crate embeds the built interface.
+      - run: npm ci
+      - run: npm run build
+      - run: cargo test --workspace --no-fail-fast --locked

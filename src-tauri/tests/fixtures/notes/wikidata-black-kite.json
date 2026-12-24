@@ -1,0 +1,25 @@
+{
+ "claims": {
+  "P141": [
+   {
+    "mainsnak": {
+     "snaktype": "value",
+     "property": "P141",
+     "hash": "f6158175530e6b445bf4165a2355180396d6765a",
+     "datavalue": {
+      "value": {
+       "entity-type": "item",
+       "numeric-id": 211005,
+       "id": "Q211005"
+      },
+      "type": "wikibase-entityid"
+     },
+     "datatype": "wikibase-item"
+    },
+    "type": "statement",
+    "id": "q80362$AD0BDA88-ACF6-4D4C-89E8-06BC34A79799",
+    "rank": "normal"
+   }
+  ]
+ }
+}

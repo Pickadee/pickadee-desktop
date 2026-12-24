@@ -1,0 +1,80 @@
+{
+  "slice": "seed",
+  "species": [
+    { "scientific": "Milvus migrans", "marks": ["Dull brown raptor with long wings angled at the wrist", "Shallow fork in the tail, which twists like a rudder as it steers", "In East Asia ('black-eared' form) a pale patch below, at the base of the outer wing feathers"], "remember": "Fork = kite, fan = buzzard, fingers = eagle." },
+    { "scientific": "Milvus milvus", "marks": ["Rufous body and a deeply forked, orange-red tail", "Pale grey head; big white patches under the wings, inside black tips"] },
+    { "scientific": "Buteo buteo", "marks": ["Stocky, broad-winged and short-necked, with a short, rounded tail", "Soars with the wings in a shallow V; often a pale band across the breast", "Varies from almost black to almost white"] },
+    { "scientific": "Hieraaetus pennatus", "marks": ["Buzzard-sized eagle in a pale or a dark form", "Head-on, two white 'landing lights' where the wings meet the body", "Square-ended tail, never forked"] },
+    { "scientific": "Circus aeruginosus", "marks": ["Quarters low over reeds with the wings raised in a V", "Long wings, broader than other harriers', and a long tail with no fork", "Female chocolate brown with a creamy head and shoulders"] },
+    { "scientific": "Egretta garzetta", "marks": ["Slim white egret with a black bill and black legs", "Yellow feet, bright when it steps out of water; blackish in Indonesia's nigripes form", "Two long plumes from the nape in breeding plumage"], "remember": "Little egret wears golden slippers." },
+    { "scientific": "Ardea alba", "marks": ["Heron-sized white egret with a very long, kinked neck", "Yellow bill and dark legs and feet; when breeding the bill darkens, the legs pale", "The gape, the dark line of the mouth, runs back past the eye"], "remember": "Great egret: the gape goes past the eye." },
+    { "scientific": "Egretta intermedia", "marks":["Mid-sized white egret with a yellow bill and dark legs", "The gape stops below the eye; the neck is shorter and S-shaped"] },
+    { "scientific": "Bubulcus ibis", "marks": ["Small, stocky white egret with a short yellow bill and a thick neck", "A 'jowl' of feathers under the bill; feeds in fields, near cattle", "Orange-buff crown, chest and back in breeding plumage"] },
+    { "scientific": "Bubulcus coromandus", "marks": ["Small, stocky white egret with a short yellow bill and a thick neck", "A 'jowl' of feathers under the bill; feeds in fields, near cattle", "Orange-buff head, throat and back in breeding plumage"] },
+    { "scientific": "Ardea cinerea", "marks": ["Big grey heron with a white neck and a black stripe over the eye", "Flies on slow, bowed wings with the neck folded back and the legs trailing"] }
+  ],
+  "groups": [
+    {
+      "id": "raptors-europe", "title": "Kites, buzzards and eagles", "where": ["FR", "ES"],
+      "members": [
+        { "scientific": "Milvus migrans", "line": "Shallow fork that twists; dull brown" },
+        { "scientific": "Milvus milvus", "line": "Deep orange-red fork; white patches inside black wing tips" },
+        { "scientific": "Buteo buteo", "line": "Short, round fan of a tail; wings in a shallow V" },
+        { "scientific": "Hieraaetus pennatus", "line": "Square tail; white 'landing lights' on the shoulders" },
+        { "scientific": "Circus aeruginosus", "line": "Long plain tail; glides low over reeds, wings in a V" }
+      ],
+      "tell": [
+        "Tail first: a fork that twists is a kite, a round fan is a buzzard, a square tail is an eagle or a harrier.",
+        "Then the wings: kites hold long wings angled at the wrist; buzzards hold broad wings in a shallow V; the big eagles are far larger, with long 'fingered' tips.",
+        "Then the colour: the Red kite is rufous with a bright, deep fork; the Black kite is dull brown with a shallow one."
+      ],
+      "mistake": "A Black kite fanning its tail looks square, like a buzzard: wait until it closes and twists it. A dark Booted eagle is often called a Black kite: look for the white shoulder spots.",
+      "remember": "Fork = kite, fan = buzzard, fingers = eagle."
+    },
+    {
+      "id": "white-egrets-europe", "title": "White egrets", "where": ["FR", "ES"],
+      "members": [
+        { "scientific": "Egretta garzetta", "line": "Black bill, black legs, yellow feet" },
+        { "scientific": "Ardea alba", "line": "Big; yellow bill, dark feet, gape past the eye" },
+        { "scientific": "Bubulcus ibis", "line": "Small and stocky; short yellow bill; in fields" }
+      ],
+      "tell": [
+        "Bill and feet first: the Little egret's bill is black and its feet yellow; the Great egret's bill is yellow and its feet dark.",
+        "Then size and neck: the Great egret is the size of a Grey heron, with a long kinked neck; the Cattle egret is small and thick-necked."
+      ],
+      "mistake": "A distant Great egret taken for a Little egret: check the bill colour and the long neck.",
+      "remember": "Little egret wears golden slippers."
+    },
+    {
+      "id": "white-egrets-east-asia", "title": "White egrets", "where": ["CN", "HK", "TW", "JP", "KR", "VN", "TH", "KH", "MY", "SG", "LK"],
+      "members": [
+        { "scientific": "Egretta garzetta", "line": "Black bill, black legs, yellow feet" },
+        { "scientific": "Ardea alba", "line": "Biggest; long kinked neck; gape past the eye" },
+        { "scientific": "Egretta intermedia", "name": "Intermediate egret", "line": "Mid-sized; gape stops below the eye" },
+        { "scientific": "Bubulcus coromandus", "line": "Small, stocky, short-billed; in fields" }
+      ],
+      "tell": [
+        "Feet first: a black bill with yellow feet is a Little egret; a breeding Chinese egret has those feet but an orange-yellow bill.",
+        "Then the gape, the line of the mouth: on a Great egret it runs back past the eye; on an Intermediate it stops below the eye.",
+        "Then the neck: long and kinked (Great), shorter and S-shaped (Intermediate), short and thick (Cattle)."
+      ],
+      "mistake": "In mixed flocks in Shenzhen and Hong Kong, every white egret gets called a Little egret. Count the yellow bills, then check the gape.",
+      "remember": "Little: golden slippers. Great: the gape goes past the eye."
+    },
+    {
+      "id": "neck-in-flight", "title": "Herons or storks, cranes, spoonbills", "where": [],
+      "members": [
+        { "scientific": "Ardea cinerea", "line": "Neck folded back into the shoulders in flight" },
+        { "scientific": "Egretta garzetta", "line": "Neck folded back, like every heron and egret" },
+        { "scientific": "Ciconia ciconia", "line": "Neck stretched out; black flight feathers, red bill" },
+        { "scientific": "Platalea leucorodia", "line": "Neck stretched out; all white, spoon-tipped bill" },
+        { "scientific": "Grus grus", "line": "Neck stretched out; grey with a black-and-white head" }
+      ],
+      "tell": [
+        "In flight, look at the neck: herons and egrets fold it back into an S; storks, cranes, ibises and spoonbills fly with it stretched out.",
+        "Standing, a crane shows a bushy 'bustle' of feathers over the tail; a heron doesn't."
+      ],
+      "remember": "Herons hunch their necks; storks, cranes and spoonbills stretch them."
+    }
+  ]
+}

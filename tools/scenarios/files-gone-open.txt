@@ -1,0 +1,28 @@
+# Photos deleted from the folder of the event on screen leave the screen by themselves: on return to Pickadee,
+# and when a background read finds them gone.
+# "All" counts the photos the screen holds, not the event's own count.
+fixture: library
+
+click Fixture birds
+expect Group by
+expect-js document.querySelector('[aria-label=Show] .n').textContent === "8"
+delete-files **/DSC00003.DNG
+# What Look again on All events does, without leaving the event.
+expect-js (window.__TAURI_INTERNALS__.invoke("look_again"), true)
+expect-sql select count(*) from photos where missing = 1 = 1
+expect-js document.querySelector('[aria-label=Show] .n').textContent === "7"
+
+# Deleted in Explorer: back in Pickadee, twice in a row.
+delete-files **/DSC00004.DNG
+leave-and-return
+expect-js document.querySelector('[aria-label=Show] .n').textContent === "6"
+delete-files **/DSC00005.DNG
+remember
+leave-and-return
+expect-js document.querySelector('[aria-label=Show] .n').textContent === "5"
+expect-files library/**/*.DNG = 5
+# Every other file is as it was.
+expect-kept
+# The analysis ends first, or its counter differs each run.
+expect-not Analysing
+shot gone

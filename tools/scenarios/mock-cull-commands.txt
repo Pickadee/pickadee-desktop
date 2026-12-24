@@ -1,0 +1,90 @@
+# Cull's commands: in each view a key and its button do the same thing.
+runs: mock
+query: ?screen=cull&event=1
+
+expect Group by
+click Bursts
+expect-js document.querySelector(".ggroup-b.on").textContent === "Bursts"
+click Small tiles
+expect-js document.querySelector("[aria-label='Small tiles']").getAttribute("aria-pressed") === "true"
+
+# The photo view.
+key g
+expect-js !!(window.at = () => document.querySelector(".mtile.cur, .mtile [aria-current=true], [aria-current=true][aria-label*=DSC]")?.getAttribute("aria-label"))
+expect-js !!(window.on = (name) => document.querySelector(`[aria-label^='${name}']`)?.getAttribute("aria-pressed") === "true")
+expect-js !!(window.first = at())
+key ArrowRight
+expect-js at() !== first
+click Previous frame
+expect-js at() === first
+click Next frame
+key ArrowLeft
+expect-js at() === first
+key e
+expect Click the eye to mark it
+key Escape
+expect-not Click the eye to mark it
+click Mark the eye (E)
+expect Click the eye to mark it
+key e
+expect-not Click the eye to mark it
+key b
+expect-js on("Show the eye and the animal")
+click Show the eye and the animal (B)
+expect-js !on("Show the eye and the animal")
+# The event opens as it was left: at 100%.
+expect 100% at
+key z
+expect-not 100% at
+key z
+expect 100% at
+key ctrl+0
+expect-not 100% at
+key F11
+expect-js !!document.querySelector(".stage.full")
+key Escape
+expect-js !document.querySelector(".stage.full")
+click Full screen (F11)
+expect-js !!document.querySelector(".stage.full")
+key F11
+expect-js !document.querySelector(".stage.full")
+click Hide the frames
+click Show the frames
+click Show the details
+click 100% at eye
+expect 100% at
+click Fit
+key 4
+expect-js at() !== first
+key ctrl+z
+expect-js at() === first
+key x
+expect-js at() !== first
+key ctrl+z
+expect-js at() === first
+shot photo
+
+# Esc goes back to the grid, and G and Esc do as they did.
+key Escape
+expect Group by
+
+# The videos.
+key v
+expect-js !!document.querySelector("[aria-label='Loop (L)']")
+key l
+expect-js on("Loop")
+click Loop (L)
+expect-js !on("Loop")
+expect-js !!(window.clip = () => document.querySelector(".vt.on").dataset.clip)
+expect-js !!(window.was = clip())
+key ArrowDown
+expect-js clip() !== was
+key ArrowUp
+expect-js clip() === was
+key f
+expect-js !!document.querySelector("[aria-label='Leave full screen (F, Esc)']")
+key Escape
+expect-js !document.querySelector("[aria-label='Leave full screen (F, Esc)']")
+shot videos
+key g
+expect Group by

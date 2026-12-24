@@ -1,0 +1,24 @@
+[package]
+name = "pickadee-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "pickadee-cli"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+chrono = "0.4"
+pickadee-engine = { path = "../pickadee-engine" }
+pickadee-ingest = { path = "../pickadee-ingest" }
+pickadee-library = { path = "../pickadee-library" }
+pickadee-raw = { path = "../pickadee-raw" }
+serde_json = "1"
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile = "3"

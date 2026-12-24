@@ -1,0 +1,24 @@
+# Text is stored with LF line endings; each checkout uses its own setting (core.autocrlf).
+* text=auto
+
+# cmd.exe needs CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Never touch binary files
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.icns binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.onnx binary
+*.zip binary
+*.sqlite binary
+
+# One line of 3 MB of numbers: no diff to read
+crates/pickadee-engine/learned_eye.json -diff

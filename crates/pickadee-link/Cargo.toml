@@ -1,0 +1,18 @@
+[package]
+name = "pickadee-link"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = "1"
+pickadee-engine = { path = "../pickadee-engine" }
+pickadee-library = { path = "../pickadee-library" }
+pickadee-rank = { path = "../pickadee-rank" }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+
+[dev-dependencies]
+tempfile = "3"

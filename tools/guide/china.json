@@ -1,0 +1,814 @@
+{
+  "slice": "china",
+  "species": [
+    { "scientific": "Bufo bankorensis", "marks": ["Big Taiwan toad, light brown with orange, yellow or black marks", "Rough skin with pointed warts; kidney-shaped parotoid glands, the swellings behind the eyes", "No black bony ridges on the head, unlike the Asian common toad"] },
+    { "scientific": "Bufo gargarizans", "marks": ["Big, warty brown toad of central and northern China", "Large parotoid glands behind the eyes and no black bony ridges on the head"] },
+    { "scientific": "Duttaphrynus melanostictus", "marks": ["Black, bony ridges frame the eyes and run over the head", "Warts on the back tipped with black spines; yellowish to brown", "Common in towns; sits under street lamps at night catching insects"], "remember": "The 'black-spectacled toad': black ridges round the eyes." },
+    { "scientific": "Fejervarya limnocharis", "marks": ["Small, warty grey-brown or olive frog with a pointed snout", "Often a yellow stripe down the middle of the back; a dark V between the eyes", "Lips and legs barred dark; rice fields and ditches"] },
+    { "scientific": "Fejervarya multistriata", "marks": ["Southern China's paddy frog: small, warty and brown, with a pointed snout", "Often a pale stripe down the middle of the back; lips barred dark", "Looks the same as the rice frog; southern China's old 'limnocharis' records are this species"] },
+    { "scientific": "Limnonectes fujianensis", "marks": ["Stocky, warty dark brown frog with a wide, triangular head and fatty humps behind the eyes", "A dark W-shaped mark on top of the head; black mottling and bars", "By forest streams, ditches and marshes"] },
+    { "scientific": "Quasipaa exilispinosa", "marks": ["Grey- or red-brown frog of rocky hill streams, with rough, wrinkled skin", "A fold of skin runs from the eye to the shoulder", "Breeding males carry short, horny spines on the chest and fingers"] },
+    { "scientific": "Eleutherodactylus planirostris", "marks": ["Tiny brown frog with red eyes, in leaf litter near houses and gardens", "Two forms: two broad pale stripes down the back, or mottled", "Introduced from the Caribbean; comes out at night and is seldom seen"] },
+    { "scientific": "Kaloula pulchra", "marks": ["Stocky, triangular frog with a small head and a short snout", "Dark brown back framed by broad copper to salmon-pink bands", "Puffs itself up like a balloon when threatened"] },
+    { "scientific": "Microhyla fissipes", "marks": ["Tiny frog with a triangular body and a small, pointed head", "Brown back with a long, irregular dark brown mark down the middle", "A dark stripe runs from the eye along the side to the groin"] },
+    { "scientific": "Amolops hongkongensis", "marks": ["Small frog that clings to wet rock faces at cascades in forest streams", "Very big suction discs on the fingers, several times the finger's width"] },
+    { "scientific": "Hylarana latouchii", "marks": ["Small yellowish-brown frog with two thick, glandular folds along the sides of the back", "A large white gland at the base of each foreleg", "Forest pools, marshes and paddies"] },
+    { "scientific": "Nidirana adenopleura", "marks": ["Light brown to brownish-green frog with a golden line from the nostril over the eye and along the back", "A yellow stripe on the upper lip; whitish below", "Calls loudly from ponds and paddies after dark"] },
+    { "scientific": "Odorrana swinhoana", "marks": ["Bright green back with brown or green flanks mottled white or dark", "Big discs on the fingertips and well-webbed toes; on rocks in shady hill streams", "Taiwan only"] },
+    { "scientific": "Pelophylax nigromaculatus", "marks": ["Grey, olive or green pond frog with large dark spots", "A pale line down the middle of the back and a raised fold along each side", "Smooth skin and a white belly; in and by still water"] },
+    { "scientific": "Buergeria choui", "marks": ["Small brown frog with a dark bar between the eyes and a dark cross on the back", "A clear eardrum, a golden eye and a creamy-yellow throat", "North-western Taiwan; the look-alike in the east and south is Buergeria otai"] },
+    { "scientific": "Buergeria otai", "marks": ["Small, slim stream frog, greyish by day, with a dark X or H on the back", "The eardrum is barely visible (it is clear on Buergeria choui)", "Eastern and southern Taiwan, in ditches and shallow water by streams"] },
+    { "scientific": "Buergeria robusta", "marks": ["Big, stocky tree frog with smooth skin: brown, grey, greenish or yellow", "Males call from the tops of rocks in streams", "Much bigger than Taiwan's other Buergeria frogs"] },
+    { "scientific": "Kurixalus idiootocus", "marks": ["Small brown tree frog with a pointed, triangular snout", "A large dark hourglass mark on the back and a dark line along the spine", "Paddies, wet grass and shrubs in Taiwan's lowlands"] },
+    { "scientific": "Polypedates braueri", "marks": ["Slim brown tree frog of Taiwan and southern China; the female builds foam nests over water", "Looks the same as the Hong Kong whipping frog; only genetics tell them apart"] },
+    { "scientific": "Polypedates megacephalus", "marks": ["Slim, smooth tree frog, grey to reddish-brown, with a triangular head and big eyes", "Often an X-shaped mark on the back; the backs of the thighs are spotted", "Lays white foam nests on plants and rocks over pools"] },
+    { "scientific": "Zhangixalus arvalis", "marks": ["Green tree frog with a white upper lip that runs on as a white stripe along the flank", "Dark purple flank below the white stripe", "Farmland and bamboo of south-western Taiwan only"] },
+    { "scientific": "Zhangixalus dennysi", "marks": ["Big green tree frog with huge, webbed hands and feet", "Glides from tree to tree on its spread feet; very loud call"] },
+    { "scientific": "Zhangixalus moltrechti", "marks": ["Smooth green tree frog with an orange-red eye", "The hidden parts of the hind legs are red or orange with black spots", "Hills, forests, orchards and tea fields of Taiwan"] },
+    { "scientific": "Paramesotriton hongkongensis", "marks": ["Brown, warty newt with orange blotches on the belly, a pattern unique to each newt", "A ridge down the back; flat tail with a thin red stripe along its lower edge", "Rocky forest streams; Hong Kong's only newt"] },
+
+    { "scientific": "Buteo japonicus", "marks": ["Broad-winged buzzard with a short, rounded tail, pale and finely barred", "Pale below with dark brown flanks and dark carpal patches, the patches at the wrists", "Soars with the wings in a shallow V"] },
+    { "scientific": "Elanus caeruleus", "marks": ["Pale grey and white, with black shoulders and a black mark round a red eye", "Short, square tail with no fork; the long wings reach past it when perched", "Hovers over grass; jerks its tail up and down on wires"] },
+    { "scientific": "Spilornis cheela", "marks": ["Dark brown eagle with bare yellow skin on the face and a black-and-white fan of a crest", "In flight, broad paddle wings in a shallow V; flight feathers and tail black with broad white bars", "Brown below, spotted white; calls loudly as it soars"] },
+    { "scientific": "Aix galericulata", "marks": ["Male: orange 'sails' on the back, orange whiskers and a broad white crescent over the eye", "Female: grey-brown with a white spectacle, a thin eye-ring and a line back from the eye", "Small duck that perches in trees over water"] },
+    { "scientific": "Anas crecca", "marks": ["A very small duck; the male grey with a chestnut head and a green patch round the eye", "Male: a white stripe along the side and a yellow triangle under the tail", "Female small and mottled brown; green speculum, the coloured patch on the wing"] },
+    { "scientific": "Anas platyrhynchos", "marks": ["Male: glossy green head, white collar and purple-brown breast", "Female mottled brown with an orange bill marked dark in the middle", "Blue speculum bordered white; many park birds are domestic forms"] },
+    { "scientific": "Anas zonorhyncha", "marks": ["Mallard-sized grey-brown duck with a pale face crossed by two dark lines", "Black bill with a bright yellow tip; orange legs", "Sexes alike: no bright male plumage"] },
+    { "scientific": "Anser cygnoides", "marks": ["Long-necked goose: dark brown cap and stripe down the back of the neck, pale throat and foreneck", "Long black bill with a thin white line at its base", "Its domestic form, the Chinese goose, has a knob on the bill"] },
+    { "scientific": "Cygnus atratus", "marks": ["All-black swan with a red bill and white flight feathers that show in flight", "Native to Australia; elsewhere, birds of parks and their escapes"] },
+    { "scientific": "Spatula clypeata", "marks": ["Huge, broad, spoon-shaped bill", "Breeding male: dark green head, white breast and chestnut flanks", "Pale blue forewing in flight; female mottled brown"] },
+    { "scientific": "Tadorna ferruginea", "marks": ["Orange-brown, goose-like duck with a paler, buff head", "Big white forewing patches and black flight feathers in flight", "The breeding male has a thin black collar"] },
+    { "scientific": "Upupa epops", "marks": ["Pinkish-orange, with black-and-white barred wings and a long, thin, down-curved bill", "A crest of black-tipped feathers, raised into a fan when excited", "Floppy, butterfly-like flight"], "remember": "Named for its soft call, 'hoop-hoop-hoop'." },
+    { "scientific": "Hydrophasianus chirurgus", "marks": ["Breeding: chocolate body, white face and wings, golden nape and a long, curved tail", "Walks on floating leaves on very long toes", "Winter: brown above, white below, a dark line down the neck and no long tail"] },
+    { "scientific": "Chroicocephalus ridibundus", "marks": ["Small gull with a red bill and red legs", "In flight, a white leading edge to the outer wing", "Breeding: chocolate-brown hood; winter: white head with a dark spot behind the eye"] },
+    { "scientific": "Larus crassirostris", "marks": ["Dark grey back, yellow legs and a black band across the white tail", "Yellow bill with a red-and-black tip; cat-like mewing calls"] },
+    { "scientific": "Himantopus himantopus", "marks": ["Black and white, with very long pink legs and a thin, straight black bill", "In flight the legs trail far beyond the tail"] },
+    { "scientific": "Recurvirostra avosetta", "marks": ["Black-and-white wader with a thin, upturned black bill", "Sweeps the bill side to side through the water; bluish legs"] },
+    { "scientific": "Actitis hypoleucos", "marks": ["Bobs its rear end all the time as it walks", "A white notch rises in front of the folded wing", "Flies low over water on stiff, flickering wings, showing a white wing bar"] },
+    { "scientific": "Tringa glareola", "marks": ["Brown back speckled white and a bold white brow", "Long yellowish legs; in flight, a white rump and a pale underwing", "Feeds at freshwater marsh and pond edges"] },
+    { "scientific": "Tringa nebularia", "marks": ["Tall grey wader with greenish legs and a long, slightly upturned, grey-based bill", "In flight a white wedge runs up the back", "Loud call of three fluty notes, 'teu-teu-teu'"] },
+    { "scientific": "Columba livia", "marks": ["Feral pigeon: grey with a glossy neck, two black wing bars and a white rump in the wild type", "City flocks vary from white to black and chequered"] },
+    { "scientific": "Spilopelia chinensis", "marks": ["Black half-collar on the back of the neck, dotted with white", "Plain grey-brown back; long tail with white corners shown on take-off", "Juveniles lack the neck spots"], "remember": "Chinese 珠颈斑鸠, the 'pearl-necked dove': white pearls on a black collar." },
+    { "scientific": "Streptopelia orientalis", "marks": ["Black-and-silver striped patch on the side of the neck", "Scaly back: dark feathers edged rufous", "Bigger and darker than the Spotted dove"] },
+    { "scientific": "Streptopelia tranquebarica", "marks": ["Small dove; the male red-brown with a blue-grey head and a thin black collar", "Female duller and paler, with the same black collar"] },
+    { "scientific": "Alcedo atthis", "marks": ["Small kingfisher, electric blue above and orange below, with red legs", "The female's lower bill is orange-red; the male's bill is all black", "Flies fast and low over water; perches still over ponds"] },
+    { "scientific": "Halcyon smyrnensis", "marks": ["Big kingfisher with a chestnut head and belly, a white bib and a heavy red bill", "Bright blue back; large white wing patches in flight", "Often far from water, on wires over fields"] },
+    { "scientific": "Centropus sinensis", "marks": ["Big, black, long-tailed bird with plain chestnut wings and a red eye", "Walks through scrub and flies weakly; deep, booming 'boop-boop' calls", "The smaller Lesser coucal has pale streaks on the back and wings"] },
+    { "scientific": "Eudynamys scolopaceus", "marks": ["Male glossy blue-black with a pale green bill and a red eye", "Female brown, spotted and barred with white and buff", "Loud, rising 'ko-el' calls in spring and summer"] },
+    { "scientific": "Falco tinnunculus", "marks": ["Small falcon that hovers on fast wingbeats over open ground", "Male: grey head and tail with a black tail band; chestnut back spotted black", "Female brown and barred, with a barred tail"] },
+    { "scientific": "Lophura swinhoii", "marks": ["Male: glossy blue-purple with a white crest, white nape and white central tail feathers", "Red face wattles and red legs", "Female brown with arrow-shaped buff spots and maroon outer tail feathers"] },
+    { "scientific": "Phasianus colchicus", "marks": ["Male: long barred tail, red face wattles and a glossy green neck, often with a white ring", "Female buff-brown and mottled, with a long pointed tail"] },
+    { "scientific": "Amaurornis phoenicurus", "marks": ["Dark grey above with a clean white face, neck and breast", "Rusty-cinnamon under the tail; yellow bill and legs", "Walks in the open at pond and ditch edges, flicking its short tail"] },
+    { "scientific": "Fulica atra", "marks": ["All black, with a white bill and a white frontal shield, the bare plate on the forehead", "Round body and lobed toes; dives often"] },
+    { "scientific": "Gallinula chloropus", "marks": ["Red frontal shield and a red bill with a yellow tip", "White line along the flank; white under the tail, flicked as it swims", "Yellow legs with long toes"] },
+    { "scientific": "Aegithalos concinnus", "marks": ["Tiny, long-tailed tit with a chestnut cap and a black bandit mask", "Black throat patch bordered white; chestnut breast band and flanks on a white belly"] },
+    { "scientific": "Aegithalos glaucogularis", "marks": ["Tiny, round tit with a very long tail and a stubby bill", "Whitish crown stripe between broad black stripes over the eyes; a black throat patch frosted silver"] },
+    { "scientific": "Pericrocotus speciosus", "marks": ["Male: black head and back; scarlet belly, rump and wing patches", "Female: grey above, yellow face and belly and yellow wing patches", "Flocks move through the treetops"] },
+    { "scientific": "Orthotomus sutorius", "marks": ["Small green warbler with a rufous crown and a long tail cocked upright", "Creamy below; loud, repeated calls from cover", "Breeding males grow long central tail feathers"] },
+    { "scientific": "Prinia inornata", "marks": ["Plain grey-brown warbler with a long, graduated tail and a short white brow", "Buff below; warmer brown in winter, when the tail is longer", "Sings from grass and reed stems"] },
+    { "scientific": "Corvus macrorhynchos", "marks": ["All-black crow with a big, arched bill and a steep forehead", "Glossy purple sheen; shaggy throat feathers"] },
+    { "scientific": "Corvus torquatus", "marks": ["Black crow with a white collar and a white band round the lower breast"] },
+    { "scientific": "Cyanopica cyanus", "marks": ["Black cap and white throat on a fawn-grey body", "Azure-blue wings and a long blue tail", "Noisy flocks in parks and pine woods"] },
+    { "scientific": "Dendrocitta formosae", "marks": ["Grey treepie with a black face and a long black tail", "White patch on the black wing; a white rump in the eastern form", "Rufous under the tail"] },
+    { "scientific": "Pica serica", "marks": ["Black-and-white magpie with a long, glossy tail; white shoulders and belly"] },
+    { "scientific": "Urocissa caerulea", "marks": ["Deep blue magpie with a black head and breast, red bill and legs and a yellow eye", "Very long tail with white tips; Taiwan only"] },
+    { "scientific": "Urocissa erythroryncha", "marks": ["Violet-blue magpie with a very long, white-tipped tail", "Black head and breast with pale spotting on the crown; orange-red bill and legs", "Greyish-cream underparts"] },
+    { "scientific": "Dicrurus macrocercus", "marks": ["Glossy black with a long, deeply forked tail", "A small white spot at the base of the gape, the line of the mouth; dark brown eye", "Perches on wires and chases crows and raptors"] },
+    { "scientific": "Lonchura punctulata", "marks": ["Small brown finch with dark scales on a white belly and a chocolate face", "Stubby dark bill; young birds plain buff-brown"] },
+    { "scientific": "Lonchura striata", "marks": ["Dark brown munia with a white rump and a pale belly", "Long, pointed black tail; stubby grey bill"] },
+    { "scientific": "Chloris sinica", "marks": ["Olive-brown finch with a grey head, a pink conical bill and big yellow wing patches", "Short, forked tail with yellow at the sides"] },
+    { "scientific": "Eophona migratoria", "marks": ["Massive yellow bill with a black tip", "Male: glossy black hood, grey body, black wings with white tips", "Female: grey head with no black hood"] },
+    { "scientific": "Fringilla montifringilla", "marks": ["Orange breast and shoulders, white belly and white rump", "Breeding male black-headed; winter birds mottled brown on the head"] },
+    { "scientific": "Cecropis daurica", "marks": ["Rusty-orange rump and nape; pale underparts finely streaked dark", "Long tail streamers; no breast band; black under the tail"] },
+    { "scientific": "Hirundo javanica", "marks": ["Small swallow with a red face and throat, dusky underparts and no breast band", "Short tail with a shallow fork and no streamers"] },
+    { "scientific": "Hirundo rustica", "marks": ["Red throat and forehead above a dark blue breast band", "Long tail streamers; a row of white spots across the spread tail"] },
+    { "scientific": "Lanius cristatus", "marks": ["Brown above with a rounded brown tail; black mask under a white brow", "Creamy below with warm buff flanks; no white patch on the wing", "Winter birds include a grey-crowned form, lucionensis"] },
+    { "scientific": "Lanius schach", "marks": ["Long black tail; grey back; black mask across the forehead, the whole head black in some forms", "Rufous flanks, rump and lower back; a small white wing spot", "Southern China also has a dark form, all smoky grey"] },
+    { "scientific": "Pterorhinus sannio", "marks": ["Plain brown laughingthrush with a buffy-white brow and cheek patch", "A dark stripe through the eye splits the pale face; rusty under the tail", "Noisy groups in scrub and gardens"] },
+    { "scientific": "Trochalopteron morrisonianum", "marks": ["Laughingthrush of Taiwan's high mountains with a white brow and white whiskers on a dark face", "Yellowish bill and pinkish legs", "Bold, in noisy groups round mountain car parks and trails"] },
+    { "scientific": "Anthus hodgsoni", "marks": ["Olive-green back with faint streaks; bold black streaks on a buff-white breast", "White and buff brow, with a white spot and a black spot at the rear of the cheek", "Pumps its tail; flies up into trees when flushed"] },
+    { "scientific": "Motacilla alba", "marks": ["Black, white and grey wagtail with a long, constantly wagging tail", "Europe's birds are grey-backed, with a black crown and bib; in winter the bib shrinks to a crescent", "In southern China and Taiwan most are the white-faced leucopsis; ocularis and lugens have a black eye-line"] },
+    { "scientific": "Motacilla cinerea", "marks": ["Grey back, yellow under the tail and a very long tail", "Pinkish legs; by streams, wet roads and rooftops near water", "The breeding male has a black throat"] },
+    { "scientific": "Motacilla tschutschensis", "marks": ["Olive back, yellow below and black legs", "Shorter tail than the Grey wagtail; in grass and fields", "First-winter birds are grey and white, with little or no yellow"] },
+    { "scientific": "Copsychus malabaricus", "marks": ["Glossy black with a chestnut belly and a long tail with white sides", "White rump shows in flight; rich, varied song"] },
+    { "scientific": "Copsychus saularis", "marks": ["Male: black above with a white wing stripe and a white belly", "Long tail, white at the sides, often cocked upright", "Female grey where the male is black"] },
+    { "scientific": "Myophonus caeruleus", "marks": ["Big, dark violet-blue thrush spangled with pale blue", "In Hong Kong and eastern China the bill is black", "By forest streams; fans its tail; shrill whistles"] },
+    { "scientific": "Myophonus insularis", "marks": ["Blackish-blue whistling thrush with a metallic sheen and deep red eyes", "Black bill; by Taiwan's mountain streams"] },
+    { "scientific": "Phoenicurus auroreus", "marks": ["Big white patch on the folded wing, in both sexes", "Male: silver-grey crown, black face and back, orange belly and tail", "Female brown with an orange tail"] },
+    { "scientific": "Phoenicurus fuliginosus", "marks": ["Male slate blue with a rusty-red tail", "Female grey with a white rump", "On rocks in fast streams, fanning and flicking its tail"] },
+    { "scientific": "Saxicola stejnegeri", "marks": ["Breeding male: black head, white collar and orange breast", "Female and winter birds brown, with a pale, unstreaked rump", "Perches upright on grass tops and bushes"] },
+    { "scientific": "Tarsiger cyanurus", "marks": ["Blue tail and rump, orange flanks and a white throat", "Male deep blue above; female and young brown above", "Flicks its tail; low in shady woods in winter"] },
+    { "scientific": "Aethopyga christinae", "marks": ["Tiny sunbird with a short, down-curved bill", "Male: shining green crown and nape, black face, dark red throat and upper breast", "Female plain yellowish-olive"] },
+    { "scientific": "Parus cinereus", "marks": ["Black head and bib with big white cheeks", "A black stripe down the middle of the white belly", "Grey back and one white wing bar"] },
+    { "scientific": "Periparus venustulus", "marks": ["Small tit with a yellow belly and two white wing bars", "Male: black head and bib with white cheeks and a white spot on the nape"] },
+    { "scientific": "Passer montanus", "marks": ["Chestnut crown and a black spot on a white cheek", "Small black bib; sexes alike"] },
+    { "scientific": "Phylloscopus proregulus", "marks": ["Tiny leaf warbler with a lemon-yellow rump, shown when it hovers", "Yellow brow and a pale yellow stripe down the middle of the crown", "Two yellowish wing bars"] },
+    { "scientific": "Hemixos castanonotus", "marks": ["Bright chestnut back under a black cap; dark wings and tail", "White throat, often puffed out; pearly grey breast and flanks", "In the forest canopy"] },
+    { "scientific": "Hypsipetes leucocephalus", "marks": ["Slaty-black bulbul with a bright red-orange bill and legs and a shaggy crest", "Some winter birds in southern China have an all-white head", "Noisy flocks in tall trees"] },
+    { "scientific": "Ixos mcclellandii", "marks": ["Olive-green wings and tail; shaggy brown crown streaked white", "White-streaked throat and a cinnamon-brown breast", "In hill forest"] },
+    { "scientific": "Pycnonotus aurigaster", "marks": ["Sooty black cap with a short crest; grey-brown body and a whitish rump", "Red vent, the feathers under the tail, in China"] },
+    { "scientific": "Pycnonotus jocosus", "marks": ["Tall, pointed black crest and a red patch behind the eye", "White cheeks and throat with a thin black moustache; red vent", "A dark spur from the shoulder onto the breast; the common bulbul of Hong Kong's towns"] },
+    { "scientific": "Pycnonotus sinensis", "marks": ["Black head with a broad white patch from behind the eye to the nape", "Greyish-olive above, whitish below with a pale brown breast band", "No crest; farmland, scrub and lightly wooded country"], "remember": "Chinese 白头翁, the 'white-headed old man': the white patch on the nape." },
+    { "scientific": "Pycnonotus taivanus", "marks": ["Like the Light-vented bulbul, but with an all-black crown and no white nape patch", "White round the eye and a black moustache stripe below the bill", "Eastern and southern Taiwan only"] },
+    { "scientific": "Pycnonotus xanthorrhous", "marks": ["Brown bulbul with a dark crown, a white throat and a brown band across the breast", "Yellow to orange under the tail, its only bright colour", "Scrub and forest edge"] },
+    { "scientific": "Spizixos semitorques", "marks": ["Olive-green bulbul with a thick, pale, finch-like bill", "Dark head with white streaks on the face; a white half-collar on the throat", "Flocks in hill scrub"] },
+    { "scientific": "Acridotheres cristatellus", "marks": ["Black myna with a tuft of feathers on the forehead over the bill", "Ivory-yellow bill and orange eye; white wing patches show in flight", "Black under the tail, the feathers tipped white"], "remember": "Chinese 八哥: read the two white wing patches in flight as a 八." },
+    { "scientific": "Acridotheres javanicus", "marks": ["Black myna with a short forehead crest and white under the tail", "Yellow bill, legs and eye; a white wing bar and white tail tip in flight"] },
+    { "scientific": "Acridotheres tristis", "marks": ["Brown myna with a black hood and bare yellow skin behind the eye", "Yellow bill and legs; a white wing patch and white tail tip in flight"] },
+    { "scientific": "Aplonis panayensis", "marks": ["Glossy greenish-black starling with a bright red eye", "Young birds dark above, white below with dark streaks"] },
+    { "scientific": "Gracupica nigricollis", "marks": ["Big starling with a white head, a black collar and yellow skin round the eye", "Dark brown back and wings with white tips; white below", "Walks on lawns and fields in pairs"] },
+    { "scientific": "Spodiopsar cineraceus", "marks": ["Blackish head with whitish cheeks and forehead", "Orange bill with a black tip; orange legs", "Grey-brown body with a white band across the rump"] },
+    { "scientific": "Spodiopsar sericeus", "marks": ["Male: white head, red bill and a grey body with black wings", "Female browner, with a duller head", "Flocks in fields and parks in winter"] },
+    { "scientific": "Pomatorhinus musicus", "marks": ["Long, down-curved 'scimitar' bill; a black mask under a white brow", "White throat; breast streaked rusty-brown to black on the flanks; chestnut neck", "Taiwan only; skulks in forest undergrowth"] },
+    { "scientific": "Turdus mandarinus", "marks": ["Male all black with an orange-yellow bill and eye-ring", "Female dark brown with a duller bill", "Hops on lawns, flicking leaves"] },
+    { "scientific": "Zosterops simplex", "marks": ["Small green bird with a white ring round the eye", "Yellow throat and vent; grey-white flanks with no chestnut", "Noisy flocks in flowering trees"] },
+    { "scientific": "Ardeola bacchus", "marks": ["Breeding: maroon head and breast, slate-black back and white wings", "Winter: streaky brown head and neck, plain brown back; the white wings show only in flight", "Yellow bill with a black tip; yellow eyes and legs"] },
+    { "scientific": "Egretta sacra", "marks": ["Stocky, short-legged heron of rocky shores, slate grey or, less often, all white", "Thick, heavy bill; short yellowish-grey legs", "The grey form has a thin white stripe on the chin and throat"] },
+    { "scientific": "Gorsachius melanolophus", "marks": ["Stocky rufous-brown heron with a black crown and a short, thick bill", "Rufous neck and breast with a dark streak down the middle", "Walks slowly over lawns and forest floor; freezes when approached"], "remember": "Taiwan's nickname, 'big stupid bird' (大笨鳥), is for freezing instead of flying." },
+    { "scientific": "Nycticorax nycticorax", "marks": ["Adult: black crown and back, grey wings, white below and red eyes", "Juvenile: brown, streaked, with white spots on the wings", "Stocky and short-necked; hunched by day, active at dusk"] },
+    { "scientific": "Platalea minor", "marks": ["White spoonbill whose bare black face wraps the eye and meets the bill across the forehead", "All-black spoon-shaped bill, swept side to side in shallow water", "Breeding: a yellow crest and a yellow-buff breast patch"] },
+    { "scientific": "Psilopogon nuchalis", "marks": ["Green barbet with a yellow forehead and throat, blue cheeks and a red spot by the bill", "A blue band and a red band across the breast; thick black bill", "Taiwan only"] },
+    { "scientific": "Dendrocopos major", "marks": ["Black-and-white woodpecker with a big white oval patch on each shoulder", "Red under the tail; the male has a red patch on the nape"] },
+    { "scientific": "Picus canus", "marks": ["Green woodpecker with a grey head and a thin black moustache", "The male has a red forecrown; the female none"] },
+    { "scientific": "Yungipicus canicapillus", "marks": ["Small woodpecker with a back barred black and white", "Grey crown, a black stripe through the eye and a white brow and cheek", "Buff below with dark streaks; the male has a small red mark at the side of the nape"] },
+    { "scientific": "Podiceps cristatus", "marks": ["Big grebe with a long white neck and a dagger-like pink bill", "Breeding: black crest and a chestnut-and-black ruff round the face", "Winter: dark cap, white above the eye"] },
+    { "scientific": "Tachybaptus ruficollis", "marks": ["Small, round grebe with a fluffy 'powder-puff' rear", "Breeding: chestnut cheeks and neck, and a bright yellow patch at the gape", "Winter: buff-brown with a darker cap and back"] },
+    { "scientific": "Cacatua sulphurea", "marks": ["White cockatoo with a forward-curling yellow crest and pale yellow cheeks", "Smaller than the Sulphur-crested cockatoo, which lacks the yellow cheeks", "Wild in Sulawesi and the Lesser Sundas; feral flocks in Hong Kong's city parks"] },
+    { "scientific": "Phalacrocorax carbo", "marks": ["Big black waterbird with a hooked bill, yellow face skin and white cheeks", "Breeding: a white thigh patch and white plumes on the head", "Stands with its wings spread to dry"] },
+
+    { "scientific": "Matrona cyanoptera", "marks": ["Big jewelwing damselfly of Taiwan's streams: the male has metallic blue wings and a green-blue body", "Female: brown wings with a white false wing spot"] },
+    { "scientific": "Psolodesmus mandarinus", "marks": ["Big damselfly of Taiwan's forest streams", "Male wings dark with a white central patch in the north; mostly clear with black tips in the centre and south"] },
+    { "scientific": "Heliocypha perforata", "marks": ["Male: black, with bright blue marks on the thorax and on each segment of the abdomen", "Small and stubby: the abdomen is shorter than the wings", "Perches on rocks in fast streams"] },
+    { "scientific": "Ceriagrion auranticum", "marks": ["Male: green eyes and thorax and an orange-red abdomen", "Slow streams, ponds and swamps"] },
+    { "scientific": "Ischnura senegalensis", "marks": ["Small damselfly with a black-topped abdomen and a bright blue patch near its tip", "Thorax green-blue at the sides; females often olive and orange", "Marshes and weedy ponds"] },
+    { "scientific": "Euphaea decorata", "marks": ["Stocky black damselfly of fast, clean forest streams", "Male: a dark band across the middle of each hindwing", "Female: yellow stripes on the thorax"] },
+    { "scientific": "Ictinogomphus pertinax", "marks": ["Big black-and-yellow clubtail with a black, leaf-like flap on each side near the end of the abdomen", "All-black legs; yellow spots along the abdomen", "Perches on bare twigs over ponds, reservoirs and slow streams"] },
+    { "scientific": "Ictinogomphus rapax", "marks": ["Big black-and-yellow clubtail with a leaf-like flap on each side near the end of the abdomen", "Black thorax with yellow stripes; bluish-grey eyes", "Perches on bare twigs facing the water"] },
+    { "scientific": "Acisoma panorpoides", "marks": ["Tiny blue dragonfly marbled black, with a swollen, trumpet-shaped abdomen", "Weak, short flights low among weeds", "Female greenish-yellow"] },
+    { "scientific": "Brachythemis contaminata", "marks": ["Small dragonfly; the male has a bright orange band in each wing", "Ochre-red abdomen; female pale yellow-green with clear wings", "Ditches, ponds and canals, even dirty ones"] },
+    { "scientific": "Crocothemis servilia", "marks": ["Male blood-red all over, with a thin black line down the top of the abdomen", "Clear wings; the female olive-brown"] },
+    { "scientific": "Diplacodes trivialis", "marks": ["Small dragonfly that perches on the ground or low stems", "Young olive-green with black marks; old males turn chalky blue all over", "Clear wings and creamy-white appendages, the claspers at the tail tip"] },
+    { "scientific": "Neurothemis fulvia", "marks": ["Rusty red-brown dragonfly with dark red-brown wings and clear, triangular wing tips", "Forest edges and gaps, often several together"] },
+    { "scientific": "Neurothemis taiwanensis", "marks": ["Male red, with black bands across the abdomen", "Dark wings with red veins and clear tips", "Ponds, paddies and streams of Taiwan"] },
+    { "scientific": "Neurothemis tullia", "marks": ["Male black with a pale yellow line down the thorax", "Inner half of the wings blue-black, edged milky white", "Perches low over paddies; weak flight"] },
+    { "scientific": "Orthetrum albistylum", "marks": ["Male: pale blue-grey abdomen with a black tip and white appendages", "Female yellowish-brown with black marks"] },
+    { "scientific": "Orthetrum chrysis", "marks": ["Male: dark brown thorax and a blood-red abdomen", "Female ochre-brown"] },
+    { "scientific": "Orthetrum glaucum", "marks": ["Male: dark face, dark blue thorax and a blue abdomen with the last two segments black", "Amber tint at the very base of the wings", "Females and young males golden-brown"] },
+    { "scientific": "Orthetrum luzonicum", "marks": ["Male: pale face, yellow-green thorax with brown stripes, and blue to the tip of the abdomen", "Clear wings, even at the base", "Females and young males yellow-green"] },
+    { "scientific": "Orthetrum sabina", "marks": ["Green-and-black dragonfly whose abdomen is swollen at the base, then pinched thin", "Sits still on twigs; catches other dragonflies and butterflies"] },
+    { "scientific": "Orthetrum triangulare", "marks": ["Male: black thorax with a broad apple-green stripe on each side", "Blue abdomen with a black base and a black tip", "Marshes by hill streams"] },
+    { "scientific": "Pantala flavescens", "marks": ["Golden-yellow dragonfly with very broad hindwings", "Glides for hours over open ground in swarms, rarely perching", "Hangs vertically from a stem when it lands"] },
+    { "scientific": "Pseudothemis zonata", "marks": ["Black dragonfly with a broad white band near the base of the abdomen (yellow in the female)", "White face and a dark brown spot at the base of the wings", "Ponds, marshes, reservoirs and park lakes"] },
+    { "scientific": "Rhyothemis variegata", "marks": ["Wings patterned golden yellow and black, like a butterfly's", "Weak, fluttering flight over ponds and paddies"] },
+    { "scientific": "Trithemis aurora", "marks": ["Male crimson-violet, with a pink-purple bloom on the thorax", "Red wing veins and an amber patch at the base of the hindwings", "Female olive-brown with brown wing tips"] },
+    { "scientific": "Trithemis festiva", "marks": ["Male deep indigo-black with a blue bloom", "A dark brown patch at the base of the hindwing and small dark wing tips", "Perches on boulders in streams"] },
+    { "scientific": "Copera marginipes", "marks": ["Slender damselfly with yellow legs, the shins thickened like feathers", "Male: black thorax with uneven yellow marks; white tip to the abdomen", "Shady undergrowth by ponds and slow streams"] },
+    { "scientific": "Prodasineura autumnalis", "marks": ["Thin, all-black damselfly of slow forest streams", "Mature males have no pale marks; females are hard to tell from other threadtails"] },
+
+    { "scientific": "Muntiacus reevesi", "marks": ["Small reddish-brown deer with dark lines on the face", "Male: short antlers on long hairy stalks, and long upper tusks", "Barks when alarmed; the Taiwan form is darker"] },
+    { "scientific": "Sus scrofa", "marks": ["Wild boar: bulky and dark, with a huge head, short legs and a hump behind the shoulders", "Males carry tusks and a mane down the back; piglets are striped"] },
+    { "scientific": "Felis catus", "marks": ["Domestic and feral cats: plain, blotched or tabby, never with rows of solid spots", "In Asia the Leopard cat has rows of solid spots and white streaks from the eyes to the nose", "In Europe the wildcat has a thick, blunt tail ringed black, with a black tip"] },
+    { "scientific": "Cynopterus sphinx", "marks": ["Brown fruit bat with big eyes; the ears and wing bones are edged white", "Roosts in small groups in 'tents' it bites into palm leaves"] },
+    { "scientific": "Erinaceus amurensis", "marks": ["Hedgehog with spines banded white and brown, giving a pale brownish-grey look", "Rolls into a ball; forages at night with pig-like grunts"] },
+    { "scientific": "Macaca cyclopis", "marks": ["Taiwan's only native monkey: a grey-brown macaque with a fairly long tail", "Troops from lowland forest to high mountains"] },
+    { "scientific": "Macaca mulatta", "marks": ["Brown-grey macaque with a bare pink face", "Orange-brown lower back and rump; tail of medium length", "Many in Hong Kong are hybrids with the Long-tailed macaque"] },
+    { "scientific": "Callosciurus erythraeus", "marks": ["Tree squirrel, olive-brown above with a red-brown belly", "Colours vary by region; often some black on the tail"] },
+
+    { "scientific": "Diploderma swinhonis", "marks": ["Male: brown tree lizard with a yellow stripe along each side and a flattened body", "Female smaller and browner, often with a brown-red pattern on the back", "On tree trunks in towns and lowland forests of Taiwan"] },
+    { "scientific": "Physignathus cocincinus", "marks": ["Big green lizard with a crest of enlarged scales down the spine", "Very long tail banded green and dark brown", "A row of white plate-like scales on the lower jaw; by forest streams"] },
+    { "scientific": "Lycodon capucinus", "marks": ["Slim dark snake speckled with white or yellow, with a pale collar on the neck", "Flat, square-ended snout; climbs walls at night; harmless"] },
+    { "scientific": "Lycodon rufozonatus", "marks": ["Black or dark brown snake with narrow red or orange bands", "Flat head and bulging eyes with vertical pupils; often near water; harmless"], "remember": "Chinese 赤链蛇, the 'red-chain snake'." },
+    { "scientific": "Rhabdophis helleri", "marks": ["Olive-green snake with red and yellow on the neck, just behind the head", "Venomous, though rear-fanged: bites have been dangerous", "Near ponds and streams, where it hunts frogs"] },
+    { "scientific": "Bungarus multicinctus", "marks": ["Glossy black snake with many narrow white bands from the neck to the tail tip", "A ridge along the backbone; short, pointed tail", "Deadly venomous; active at night, often near water"], "remember": "Chinese 银环蛇, the 'silver-ringed snake'." },
+    { "scientific": "Gehyra mutilata", "marks": ["Plump, pinkish-grey gecko with delicate skin that tears easily", "Short, broad toes; the inner toe has no claw"] },
+    { "scientific": "Gekko chinensis", "marks": ["Grey gecko with a big, flat head and dark crossbars on the back", "Tail boldly banded brown or black, most of all in the young", "Squeaks and bites when caught"] },
+    { "scientific": "Hemidactylus bowringii", "marks": ["Small, smooth-skinned gecko with no spiny bumps", "Light brown with darker spots and a dark streak through the eye; chevrons on the tail", "Hong Kong's commonest gecko, on walls and in forest"] },
+    { "scientific": "Hemidactylus frenatus", "marks": ["House gecko with rows of small spiny bumps on the tail", "Loud 'chik-chik-chik' chirps at night under lights"] },
+    { "scientific": "Hemidactylus garnotii", "marks": ["Like a big House gecko, with a soft, spiky fringe along each side of the flat tail", "Pale yellow or orange belly"] },
+    { "scientific": "Psammodynastes pulverulentus", "marks": ["Small brown snake with an angular, viper-like head and a pale V on top", "Purplish, reddish or dark brown, with pale grey spots", "Rears into an S and strikes like a viper, but is harmless"] },
+    { "scientific": "Eutropis longicaudata", "marks": ["Big tan or reddish-brown skink with a very long, whip-like tail", "A dark brown stripe along each side from the eye to the hind leg", "Yellow lips barred black"] },
+    { "scientific": "Plestiodon elegans", "marks": ["Black-brown skink with five yellow stripes down the back", "Bright blue tail in the young; adults fade to brown"] },
+    { "scientific": "Sphenomorphus indicus", "marks": ["Brown or olive forest skink with a dark brown band along each side, pale-edged above", "Smooth, glossy scales and a long tail; on the forest floor"] },
+    { "scientific": "Protobothrops mucrosquamatus", "marks": ["Slender brown pit viper with a row of large, dark-edged brown blotches down the back", "Long, narrow, triangular head on a thin neck", "Venomous; active at night"] },
+    { "scientific": "Trimeresurus albolabris", "marks": ["Green pit viper with pale yellow or white lips and lower face", "Broad, triangular head on a thin neck; males have a pale stripe low along the side"] },
+    { "scientific": "Trimeresurus stejnegeri", "marks": ["Green pit viper with a stripe low along the side: white above orange-red in males", "Females have a white or two-tone stripe; broad, triangular head", "Venomous; in forest and bamboo"] },
+    { "scientific": "Trachemys scripta", "marks": ["Red-eared slider: a red or orange stripe behind the eye and green-and-yellow striped skin", "Released pets; old adults turn dark and lose their markings"] },
+    { "scientific": "Mauremys sinensis", "marks": ["Many thin yellow-green stripes on a dark head and neck", "Brown shell; ivory underside with small black spots"] }
+  ],
+  "groups": [
+    {
+      "id": "raptors-south-china", "title": "Kites, buzzards and eagles", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Milvus migrans", "line": "Shallow fork that twists; pale patch near the wing tips below" },
+        { "scientific": "Buteo japonicus", "line": "Short, round fan of a tail; dark wrist patches; wings in a shallow V" },
+        { "scientific": "Pernis ptilorhynchus", "line": "Small, pigeon-like head on a long neck; long tail with broad dark bands" },
+        { "scientific": "Spilornis cheela", "line": "Black tail and flight feathers with bold white bars; wings in a V" },
+        { "scientific": "Haliaeetus leucogaster", "line": "White head and body; short, wedge-shaped white tail; black flight feathers" },
+        { "scientific": "Aquila clanga", "line": "Dark and compact; short, rounded tail; young with rows of white spots" },
+        { "scientific": "Aquila heliaca", "line": "Big; young pale sandy and streaked; adults dark with white shoulder patches" }
+      ],
+      "tell": [
+        "Tail first: a shallow fork that twists is the Black kite; a short, round fan is the buzzard; no fork under long, deeply fingered wings is an eagle.",
+        "Then the wings: kites hold long wings angled at the wrist; buzzards hold broad wings in a shallow V; eagles' are longer, with deep fingers and a big head.",
+        "Then the pattern: a white body is the sea eagle; bold white bars on black, the serpent eagle; a pigeon head on a long neck, the honey buzzard.",
+        "Over Deep Bay in winter, a dark, compact eagle with a short tail is a Greater spotted eagle; a big, pale, streaked one is a young Imperial eagle."
+      ],
+      "mistake": "A soaring Black kite with its tail fanned looks square-tailed, like an eagle: wait until it closes and twists it. Honey buzzards get called buzzards: look for the small head and long tail.",
+      "remember": "Fork = kite, fan = buzzard, fingers = eagle."
+    },
+    {
+      "id": "hovering-raptors-china", "title": "Raptors that hover", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Elanus caeruleus", "line": "Pale grey and white with black shoulders; short square tail; over grass" },
+        { "scientific": "Falco tinnunculus", "line": "Small falcon; rufous back and long tail; fast wingbeats over open ground" },
+        { "scientific": "Pandion haliaetus", "line": "Big; white below with dark wrist patches and a dark band through the eye" }
+      ],
+      "tell": [
+        "Colour first: pale grey with black shoulders is the Black-winged kite; a rufous back and long tail, the kestrel; white below with a dark eye band, the Osprey.",
+        "Then the place: the kite and the kestrel hover over grass and fields; the Osprey hovers over water and plunges in feet first.",
+        "Wing shape: the Osprey's long wings bend at the wrist into a shallow M, like a gull's at a distance."
+      ],
+      "mistake": "A distant Osprey over Deep Bay gets called a big gull: gulls don't hang in place on the wind. Look for the dark wrist patches and the band through the eye."
+    },
+    {
+      "id": "white-herons-coast-china", "title": "Chinese egret, Little egret, reef heron", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Egretta eulophotes", "line": "Breeding: orange-yellow bill, blue skin by the eye; winter: yellow-green legs" },
+        { "scientific": "Egretta garzetta", "line": "Black bill all year; black legs with yellow feet" },
+        { "scientific": "Egretta sacra", "line": "White form: stocky, short yellowish legs and a thick, heavy bill; rocky shores" }
+      ],
+      "tell": [
+        "Bill first: black all year on the Little egret; orange-yellow on a Chinese egret in breeding plumage; thick and heavy on a reef heron.",
+        "In winter, look at the legs: yellow-green all the way up on a Chinese egret; black with only the feet yellow on a Little egret.",
+        "Then shape and place: the reef heron is stocky and short-legged, alone on rocks by the sea; Chinese and Little egrets feed on tidal mudflats."
+      ],
+      "mistake": "A winter Little egret with a pale bill base gets called a Chinese egret: check the legs. White reef herons get passed over as Little egrets: look at the thick bill and short legs.",
+      "remember": "Little egret: golden slippers. Chinese egret in winter: yellow-green stockings."
+    },
+    {
+      "id": "brown-herons-china", "title": "Pond herons, night herons, small herons", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Ardeola bacchus", "line": "Winter: streaky brown with a yellow eye; flashes all-white wings in flight" },
+        { "scientific": "Nycticorax nycticorax", "line": "Juvenile: brown with white spots on the wings; stocky; orange eye" },
+        { "scientific": "Gorsachius melanolophus", "line": "Rufous-brown with a black crown; short, thick bill; walks on lawns" },
+        { "scientific": "Butorides striata", "line": "Small and dark grey with a black cap; the young streaked but dark-winged" },
+        { "scientific": "Ixobrychus sinensis", "line": "Small and buff; black flight feathers show in flight; in reeds" }
+      ],
+      "tell": [
+        "Make it fly: only the pond heron bursts out of a brown body on all-white wings.",
+        "Perched, look at the wings: a young night heron's are spotted white; a winter pond heron's back is plain brown.",
+        "Then the shape: night herons are stocky, with a thick neck and a short, heavy bill; the pond heron is slimmer, with a yellow bill tipped black."
+      ],
+      "mistake": "A winter pond heron at rest gets called a young night heron. The night heron has white spots on the wings and orange eyes; the pond heron has yellow eyes and white wings.",
+      "remember": "Brown when it sits, white when it flies: pond heron."
+    },
+    {
+      "id": "spoonbills-china", "title": "Spoonbills", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Platalea minor", "line": "Black face wraps the eye and meets the bill across the forehead" },
+        { "scientific": "Platalea leucorodia", "line": "White feathers between eye and bill; adults have a yellow bill tip; bigger" }
+      ],
+      "tell": [
+        "Face first: on a Black-faced spoonbill the bare black skin surrounds the eye and joins the bill in a wide band; on a Eurasian the eye sits in white feathers.",
+        "Then the bill: an adult Eurasian spoonbill's has a yellow tip; the Black-faced's is black to the end."
+      ],
+      "mistake": "In Deep Bay in winter, the odd Eurasian spoonbill hides among hundreds of Black-faced ones: scan for the bird whose eye sits in white."
+    },
+    {
+      "id": "shanks-china", "title": "Greenshanks and redshanks", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Tringa nebularia", "line": "Long, slightly upturned, grey-based bill; long greenish legs" },
+        { "scientific": "Tringa guttifer", "line": "Thicker, two-toned, upturned bill; short yellow legs; stockier" },
+        { "scientific": "Tringa stagnatilis", "line": "Small and slim; needle-thin straight bill; very long legs" },
+        { "scientific": "Tringa totanus", "line": "Orange-red legs and bill base; white trailing edge to the wing" },
+        { "scientific": "Tringa erythropus", "line": "Long, thin bill, red at the base below; black in breeding; no wing bar" }
+      ],
+      "tell": [
+        "Legs first: red (Common and Spotted redshank), greenish (Common greenshank, Marsh sandpiper) or short and yellow (Nordmann's greenshank).",
+        "Then the bill: fine and straight (Marsh sandpiper), long and slightly upturned (Common greenshank), thick, two-toned and upturned (Nordmann's).",
+        "In flight, the Common redshank shows a broad white trailing edge to the wing; the Spotted redshank shows none, but a white oval on the back."
+      ],
+      "mistake": "At Mai Po, the endangered Nordmann's greenshank gets passed over as a Common greenshank: look for the shorter yellow legs and the thick, two-toned bill.",
+      "remember": "Greenshank: green shanks, three notes, 'teu-teu-teu'."
+    },
+    {
+      "id": "small-sandpipers-china", "title": "Common, Wood, Green and Terek sandpipers", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Actitis hypoleucos", "line": "Bobs all the time; white notch before the wing; flies low on stiff wings" },
+        { "scientific": "Tringa glareola", "line": "Spotted brown back, long white brow, yellowish legs; pale underwing" },
+        { "scientific": "Tringa ochropus", "line": "Dark back finely spotted; bright white rump; blackish underwing" },
+        { "scientific": "Xenus cinereus", "line": "Long, upturned bill; short orange-yellow legs; runs fast on the mud" }
+      ],
+      "tell": [
+        "Watch it move: the Common sandpiper bobs its rear and flies low on flickering wings; the Terek runs fast on short orange legs.",
+        "Wood or Green: the Green is darker, with a short brow, a blackish underwing and a bright white rump; the Wood is paler and spotted, with a long white brow.",
+        "Bill: upturned on the Terek; short and straight on the other three."
+      ]
+    },
+    {
+      "id": "stints-china", "title": "Stints and small sandpipers", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Calidris ruficollis", "line": "Tiny; short black bill, black legs; rusty head and neck in breeding" },
+        { "scientific": "Calidris pygmaea", "line": "Tiny; the bill tip widens into a spoon, best seen head-on" },
+        { "scientific": "Calidris subminuta", "line": "Yellowish legs with long toes; brown; stands tall" },
+        { "scientific": "Calidris temminckii", "line": "Yellow-green legs; plain grey-brown, like a tiny Common sandpiper" },
+        { "scientific": "Calidris alpina", "line": "Longer, drooping bill; black belly patch in breeding" },
+        { "scientific": "Calidris ferruginea", "line": "Long, curved bill; white rump; brick red in breeding" },
+        { "scientific": "Calidris falcinellus", "line": "Flattened bill kinked at the tip; a double white brow" }
+      ],
+      "tell": [
+        "Legs first: black (Red-necked stint, Spoon-billed, Dunlin, Curlew sandpiper) or yellowish (Long-toed and Temminck's stints).",
+        "Then the bill: short and straight (stints), a spoon at the tip (Spoon-billed), longer and drooping (Dunlin), long and curved (Curlew), kinked (Broad-billed).",
+        "Look at every Red-necked stint head-on: the Spoon-billed sandpiper's spoon shows best from the front or from above."
+      ],
+      "mistake": "A Spoon-billed sandpiper seen side-on looks like a Red-necked stint with a blunt bill: wait for it to turn and face you."
+    },
+    {
+      "id": "curlews-godwits-china", "title": "Curlews, godwits and dowitcher", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Numenius arquata", "line": "Very long curved bill; white lower back and rump; white underwing" },
+        { "scientific": "Numenius madagascariensis", "line": "Longest bill; brown rump; barred brown underwing" },
+        { "scientific": "Numenius phaeopus", "line": "Smaller; shorter bill bent near the tip; dark crown with a pale stripe" },
+        { "scientific": "Limosa lapponica", "line": "Long, slightly upturned bill; barred tail; no wing bar" },
+        { "scientific": "Limosa limosa", "line": "Long, straight bill; bold white wing bar; black tail band, white rump" },
+        { "scientific": "Limnodromus semipalmatus", "line": "Straight, all-black bill swollen at the tip; black legs; fast, deep probing" }
+      ],
+      "tell": [
+        "Bill shape first: curved on the curlews; straight or slightly upturned on the godwits and the dowitcher.",
+        "Curlews in flight: a white back and rump (Eurasian) or a brown one (Far Eastern); the Whimbrel is smaller, with a striped crown.",
+        "Godwits in flight: a white wing bar and a black tail (Black-tailed); plain wings and a barred tail (Bar-tailed).",
+        "The Asian dowitcher is smaller, with an all-black bill, and feeds with fast up-and-down jabs, like a sewing machine."
+      ],
+      "mistake": "Asian dowitchers hide in flocks of Bar-tailed godwits: look for the smaller bird with an all-black, straight bill and a sewing-machine feeding action."
+    },
+    {
+      "id": "plovers-china", "title": "Plovers", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Charadrius alexandrinus", "line": "Pale; breast band broken into patches at the sides; dark legs" },
+        { "scientific": "Charadrius dubius", "line": "Full black breast band; yellow eye-ring; pale legs" },
+        { "scientific": "Charadrius mongolus", "line": "Bigger; short, blunt bill; rusty breast band in breeding" },
+        { "scientific": "Charadrius leschenaultii", "line": "Like the Lesser, with a longer, heavier bill and longer, paler legs" },
+        { "scientific": "Pluvialis fulva", "line": "Golden-spangled back; slim and long-legged; plain grey underwing" },
+        { "scientific": "Pluvialis squatarola", "line": "Grey, stocky and big-billed; black 'armpits' in flight" }
+      ],
+      "tell": [
+        "Size first: the Kentish and Little ringed plovers are smallest; sand plovers bigger; golden and Grey plovers bigger still.",
+        "Small ones: a full black breast band and a yellow eye-ring is the Little ringed; patches at the breast sides only, the Kentish.",
+        "Pacific golden or Grey: when it takes off, the Grey plover shows black 'armpits' under the wing; the golden plover none."
+      ],
+      "mistake": "Winter sand plovers get swapped: compare the bill, short and blunt on the Lesser, long and heavy on the Greater, and the legs, longer and paler on the Greater."
+    },
+    {
+      "id": "gulls-china", "title": "Gulls", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Chroicocephalus ridibundus", "line": "Small; slim red bill and red legs; white leading edge to the wing" },
+        { "scientific": "Chroicocephalus saundersi", "line": "Small; short, stubby black bill; dark red-brown legs; drops onto crabs" },
+        { "scientific": "Larus crassirostris", "line": "Black tail band; yellow legs; red-and-black bill tip" },
+        { "scientific": "Larus vegae", "line": "Big; mid-grey back, pink legs, white tail" },
+        { "scientific": "Larus fuscus", "line": "Big; dark grey back, yellow legs, white tail (the Heuglin's form)" },
+        { "scientific": "Larus schistisagus", "line": "Big; very dark slate back, pink legs" }
+      ],
+      "tell": [
+        "Size first: the Black-headed and Saunders's gulls are small and tern-like; the others are big gulls.",
+        "Small ones, the bill: slim and red (Black-headed); short, stubby and black (Saunders's).",
+        "Big ones: a black tail band marks the Black-tailed gull; legs pink (Vega, Slaty-backed) or yellow (Heuglin's); back mid-grey (Vega) or slate (Slaty-backed)."
+      ],
+      "mistake": "At Deep Bay the endangered Saunders's gull hides among Black-headed gulls in winter: look for the short black bill and the tern-like drops onto crabs on the mud."
+    },
+    {
+      "id": "terns-china", "title": "Terns", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Chlidonias hybrida", "line": "Marsh tern; breeding: dark grey belly, white cheeks; winter: grey rump" },
+        { "scientific": "Chlidonias leucopterus", "line": "Marsh tern; breeding: black body, white wings; winter: pale rump" },
+        { "scientific": "Gelochelidon nilotica", "line": "Pale and stocky; short, thick black bill; hawks over mud and fields" },
+        { "scientific": "Hydroprogne caspia", "line": "Huge, with a thick red bill" },
+        { "scientific": "Sterna hirundo", "line": "Slim, long-tailed; the East Asian form has a black bill and dark legs" },
+        { "scientific": "Sternula albifrons", "line": "Tiny; yellow bill and white forehead in breeding; fast wingbeats" },
+        { "scientific": "Thalasseus bergii", "line": "Big; yellow bill; shaggy black crest" }
+      ],
+      "tell": [
+        "Bill first: huge and red (Caspian), yellow (Little, Greater crested), short, thick and black (Gull-billed), thin and dark (Common, marsh terns).",
+        "Marsh terns dip to the surface, not diving; in winter the White-winged shows a pale rump and an ear spot apart from the cap, the Whiskered a grey rump.",
+        "Gull-billed terns hawk insects and crabs over mud and fields; the others mostly plunge-dive for fish."
+      ],
+      "mistake": "Common terns of the East Asian form have black bills and get called Gull-billed terns: the Gull-billed's bill is short and thick, and the bird is paler and stockier."
+    },
+    {
+      "id": "kingfishers-china", "title": "Kingfishers", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Alcedo atthis", "line": "Small; electric blue back, orange belly; sits low over water" },
+        { "scientific": "Halcyon smyrnensis", "line": "Big; chestnut head and belly, white bib, red bill" },
+        { "scientific": "Halcyon pileata", "line": "Big; black cap, white collar, purple-blue back, red bill" },
+        { "scientific": "Ceryle rudis", "line": "Black and white; hovers over water before diving" },
+        { "scientific": "Megaceryle lugubris", "line": "Very big; barred black, grey and white with a shaggy crest; hill rivers" }
+      ],
+      "tell": [
+        "Size first: the Common kingfisher is sparrow-sized; the others are much bigger.",
+        "Then the colour: chestnut with a white bib (White-throated), black cap and white collar (Black-capped), black and white (Pied, Crested).",
+        "Pied or Crested: the Pied hovers over ponds and the coast; the Crested is much bigger, keeps to hill rivers and rarely hovers."
+      ],
+      "mistake": "A Black-capped kingfisher in flight gets called a White-throated: both flash white wing patches. Look for the black cap and the white collar."
+    },
+    {
+      "id": "cormorants-china", "title": "Cormorants", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Phalacrocorax carbo", "line": "Yellow face skin rounded behind the mouth; lakes, rivers and fish ponds" },
+        { "scientific": "Phalacrocorax capillatus", "line": "Yellow face skin ends in a point behind the mouth; greener; sea coasts" },
+        { "scientific": "Phalacrocorax pelagicus", "line": "Small and slim, with a thin bill; rocky northern coasts" }
+      ],
+      "tell": [
+        "Look at the yellow skin at the base of the bill: rounded behind the mouth on the Great cormorant; a point running up behind the mouth on the Japanese.",
+        "Then the gloss of the wings: bronze-brown on the Great, greenish on the Japanese.",
+        "The Pelagic cormorant is much smaller and slimmer, with a pencil-thin bill."
+      ],
+      "mistake": "Every cormorant on the coast gets called a Great: Japanese cormorants sit on sea rocks in winter, and the shape of the yellow face skin tells them apart."
+    },
+    {
+      "id": "brown-ducks-china", "title": "Brown ducks", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Anas zonorhyncha", "line": "Black bill with a yellow tip; two dark lines across a pale face" },
+        { "scientific": "Anas platyrhynchos", "line": "Female: orange bill marked dark; blue speculum bordered white" },
+        { "scientific": "Spatula clypeata", "line": "Female: huge, spoon-shaped bill" },
+        { "scientific": "Anas crecca", "line": "Female: small, with a short dark bill and a green speculum" },
+        { "scientific": "Aix galericulata", "line": "Female: grey head with a white spectacle" },
+        { "scientific": "Anas acuta", "line": "Female: long neck, plain face, grey bill, long pointed tail" }
+      ],
+      "tell": [
+        "Bill first: black with a yellow tip (Spot-billed), orange with dark marks (Mallard), a huge spoon (Shoveler), small and dark (Teal), slim and grey (Pintail).",
+        "Then the face: two dark lines on a pale face (Spot-billed); a white spectacle (Mandarin).",
+        "Size: the teal is much smaller than the others."
+      ],
+      "mistake": "Spot-billed ducks of both sexes look like females, since the male has no bright plumage. Hybrids with Mallards are common near towns and show a mix of marks."
+    },
+    {
+      "id": "doves-china", "title": "Doves", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Spilopelia chinensis", "line": "Black collar dotted white; plain back" },
+        { "scientific": "Streptopelia orientalis", "line": "Black-and-silver striped neck patch; scaly, rufous-edged back" },
+        { "scientific": "Streptopelia tranquebarica", "line": "Small; male red-brown with a grey head; thin black collar" },
+        { "scientific": "Streptopelia decaocto", "line": "Pale sandy-grey; thin black half-collar edged white" },
+        { "scientific": "Columba livia", "line": "Bigger pigeon; grey with two black wing bars" }
+      ],
+      "tell": [
+        "Neck first: white spots on black (Spotted), black-and-silver stripes (Oriental turtle), a plain black ring (Red collared, Eurasian collared).",
+        "Then the back: plain (Spotted), scaly with rufous edges (Oriental turtle), red-brown in the male Red collared."
+      ],
+      "mistake": "Young Spotted doves have no neck spots yet and get called turtle doves: look for the plain back and the long tail with white corners."
+    },
+    {
+      "id": "bulbuls-china", "title": "Bulbuls", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Pycnonotus sinensis", "line": "White patch from the eye to the nape on a black head; no crest; pale vent" },
+        { "scientific": "Pycnonotus jocosus", "line": "Tall, pointed crest; red patch behind the eye; red vent" },
+        { "scientific": "Pycnonotus aurigaster", "line": "Sooty black cap; whitish rump; red vent" },
+        { "scientific": "Pycnonotus taivanus", "line": "All-black crown and no white nape; black moustache; Taiwan" },
+        { "scientific": "Pycnonotus xanthorrhous", "line": "Brown breast band; yellow-orange vent" }
+      ],
+      "tell": [
+        "The vent first: red (Red-whiskered, Sooty-headed), yellow-orange (Brown-breasted) or pale (Light-vented, Styan's).",
+        "Then the head: a tall crest and a red cheek (Red-whiskered); white from the eye to the nape (Light-vented); an all-black crown with a black moustache (Styan's)."
+      ],
+      "mistake": "In Taiwan, Light-vented and Styan's bulbuls interbreed: a bird with a black moustache and white running behind the crown is a hybrid."
+    },
+    {
+      "id": "forest-bulbuls-china", "title": "Forest bulbuls and finchbill", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Hypsipetes leucocephalus", "line": "Slaty black, red bill and legs; some winter birds white-headed" },
+        { "scientific": "Ixos mcclellandii", "line": "Olive wings and tail; shaggy, streaky brown crown; streaky throat" },
+        { "scientific": "Hemixos castanonotus", "line": "Chestnut back; black cap; white throat, often puffed out" },
+        { "scientific": "Spizixos semitorques", "line": "Olive-green; thick, pale bill; white half-collar" }
+      ],
+      "tell": [
+        "Bill first: red (Black bulbul), thick, pale and finch-like (Collared finchbill), slim and dark (Mountain, Chestnut).",
+        "Then the colours: a chestnut back (Chestnut bulbul); olive wings and a streaky brown crown (Mountain bulbul)."
+      ]
+    },
+    {
+      "id": "mynas-china", "title": "Mynas and the Chinese blackbird", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Acridotheres cristatellus", "line": "Forehead tuft; ivory bill; black under the tail; white wing patches" },
+        { "scientific": "Acridotheres javanicus", "line": "Short crest; yellow bill; white under the tail" },
+        { "scientific": "Acridotheres tristis", "line": "Brown body, black hood, yellow skin behind the eye" },
+        { "scientific": "Turdus mandarinus", "line": "No crest and no white; yellow eye-ring; hops on lawns" },
+        { "scientific": "Aplonis panayensis", "line": "Glossy green-black with a red eye; no white" }
+      ],
+      "tell": [
+        "Under the tail first: white on the Javan myna, black on the Crested myna.",
+        "Then the head: a tuft over the bill means a myna; a plain head and yellow eye-ring, the Chinese blackbird; a red eye on a glossy bird, the glossy starling.",
+        "In flight, mynas flash white wing patches; the blackbird and the glossy starling show none."
+      ],
+      "mistake": "Male Chinese blackbirds get called mynas for their yellow bill: no crest, no white in the wing, and a yellow ring round the eye."
+    },
+    {
+      "id": "starlings-china", "title": "Starlings", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Spodiopsar sericeus", "line": "White head and red bill on a grey body (male)" },
+        { "scientific": "Spodiopsar cineraceus", "line": "Dark head, white cheeks; orange bill tipped black" },
+        { "scientific": "Sturnia sinensis", "line": "Pale grey with a big white shoulder patch on black wings (male)" },
+        { "scientific": "Gracupica nigricollis", "line": "Big; white head, black collar, yellow skin round the eye" },
+        { "scientific": "Agropsar sturninus", "line": "Small; grey head with a dark nape spot; glossy purple back (male)" }
+      ],
+      "tell": [
+        "Head and bill first: white head, red bill (Red-billed); dark head, white cheeks, orange bill (White-cheeked); white head, black collar (Black-collared).",
+        "Then the wing: a big white shoulder patch is the White-shouldered starling; white bars on a glossy dark wing, the Daurian starling."
+      ]
+    },
+    {
+      "id": "munias-china", "title": "Munias", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Lonchura punctulata", "line": "Dark scales on a white belly; chocolate face" },
+        { "scientific": "Lonchura striata", "line": "White rump and pale belly; pointed black tail" },
+        { "scientific": "Lonchura atricapilla", "line": "Black hood on a rich chestnut body" }
+      ],
+      "tell": [
+        "Belly and rump first: a scaly white belly (Scaly-breasted); a white rump and plain pale belly (White-rumped); all chestnut with a black hood (Chestnut).",
+        "Young birds of all three are plain buff-brown: name them by the adults in the flock."
+      ],
+      "mistake": "Plain buff young munias get logged as a separate, rarer species: they are young Scaly-breasted, White-rumped or Chestnut munias."
+    },
+    {
+      "id": "drongos-china", "title": "Drongos", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Dicrurus macrocercus", "line": "Glossy black; deep, straight fork; white spot at the gape" },
+        { "scientific": "Dicrurus leucophaeus", "line": "Dull ash grey with a red eye; some winter birds pale, with a white face" },
+        { "scientific": "Dicrurus hottentottus", "line": "Black spangled blue; hair-like crest; tail tips curl up and out" }
+      ],
+      "tell": [
+        "Tail first: a deep, straight fork (Black, Ashy) or outer tips curling up and out (Hair-crested).",
+        "Then the colour: glossy black (Black), dull grey with a red eye (Ashy), black spangled blue (Hair-crested)."
+      ],
+      "mistake": "Young Black drongos have white bars on the belly and get called another species: check the deep fork and the white gape spot."
+    },
+    {
+      "id": "laughingthrushes-china", "title": "Laughingthrushes", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Garrulax canorus", "line": "Rufous-brown; a white eye-ring trailing back in a line" },
+        { "scientific": "Garrulax taewanus", "line": "Taiwan only: like the Hwamei, with no white round the eye" },
+        { "scientific": "Pterorhinus sannio", "line": "Pale buffy brow and cheek on plain brown; rusty under the tail" },
+        { "scientific": "Garrulax perspicillatus", "line": "Big and grey-brown; a black mask through the eyes" },
+        { "scientific": "Garrulax chinensis", "line": "Black throat and forehead; white cheek patch" },
+        { "scientific": "Garrulax pectoralis", "line": "White throat and breast with a black necklace" }
+      ],
+      "tell": [
+        "Face first: a white spectacle trailing back (Hwamei), a black mask (Masked), black throat and white cheeks (Black-throated), pale brow and cheek (White-browed).",
+        "A black necklace on a white breast is the Greater necklaced laughingthrush."
+      ],
+      "mistake": "In Taiwan, Chinese hwamei released from cages breed with the native Taiwan hwamei: any white round the eye points away from a pure Taiwan bird."
+    },
+    {
+      "id": "white-eyes-china", "title": "White-eyes", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Zosterops simplex", "line": "Yellow throat; plain grey-white flanks" },
+        { "scientific": "Zosterops erythropleurus", "line": "A chestnut patch on the flanks; a migrant and winter visitor" }
+      ],
+      "tell": [
+        "Flanks first: a chestnut patch on the Chestnut-flanked; plain grey-white on Swinhoe's.",
+        "Swinhoe's is here all year; the Chestnut-flanked passes through in spring and autumn and winters in the south."
+      ],
+      "mistake": "In winter flocks of Swinhoe's white-eyes, the odd Chestnut-flanked goes unseen: check the flanks of every bird."
+    },
+    {
+      "id": "buntings-china", "title": "Buntings", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Emberiza spodocephala", "line": "Male: grey-green head, black round the bill; yellowish below" },
+        { "scientific": "Emberiza pusilla", "line": "Small; chestnut face with a dark border; pale eye-ring" },
+        { "scientific": "Emberiza fucata", "line": "Chestnut cheek on a grey head; streaky necklace; chestnut breast band" },
+        { "scientific": "Emberiza aureola", "line": "Male: black face, yellow below; female: pale crown stripe, bold face" },
+        { "scientific": "Emberiza rutila", "line": "Male chestnut above, yellow below; female plain, with a chestnut rump" },
+        { "scientific": "Emberiza elegans", "line": "Crest; yellow brow and throat; black mask in the male" }
+      ],
+      "tell": [
+        "Face first: chestnut (Little); chestnut cheek on grey (Chestnut-eared); grey with black round the bill (Black-faced); yellow brow and throat (Yellow-throated).",
+        "Then the underparts and rump: yellow (Yellow-breasted, Chestnut male, Black-faced); a chestnut rump (Chestnut).",
+        "Females and winter birds keep the head pattern when the colours fade: read the face first."
+      ],
+      "mistake": "Female Black-faced buntings, olive with a yellowish belly, get called Yellow-breasted: the Yellow-breasted has a pale crown stripe and a bold, striped face."
+    },
+    {
+      "id": "leaf-warblers-china", "title": "Leaf warblers in winter", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Phylloscopus proregulus", "line": "Yellow crown stripe and yellow rump; two wing bars" },
+        { "scientific": "Phylloscopus inornatus", "line": "Two wing bars; no crown stripe and no yellow rump" },
+        { "scientific": "Phylloscopus fuscatus", "line": "Plain brown with no wing bars; hard 'tack' call; low in cover" },
+        { "scientific": "Phylloscopus borealis", "line": "Bigger and greener; one thin wing bar; long brow" }
+      ],
+      "tell": [
+        "Rump first: only Pallas's has a lemon-yellow rump, shown as it hovers at the leaf tips.",
+        "Then the crown: a pale stripe down the middle (Pallas's) or none (Yellow-browed).",
+        "No wing bars and brown is the Dusky warbler; one thin wing bar and a long brow, the Arctic warbler."
+      ]
+    },
+    {
+      "id": "swallows-swifts-china", "title": "Swallows, martins and swifts", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Hirundo rustica", "line": "Long streamers; red throat above a dark breast band" },
+        { "scientific": "Hirundo javanica", "line": "Short, shallow fork; no breast band; dusky below" },
+        { "scientific": "Cecropis daurica", "line": "Rusty rump and collar; streaked below; black under the tail" },
+        { "scientific": "Delichon dasypus", "line": "White rump; short, notched tail; dusky white below" },
+        { "scientific": "Apus nipalensis", "line": "Swift: all dark with a white throat and rump; slightly forked tail" },
+        { "scientific": "Apus pacificus", "line": "Swift: white rump; long, deeply forked tail; scaly belly" }
+      ],
+      "tell": [
+        "Wings first: swifts have stiff, sickle-shaped wings and never perch on wires; swallows and martins have broader wings and perch often.",
+        "Then the rump and tail: white rump and shallow fork (House swift), white rump and deep fork (Pacific swift), white rump and short tail (house martin).",
+        "Swallows: a breast band and long streamers (Barn); no band and a short tail (Pacific); a rusty rump (Red-rumped)."
+      ],
+      "mistake": "House swifts get called house martins for the white rump: swifts are all dark below, with long sickle wings; the martin is pale below."
+    },
+    {
+      "id": "yellow-wagtails-china", "title": "Wagtails with yellow", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Motacilla cinerea", "line": "Grey back, pink legs and a very long tail; by running water" },
+        { "scientific": "Motacilla tschutschensis", "line": "Olive back and black legs; in grass and fields" },
+        { "scientific": "Motacilla citreola", "line": "Grey back with bold white wing bars; breeding male's head all yellow" }
+      ],
+      "tell": [
+        "Back and legs first: grey with pinkish legs (Grey wagtail); olive with black legs (Eastern yellow); grey with white wing bars (Citrine).",
+        "Then the place: Grey wagtails by streams and wet roads; yellow wagtails in grass, fields and at fish-pond edges."
+      ],
+      "mistake": "The Grey wagtail has the brightest yellow under the tail and gets called a yellow wagtail: check the grey back, the pink legs and the very long tail."
+    },
+    {
+      "id": "redstarts-china", "title": "Redstarts, bluetail and rubythroat", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Phoenicurus auroreus", "line": "White wing patch; orange tail; male with a silver crown" },
+        { "scientific": "Tarsiger cyanurus", "line": "Blue tail; orange flanks; white throat" },
+        { "scientific": "Phoenicurus fuliginosus", "line": "Male slate blue with a rusty tail; female grey with a white rump" },
+        { "scientific": "Luscinia calliope", "line": "Male: red throat, white brow and moustache; skulks low" },
+        { "scientific": "Luscinia svecica", "line": "Rusty patches at the tail base; the male's throat blue and rufous" }
+      ],
+      "tell": [
+        "Tail first: orange (Daurian redstart), rusty (water redstart male), blue (bluetail), rusty patches at the base (Bluethroat).",
+        "Then the wing and flanks: a white wing patch is the Daurian redstart's; orange flanks, the bluetail's.",
+        "Throat: red on a male rubythroat; blue and rufous bands on a male Bluethroat."
+      ],
+      "mistake": "Female Daurian redstarts and female bluetails are both brown with a coloured tail: a white wing patch and orange tail is the redstart; a blue tail and orange flanks, the bluetail."
+    },
+    {
+      "id": "shrikes-china", "title": "Shrikes", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Lanius schach", "line": "Long black tail; grey crown and back; rufous flanks; some all dark grey" },
+        { "scientific": "Lanius cristatus", "line": "Brown back and a rounded brown tail; white brow over a black mask" },
+        { "scientific": "Lanius bucephalus", "line": "Rufous crown and grey back; white wing spot in the male" },
+        { "scientific": "Lanius tigrinus", "line": "Chestnut back barred dark; grey crown in the male; thick bill" }
+      ],
+      "tell": [
+        "Tail first: long and black (Long-tailed) against shorter and brown (the others).",
+        "Then the crown and back: grey and grey (Long-tailed), grey and barred chestnut (Tiger), rufous and grey (Bull-headed), brown and brown (Brown)."
+      ],
+      "mistake": "The dark form of the Long-tailed shrike in southern China, all smoky grey, looks like another species: the long black tail and the shape give it away."
+    },
+    {
+      "id": "macaques-china", "title": "Macaques", "where": ["CN", "HK"],
+      "members": [
+        { "scientific": "Macaca mulatta", "line": "Pink face; orange-brown lower back and rump; medium tail" },
+        { "scientific": "Macaca fascicularis", "line": "Tail about as long as the body; grey-brown; cheek whiskers" },
+        { "scientific": "Macaca thibetana", "line": "Big and heavy; a stub of a tail; bearded face" }
+      ],
+      "tell": [
+        "Tail first: very long (Long-tailed), medium (Rhesus) or a stub (Tibetan).",
+        "Then the colour: a rhesus is grey-brown in front and orange towards the rump."
+      ],
+      "mistake": "Many of Hong Kong's monkeys are rhesus and long-tailed hybrids: a rhesus-looking monkey with a long tail points to a hybrid."
+    },
+    {
+      "id": "night-carnivores-china", "title": "Cats, civets and mongoose at night", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Felis catus", "line": "House cat: plain or tabby; no white stripes over the eyes" },
+        { "scientific": "Prionailurus bengalensis", "line": "Spotted all over; white streaks from the eyes to the nose" },
+        { "scientific": "Paguma larvata", "line": "Plain grey-brown; white mask and stripe down the face; long dark tail" },
+        { "scientific": "Viverricula indica", "line": "Spotted and striped body; dark rings on the tail" },
+        { "scientific": "Melogale moschata", "line": "Small and short-legged; white marks on a dark face; pale stripe on the back" },
+        { "scientific": "Herpestes urva", "line": "Grizzled grey; white stripe from the mouth down the neck; by streams" }
+      ],
+      "tell": [
+        "Body first: plain (Masked palm civet, many cats) or spotted (Leopard cat, Small Indian civet).",
+        "Then the face: a white mask and stripe (palm civet), white streaks from the eyes to the nose (Leopard cat), a white stripe down the neck (mongoose).",
+        "Tail: ringed (Small Indian civet); long, plain and dark (palm civet)."
+      ],
+      "mistake": "Night photos of spotted tabby cats get called Leopard cats: a Leopard cat has rows of solid spots, not stripes, and white streaks from the eyes to the nose."
+    },
+    {
+      "id": "deer-china", "title": "Deer", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Muntiacus reevesi", "line": "Small and reddish-brown; dark face lines; spike antlers on long stalks" },
+        { "scientific": "Muntiacus muntjak", "line": "Bigger, brighter red muntjac" },
+        { "scientific": "Elaphodus cephalophus", "line": "Dark grey-brown; a tuft of black hair on the forehead hides tiny antlers" },
+        { "scientific": "Hydropotes inermis", "line": "No antlers; long tusks in males; big round ears" },
+        { "scientific": "Rusa unicolor", "line": "Big, dark brown, shaggy-necked; three-pointed antlers" },
+        { "scientific": "Cervus nippon", "line": "Spotted coat in summer; white rump patch edged black" }
+      ],
+      "tell": [
+        "Size first: muntjacs, tufted deer and water deer are small; sambar and sika are full-sized deer.",
+        "Small ones, the head: tusks and no antlers (water deer); tiny antlers hidden in a forehead tuft (tufted deer); short antlers on long hairy stalks (muntjacs).",
+        "Full-sized: spots and a white rump (sika); dark, plain and shaggy-necked (sambar)."
+      ]
+    },
+    {
+      "id": "banded-snakes-china", "title": "Black snakes with pale bands", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Bungarus multicinctus", "line": "Many narrow white bands, neck to tail tip; a ridge along the back" },
+        { "scientific": "Bungarus fasciatus", "line": "Broad yellow and black bands; triangular body; blunt tail" },
+        { "scientific": "Lycodon subcinctus", "line": "Fewer white bands, which fade with age; harmless" },
+        { "scientific": "Lycodon capucinus", "name": "Common wolf snake", "line": "Pale speckles, not bands; pale collar; flat snout; harmless" },
+        { "scientific": "Lycodon rufozonatus", "line": "Narrow red or orange bands on black; harmless" }
+      ],
+      "tell": [
+        "Read the bands: a Many-banded krait's white bands are many, narrow and even, from the neck to the tail tip.",
+        "A wolf snake has fewer bands, which fade with age, or pale speckles instead; the Red-banded snake's bands are red.",
+        "Body shape: kraits have a ridge along the backbone; the Banded krait's body is triangular in section, with a blunt tail."
+      ],
+      "mistake": "Wolf snakes get killed as kraits, and kraits picked up as wolf snakes. Treat any black snake with white bands as a deadly krait."
+    },
+    {
+      "id": "green-snakes-china", "title": "Green pit vipers and green snakes", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Trimeresurus albolabris", "line": "Pit viper; broad, triangular head; pale yellow or white lips" },
+        { "scientific": "Trimeresurus stejnegeri", "name": "Stejneger's pit viper", "line": "Pit viper; a side stripe, white over red in males" },
+        { "scientific": "Ptyas major", "line": "Harmless; narrow head running smoothly into the body; round pupils" },
+        { "scientific": "Rhabdophis helleri", "line": "Olive-green with red and yellow on the neck; venomous" }
+      ],
+      "tell": [
+        "Head first: a pit viper has a broad, triangular head on a thin neck and vertical pupils; the Greater green snake's head is narrow and its pupils round.",
+        "Then the stripes: pale lips (White-lipped), a white-over-red side stripe (Stejneger's), a red neck on olive (Red-necked keelback)."
+      ],
+      "mistake": "Harmless green snakes get killed as pit vipers, and pit vipers get picked up as green snakes. Judge the head shape, and handle neither."
+    },
+    {
+      "id": "geckos-china", "title": "Geckos", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Hemidactylus frenatus", "line": "Rows of small spiny bumps on the tail; loud chirps" },
+        { "scientific": "Hemidactylus bowringii", "line": "Smooth, with no spiny bumps; dark streak through the eye" },
+        { "scientific": "Hemidactylus garnotii", "line": "Bigger; a soft, spiky fringe along each side of the flat tail" },
+        { "scientific": "Gehyra mutilata", "line": "Plump and pinkish-grey; delicate skin; short, broad toes" },
+        { "scientific": "Gekko chinensis", "line": "Big, flat head; grey with dark bars; boldly banded tail" },
+        { "scientific": "Gekko gecko", "line": "Much bigger; blue-grey with orange spots; loud 'to-kay' call" }
+      ],
+      "tell": [
+        "Tail first: spiny bumps in rows (House gecko), a soft fringe along the edges (Indo-Pacific) or smooth (Bowring's, Stump-toed).",
+        "Then size and pattern: dark bands on the tail and a big flat head (Chinese gecko); orange spots on blue-grey (Tokay)."
+      ],
+      "mistake": "Every wall gecko gets called a house gecko. In Hong Kong the commonest is Bowring's gecko, smooth-skinned with no spiny tail."
+    },
+    {
+      "id": "toads-china", "title": "Toads", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Duttaphrynus melanostictus", "line": "Black, bony ridges round the eyes and over the head; black-tipped warts" },
+        { "scientific": "Bufo gargarizans", "line": "No head ridges; big parotoid glands; central and northern China" },
+        { "scientific": "Bufo bankorensis", "line": "No head ridges; pointed warts; Taiwan, up into the mountains" }
+      ],
+      "tell": [
+        "Look at the head: black, bony ridges framing the eyes are the Asian common toad's; Bufo toads have a smooth head.",
+        "Range helps: in Hong Kong and the towns of the southern lowlands, the toad is the Asian common toad."
+      ],
+      "remember": "Black spectacles = Asian common toad."
+    },
+    {
+      "id": "paddy-frogs-china", "title": "Paddy and pond frogs", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Fejervarya multistriata", "line": "Warty skin; pointed snout; often a pale stripe down the back" },
+        { "scientific": "Pelophylax nigromaculatus", "line": "Smooth; green to grey with big dark spots; a pale line down the back" },
+        { "scientific": "Nidirana adenopleura", "line": "A golden line from the nostril over the eye along the back; yellow lip" },
+        { "scientific": "Hylarana latouchii", "line": "Thick, swollen folds along the back; a white gland at the foreleg" },
+        { "scientific": "Hoplobatrachus rugulosus", "line": "Big; olive-brown with black spots and long ridges; fully webbed toes" }
+      ],
+      "tell": [
+        "Skin first: warty and rough is the paddy frog; smooth, with raised folds along the back, the pond, olive and brown wood frogs.",
+        "Then the lines: a pale line down the middle (paddy and pond frogs), a golden line along each side (olive frog), thick swollen side folds (brown wood frog).",
+        "Size: the Chinese bullfrog is far bigger than the rest."
+      ]
+    },
+    {
+      "id": "red-dragonflies-china", "title": "Red dragonflies", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Crocothemis servilia", "line": "All red with a thin black line down the abdomen; clear wings" },
+        { "scientific": "Trithemis aurora", "line": "Violet-pink; red wing veins; amber patch at the wing base" },
+        { "scientific": "Orthetrum chrysis", "line": "Dark brown thorax and a blood-red abdomen" },
+        { "scientific": "Neurothemis fulvia", "line": "Rusty body; wings dark rust-brown with clear tips" },
+        { "scientific": "Neurothemis taiwanensis", "line": "Red; dark, red-veined wings with clear tips; Taiwan" },
+        { "scientific": "Brachythemis contaminata", "line": "Small; a bright orange band in each wing" }
+      ],
+      "tell": [
+        "Wings first: dark with clear tips (Neurothemis), an orange band (Ditch jewel), clear with amber at the base (Crimson marsh glider), all clear (Scarlet skimmer).",
+        "Then the body: pure red with a black line (Scarlet skimmer), violet-pink (Crimson marsh glider), dark thorax and red abdomen (Spine-tufted skimmer)."
+      ]
+    },
+    {
+      "id": "blue-dragonflies-china", "title": "Blue skimmers", "where": ["CN", "HK", "TW"],
+      "members": [
+        { "scientific": "Orthetrum glaucum", "line": "Dark face and dark blue thorax; black end to the abdomen" },
+        { "scientific": "Orthetrum luzonicum", "line": "Pale face; yellow-green thorax; blue to the abdomen's tip" },
+        { "scientific": "Orthetrum triangulare", "line": "Black thorax with green side stripes; black base and tip to the blue" },
+        { "scientific": "Orthetrum albistylum", "line": "Pale blue-grey abdomen with a black tip; white appendages" },
+        { "scientific": "Diplacodes trivialis", "line": "Small and chalky blue; sits on the ground" },
+        { "scientific": "Trithemis festiva", "line": "Deep indigo; dark patch at the hindwing base; on stream rocks" },
+        { "scientific": "Acisoma panorpoides", "line": "Tiny; blue marbled black; swollen, trumpet-shaped abdomen" }
+      ],
+      "tell": [
+        "Face and thorax first: dark face and dark blue thorax (Blue marsh hawk), pale face (Tricolored marsh hawk), green stripes on black (Blue-tailed forest hawk).",
+        "Then the tip of the abdomen: black (Blue marsh hawk, White-tailed skimmer, Blue-tailed forest hawk) or blue to the end (Tricolored marsh hawk).",
+        "Small and chalky on the ground is the Chalky percher; tiny, with a swollen, trumpet-shaped abdomen among weeds, the Asian pintail."
+      ]
+    }
+  ]
+}

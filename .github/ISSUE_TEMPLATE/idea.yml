@@ -1,0 +1,15 @@
+name: An idea
+description: Something Pickadee could do, or do better
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do?
+      description: The moment in your culling when you miss it, and how you manage today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could Pickadee help?

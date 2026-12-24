@@ -1,0 +1,2235 @@
+{
+ "bad/blurry.NEF": {
+  "af": null,
+  "fullJpeg": {
+   "height": null,
+   "length": 1386963,
+   "offset": 833536,
+   "width": null
+  },
+  "make": "NIKON CORPORATION",
+  "orientation": 1
+ },
+ "bad/blurry4.ARW": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1926649,
+   "offset": 303104,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/blurry_underexposed.NEF": {
+  "af": null,
+  "fullJpeg": {
+   "height": null,
+   "length": 2843982,
+   "offset": 1186816,
+   "width": null
+  },
+  "make": "NIKON CORPORATION",
+  "orientation": 1
+ },
+ "bad/cropped_out_subject.ARW": {
+  "af": [
+   0.44993540051679587,
+   0.34375
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2611667,
+   "offset": 425984,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/eye_okay_but_no beak_cropped_out_subject.ARW": {
+  "af": [
+   0.44686692506459946,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2655590,
+   "offset": 434176,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/missed_focus.ARW": {
+  "af": [
+   0.6484173126614987,
+   0.6019864341085271
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1690412,
+   "offset": 372736,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/missed_focus13.ARW": {
+  "af": [
+   0.42021963824289404,
+   0.4166666666666667
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1592157,
+   "offset": 405504,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/missed_focus2.ARW": {
+  "af": [
+   0.36708656330749356,
+   0.4583333333333333
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2287865,
+   "offset": 311296,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/missed_focus3.ARW": {
+  "af": [
+   0.5,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1656610,
+   "offset": 380928,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/missed_focus6.ARW": {
+  "af": [
+   0.5796188630490956,
+   0.5416666666666666
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2022192,
+   "offset": 405504,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/no_eye.ARW": {
+  "af": [
+   0.46237080103359174,
+   0.501937984496124
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3330810,
+   "offset": 503808,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/no_eye3.ARW": {
+  "af": [
+   0.40616925064599485,
+   0.45203488372093026
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2950062,
+   "offset": 491520,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/no_eye_overexposed.ARW": {
+  "af": [
+   0.6999354005167958,
+   0.47698643410852715
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 4274314,
+   "offset": 483328,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/no_eyefocus2.ARW": {
+  "af": [
+   0.5,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1615945,
+   "offset": 393216,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/no_eyes.ARW": {
+  "af": [
+   0.3125,
+   0.4166666666666667
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2305719,
+   "offset": 491520,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/no_subject.ARW": {
+  "af": [
+   0.4983850129198966,
+   0.49781976744186046
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 928000,
+   "offset": 249856,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/no_subject9.ARW": {
+  "af": [
+   0.25936692506459946,
+   0.5833333333333334
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1378844,
+   "offset": 319488,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 6
+ },
+ "bad/not-clear_vegetation_obstructing.ARW": {
+  "af": [
+   0.36708656330749356,
+   0.5416666666666666
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3621042,
+   "offset": 389120,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/overexposed.NEF": {
+  "af": null,
+  "fullJpeg": {
+   "height": null,
+   "length": 3213004,
+   "offset": 928768,
+   "width": null
+  },
+  "make": "NIKON CORPORATION",
+  "orientation": 1
+ },
+ "bad/subject_outofframe.ARW": {
+  "af": [
+   0.7156007751937985,
+   0.1686046511627907
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3643978,
+   "offset": 589824,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/subject_outofframe7.ARW": {
+  "af": [
+   0.8670865633074936,
+   0.4956395348837209
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1803528,
+   "offset": 380928,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/subject_outofframeme5.ARW": {
+  "af": [
+   0.5468346253229974,
+   0.5416666666666666
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1151362,
+   "offset": 323584,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/subject_outoframe.ARW": {
+  "af": [
+   0.7139857881136951,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2084319,
+   "offset": 405504,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/underexposed (2).ARW": {
+  "af": [
+   0.5749354005167958,
+   0.43943798449612403
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1387356,
+   "offset": 307200,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/underexposed.ARW": {
+  "af": [
+   0.4983850129198966,
+   0.49781976744186046
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1571736,
+   "offset": 294912,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bad/underexposed.NEF": {
+  "af": null,
+  "fullJpeg": {
+   "height": null,
+   "length": 1683007,
+   "offset": 996352,
+   "width": null
+  },
+  "make": "NIKON CORPORATION",
+  "orientation": 1
+ },
+ "bursts/DSC03742.ARW": {
+  "af": [
+   0.5,
+   0.4583333333333333
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1039372,
+   "offset": 258048,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03743.ARW": {
+  "af": [
+   0.47642118863049093,
+   0.7269864341085271
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 961716,
+   "offset": 266240,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03744.ARW": {
+  "af": [
+   0.5545865633074936,
+   0.46656976744186046
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 962904,
+   "offset": 266240,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03745.ARW": {
+  "af": [
+   0.5545865633074936,
+   0.46656976744186046
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 955858,
+   "offset": 266240,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03746.ARW": {
+  "af": [
+   0.5,
+   0.5581395348837209
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 929583,
+   "offset": 266240,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03747.ARW": {
+  "af": [
+   0.5234173126614987,
+   0.48522286821705424
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 918649,
+   "offset": 266240,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03748.ARW": {
+  "af": [
+   0.5529715762273901,
+   0.626937984496124
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1047664,
+   "offset": 249856,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03749.ARW": {
+  "af": [
+   0.40616925064599485,
+   0.8270348837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 994091,
+   "offset": 249856,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03750.ARW": {
+  "af": [
+   0.4702842377260982,
+   0.6310562015503876
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 828708,
+   "offset": 249856,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03751.ARW": {
+  "af": [
+   0.42328811369509045,
+   0.6041666666666666
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 916201,
+   "offset": 249856,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03752.ARW": {
+  "af": [
+   0.42328811369509045,
+   0.6041666666666666
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 933697,
+   "offset": 249856,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03753.ARW": {
+  "af": [
+   0.5529715762273901,
+   0.8393895348837209
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 928445,
+   "offset": 249856,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03754.ARW": {
+  "af": [
+   0.6061046511627907,
+   0.9249031007751938
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 919442,
+   "offset": 245760,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03755.ARW": {
+  "af": [
+   0.5765503875968992,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 995394,
+   "offset": 262144,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03756.ARW": {
+  "af": [
+   0.5765503875968992,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1055409,
+   "offset": 262144,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03757.ARW": {
+  "af": [
+   0.6608527131782945,
+   0.4583333333333333
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1091685,
+   "offset": 258048,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03758.ARW": {
+  "af": [
+   0.5843023255813954,
+   0.42902131782945735
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1025376,
+   "offset": 253952,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03759.ARW": {
+  "af": [
+   0.5843023255813954,
+   0.42902131782945735
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1047626,
+   "offset": 249856,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03760.ARW": {
+  "af": [
+   0.42021963824289404,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1030294,
+   "offset": 245760,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03761.ARW": {
+  "af": [
+   0.3717700258397933,
+   0.49152131782945735
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1056799,
+   "offset": 245760,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03762.ARW": {
+  "af": [
+   0.4796511627906977,
+   0.5123546511627907
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1006160,
+   "offset": 245760,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03763.ARW": {
+  "af": [
+   0.4796511627906977,
+   0.5123546511627907
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1025828,
+   "offset": 245760,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03764.ARW": {
+  "af": [
+   0.5264857881136951,
+   0.8393895348837209
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1042338,
+   "offset": 245760,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03765.ARW": {
+  "af": [
+   0.5030684754521964,
+   0.7039728682170543
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 947696,
+   "offset": 253952,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03766.ARW": {
+  "af": [
+   0.48271963824289404,
+   0.658187984496124
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 967807,
+   "offset": 253952,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03767.ARW": {
+  "af": [
+   0.4108527131782946,
+   0.5499031007751938
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 960531,
+   "offset": 253952,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03768.ARW": {
+  "af": [
+   0.5562015503875969,
+   0.4791666666666667
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 918839,
+   "offset": 249856,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03769.ARW": {
+  "af": [
+   0.5562015503875969,
+   0.4791666666666667
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 934789,
+   "offset": 249856,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03770.ARW": {
+  "af": [
+   0.5295542635658915,
+   0.7623546511627907
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 920791,
+   "offset": 249856,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03771.ARW": {
+  "af": [
+   0.5295542635658915,
+   0.7623546511627907
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 947617,
+   "offset": 249856,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03772.ARW": {
+  "af": [
+   0.5093669250645995,
+   0.7456395348837209
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 927492,
+   "offset": 249856,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03773.ARW": {
+  "af": [
+   0.375,
+   0.375
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 900084,
+   "offset": 258048,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03774.ARW": {
+  "af": [
+   0.375,
+   0.375
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 934718,
+   "offset": 258048,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03775.ARW": {
+  "af": [
+   0.5,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 947205,
+   "offset": 258048,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03776.ARW": {
+  "af": [
+   0.5796188630490956,
+   0.626937984496124
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 971947,
+   "offset": 258048,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03777.ARW": {
+  "af": [
+   0.6875,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 995794,
+   "offset": 262144,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03778.ARW": {
+  "af": [
+   0.6061046511627907,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1035607,
+   "offset": 262144,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03779.ARW": {
+  "af": [
+   0.6061046511627907,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1059810,
+   "offset": 262144,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03780.ARW": {
+  "af": [
+   0.5264857881136951,
+   0.4583333333333333
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1056712,
+   "offset": 262144,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03781.ARW": {
+  "af": [
+   0.5264857881136951,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1040835,
+   "offset": 258048,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03782.ARW": {
+  "af": [
+   0.5264857881136951,
+   0.4583333333333333
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1025480,
+   "offset": 258048,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03783.ARW": {
+  "af": [
+   0.6061046511627907,
+   0.3311531007751938
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1028981,
+   "offset": 253952,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03784.ARW": {
+  "af": [
+   0.5171188630490956,
+   0.37693798449612403
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 983407,
+   "offset": 245760,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03785.ARW": {
+  "af": [
+   0.5171188630490956,
+   0.37693798449612403
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1007571,
+   "offset": 245760,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03933.ARW": {
+  "af": [
+   0.45930232558139533,
+   0.4583333333333333
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2772071,
+   "offset": 417792,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03934.ARW": {
+  "af": [
+   0.46560077519379844,
+   0.4583333333333333
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2684178,
+   "offset": 413696,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03935.ARW": {
+  "af": [
+   0.46560077519379844,
+   0.4583333333333333
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2704174,
+   "offset": 413696,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03936.ARW": {
+  "af": [
+   0.4530038759689923,
+   0.4166666666666667
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3087279,
+   "offset": 458752,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03937.ARW": {
+  "af": [
+   0.456233850129199,
+   0.32703488372093026
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3134881,
+   "offset": 421888,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03938.ARW": {
+  "af": [
+   0.456233850129199,
+   0.32703488372093026
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3118927,
+   "offset": 421888,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03939.ARW": {
+  "af": [
+   0.4405684754521964,
+   0.3125
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3099924,
+   "offset": 421888,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03940.ARW": {
+  "af": [
+   0.44993540051679587,
+   0.3081395348837209
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3082752,
+   "offset": 421888,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03941.ARW": {
+  "af": [
+   0.6030361757105943,
+   0.06443798449612403
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3393170,
+   "offset": 471040,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03977.ARW": {
+  "af": [
+   0.393733850129199,
+   0.37281976744186046
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2503674,
+   "offset": 409600,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03978.ARW": {
+  "af": [
+   0.33898578811369506,
+   0.4583333333333333
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2449127,
+   "offset": 409600,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03979.ARW": {
+  "af": [
+   0.393733850129199,
+   0.37281976744186046
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2497233,
+   "offset": 397312,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03980.ARW": {
+  "af": [
+   0.393733850129199,
+   0.2873062015503876
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2512828,
+   "offset": 397312,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03981.ARW": {
+  "af": [
+   0.5529715762273901,
+   0.626937984496124
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2521424,
+   "offset": 397312,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03982.ARW": {
+  "af": [
+   0.5796188630490956,
+   0.5833333333333334
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2529018,
+   "offset": 401408,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC03983.ARW": {
+  "af": [
+   0.5,
+   0.7124515503875969
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2630470,
+   "offset": 401408,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04010.ARW": {
+  "af": [
+   0.6577842377260982,
+   0.6124031007751938
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1475410,
+   "offset": 389120,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04011.ARW": {
+  "af": [
+   0.6795865633074936,
+   0.5789728682170543
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1594819,
+   "offset": 405504,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04012.ARW": {
+  "af": [
+   0.6577842377260982,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1603236,
+   "offset": 405504,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04013.ARW": {
+  "af": [
+   0.6577842377260982,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1587742,
+   "offset": 401408,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04014.ARW": {
+  "af": [
+   0.6577842377260982,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1583095,
+   "offset": 397312,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04015.ARW": {
+  "af": [
+   0.6358204134366925,
+   0.5123546511627907
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1542459,
+   "offset": 393216,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04016.ARW": {
+  "af": [
+   0.6358204134366925,
+   0.5123546511627907
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1558849,
+   "offset": 393216,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04017.ARW": {
+  "af": [
+   0.6140180878552972,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1557446,
+   "offset": 393216,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04018.ARW": {
+  "af": [
+   0.6795865633074936,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1577010,
+   "offset": 397312,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04019.ARW": {
+  "af": [
+   0.6795865633074936,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1580145,
+   "offset": 397312,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04020.ARW": {
+  "af": [
+   0.6795865633074936,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1604551,
+   "offset": 401408,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04021.ARW": {
+  "af": [
+   0.6358204134366925,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1586036,
+   "offset": 397312,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04022.ARW": {
+  "af": [
+   0.6358204134366925,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1599433,
+   "offset": 401408,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04023.ARW": {
+  "af": [
+   0.6358204134366925,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1580442,
+   "offset": 397312,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04024.ARW": {
+  "af": [
+   0.6358204134366925,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1588913,
+   "offset": 397312,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04025.ARW": {
+  "af": [
+   0.6358204134366925,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1580939,
+   "offset": 397312,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04026.ARW": {
+  "af": [
+   0.6358204134366925,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1581925,
+   "offset": 397312,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04027.ARW": {
+  "af": [
+   0.6358204134366925,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1573907,
+   "offset": 397312,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04028.ARW": {
+  "af": [
+   0.6358204134366925,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1578859,
+   "offset": 397312,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04060.ARW": {
+  "af": [
+   0.4983850129198966,
+   0.49781976744186046
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 731990,
+   "offset": 274432,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04061.ARW": {
+  "af": [
+   0.4983850129198966,
+   0.49781976744186046
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 716884,
+   "offset": 266240,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04062.ARW": {
+  "af": [
+   0.5264857881136951,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 801576,
+   "offset": 294912,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04063.ARW": {
+  "af": [
+   0.5264857881136951,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 754891,
+   "offset": 282624,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04064.ARW": {
+  "af": [
+   0.42021963824289404,
+   0.3311531007751938
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 832808,
+   "offset": 299008,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04065.ARW": {
+  "af": [
+   0.36708656330749356,
+   0.4166666666666667
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 992758,
+   "offset": 319488,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04066.ARW": {
+  "af": [
+   0.36708656330749356,
+   0.4166666666666667
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1018590,
+   "offset": 315392,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04067.ARW": {
+  "af": [
+   0.33898578811369506,
+   0.4166666666666667
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 936293,
+   "offset": 307200,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04068.ARW": {
+  "af": [
+   0.33898578811369506,
+   0.37281976744186046
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 879711,
+   "offset": 299008,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04069.ARW": {
+  "af": [
+   0.25936692506459946,
+   0.2873062015503876
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 845103,
+   "offset": 290816,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04070.ARW": {
+  "af": [
+   0.2858527131782946,
+   0.9249031007751938
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1200561,
+   "offset": 323584,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04071.ARW": {
+  "af": [
+   0.2858527131782946,
+   0.8393895348837209
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1613195,
+   "offset": 344064,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04072.ARW": {
+  "af": [
+   0.5358527131782945,
+   0.4018895348837209
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3627939,
+   "offset": 589824,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04073.ARW": {
+  "af": [
+   0.5124354005167958,
+   0.3854166666666667
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3577790,
+   "offset": 577536,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04074.ARW": {
+  "af": [
+   0.46398578811369506,
+   0.3854166666666667
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3580662,
+   "offset": 577536,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04075.ARW": {
+  "af": [
+   0.5,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3590814,
+   "offset": 569344,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC04076.ARW": {
+  "af": [
+   0.7311046511627907,
+   0.2437015503875969
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3176642,
+   "offset": 483328,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC07887.ARW": {
+  "af": [
+   0.5,
+   0.4166666666666667
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1618589,
+   "offset": 409600,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC07888.ARW": {
+  "af": [
+   0.4967700258397933,
+   0.45203488372093026
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1872617,
+   "offset": 446464,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC07892.ARW": {
+  "af": [
+   0.6608527131782945,
+   0.47068798449612403
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 903311,
+   "offset": 303104,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC07896.ARW": {
+  "af": [
+   0.6561692506459949,
+   0.5060562015503876
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 910573,
+   "offset": 303104,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC07897.ARW": {
+  "af": [
+   0.5218023255813954,
+   0.44573643410852715
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 846886,
+   "offset": 286720,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC07898.ARW": {
+  "af": [
+   0.6061046511627907,
+   0.5249515503875969
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1096745,
+   "offset": 286720,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC07899.ARW": {
+  "af": [
+   0.6061046511627907,
+   0.5249515503875969
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1093793,
+   "offset": 282624,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC07900.ARW": {
+  "af": [
+   0.6061046511627907,
+   0.5290697674418605
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1113143,
+   "offset": 282624,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC07901.ARW": {
+  "af": [
+   0.5576550387596899,
+   0.4561531007751938
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1126703,
+   "offset": 286720,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC07902.ARW": {
+  "af": [
+   0.3233204134366925,
+   0.3561046511627907
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1131143,
+   "offset": 299008,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "bursts/DSC07903.ARW": {
+  "af": [
+   0.3233204134366925,
+   0.32073643410852715
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1076350,
+   "offset": 286720,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/1779513063387.ARW": {
+  "af": [
+   0.6577842377260982,
+   0.5457848837209303
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1583095,
+   "offset": 397312,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/1786786441076.ARW": {
+  "af": [
+   0.40616925064599485,
+   0.5123546511627907
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1944698,
+   "offset": 356352,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/1786834799359.ARW": {
+  "af": [
+   0.4937015503875969,
+   0.5833333333333334
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3587718,
+   "offset": 385024,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/1787148919714.ARW": {
+  "af": [
+   0.4108527131782946,
+   0.37693798449612403
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2473391,
+   "offset": 483328,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC00011.ARW": {
+  "af": [
+   0.4843346253229974,
+   0.37693798449612403
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 4146675,
+   "offset": 507904,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC00641-DxO_DeepPRIME XD3.dng": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 4216783,
+   "offset": 130594,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 8
+ },
+ "good/DSC00783-DxO_DeepPRIME XD3.dng": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 4840188,
+   "offset": 130594,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC00950-DxO_DeepPRIME XD3.dng": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 7679199,
+   "offset": 130594,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC01298-DxO_DeepPRIME XD3.dng": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 9055675,
+   "offset": 130594,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC01377-DxO_DeepPRIME XD3.dng": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 8501359,
+   "offset": 130588,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 8
+ },
+ "good/DSC01498.ARW": {
+  "af": [
+   0.5234173126614987,
+   0.46027131782945735
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2340363,
+   "offset": 352256,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 8
+ },
+ "good/DSC01636.ARW": {
+  "af": [
+   0.13743540051679587,
+   0.4186046511627907
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3066605,
+   "offset": 466944,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC02166-DxO_DeepPRIME XD3.dng": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 4368658,
+   "offset": 130588,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC02894-DxO_DeepPRIME XD3.dng": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2970946,
+   "offset": 130594,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 8
+ },
+ "good/DSC03062.ARW": {
+  "af": [
+   0.19993540051679587,
+   0.2248062015503876
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3728147,
+   "offset": 356352,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC03481-DxO_DeepPRIME XD3.dng": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 8095686,
+   "offset": 130594,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 8
+ },
+ "good/DSC03539.ARW": {
+  "af": [
+   0.662467700258398,
+   0.6770833333333334
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 4615244,
+   "offset": 618496,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 8
+ },
+ "good/DSC04349.ARW": {
+  "af": [
+   0.5608850129198967,
+   0.5060562015503876
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3101225,
+   "offset": 593920,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 8
+ },
+ "good/DSC04503-DxO_DeepPRIME 3.dng": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 4833742,
+   "offset": 130586,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC04815.ARW": {
+  "af": [
+   0.5843023255813954,
+   0.3393895348837209
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1702626,
+   "offset": 352256,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC05373-DxO_DeepPRIME XD3.dng": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 5288319,
+   "offset": 130588,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC05465.ARW": {
+  "af": [
+   0.33898578811369506,
+   0.5
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 4565803,
+   "offset": 671744,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 8
+ },
+ "good/DSC05543-DxO_DeepPRIME XD3.dng": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 2774529,
+   "offset": 130588,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC05836-DxO_DeepPRIME XD3.dng": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 4325940,
+   "offset": 130588,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC05975.ARW": {
+  "af": [
+   0.39987080103359174,
+   0.5041182170542635
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 1693711,
+   "offset": 356352,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC06896-DxO_DeepPRIME XD3.dng": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 4398898,
+   "offset": 130594,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC07511-DxO_DeepPRIME XD3.dng": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3201177,
+   "offset": 130594,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC08824-DxO_DeepPRIME XD3.dng": {
+  "af": null,
+  "fullJpeg": {
+   "height": 4128,
+   "length": 6518633,
+   "offset": 130594,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC09827.ARW": {
+  "af": [
+   0.41392118863049093,
+   0.24152131782945738
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3450166,
+   "offset": 528384,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC09915.ARW": {
+  "af": [
+   0.46866925064599485,
+   0.5499031007751938
+  ],
+  "fullJpeg": {
+   "height": 4128,
+   "length": 3495369,
+   "offset": 606208,
+   "width": 6192
+  },
+  "make": "SONY",
+  "orientation": 1
+ },
+ "good/DSC_4761.NEF": {
+  "af": null,
+  "fullJpeg": {
+   "height": null,
+   "length": 2355145,
+   "offset": 1185280,
+   "width": null
+  },
+  "make": "NIKON CORPORATION",
+  "orientation": 1
+ }
+}

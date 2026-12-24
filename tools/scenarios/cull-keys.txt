@@ -1,0 +1,35 @@
+# Culling with the keyboard: after each verdict the next photo shows by itself.
+# The card's frames: a burst of 1 to 3, frame 4 alone, a burst of 5 to 7, frame 8 alone.
+fixture: library
+
+click Fixture birds
+expect Group by
+# The analysis ends first, or its counter differs each run.
+expect-not Analysing
+sleep 800
+click Photo
+expect-js document.querySelector("[aria-current=true][aria-label^=DSC]")?.getAttribute("aria-label").startsWith("DSC00001")
+remember
+shot first-frame
+
+# K keeps: frame 2 shows.
+key k
+expect-sql select d.verdict from decisions d join photos p on p.id = d.photo_id where p.original_name = 'DSC00001.DNG' = keep
+expect-js document.querySelector("[aria-current=true][aria-label^=DSC]")?.getAttribute("aria-label").startsWith("DSC00002")
+# X rejects: frame 3 shows.
+key x
+expect-sql select d.verdict from decisions d join photos p on p.id = d.photo_id where p.original_name = 'DSC00002.DNG' = reject
+expect-js document.querySelector("[aria-current=true][aria-label^=DSC]")?.getAttribute("aria-label").startsWith("DSC00003")
+shot third-frame
+# The burst's last verdict brings the next burst's first frame.
+key k
+expect-sql select d.verdict from decisions d join photos p on p.id = d.photo_id where p.original_name = 'DSC00003.DNG' = keep
+expect-js document.querySelector("[aria-current=true][aria-label^=DSC]")?.getAttribute("aria-label").startsWith("DSC00004")
+# Stars keep, and move on too.
+key 3
+expect-sql select d.verdict || ' ' || d.stars from decisions d join photos p on p.id = d.photo_id where p.original_name = 'DSC00004.DNG' = keep 3
+expect-js document.querySelector("[aria-current=true][aria-label^=DSC]")?.getAttribute("aria-label").startsWith("DSC00005")
+shot next-burst
+# Nothing was moved, deleted or written over by deciding.
+expect-files library/**/*.DNG = 8
+expect-kept

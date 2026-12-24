@@ -1,0 +1,31 @@
+# Confirming rejects: each reject ends in the event's _Rejects folder; nothing is deleted or written over.
+fixture: library
+
+click Fixture birds
+expect Group by
+# The analysis ends first, or its counter differs each run.
+expect-not Analysing
+sleep 800
+click Photo
+expect-js document.querySelector("[aria-current=true][aria-label^=DSC]")?.getAttribute("aria-label").startsWith("DSC00001")
+key x
+expect-js document.querySelector("[aria-current=true][aria-label^=DSC]")?.getAttribute("aria-label").startsWith("DSC00002")
+key x
+expect-sql select count(*) from decisions where verdict = 'reject' = 2
+click Grid
+click Rejected2
+expect Move 2 to _Rejects
+# Still where they were until confirmed.
+expect-files library/**/_Rejects/* = 0
+remember
+shot rejects-to-confirm
+click Move 2 to _Rejects
+expect 2 moved to _Rejects
+expect-files library/**/_Rejects/*.DNG = 2
+expect-files library/**/_Rejects/DSC00001.DNG = 1
+expect-files library/**/_Rejects/DSC00002.DNG = 1
+expect-files library/**/*.DNG = 8
+expect-sql select count(*) from photos where location = 'rejects' = 2
+expect-sql select count(*) from photos = 8
+expect-kept
+shot moved

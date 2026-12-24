@@ -1,0 +1,12 @@
+# The same promise on made-up data, with no app: a verdict shows the next photo.
+runs: mock
+query: ?screen=cull&event=1
+
+expect Group by
+click Photo
+expect-js !!(window.before = document.querySelector("[aria-current=true][aria-label*=DSC]")?.getAttribute("aria-label"))
+key k
+expect-js (document.querySelector("[aria-current=true][aria-label*=DSC]")?.getAttribute("aria-label") ?? window.before) !== window.before
+# The mock measures as it goes: the picture is taken once it has finished.
+expect-not Measuring
+shot next-photo

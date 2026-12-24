@@ -1,0 +1,35 @@
+# No panel opens by itself; what the user opens or folds stays, in the next event and after a restart.
+runs: mock
+query: ?screen=cull&event=1&scenario=tabs8
+
+expect Group by
+click Photo
+expect-js !!document.querySelector("aside.edge") && !!document.querySelector("aside.edge-r") && document.querySelector("aside.side").getBoundingClientRect().width === 64
+click Show the column
+click Show the details
+key ctrl+b
+expect-js !!document.querySelector("aside.col") && !!document.querySelector("aside.insp") && document.querySelector("aside.side").getBoundingClientRect().width > 64
+shot opened
+# Another event, and back: each opens anew.
+key ctrl+3
+expect-js document.querySelector(".eb-title")?.textContent === "Dragonflies and egrets" && !!document.querySelector("aside.col")
+key ctrl+4
+expect-js document.querySelector(".eb-title")?.textContent === "Mangrove egrets"
+click Photo
+expect-js !!document.querySelector("aside.col") && !!document.querySelector("aside.insp") && document.querySelector("aside.side").getBoundingClientRect().width > 64
+# A restart.
+expect-js !!(window.old = true) && (setTimeout(() => location.reload(), 50), true)
+expect-js !window.old && !!document.querySelector("aside.col")
+click Photo
+expect-js !!document.querySelector("aside.col") && !!document.querySelector("aside.insp") && document.querySelector("aside.side").getBoundingClientRect().width > 64
+# Folded again, they stay folded; the grid's column is its own.
+click Hide this column
+click Hide the details
+click Grid
+expect-js !!document.querySelector("aside.col")
+click Hide this column
+expect-js !!(window.old = true) && (setTimeout(() => location.reload(), 50), true)
+expect-js !window.old && !!document.querySelector("aside.edge")
+click Photo
+expect-js !!document.querySelector("aside.edge") && !!document.querySelector("aside.edge-r")
+shot folded

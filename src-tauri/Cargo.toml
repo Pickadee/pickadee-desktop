@@ -1,0 +1,75 @@
+[package]
+name = "pickadee-app"
+version = "0.55.1"
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+# The installed program.
+[[bin]]
+name = "pickadee"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+anyhow = "1"
+# The MCP server's images (mcp.rs) go as base64 inside its JSON.
+base64 = "0.22"
+chrono = "0.4"
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+pickadee-engine = { path = "../crates/pickadee-engine" }
+pickadee-ingest = { path = "../crates/pickadee-ingest" }
+pickadee-library = { path = "../crates/pickadee-library" }
+# The files shared with Pickadee Training (training spec 5.3).
+pickadee-link = { path = "../crates/pickadee-link" }
+pickadee-rank = { path = "../crates/pickadee-rank" }
+pickadee-raw = { path = "../crates/pickadee-raw" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The tray icon (plan nas-events): closing the window leaves Pickadee running there.
+tauri = { version = "2", features = ["tray-icon"] }
+# Pickadee draws its own title bar (plan shell-a); this draws the window buttons in the page and keeps
+# Windows 11's Snap Layouts on the maximise button.
+tauri-plugin-frame = "1.1.8"
+# Starting Pickadee again focuses the running one instead of opening a second on the same catalog.
+tauri-plugin-single-instance = "2"
+toml = "1"
+# In-app updates: the next signed NSIS installer from the release endpoint.
+tauri-plugin-updater = "2"
+# The species guide's requests: Wikipedia and Wikidata.
+ureq = "2"
+url = "2"
+
+[dev-dependencies]
+# Its mock runtime drives the import queue in a test (cards.rs).
+tauri = { version = "2", features = ["test"] }
+tempfile = "3"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# Export to: the file types an application says it opens (its Info.plist), as Finder's "Open With".
+plist = "1.10"
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows-core = "0.62"
+# Hand-off (spec 2026-11-18): select the photos to drag in Explorer when an app won't take paths.
+windows = { version = "0.62", features = [
+    "Win32_UI_Shell",
+    "Win32_UI_Shell_Common",
+    # The message when the catalog can't be opened (platform::alert).
+    "Win32_UI_WindowsAndMessaging",
+    # The library folder's change notices (notices.rs).
+    "Win32_Storage_FileSystem",
+    "Win32_System_Com",
+    # The problems log and the report: an exception that ends the app, and the PC it ran on.
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Kernel",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    # The local copies' builder runs below normal priority.
+    "Win32_System_Threading",
+] }

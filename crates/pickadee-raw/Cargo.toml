@@ -1,0 +1,29 @@
+[package]
+name = "pickadee-raw"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow = "1"
+chrono = "0.4"
+# Not the released 0.8.0: the A7R VI's lossy compressed raws (Sony ARW 6) need the decompressor merged
+# after it (https://github.com/dnglab/dnglab/pull/825). Back to a released version once 0.9.0 is out;
+# compare decodes before and after with the example decode_digest.
+rawler = { git = "https://github.com/dnglab/dnglab", rev = "6e5c1548aa1e1fbd10620265687ff4f4aebbba65" }
+
+# HEIF photos through Windows' own decoder (heif.rs).
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Graphics_Imaging",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+    "Win32_UI_Shell",
+] }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = "3"

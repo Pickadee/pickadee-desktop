@@ -1,0 +1,24 @@
+[workspace]
+resolver = "3"
+members = ["crates/pickadee-raw", "crates/pickadee-library", "crates/pickadee-ingest", "crates/pickadee-engine", "crates/pickadee-rank", "crates/pickadee-link", "crates/pickadee-cli", "src-tauri"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+repository = "https://github.com/Pickadee/pickadee-desktop"
+publish = false
+
+[profile.dev.package."*"]
+opt-level = 2
+
+# The raw decoder and the engine work on whole photos: unoptimised, they are most of the tests' time.
+[profile.dev.package.pickadee-raw]
+opt-level = 2
+
+[profile.dev.package.pickadee-engine]
+opt-level = 1
+
+# `dataset check` searches whole raws byte by byte: minutes per set when unoptimised.
+[profile.dev.package.pickadee-cli]
+opt-level = 2

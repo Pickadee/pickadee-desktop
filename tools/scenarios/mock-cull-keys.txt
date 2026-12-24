@@ -1,0 +1,23 @@
+# Cull's keys: the keyboard icon beside the frames' icons, or ?, lists every key over the photo.
+runs: mock
+query: ?screen=cull&event=1
+
+expect Group by
+click Photo
+expect-not Pin and compare
+shot photo
+click Keys
+expect Pin and compare
+shot all-keys
+click Keys
+expect-not Pin and compare
+key ?
+expect Pin and compare
+key Escape
+expect-not Pin and compare
+# With the frames folded their icons go too; ? still lists the keys.
+click Hide the frames
+key ?
+expect Pin and compare
+click Close the keys
+expect-not Pin and compare

@@ -1,0 +1,133 @@
+{
+  "slice": "renamed",
+  "species": [
+    { "scientific": "Chalcorana chalconota", "marks": ["Green frog of Java, Bali and southern Sumatra; the back sometimes spotted black", "Much enlarged discs on the finger tips; the eardrum shows behind the eye", "Males carry a swollen gland on each upper arm"] },
+    { "scientific": "Accipiter badius", "marks": ["Small hawk, pale grey above, white below with fine rufous bars; short, rounded wings", "One thin dark stripe down the middle of the white throat; male's eye red, female's yellow-orange", "From above, the central tail feathers are plain but for a dark tip; the outer ones faintly banded"] },
+    { "scientific": "Accipiter trivirgatus", "marks": ["Big, broad-winged hawk with a short crest, clear in profile", "Grey face with black moustaches and a black stripe down the throat; breast streaked, belly barred", "Flies with a slow flap, slow flap and a straight glide"] },
+    { "scientific": "Aquila clanga", "marks": ["Compact, dark eagle with broad wings and a short, rounded tail: an almost vulture-like shape", "Plain blackish brown with yellow feet and bill base; a narrow white U over the tail in flight", "Young birds dark, with rows of white, drop-shaped spots across the wings"] },
+    { "scientific": "Buteo polyosoma", "marks": ["Every adult has a white tail with a broad black band near the tip", "Body anything from dark grey to white; females usually with a rufous back", "From below, whitish, finely barred flight feathers end in broad black tips"] },
+    { "scientific": "Haliaeetus leucogaster", "marks": ["Grey back and wings; white head, underparts and short, wedge-shaped white tail", "From below, white wing linings, the feathers along the front of the wing, against black flight feathers", "Soars on wings raised in a V; young birds brown, with pale streaks on the head"] },
+    { "scientific": "Haliaeetus vocifer", "marks": ["Snow-white head, breast and tail on a brown body, with big black wings", "Bare yellow face and a yellow bill with a black tip", "Young birds brown, without the white head and breast"] },
+    { "scientific": "Charadrius alexandrinus", "marks": ["Pale, sandy little plover with a black bill and dark legs", "The breast band is only a dark patch at each side, never a full ring", "Breeding male: black bar on the forehead, black patch behind the eye and a rufous crown"] },
+    { "scientific": "Charadrius atrifrons", "marks": ["Winter: plain light brown above, white below, with some white on the forehead", "Breeding: black mask and a light orange chest and neck", "Smaller than the Greater sand plover, with a short, blunt bill and darker legs"] },
+    { "scientific": "Charadrius dubius", "marks": ["Small plover with a bright yellow ring round the eye and an all-dark bill", "Full black breast band and dull, flesh-coloured legs", "Almost no wing bar in flight; likes fresh water, gravel and riverbeds"] },
+    { "scientific": "Charadrius javanicus", "marks": ["Small beach plover with reddish brown on the crown, nape and sides of the breast", "One patch at each side of the breast; a white collar that never closes behind the neck", "Longer, paler legs than the Kentish plover's"] },
+    { "scientific": "Charadrius leschenaultii", "marks": ["Chunky plover, conspicuously long-legged, with a long, heavy black bill", "Legs greenish yellow, paler than a Lesser sand plover's", "Breeding: orange breast and nape and a black mask; winter: plain grey-brown above, white below"] },
+    { "scientific": "Charadrius placidus", "marks": ["Like a big Little ringed plover with a longer, thicker bill", "Brown cheeks, not black, and a fainter yellow eye-ring", "Black breast band of even width; a black band across the forehead from eye to eye"] },
+    { "scientific": "Rhopodytes tristis", "marks": ["Very long tail, its feathers stepped in length and broadly tipped white", "Dark grey with a green gloss; a heavy, curved, pale green bill", "Red patch of bare skin round the eye, edged white"] },
+    { "scientific": "Zanclostomus curvirostris", "marks": ["Chestnut underparts and rump; grey head; dark green wings", "Big, curved bill, pale yellow above and red or black below", "Bare red skin round the eye; the male's iris pale blue, the female's yellow"] },
+    { "scientific": "Milvago chimango", "marks": ["Slim, long-tailed brown caracara, mottled rufous below, with dark streaks on the head", "White rump and a pale tail with a broad dark band near the tip", "Bare skin round the eye yellow in males, pink in females; young birds rufous"] },
+    { "scientific": "Corythaixoides personatus", "marks": ["Crested, ashy grey-brown go-away-bird with a bare black face", "Whitish neck and breast with a small greenish patch on the breast", "Female's bill green; noisy, in pairs or groups, calling a double 'kow-kow'"] },
+    { "scientific": "Artamus leucoryn", "marks": ["Dark grey head and back with a clean white breast, belly and rump", "Stout, blue-grey bill with a black tip", "All-black tail with no white: the only woodswallow without it"] },
+    { "scientific": "Buphagus erythrorhynchus", "marks": ["Plain olive-brown bird that clings to large wild mammals and cattle, eating ticks", "All-red bill and a ring of bare yellow skin round the eye", "The Yellow-billed oxpecker has a yellow bill tipped red, a pale rump and no yellow eye-ring"], "remember": "Red-billed: all red. Yellow-billed: yellow, tipped red." },
+    { "scientific": "Emberiza elegans", "marks": ["Crested bunting with a bright yellow brow and a yellow throat", "Male: black crest, black mask and a black patch on the white breast", "Female: the same pattern in brown and pale yellow"] },
+    { "scientific": "Emberiza pusilla", "marks": ["Small bunting with a chestnut face; a thin dark line borders the rear of the cheek", "Chestnut crown stripe between black side stripes; a white eye-ring", "White below with fine dark streaks; a sharp 'zik' call"] },
+    { "scientific": "Emberiza rustica", "marks": ["Raises a short crest; rusty breast band and rusty streaks down the flanks on white", "Summer male: black head with a white brow and a white throat", "Females and winter birds: brown face, whitish brow, chestnut nape and a pink lower bill"] },
+    { "scientific": "Emberiza spodocephala", "marks": ["Male: dark grey head with black between the bill and the eye, and a pink bill", "Yellowish white below with fine dark streaks on the flanks; plain brown rump", "Females and young: olive-grey cheeks, a weak cream brow and creamy-yellow underparts streaked brown"] },
+    { "scientific": "Emberiza striolata", "marks": ["Grey head streaked dark, with a white brow and a white moustache stripe", "Chestnut body and wings; the belly paler than the House bunting's", "Female: browner head with blurrier streaks"] },
+    { "scientific": "Sturnella loyca", "marks": ["Male: rosy-red throat and breast on a streaky brown bird", "Long brow, red in front of the eye and white behind it", "Female: all-white brow, white throat and a pale red belly"] },
+    { "scientific": "Garrulax chinensis", "marks": ["Black forehead, face and throat with a big white cheek patch", "Slate-grey crown over an olive-brown body", "Introduced in Taiwan; Hong Kong's birds descend from released cage birds"] },
+    { "scientific": "Garrulax pectoralis", "marks": ["Big brown laughingthrush with a black necklace across a white throat and breast", "Rufous-brown above, with a warmer rufous collar on the hind neck", "The smaller Lesser necklaced laughingthrush looks alike and joins its flocks"] },
+    { "scientific": "Garrulax perspicillatus", "marks": ["Big, plain grey-brown laughingthrush with a black mask through the eyes", "Rusty buff under the tail", "Noisy flocks forage in undergrowth and bamboo; a strident 'pew' call"], "remember": "Its Chinese name 七姊妹, 'seven sisters', suits its noisy little flocks." },
+    { "scientific": "Turdoides affinis", "marks": ["In Sri Lanka a drab, pale grey babbler with a pale yellow bill", "Bluish-white eye in a plain face", "Moves in noisy, chattering groups through gardens and scrub"] },
+    { "scientific": "Turdoides squamiceps", "marks": ["Long-tailed, grey-brown babbler with a long, curved bill", "Whitish throat; dark streaks on the back; paler below", "Lives in noisy groups that whistle, trill and chatter"] },
+    { "scientific": "Muscicapa latirostris", "marks": ["Small, plain grey-brown flycatcher, whitish below with a brownish wash on the flanks", "Big dark eye in a white eye-ring; pale lores, the patch between bill and eye; broad-based bill", "Young birds scaly brown above and on the breast"] },
+    { "scientific": "Saxicoloides fulicatus", "marks": ["Male glossy black with a white shoulder stripe", "Holds its tail cocked upright, showing chestnut under the tail", "Female grey-brown, with no white on the wing and paler chestnut under the tail"] },
+    { "scientific": "Poecile varius", "marks": ["Chestnut belly and upper back with blue-grey wings and tail", "Black crown and bib; white forehead and cheeks", "A thin pale line runs from the crown down the back of the head"] },
+    { "scientific": "Pycnonotus blanfordi", "marks": ["Plain, drab grey-brown bulbul with no crest and no bright colour", "Fine pale streaks on the ear coverts, the cheek feathers behind the eye", "Pale yellowish under the tail; common in gardens and towns in Thailand and Cambodia"] },
+    { "scientific": "Pycnonotus flaviventris", "marks": ["Glossy black head with a tall, upright crest and a pale yellow eye", "Olive-green above, bright yellow below", "In central and eastern Thailand and southern Indochina the throat is red"] },
+    { "scientific": "Sinosuthora webbiana", "marks": ["Tiny, long-tailed brown bird with a short, stubby, parrot-like bill", "Rufous crown and wings; pinkish-cream throat and breast; pale eye", "Moves in busy, twittering flocks through scrub, reeds and bamboo"] },
+    { "scientific": "Troglodytes troglodytes", "marks": ["Tiny, round, rufous-brown bird with a short tail cocked straight up", "Fine dark bars on the wings, tail and flanks; a pale stripe over the eye", "Creeps through low, dense cover; a very loud, rattling song for its size"] },
+    { "scientific": "Xolmis pyrope", "marks": ["Bright red eye in a plain grey face", "Dark grey above, ashy-grey breast and whitish belly; black wings", "Young birds have a brown eye"] },
+    { "scientific": "Dupetor flavicollis", "marks": ["In flight, all-black upperparts: unmistakable", "Buff-yellow stripe down each side of the neck; long, dagger-shaped bill", "Female dark brown instead of black; skulks in reeds"] },
+    { "scientific": "Ixobrychus sinensis", "marks": ["Small, buff bittern; in flight, black flight feathers and tail against buff wings", "Male: dark cap and buff-yellow body; female streaked on the neck and breast", "Yellow-green legs; climbs and clings in reeds and long grass"] },
+    { "scientific": "Puffinus pacificus", "marks": ["Big shearwater with a long, wedge-shaped tail", "Pink legs and a slim dark bill", "Dark and pale forms; outside the North Pacific most are dark grey-brown all over"] },
+    { "scientific": "Phalacrocorax brasilianus", "marks": ["Slim, long-tailed black cormorant that often holds its neck in an S", "Yellow-brown throat patch, edged white when breeding", "Breeding: white tufts on the sides of the head"] },
+    { "scientific": "Phalacrocorax gaimardi", "marks": ["Smoky grey cormorant with coral-red legs and feet", "Yellow bill turning orange at the base, over red or orange throat skin", "Silvery-speckled upper wings; white streaks behind the eye and down the neck when breeding"] },
+    { "scientific": "Taurotragus oryx", "marks": ["Huge, ox-like antelope; bulls have a big dewlap, a fold of skin hanging from the throat", "Both sexes carry straight horns with a tight spiral ridge", "Tan, bulls bluish grey; in East Africa thin white stripes down the body"] },
+    { "scientific": "Canis mesomelas", "marks": ["Black saddle flecked with silver from the shoulders to the tail", "Reddish-tan flanks and legs; big ears; bushy, black-tipped tail", "White lips, throat and chest"] },
+    { "scientific": "Herpestes smithii", "marks": ["Big grey-brown mongoose; the dark tail tip is held curved upward", "The Grey mongoose's tail tip is pale; the Stripe-necked has a black stripe on the neck"] },
+    { "scientific": "Lutrogale perspicillata", "marks": ["Big otter with short, sleek fur and a rounded head", "Hairless nose pad shaped like a diamond; a flattened tail", "Dark to reddish brown above, lighter grey-brown below"] },
+    { "scientific": "Otaria byronia", "marks": ["Bull: huge head, short upturned snout and a long mane to the shoulders", "Bulls dark brown; females much smaller and yellowish", "Pups black, turning reddish brown after the first moult"] },
+    { "scientific": "Tamias sibiricus", "marks": ["Small ground squirrel with five dark and four pale stripes down the back", "Bushy tail about a third of its length"] },
+    { "scientific": "Fowlea flavipunctatus", "marks": ["Olive to grey-brown water snake with a chequered pattern of dark spots", "Two black streaks on the side of the head, below and behind the eye", "Not venomous; hunts frogs and fish in paddies, ponds and ditches"] },
+    { "scientific": "Craspedocephalus rubeus", "marks": ["Green pit viper with a ruby-red eye and a broad, triangular head", "A pale stripe low along the flank", "Southern Vietnam and eastern Cambodia, at night in dense plants near streams; venomous"] }
+  ],
+  "groups": [
+    {
+      "id": "plovers-japan-korea-renamed", "title": "Ringed plovers", "where": ["JP", "KR"],
+      "members": [
+        { "scientific": "Charadrius placidus", "line": "Bigger, longer bill; brown cheeks; even breast band; faint eye-ring" },
+        { "scientific": "Charadrius dubius", "line": "Black round the eye, bright yellow eye-ring; band wider in the middle" },
+        { "scientific": "Charadrius alexandrinus", "line": "Pale; dark legs; breast band only a patch at each side" }
+      ],
+      "tell": [
+        "Breast band first: only a patch at each side is a Kentish plover; a full black band is a Little ringed or a Long-billed.",
+        "Then the face: black round the eye and a bright yellow ring (Little ringed); brown cheeks and a fainter ring (Long-billed).",
+        "Then the bill and size: the Long-billed is bigger, with a longer, thicker bill, and its breast band is the same width all across."
+      ],
+      "mistake": "Long-billed plovers on rivers get called Little ringed plovers: check for brown, not black, cheeks and the longer bill."
+    },
+    {
+      "id": "buntings-japan-korea-renamed", "title": "Buntings", "where": ["JP", "KR"],
+      "members": [
+        { "scientific": "Emberiza rustica", "line": "Crest; rusty breast band and flank streaks on white" },
+        { "scientific": "Emberiza elegans", "line": "Crest; yellow brow and throat; male's black mask and breast patch" },
+        { "scientific": "Emberiza spodocephala", "line": "Grey or olive head; yellowish below; fine flank streaks" },
+        { "scientific": "Emberiza pusilla", "line": "Small; chestnut face framed dark; white eye-ring" },
+        { "scientific": "Emberiza cioides", "line": "Rufous; white brow, moustache and throat on a brown-and-grey head" }
+      ],
+      "tell": [
+        "Crest first: the Rustic and Yellow-throated both raise one. A yellow brow and throat is Yellow-throated; a white brow and a rusty breast band, Rustic.",
+        "No crest: a chestnut face with a white eye-ring is the Little; a boldly white-striped head on a rufous body, the Meadow.",
+        "A grey or olive head over yellowish underparts with fine flank streaks is the Black-faced."
+      ],
+      "mistake": "Winter Rustic buntings lose the black head and get called Little or Meadow buntings: look for the crest and the rusty streaks down the white flanks."
+    },
+    {
+      "id": "accipiters-renamed", "title": "Shikra, Besra, sparrowhawks, goshawk", "where": ["TW", "VN", "TH", "KH", "MY", "SG"],
+      "members": [
+        { "scientific": "Accipiter badius", "line": "Pale grey above; thin throat stripe; central tail feathers unbanded" },
+        { "scientific": "Accipiter virgatus", "line": "Darker; broad throat stripe; 3-4 even tail bands; long, thin legs" },
+        { "scientific": "Accipiter trivirgatus", "line": "Biggest; short crest; black moustaches; streaked breast" },
+        { "scientific": "Accipiter soloensis", "line": "All-black wing tips on a pale underwing; orange cere, the skin over the bill" },
+        { "scientific": "Accipiter gularis", "line": "Small, short-tailed; male slate above with a rufous wash on the sides" }
+      ],
+      "tell": [
+        "Size and head first: the Crested goshawk is the biggest, with a short crest in profile and black moustaches.",
+        "In flight from below: wholly black wing tips on a clean pale underwing, and a swollen orange cere, mean a Chinese sparrowhawk.",
+        "Perched, the throat: one thin dark stripe is a Shikra, a broad one a Besra; the Besra is darker, with 3-4 even bands on the tail."
+      ],
+      "mistake": "Besras get called Shikras: the Besra is darker above and more strongly barred under the wing, with a broader throat stripe and long, thin legs."
+    },
+    {
+      "id": "brown-flycatchers-renamed", "title": "Brown flycatchers", "where": ["CN", "HK", "TW", "JP", "KR", "VN", "TH", "KH", "MY", "SG"],
+      "members": [
+        { "scientific": "Muscicapa latirostris", "line": "Plain whitish below; pale lores; broad-based bill; shorter wings" },
+        { "scientific": "Muscicapa sibirica", "line": "Smudgy grey-brown breast and flanks; white half-collar; long wings" },
+        { "scientific": "Muscicapa griseisticta", "line": "Crisp grey streaks on white underparts; long wings" }
+      ],
+      "tell": [
+        "Underparts first: plain whitish (Asian brown), smudged dark grey-brown (Dark-sided), crisply streaked grey on white (Grey-streaked).",
+        "Then the wings at rest: the primaries, the long outer flight feathers, reach further down the tail on the Dark-sided and Grey-streaked.",
+        "The Grey-streaked is mainly a migrant through China, Korea, Japan and Taiwan; it winters from Borneo east."
+      ],
+      "mistake": "Young or worn Dark-sided flycatchers look plain and get called Asian brown: check the long wings and the dark malar stripe, the line down the side of the throat."
+    },
+    {
+      "id": "mongooses-sri-lanka-renamed", "title": "Mongooses of Sri Lanka", "where": ["LK"],
+      "members": [
+        { "scientific": "Herpestes smithii", "line": "Grey-brown; dark tail tip held curved upward" },
+        { "scientific": "Herpestes edwardsi", "line": "Grizzled grey; brown legs; pale or white tail tip" },
+        { "scientific": "Herpestes vitticollis", "line": "Biggest; black stripe along the side of the neck; short, black tail" },
+        { "scientific": "Herpestes fuscus", "line": "Dark brown with black legs; pointed tail; at night in forest" }
+      ],
+      "tell": [
+        "Tail first: a dark tip curved upward (Ruddy), a pale tip (Grey), short and mostly black (Stripe-necked), pointed and furry (Brown).",
+        "Then the neck: only the Stripe-necked has a black stripe along each side.",
+        "Then the colour: grizzled grey (Grey), grey-brown (Ruddy), dark brown with black legs (Brown)."
+      ],
+      "mistake": "Ruddy and Grey mongooses get swapped: the Ruddy carries a dark tail tip curved up; the Grey's tail tip is pale."
+    }
+  ]
+}

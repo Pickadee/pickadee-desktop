@@ -1,0 +1,8 @@
+# Pointing at a photo in the search results zooms it a little, still centred in its tile (it jumped to a corner).
+runs: mock
+query: ?screen=search&q=egret
+
+expect frames
+hover .fs-tile .cover
+expect-js (() => { const box = document.querySelector(".fs-tile:hover .fs-img").getBoundingClientRect(); const pics = [...document.querySelectorAll(".fs-tile:hover .cover img")].map((i) => i.getBoundingClientRect()); return pics.length > 0 && pics.every((r) => r.width > box.width && Math.abs(r.x + r.width / 2 - box.x - box.width / 2) < 1 && Math.abs(r.y + r.height / 2 - box.y - box.height / 2) < 1); })()
+shot hovered

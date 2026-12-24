@@ -1,0 +1,39 @@
+# Training and test photos: large and personal, never committed
+/samples/*
+!/samples/README.md
+
+# Your data, never committed: the catalog and thumbnails (the installed app's default data folder),
+# and data\dev, the developer app's test catalogs, fake NAS and copies of photos
+/data/
+
+# Installers built with `npm run tauri build`, copied here by hand
+/released/
+
+# This machine's Rust toolchain, Python venvs, npm cache and the downloads the tools\ scripts cache
+/toolchains/
+
+# Build output and dependencies
+/target/
+node_modules/
+/ui/dist/
+/src-tauri/gen/
+/models/
+
+# Specs, plans, records and the design canvas: kept on the maintainer's PC for now
+/docs/
+
+# The tasks: the maintainer's own notes and plans, kept on their PC
+/backlog/
+
+# Each person's own editor and agent settings
+/.claude/
+/.idea/
+/.impeccable/
+
+__pycache__/
+
+# Copies the maintainer's own event library for offline work: it names real events
+/tools/nas-mirror/
+
+# The maintainer's own task board: it only works with backlog/ above
+/tools/backlog-board/

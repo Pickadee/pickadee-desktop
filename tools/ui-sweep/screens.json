@@ -1,0 +1,252 @@
+{
+  "_about": "Screens the sweep opens on the mock (tools/ui-sweep/README.md). steps: click:<aria-label or text>, key:<key>, wait:<ms>. expect: what must hold on that screen, each written from a correction the maintainer made; js returns true when it holds. record: keep a recording of the steps.",
+  "everywhere": [
+    { "name": "Generic words: no NAS in the interface", "js": "!/\\bNAS\\b/.test(document.body.innerText)" },
+    { "name": "No trip or album: the word is Event", "js": "!/\\b(trips?|albums?)\\b/i.test(document.body.innerText)" }
+  ],
+  "screens": [
+    { "name": "home", "query": "" },
+    { "name": "home-card", "query": "?scenario=card" },
+    {
+      "name": "import-waits",
+      "query": "?scenario=done",
+      "steps": ["wait:600"],
+      "expect": [
+        { "name": "A finished import waits in its card box: the drawer doesn't open by itself", "js": "!document.querySelector('.drawer') && document.querySelector('[data-card-box]').innerText.includes('Imported')" }
+      ]
+    },
+    { "name": "importing", "query": "?scenario=importing", "steps": ["wait:600", "click:Show the import"], "expect": [{ "name": "Its box opens the drawer", "js": "!!document.querySelector('.drawer')" }] },
+    { "name": "import-done", "query": "?scenario=done", "steps": ["wait:600", "click:See the result"], "expect": [{ "name": "Its box opens the drawer", "js": "!!document.querySelector('.drawer')" }] },
+    {
+      "name": "cull-grid",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Grid", "wait:400"],
+      "expect": [
+        { "name": "The grid keeps the sidebar, open or as icons, and the column beside it", "js": "(() => { const s = document.querySelector('aside.side').getBoundingClientRect(), c = document.querySelector('aside.col').getBoundingClientRect(); return s.width === (innerWidth < 1280 ? 64 : 248) && Math.abs(c.left - s.right) < 1 && c.width > 100; })()" },
+        { "name": "One way to fold or open the sidebar at a time", "js": "[...document.querySelectorAll('[aria-label=\"Fold the sidebar\"], [aria-label=\"Open the sidebar\"]')].filter(e => e.getBoundingClientRect().width).length === 1" },
+        { "name": "Events is one click away: the sidebar's row, or the title bar's button beside its icons", "js": "innerWidth < 1280 ? !!document.querySelector('.tb-back') : !document.querySelector('.tb-back') && document.querySelector('aside.side').innerText.includes('Events')" },
+        { "name": "The title bar's line goes on from the sidebar's edge", "js": "Math.abs(document.querySelector('.tb-brand').getBoundingClientRect().right - document.querySelector('aside.side').getBoundingClientRect().right) < 1" },
+        { "name": "Views in the order Grid, Photo, Videos", "js": "[...document.querySelectorAll('[role=group][aria-label=View] button')].map(b => b.getAttribute('aria-label')).join(',').startsWith('Grid,Photo')" },
+        { "name": "Filters read All, Kept, Rejected", "js": "(() => { const t = [...document.querySelectorAll('[role=group][aria-label=Show] button')].map(b => b.textContent.trim()).join(' '); return /^All.*Kept.*Rejected/.test(t); })()" },
+        { "name": "The column's hide button sits on the column", "js": "!!document.querySelector('aside.col [aria-label=\"Hide this column\"]')" },
+        { "name": "No 'Burst N' title over the column", "js": "!/\\bBursts? \\d/.test(document.querySelector('aside.col')?.innerText ?? '')" }
+      ]
+    },
+    {
+      "name": "cull-photo",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Photo", "wait:600"],
+      "expect": [
+        { "name": "Beside a photo the sidebar is its thin column, and covers nothing", "js": "(() => { const s = document.querySelector('aside.side').getBoundingClientRect(), c = document.querySelector('.screen').getBoundingClientRect(); return s.width === 64 && Math.abs(c.left - s.right) < 1; })()" },
+        { "name": "The column starts folded", "js": "!!document.querySelector('aside.edge[aria-label=Views]') && !document.querySelector('aside.col')" },
+        { "name": "The details start folded", "js": "!!document.querySelector('aside.edge-r[aria-label=Details]')" },
+        { "name": "Kept and Rejected piles under the photo", "js": "!!document.querySelector('[aria-label=Kept]') && !!document.querySelector('[aria-label=Rejected]')" },
+        { "name": "The keyboard icon is with the frames' icons, and no line of keys is under them", "js": "!!document.querySelector('.tmode [aria-label=Keys]') && document.querySelectorAll('.keyline, .keybar').length === 0" }
+      ]
+    },
+    {
+      "name": "cull-burst-first",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Photo", "wait:600", "click:Show the column", "wait:400", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "wait:400"],
+      "expect": [
+        { "name": "The first burst is in the middle of the list", "js": "(() => { if (document.querySelector('.burst') !== document.querySelector('.burst.cur')) return false; const l = document.querySelector('[aria-label=\"Bursts and singles\"]').getBoundingClientRect(), b = document.querySelector('.burst.cur').getBoundingClientRect(); return Math.abs((b.top + b.bottom - l.top - l.bottom) / 2) < 2; })()" },
+        { "name": "The selected burst has a full accent border", "js": "(() => { const s = getComputedStyle(document.querySelector('.burst.cur')); return parseFloat(s.borderTopWidth) === 1 && /inset/.test(s.boxShadow) && s.boxShadow.includes(s.borderTopColor); })()" }
+      ]
+    },
+    {
+      "name": "cull-burst-arrows",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Photo", "wait:600", "click:Show the column", "wait:400", "key:ArrowDown", "key:ArrowDown", "key:ArrowDown", "key:ArrowUp", "wait:400"],
+      "expect": [
+        { "name": "The burst picked with the arrows is in the middle of the list", "js": "(() => { const l = document.querySelector('[aria-label=\"Bursts and singles\"]').getBoundingClientRect(), b = document.querySelector('.burst.cur').getBoundingClientRect(); return Math.abs((b.top + b.bottom - l.top - l.bottom) / 2) < 2; })()" },
+        { "name": "The selected burst has a full accent border", "js": "(() => { const s = getComputedStyle(document.querySelector('.burst.cur')); return parseFloat(s.borderTopWidth) === 1 && /inset/.test(s.boxShadow) && s.boxShadow.includes(s.borderTopColor); })()" }
+      ]
+    },
+    {
+      "name": "cull-burst-scrolled-up",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Photo", "wait:600", "click:Show the column", "wait:400", "key:ArrowDown", "key:ArrowDown", "key:ArrowDown", "key:ArrowDown", "key:ArrowDown", "key:ArrowDown", "key:ArrowDown", "key:ArrowDown", "key:ArrowDown", "key:ArrowDown", "wait:400"],
+      "expect": [
+        { "name": "On the last burst, the list scrolled up has no gap over the first", "js": "(() => { const l = document.querySelector('[aria-label=\"Bursts and singles\"]'), at = l.scrollTop; l.scrollTop = 0; const gap = l.querySelector('.burst').getBoundingClientRect().top - l.getBoundingClientRect().top; l.scrollTop = at; return gap >= 0 && gap < 12; })()" }
+      ]
+    },
+    {
+      "name": "cull-burst-scrolled-down",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Photo", "wait:600", "click:Show the column", "wait:400", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "wait:400"],
+      "expect": [
+        { "name": "On the first burst, the list scrolled down has no gap under the last", "js": "(() => { const l = document.querySelector('[aria-label=\"Bursts and singles\"]'), at = l.scrollTop; l.scrollTop = 1e6; const gap = l.getBoundingClientRect().bottom - [...l.querySelectorAll('.burst')].at(-1).getBoundingClientRect().bottom; l.scrollTop = at; return gap >= 0 && gap < 12; })()" }
+      ]
+    },
+    {
+      "name": "cull-burst-clicked",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Photo", "wait:600", "click:Show the column", "wait:400", "click:.burst:nth-child(4)", "key:ArrowDown", "key:ArrowDown", "wait:400"],
+      "expect": [
+        { "name": "A burst is clicked, then the arrows: one burst is framed, not two", "js": "[...document.querySelectorAll('.burst')].filter(e => e.matches('.cur') || getComputedStyle(e).outlineStyle !== 'none').length === 1" }
+      ]
+    },
+    {
+      "name": "cull-burst-tabbed",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Photo", "wait:600", "click:Show the column", "wait:400", "click:.burst:nth-child(4)", "key:Tab", "key:ArrowDown", "key:ArrowDown", "wait:400"],
+      "expect": [
+        { "name": "A burst is reached with Tab, then the arrows: one burst is framed, not two", "js": "[...document.querySelectorAll('.burst')].filter(e => e.matches('.cur') || getComputedStyle(e).outlineStyle !== 'none').length === 1" }
+      ]
+    },
+    {
+      "name": "cull-frame-clicked",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Photo", "wait:600", "click:Show the column", "wait:400", "click:.mtile:not(.cur)", "key:ArrowRight", "wait:400"],
+      "expect": [
+        { "name": "A frame is clicked, then the arrows: one frame is framed, not two", "js": "[...document.querySelectorAll('.mtile')].filter(e => e.matches('.cur') || getComputedStyle(e).outlineStyle !== 'none').length === 1" }
+      ]
+    },
+    {
+      "name": "cull-eye-measuring",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Photo", "wait:4600", "key:b", "key:alt+ArrowRight", "wait:300"],
+      "expect": [
+        { "name": "A moved eye has no label until it is measured there", "js": "!!document.querySelector('.eyebox.unmeasured') && !document.querySelector('.eyetag')" },
+        { "name": "Nothing says the eye is yours", "js": "!document.querySelector('.yours') && !/yours/i.test(document.body.innerText)" }
+      ]
+    },
+    {
+      "name": "cull-eye-moved",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Photo", "wait:4600", "key:b", "key:alt+ArrowRight", "wait:5200"],
+      "expect": [
+        { "name": "A moved eye says sharp or soft, like any eye", "js": "/^Eye · (sharp|soft)$/.test(document.querySelector('.eyetag')?.textContent ?? '')" },
+        { "name": "Nothing says the eye is yours", "js": "!document.querySelector('.yours') && !/yours/i.test(document.body.innerText)" }
+      ]
+    },
+    {
+      "name": "cull-keys-all",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Photo", "wait:800", "click:Keys", "wait:500"],
+      "expect": [
+        { "name": "The keyboard icon lists every key, over the photo and clear of the frames", "js": "(() => { const s = document.querySelector('.sheet').getBoundingClientRect(), f = document.querySelector('.fstrip').getBoundingClientRect(); return s.bottom <= f.top && document.querySelectorAll('.sheet kbd').length === 27; })()" }
+      ]
+    },
+    {
+      "name": "cull-sidebar",
+      "query": "?screen=cull&event=1&scenario=tabs8",
+      "steps": ["click:Photo", "wait:600", "key:ctrl+b", "wait:600"],
+      "expect": [
+        { "name": "The sidebar pushes Cull aside, it never covers it", "js": "(() => { const s = document.querySelector('aside.side').getBoundingClientRect(), c = document.querySelector('.screen').getBoundingClientRect(); return s.width >= 200 && Math.abs(c.left - s.right) < 1 && Math.abs(c.right - innerWidth) < 1; })()" },
+        { "name": "One fold button at a time: with the sidebar open, the sidebar's", "js": "!document.querySelector('[aria-label=\"Open the sidebar\"]') && document.querySelectorAll('[aria-label=\"Fold the sidebar\"]').length === 1" },
+        { "name": "The event's name starts where the sidebar ends", "js": "(() => { const d = document.querySelector('.eb-title').getBoundingClientRect().left - document.querySelector('aside.side').getBoundingClientRect().right; return d >= 8 && d <= 20; })()" }
+      ]
+    },
+    {
+      "name": "cull-switch-event",
+      "query": "?screen=cull&event=1&scenario=tabs8",
+      "steps": ["wait:600", "key:ctrl+3", "wait:900"],
+      "expect": [
+        { "name": "Straight from one event to another, the bar names it and the views stay", "js": "document.querySelector('.eb-title')?.textContent === 'Dragonflies and egrets' && !!document.querySelector('[role=group][aria-label=View]') && document.querySelector('aside.side').getBoundingClientRect().width >= 64" }
+      ]
+    },
+    {
+      "name": "cull-grid-folded",
+      "query": "?screen=cull&event=1&scenario=tabs8&fold=folded",
+      "steps": ["wait:800"],
+      "expect": [
+        { "name": "Folded, the grid keeps the sidebar's icons, and Events is before the event's name", "js": "(() => { const s = document.querySelector('aside.side').getBoundingClientRect(), b = document.querySelector('.tb-back').getBoundingClientRect(), n = document.querySelector('.eb-title').getBoundingClientRect(); return s.width === 64 && b.left >= s.right && n.left > b.right; })()" }
+      ]
+    },
+    {
+      "name": "cull-photo-events",
+      "query": "?screen=cull&event=1&scenario=tabs8",
+      "steps": ["click:Photo", "wait:600", "key:ctrl+b", "wait:300", "click:Collapse the open events", "wait:200", "key:ctrl+b", "wait:400"],
+      "expect": [
+        { "name": "The thin column shows every open event, even with the sidebar's list collapsed, and rings the one on screen", "js": "document.querySelector('aside.side').getBoundingClientRect().width === 64 && [...document.querySelectorAll('aside.side .kid .thumb')].filter(e => e.getBoundingClientRect().width > 30).length === 8 && getComputedStyle(document.querySelector('aside.side .kid.on .thumb')).boxShadow !== 'none'" },
+        { "name": "The life list and all events are in it too", "js": "['Life list', 'Events'].every(l => document.querySelector(`aside.side [aria-label=\"${l}\"]`)?.getBoundingClientRect().width > 30)" },
+        { "name": "The one button that opens the sidebar is on the column", "js": "document.querySelectorAll('[aria-label=\"Open the sidebar\"]').length === 1 && !!document.querySelector('aside.side [aria-label=\"Open the sidebar\"]')" }
+      ]
+    },
+    {
+      "name": "cull-videos-events",
+      "query": "?screen=cull&event=1&scenario=tabs8",
+      "steps": ["click:Videos", "wait:900"],
+      "expect": [
+        { "name": "Beside the videos too the sidebar is its thin column, and covers nothing", "js": "(() => { const s = document.querySelector('aside.side').getBoundingClientRect(), c = document.querySelector('.screen').getBoundingClientRect(); return s.width === 64 && Math.abs(c.left - s.right) < 1 && document.querySelectorAll('aside.side .kid').length === 8; })()" }
+      ]
+    },
+    {
+      "name": "cull-photo-life",
+      "query": "?screen=cull&event=1&scenario=tabs8",
+      "steps": ["click:Photo", "wait:600", "click:Life list", "wait:900"],
+      "expect": [
+        { "name": "The life list opens from beside a photo", "js": "!document.querySelector('.cull') && !!document.querySelector('aside.side [aria-current=page]')?.textContent.includes('Life list')" }
+      ]
+    },
+    {
+      "name": "cull-photo-back",
+      "query": "?screen=cull&event=1&scenario=tabs8",
+      "steps": ["wait:600", "click:Photo", "wait:800", "click:Events", "wait:800"],
+      "expect": [
+        { "name": "Events in a photo's title bar leads back to all events", "js": "!document.querySelector('.cull') && document.querySelector('aside.side').getBoundingClientRect().width >= 64" }
+      ]
+    },
+    {
+      "name": "cull-verdicts",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Photo", "wait:800", "key:x", "wait:700", "key:k", "wait:700", "key:ArrowRight", "wait:700", "key:x", "wait:900"],
+      "record": true,
+      "expect": [
+        { "name": "After a verdict the next photo shows by itself", "js": "true", "see": "recording" }
+      ]
+    },
+    {
+      "name": "cull-reject-burst",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Photo", "wait:800", "key:shift+X", "wait:900"],
+      "record": true
+    },
+    { "name": "rejects", "query": "?screen=rejects&event=1" },
+    {
+      "name": "lifelist",
+      "query": "?screen=lifelist",
+      "expect": [
+        { "name": "No culling marks in the life list", "js": "!/\\b(Kept|Rejected|Keeper|Keep)\\b/.test(document.querySelector('main, .lifelist, .dex')?.innerText ?? '')" },
+        { "name": "Only countries with a species seen are listed", "js": "(t => t.includes('China') && !t.includes('Japan'))(document.querySelector('.dr, .drc')?.innerText ?? '')" }
+      ]
+    },
+    {
+      "name": "lifelist-packs",
+      "query": "?screen=lifelist&scope=FR&packs",
+      "expect": [
+        { "name": "A tile has its title and its regular cards collected out of all of them", "js": "/^Birds of prey\\s+\\d+\\/\\d+/m.test(document.querySelector('.dps-packs')?.innerText ?? '')" },
+        { "name": "No culling words in the packs", "js": "!/\\b(Kept|Rejected|Keeper|Keep)\\b/.test(document.querySelector('.dex')?.innerText ?? '')" }
+      ]
+    },
+    {
+      "name": "lifelist-pack",
+      "query": "?screen=lifelist&scope=FR&pack=herons-and-egrets&entry=grey%20heron",
+      "expect": [
+        { "name": "The cards stand under their scientific family", "js": "document.querySelector('.dps-family')?.textContent === 'Ardeidae'" },
+        { "name": "The species names its pack", "js": "document.querySelector('.dd-pack')?.innerText.includes('Herons and egrets')" }
+      ]
+    },
+    { "name": "search", "query": "?screen=search&q=egret" },
+    { "name": "search-bar", "query": "?bar=egret" },
+    { "name": "settings", "query": "?screen=settings" },
+    { "name": "settings-library", "query": "?screen=settings&section=library" },
+    { "name": "settings-keyboard", "query": "?screen=settings&section=keys" },
+    { "name": "firstrun", "query": "?firstrun" },
+    {"name": "relink-events", "query": "?scenario=relink", "expect": [{"name": "The line names the event and its new folder", "js": "document.body.innerText.includes(\"BoisClair is now in 2026-10-16_BoisClair-Owls\")"}, {"name": "A Not found chip counts the missing events", "js": "[...document.querySelectorAll('.chip')].some(c => c.textContent.replace(/\\s+/g, ' ').trim() === 'Not found 3')"}, {"name": "Not found, maybe found and away, each in its words", "js": "document.body.innerText.includes(\"Folder not found\") && document.body.innerText.includes(\"Moved to 2026-09_Birding?\") && document.body.innerText.includes(\"214 of its 360 photos are in it\") && document.body.innerText.includes(\"Its drive isn\\u2019t connected\")"}, {"name": "A missing card keeps its cover, faded alone, and has no bar", "js": "[...document.querySelectorAll('.ev.missing')].length === 3 && [...document.querySelectorAll('.ev.missing')].every(c => c.querySelector('img') && +getComputedStyle(c.querySelector('img')).opacity < 0.5 && +getComputedStyle(c).opacity === 1 && !c.querySelector('.ev-bar'))"}]},
+    {"name": "relink-many", "query": "?scenario=relink-many", "steps": ["click:Show", "wait:300"], "expect": [{"name": "Several followed are counted, listed under Show", "js": "document.body.innerText.includes(\"31 events followed their folders\") && document.querySelectorAll('.moved li').length === 31"}]},
+    {"name": "relink-locate", "query": "?scenario=relink", "steps": ["wait:600", "click:Locate folder…", "wait:400", "click:2026", "wait:400", "click:Hills and views", "wait:500"], "expect": [{"name": "How many photos are in the folder on show", "js": "document.body.innerText.includes(\"352 of 360 photos found\") && document.body.innerText.includes(\"8 aren\\u2019t in this folder\")"}, {"name": "Relink is on", "js": "[...document.querySelectorAll('.fd button')].some(b => b.textContent.trim() === 'Relink' && !b.disabled)"}, {"name": "It says where the event was", "js": "document.body.innerText.includes(\"It was in 2026-11-07_EastBayViewFromHill\")"}]},
+    {"name": "relink-locate-all", "query": "?scenario=relink", "steps": ["wait:600", "click:Locate folder…", "wait:400", "click:2026", "wait:400", "click:All of it", "wait:500"], "expect": [{"name": "All of them, videos too", "js": "document.body.innerText.includes(\"All 360 photos found\") && document.body.innerText.includes(\"2 videos too\")"}]},
+    {"name": "relink-locate-counting", "query": "?scenario=relink", "steps": ["wait:600", "click:Locate folder…", "wait:400", "click:2026", "wait:400", "click:Counting", "wait:500"], "expect": [{"name": "While it looks, Relink is off", "js": "document.body.innerText.includes(\"Looking for its photos\\u2026\") && [...document.querySelectorAll('.fd button')].some(b => b.textContent.trim() === 'Relink' && b.disabled)"}]},
+    {"name": "relink-locate-none", "query": "?scenario=relink", "steps": ["wait:600", "click:Locate folder…", "wait:400", "click:2026", "wait:400", "click:Somewhere else", "wait:500"], "expect": [{"name": "Another place: Relink is off", "js": "document.body.innerText.includes(\"None of its photos are here\") && [...document.querySelectorAll('.fd button')].some(b => b.textContent.trim() === 'Relink' && b.disabled)"}]},
+    {"name": "relink-locate-joins", "query": "?scenario=relink", "steps": ["wait:600", "click:Locate folder…", "wait:400", "click:2026", "wait:400", "click:ElmPark2 Event", "wait:500"], "expect": [{"name": "Joining is said", "js": "document.body.innerText.includes(\"ElmPark2 has this folder already: the two become one event\")"}]},
+    {"name": "relink-locate-pc", "query": "?scenario=relink", "steps": ["wait:600", "click:Locate folder…", "wait:400", "click:Browse this PC…", "wait:500"], "expect": [{"name": "This PC's drives, and the way back", "js": "document.body.innerText.includes(\"This PC\") && document.body.innerText.includes(\"Browse the library\\u2026\") && [...document.querySelectorAll('.fd button')].some(b => b.textContent.trim() === 'Relink' && b.disabled)"}]},
+    {"name": "relink-settings", "query": "?screen=settings&section=library&scenario=relink", "steps": ["key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:ArrowDown", "key:2", "wait:1500"], "expect": [{"name": "Where the events are, before Save", "js": "document.body.innerText.includes(\"110 events in the same place\") && document.body.innerText.includes(\"31 events found elsewhere in this folder\") && document.body.innerText.includes(\"2 events not found\") && document.body.innerText.includes(\"EastBayViewFromHill, ElmPark\")"}]},
+    {"name": "relink-settings-same", "query": "?screen=settings&section=library&scenario=relink-same", "steps": ["key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:ArrowDown", "key:2", "wait:1500"], "expect": [{"name": "All in the same place", "js": "document.body.innerText.includes(\"All 143 events in the same place\")"}]},
+    {"name": "relink-settings-checking", "query": "?screen=settings&section=library&scenario=relink-checking", "steps": ["key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:ArrowDown", "key:2", "wait:1500"], "expect": [{"name": "Save is off while it looks", "js": "document.body.innerText.includes(\"Looking for your events\\u2026 64 of 143\") && [...document.querySelectorAll('button')].some(b => b.textContent.trim() === \"Save\" && b.disabled === true)"}]},
+    {"name": "relink-settings-none", "query": "?screen=settings&section=library&scenario=relink-none-found", "steps": ["key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:shift+Tab", "key:ArrowDown", "key:2", "wait:1500"], "expect": [{"name": "None found: Use it anyway", "js": "document.body.innerText.includes(\"None of your 143 events are in this folder\") && [...document.querySelectorAll('button')].some(b => b.textContent.trim() === \"Use it anyway\" && b.disabled === false)"}]},
+    {"name": "relink-cull", "query": "?screen=cull&event=202&scenario=relink", "steps": ["wait:400", "click:Photo", "wait:600", "click:.eb-name", "wait:400"], "expect": [{"name": "The bar says it, the menu locates it", "js": "document.querySelector('.eb-tag')?.textContent === 'Folder not found' && [...document.querySelectorAll('.eb-item')].some(b => b.textContent.trim() === 'Locate folder…')"}, {"name": "The event's name is whole", "js": "(() => { const n = document.querySelector('.eb-title'); return n.scrollWidth <= n.clientWidth; })()"}]}
+  ],
+  "sizes": [[1440, 900], [1024, 700]]
+}

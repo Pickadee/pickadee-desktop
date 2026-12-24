@@ -1,0 +1,66 @@
+{
+  "source": "138 samples, 41 keepers, yolo11s-640 (2026-11-07); frame_detail set by hand on 935 photos decided by the user, 364 keepers: reject 0.7x, unsure 0.9x the lowest keeper (2026-12-16)",
+  "checks": [
+    {
+      "check": "subject_vs_best",
+      "reject_below": 0.1103415658399633,
+      "unsure_below": 0.12405369182912059,
+      "keepers": 22
+    },
+    {
+      "check": "eye_vs_subject",
+      "reject_below": 0.01897466903006126,
+      "unsure_below": 0.06263240379733463,
+      "keepers": 36
+    },
+    {
+      "check": "subject_vs_background",
+      "reject_below": 0.5899729811140354,
+      "unsure_below": 0.6873818703918307,
+      "keepers": 39
+    },
+    {
+      "check": "frame_detail",
+      "reject_below": 2.5,
+      "unsure_below": 3.2,
+      "keepers": 364
+    },
+    {
+      "check": "af_on_subject",
+      "reject_below": 0.0,
+      "unsure_below": 1.0,
+      "keepers": 39
+    },
+    {
+      "check": "subject_found",
+      "reject_below": 0.0,
+      "unsure_below": 1.0,
+      "keepers": 41
+    },
+    {
+      "check": "inside_frame",
+      "reject_below": 0.0,
+      "unsure_below": 0.0,
+      "keepers": 40
+    },
+    {
+      "check": "eye_seen",
+      "reject_below": 0.0,
+      "unsure_below": 0.0,
+      "keepers": 40
+    },
+    {
+      "check": "unclipped",
+      "reject_below": 0.6085617118853551,
+      "unsure_below": 0.9083256810529537,
+      "keepers": 40
+    },
+    {
+      "check": "subject_level",
+      "reject_below": 0.01407624633431085,
+      "unsure_below": 0.02541544477028348,
+      "keepers": 40
+    }
+  ],
+  "species_min": 0.5
+}

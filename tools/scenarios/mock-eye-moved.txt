@@ -1,0 +1,18 @@
+# A moved eye: no label while it is measured again, then sharp or soft as any eye, never "yours".
+runs: mock
+query: ?screen=cull&event=1
+
+expect Group by
+click Photo
+# The boxes are off until B.
+key b
+expect-js /^Eye · (sharp|soft)$/.test(document.querySelector(".eyetag")?.textContent ?? "")
+# The mock measures its last frames as it goes: wait, so only the moved eye is being measured.
+expect-not measuring
+key alt+ArrowRight
+expect-js !!document.querySelector(".eyebox.unmeasured") && !document.querySelector(".eyetag")
+expect measuring
+expect-not measuring
+expect-js /^Eye · (sharp|soft)$/.test(document.querySelector(".eyetag")?.textContent ?? "")
+expect-js !document.querySelector(".yours") && !/yours/i.test(document.body.innerText)
+shot eye-moved

@@ -1,0 +1,35 @@
+# Photos deleted from the event's folder outside Pickadee leave the event: when it is opened again,
+# and with Rescan the folder. While it is open: files-gone-open.txt.
+# "All" counts the photos the screen holds, not the event's own count.
+fixture: library
+
+click Fixture birds
+expect Group by
+expect-js document.querySelector('[aria-label=Show] .n').textContent === "8"
+
+# Deleted while another screen shows: opening the event again reads its folder.
+key ctrl+1
+expect Look again
+delete-files **/DSC00003.DNG
+click Fixture birds
+expect Group by
+expect-sql select count(*) from photos where missing = 1 = 1
+expect-js document.querySelector('[aria-label=Show] .n').textContent === "7"
+
+# The same, coming back to an open event with its key.
+key ctrl+1
+expect Look again
+delete-files **/DSC00005.DNG
+key ctrl+2
+expect-js document.querySelector('[aria-label=Show] .n').textContent === "6"
+
+# Deleted while the event is on screen.
+delete-files **/DSC00004.DNG
+expect-js (document.querySelector('.eb-name').click(), true)
+click Rescan the folder
+expect 1 missing
+expect-js document.querySelector('[aria-label=Show] .n').textContent === "5"
+expect-files library/**/*.DNG = 5
+# The analysis ends first, or its counter differs each run.
+expect-not Analysing
+shot files-gone

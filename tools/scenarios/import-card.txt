@@ -1,0 +1,28 @@
+# A card is in: import it into a new event.
+fixture: card
+
+expect 8 new photos
+remember
+shot card-detected
+click Import
+expect Import 8 photos
+fill Event name (optional) = Fixture birds
+shot import-drawer
+click Import 8 photos
+expect Open Fixture birds
+# Copied under the camera's own names; the card keeps its files.
+expect-files library/**/*.DNG = 8
+expect-files library/**/DSC00001.DNG = 1
+expect-files card/DCIM/**/*.DNG = 8
+expect-sql select count(*) from photos = 8
+expect-sql select count(*) from events = 1
+expect-sql select name from events = Fixture birds
+expect-kept
+# The analysis (on the CPU, no models) starts a moment after the import and ends before the screenshot.
+sleep 2000
+expect-not Analysing
+shot imported
+click Open Fixture birds
+expect Fixture birds
+expect-not Analysing
+shot event-open

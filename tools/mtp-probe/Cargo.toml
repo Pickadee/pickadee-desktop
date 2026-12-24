@@ -1,0 +1,21 @@
+[package]
+name = "mtp-probe"
+version = "0.1.0"
+edition = "2024"
+license = "AGPL-3.0-only"
+publish = false
+description = "Read-only look at a camera in MTP mode through Windows Portable Devices"
+
+# Not part of the Pickadee workspace: a tool of its own.
+[workspace]
+
+[dependencies]
+windows-core = "0.62"
+windows = { version = "0.62", features = [
+    "Win32_Devices_PortableDevices",
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_UI_Shell_PropertiesSystem",
+] }

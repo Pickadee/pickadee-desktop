@@ -1,0 +1,844 @@
+{
+  "slice": "indian-ocean",
+  "species": [
+    { "scientific": "Ardeola grayii", "marks": ["Stocky, buff-brown heron with a short neck and a short, thick bill", "Bursts into flight on all-white wings, a surprise after the dull brown body", "Breeding: buff head and neck with long plumes, and a maroon back"], "remember": "Brown when it sits, white when it flies." },
+    { "scientific": "Platalea leucorodia", "marks": ["All white, with a long, flat bill that widens into a spoon at the tip", "Adult: black bill with a yellow tip; a crest and a yellow breast patch when breeding", "Flies with the neck stretched out, unlike herons"] },
+    { "scientific": "Threskiornis melanocephalus", "marks": ["White ibis with a bare black head and neck and a long, down-curved black bill", "In the breeding season, bare blood-red skin shows under the wing in flight", "Feeds in groups in wet fields, tank edges and marshes"] },
+    { "scientific": "Threskiornis bernieri", "marks": ["White ibis of Aldabra with a black head, neck, bill and legs", "Glossy black plumes over the back, longest in the breeding season", "No black trailing edge to the wing, which the African sacred ibis has"] },
+    { "scientific": "Ciconia episcopus", "marks": ["Glossy black stork with a downy white neck and a black skullcap", "White belly and white under the tail; long red legs and a heavy dark bill"] },
+    { "scientific": "Phalacrocorax fuscicollis", "marks": ["Mid-sized, bronze-brown cormorant scaled black above, with a long, thin, hooked bill", "Blue eye and a small, slightly peaked head with no crest", "Any white on the throat stays below the gape, the line of the mouth"] },
+
+    { "scientific": "Fregata minor", "marks": ["Huge, black, angular seabird with long, pointed wings and a deeply forked tail", "Male all black, glossed green on the back, with no white below", "Female: white throat and breast and a red eye-ring"] },
+    { "scientific": "Fregata ariel", "marks": ["The smallest frigatebird: long, pointed wings and a long, forked tail", "Male black, with a white patch on the flank that runs onto the underwing as a spur", "Female: black head and throat, white collar and breast, white spurs under the wing"] },
+    { "scientific": "Sula dactylatra", "marks": ["The biggest booby: white, with black flight feathers and a black tail", "Bare blue-black skin round the face like a mask; long, pointed yellow bill"] },
+    { "scientific": "Sula leucogaster", "marks": ["Dark chocolate-brown head, breast and back, sharply cut off from a white belly", "The male's eye-ring is blue, the female's yellow"] },
+    { "scientific": "Sula sula", "marks": ["The smallest booby, with red legs and feet and a pink-and-blue bill", "Comes in white, brown and mixed forms; adults of every form have red feet", "Nests in trees and bushes"] },
+    { "scientific": "Phaethon lepturus", "marks": ["Slender white seabird with two very long white tail streamers", "A black bar across the inner wing, a black eye mask and a yellow-orange bill", "Lays its egg on bare ground or a ledge, often under rocks"] },
+    { "scientific": "Phaethon rubricauda", "marks": ["Stocky, almost all-white tropicbird with two thin red tail streamers", "Bright red bill and a black comma through the eye", "Upper wing nearly all white, without the White-tailed's black bar"] },
+    { "scientific": "Puffinus bailloni", "marks": ["Small shearwater, dark brown-black above and white below, dark under the tail", "Flies low over the waves on quick, stiff wingbeats between short glides"] },
+    { "scientific": "Anous stolidus", "marks": ["Chocolate-brown tern with a whitish forehead and a pale grey crown", "Long, wedge-shaped tail with no fork; a thin, broken white eye-ring", "Bigger and browner than the Lesser noddy, with a thicker bill"] },
+    { "scientific": "Anous tenuirostris", "marks": ["Small, slim, blackish-brown noddy with a fine bill", "Pale grey crown fading into the nape; pale lores, the patch between bill and eye", "Nests in big colonies in island trees"] },
+    { "scientific": "Onychoprion anaethetus", "marks": ["Grey-brown back, paler than a Sooty tern's, and a pale collar on the hindneck", "Narrow white forehead that runs back over the eye as a brow", "Deeply forked tail; black bill and legs"] },
+    { "scientific": "Onychoprion fuscatus", "marks": ["Black above and white below, with a broad white forehead that stops at the eye", "Juveniles sooty all over with pale scaling above, like a noddy but with a forked tail", "Breeds in huge, noisy colonies on islands such as Bird Island, Seychelles"] },
+    { "scientific": "Sterna dougallii", "marks": ["Very pale tern with a black cap and long, flexible white tail streamers", "Bill black with a red base; mostly red on breeding birds in the tropics", "Faster wingbeats than a Common tern; a pink flush below when breeding"] },
+    { "scientific": "Sterna sumatrana", "marks": ["White tern with very pale grey wings and a black band from the eyes round the nape", "White crown; black bill and legs; deeply forked tail, longer than the wings at rest"] },
+    { "scientific": "Sternula saundersi", "marks": ["Small tern with a black-tipped yellow bill and a white forehead under a black cap", "Breeding: the white forehead patch ends square, with no white brow over the eye", "More black in the primaries, the outer wing feathers, and duller legs than a Little tern"] },
+    { "scientific": "Thalasseus bengalensis", "marks": ["Crested tern with a long, slim orange bill", "Pale grey back and a grey rump; a white forehead in winter", "Smaller and paler than the Greater crested tern"] },
+    { "scientific": "Thalasseus bergii", "marks": ["Big tern with a long yellow bill and a shaggy black crest", "Darker grey back than the Lesser crested tern; a white forehead even when breeding"] },
+
+    { "scientific": "Pluvialis squatarola", "marks": ["Stocky plover; in winter plain grey above, with a speckled breast and a white belly", "In flight, black armpits, the axillaries, a white rump and a white wing bar", "Breeding: black face and belly bordered white"] },
+    { "scientific": "Pluvialis fulva", "marks": ["Slim, long-legged plover spangled gold, buff and dark above", "Breeding: black face and underparts bordered white", "In flight, a plain grey underwing, with no black armpits"] },
+    { "scientific": "Dromas ardeola", "marks": ["White wader with a black back and wing tips and a massive, dagger-like black bill", "Long blue-grey legs and an upright stance; hunts crabs on tidal flats"] },
+    { "scientific": "Esacus recurvirostris", "marks": ["Big, plain grey-brown thick-knee with a massive black bill, yellow at the base", "Bold black-and-white face and a bright yellow eye", "In flight, black-and-white upper wings"] },
+    { "scientific": "Calidris ferruginea", "marks": ["Small wader with a long, gently down-curved black bill", "In flight, a white rump and a white stripe along the wing", "Winter: plain grey above, white below; breeding: brick red"] },
+    { "scientific": "Limosa lapponica", "marks": ["Long, slightly upturned bill, pink at the base and black at the tip", "Short blue-grey legs for a godwit; a barred tail", "Breeding male brick red below; winter birds grey-brown and streaked"] },
+    { "scientific": "Numenius phaeopus", "marks": ["Grey-brown wader with a long, down-curved bill that bends with a kink near the tip", "Dark crown with a pale stripe down the middle", "White back and rump in flight in the west; East Asia's birds have a barred brown rump"], "remember": "Whimbrel: stripes on the head, a kink in the bill." },
+
+    { "scientific": "Icthyophaga ichthyaetus", "marks": ["Bulky fish eagle with a small, pale grey head on a long neck and a pale eye", "Brown back and breast; white belly and thighs", "White tail with a broad black band at the tip; perches over tanks and rivers"] },
+    { "scientific": "Falco amurensis", "marks": ["Male dark sooty grey with rufous thighs and vent, the feathers under the tail", "In flight, the male's white underwing linings flash against dark flight feathers", "Orange-red legs and cere, the bare skin at the base of the bill"] },
+    { "scientific": "Falco subbuteo", "marks": ["Slate-grey above, with a dark hood and a short black moustache", "White throat; streaked below; rufous 'trousers' and rufous under the tail", "Long, slim, scythe-shaped wings; catches dragonflies and swallows in the air"] },
+    { "scientific": "Falco araeus", "marks": ["The smallest kestrel, with short, rounded wings", "Rufous back spotted black, plain buff below, blue-grey head and tail", "Yellow feet and cere; granitic islands, often on buildings and cliffs"] },
+    { "scientific": "Falco newtoni", "marks": ["Kestrel of Aldabra: chestnut back spotted black, and whitish underparts", "Grey-rufous head streaked dark, with a dark moustache stripe"] },
+
+    { "scientific": "Alectroenas pulcherrimus", "marks": ["Dark blue pigeon with a silver-grey head and breast, ruffled when excited", "Bright red bare skin from the forehead to the crown; yellowish bill", "Juveniles dark grey and greenish-brown, with only a pink ring round the eye"] },
+    { "scientific": "Alectroenas sganzini", "marks": ["Blue pigeon of Aldabra with a silvery-grey head, neck and upper breast", "Long, split, silvery-white neck feathers; belly dark, glossed violet-blue and green"] },
+    { "scientific": "Nesoenas picturatus", "marks": ["Large, chunky dove: blue-grey head, dark wine-pink neck and breast, reddish-purple wings", "Much bigger and darker than the Zebra dove, with no fine barring", "Big white corners to the tail, shown on take-off"] },
+    { "scientific": "Treron bicinctus", "marks": ["Male: a lilac band on the upper breast above a broader orange band; no grey on the head", "No maroon on the wing; grey tail with a broad dark band near the tip", "Female yellowish below with no bands; grey central tail feathers"] },
+
+    { "scientific": "Gallus lafayettii", "marks": ["Male: orange-red body, golden mane and dark purple wings and tail", "Red comb with a yellow centre; red face and wattles", "Female much smaller and mottled brown"] },
+    { "scientific": "Pavo cristatus", "marks": ["Male: metallic blue neck and breast and a long train of eye-spotted feathers", "A fan-shaped crest of bare shafts tipped with feathers, in both sexes", "Female brown, with a green lower neck and a white face"] },
+    { "scientific": "Numida meleagris", "marks": ["Round, grey-black bird speckled white, with a small, bare blue-and-red head", "A bony knob on top of the head; short, rounded wings and tail"] },
+    { "scientific": "Gallicrex cinerea", "marks": ["Breeding male black-grey; red legs and bill, and a red frontal shield, a bare forehead plate, rising in a horn", "Females and young males brown above, paler below, streaked and barred; yellow bill", "Long toes; skulks in reeds and wet rice fields"] },
+    { "scientific": "Dryolimnas cuvieri", "marks": ["Large rail with a white throat, chestnut head and neck and an olive-brown back", "White under the tail; dusky belly and thighs", "On Aldabra a smaller, paler form that cannot fly"] },
+
+    { "scientific": "Anthracoceros coronatus", "marks": ["Big black hornbill with a white belly; yellow bill with a big casque, the horny crest on top", "Casque mostly black; outer tail feathers all white; a white trailing edge to the wing", "Females have white skin round the eye"] },
+    { "scientific": "Ocyceros gingalensis", "marks": ["Grey hornbill with a brown crown, white underparts and a long, blackish tail with white sides", "Curved bill with no casque: cream in the male, black with a cream stripe in the female", "Slow, powerful flight"] },
+    { "scientific": "Alcedo coerulescens", "marks": ["Tiny kingfisher, blue above and white below, with a blue breast band", "A white patch on the side of the neck and white lores; blackish bill", "Female duller and greener, with a narrower breast band"] },
+    { "scientific": "Halcyon cyanoventris", "marks": ["Dark brown head and collar, a purple-blue belly and a big red bill", "Turquoise wings and tail; white patches in the outer wing in flight", "Loud 'cekakakak' call; Java and Bali"] },
+    { "scientific": "Todiramphus sanctus", "marks": ["Turquoise-green above and buff-washed white below, with a white collar and a black mask", "Buff lores and flanks; smaller, greener and duller than the Collared kingfisher", "A visitor from Australia in the southern winter"] },
+    { "scientific": "Coracias benghalensis", "marks": ["Bulky roller with a pinkish-brown breast and a wine-red throat streaked cream", "In flight, bright turquoise and deep blue bands flash across the wings", "Perches upright on wires and dead branches over open country"] },
+    { "scientific": "Coracias garrulus", "marks": ["Stocky roller, mainly turquoise-blue, with an orange-brown back", "In flight, blue-black flight feathers contrast with the bright blue wing", "Plain blue head and breast, without the Indian roller's pinkish-brown"] },
+    { "scientific": "Merops persicus", "marks": ["Green bee-eater with a blue face, a black eye stripe and a yellow-and-chestnut throat", "Long central tail streamers; the tail green, not blue"] },
+    { "scientific": "Centropus toulou", "marks": ["Coucal of Aldabra; breeding birds black glossed green, with a reddish-brown back", "Non-breeding: brown head and neck streaked cream; reddish-brown wings", "Red eye; skulks low in dense scrub"] },
+    { "scientific": "Cuculus canorus", "marks": ["Slim grey cuckoo with long, pointed wings and a long tail", "Male grey on the throat and breast; white belly barred dark", "Looks like a sparrowhawk in flight, but its wingbeats are regular"] },
+    { "scientific": "Otus insularis", "marks": ["Small rufous-brown owl streaked black, with tiny ear tufts", "Long, bare grey legs and big golden-yellow eyes", "Mahé's hill forest; a far-carrying, rasping 'whaugh' at night"] },
+    { "scientific": "Aerodramus elaphrus", "marks": ["Small, dark grey-brown swiftlet with a slightly paler rump", "Tail slightly forked; wings less pointed than those of visiting swifts", "The Seychelles' own swiftlet; feeds in twittering flocks"] },
+    { "scientific": "Psilopogon zeylanicus", "marks": ["Big green barbet with a brown head, neck and breast finely streaked pale", "A bare yellow patch round the eye", "Repeats 'kutroo... kutroo' for long spells"] },
+    { "scientific": "Psilopogon flavifrons", "marks": ["Green barbet with a yellow forehead and crown", "Blue patches below the eye and on the chin and throat", "Endemic to Sri Lanka"] },
+    { "scientific": "Dendrocopos analis", "marks": ["Pied woodpecker: black above, heavily barred white", "Red under the tail; buff breast with fine streaks and freckles", "Male: red crown; female: black crown"] },
+    { "scientific": "Dinopium psarodes", "marks": ["Mostly crimson woodpecker with a red crown and a black throat and neck", "White underparts with messy black marks; a black stripe from the eye down the neck", "Female's forehead black, speckled white"] },
+
+    { "scientific": "Coracopsis barklyi", "marks": ["Dark grey-brown parrot all over, with greyish feathers under the tail", "Dark bill, paler in the breeding season; Praslin's palm forest"] },
+    { "scientific": "Agapornis fischeri", "marks": ["Small green lovebird with an orange-red face fading to a golden neck", "Bright red bill and a white ring of bare skin round the eye", "Wild only in northern Tanzania; elsewhere escaped cage birds, some blue or other bred colours"] },
+    { "scientific": "Agapornis roseicollis", "marks": ["Small green lovebird with a pink face and throat and a blue rump", "Horn-coloured bill; no white eye-ring", "Escaped cage birds"] },
+    { "scientific": "Aratinga solstitialis", "marks": ["Bright yellow parakeet with an orange face and belly", "Green and dark blue in the wings; olive tail tipped blue", "South American cage bird; escapes turn up on islands"] },
+
+    { "scientific": "Pericrocotus cinnamomeus", "marks": ["Male grey above, not black, with orange underparts fading to yellow on the belly", "Orange rump, wing patches and tail edges", "Female grey above and yellow below, including the face"] },
+    { "scientific": "Pericrocotus flammeus", "marks": ["Male glossy black on the head, throat and back; bright orange-red below and on the rump", "Isolated red spots near the tips of the inner wing feathers", "Female grey above and yellow below, with a yellow forehead"] },
+    { "scientific": "Oriolus xanthornus", "marks": ["Bright yellow oriole with a solid black hood", "Black in the wings and the middle of the tail; pink bill", "Female duller and greener below; young birds streaked, with a broken hood"] },
+    { "scientific": "Dicrurus caerulescens", "marks": ["Drongo with a grey throat and breast; in Sri Lanka, white only under the tail", "Dull black above, without gloss; a shallower tail fork than the Black drongo's"] },
+    { "scientific": "Dicrurus aldabranus", "marks": ["All-black drongo of Aldabra with a red eye and a heavy bill", "Long, forked tail; juveniles grey-backed, with a brown eye"] },
+    { "scientific": "Rhipidura aureola", "marks": ["Dark brown above with white spots on the wings and a fanned, white-edged tail", "Long white brows meet on the forehead; blackish throat and mask"] },
+    { "scientific": "Terpsiphone paradisi", "marks": ["Glossy black, crested head and a sturdy black bill; a blue ring round the eye", "Adult males grow very long central tail streamers, on a rufous or a white body", "Females rufous above and greyish below, with a short tail"] },
+    { "scientific": "Terpsiphone corvina", "marks": ["Male glossy black with a blue sheen and two very long black tail streamers", "Female chestnut-brown above and cream below, with a short tail", "Blue bill, legs and bare skin round the eye; mainly on La Digue"] },
+    { "scientific": "Urocissa ornata", "marks": ["Bright blue magpie with a chestnut head, neck and wings", "Red bill, legs and eye-ring; long, graduated blue tail tipped white"] },
+    { "scientific": "Corvus albus", "marks": ["Glossy black crow with a white breast and a white band round the back of the neck"] },
+    { "scientific": "Copsychus sechellarum", "marks": ["Glossy coal-black robin with a white bar on each wing", "Feeds on the ground in leaf litter", "Rare; on Frégate, Cousin, Cousine, Aride and Denis"] },
+    { "scientific": "Acrocephalus sechellensis", "marks": ["Plain greenish-brown warbler with a dirty-white belly and a whiter throat", "Long grey-blue legs and a long, horn-coloured bill", "Pale brow in front of the eye; reddish eye"] },
+    { "scientific": "Zosterops modestus", "marks": ["Small, drab olive-grey bird with a narrow white eye-ring", "Rather long dark grey tail and a small, sharp bill"] },
+    { "scientific": "Hypsipetes crassirostris", "marks": ["Big, dark brown bulbul with a thick orange bill and a shaggy black crest", "Orange legs; noisy pairs and family groups, from the coast to the mountain forest"] },
+    { "scientific": "Pycnonotus cafer", "marks": ["Black head with a short crest that makes it look square-headed", "Dark brown body with a scaly pattern; white rump and red vent", "Long black tail tipped white"] },
+    { "scientific": "Pycnonotus luteolus", "marks": ["Plain olive-grey bulbul with a white brow and a white crescent under the eye", "Dark eye stripe and moustache; yellowish vent; whitish throat", "Bursts into song from the top of a bush, then dives into cover"] },
+    { "scientific": "Cinnyris lotenius", "marks": ["Male glossy purple with a grey-brown belly and a very long, curved bill", "The long bill separates it from the Purple sunbird; maroon breast band in good light", "Female yellow-grey above and yellowish below, with no pale brow"] },
+    { "scientific": "Leptocoma zeylonica", "marks": ["Male: dark maroon back, glittering green crown and shoulder, and a violet rump", "Male: dark throat, maroon breast band and a light belly", "Female olive above, with a white throat and a yellowish breast"] },
+    { "scientific": "Cinnyris dussumieri", "marks": ["Dull grey sunbird with a long, down-curved bill", "Male: violet-green sheen on the head and throat; yellow or orange tufts under the wings", "Female plain pale grey below, without the tufts"] },
+    { "scientific": "Cinnyris sovimanga", "marks": ["Tiny sunbird of the Aldabra group with a long, curved black bill", "Male: metallic green head and back, a red breast band and a yellow belly", "Female grey-brown above and dull yellow below"] },
+    { "scientific": "Dicaeum trochileum", "marks": ["Tiny bird with a short bill; male scarlet on the head, back, rump and throat", "Male's wings black glossed blue; female grey-brown with an orange-red rump"] },
+    { "scientific": "Estrilda astrild", "marks": ["Tiny, finely barred grey-brown finch with a bright red bill", "Red stripe through the eye; whitish cheeks; dark tail and vent"] },
+    { "scientific": "Lonchura leucogastroides", "marks": ["Dark brown munia with a black face, throat and breast", "White belly and flanks, sharply cut off from the black breast", "Gardens, scrub and rice fields of Java, Bali and Lombok"] },
+    { "scientific": "Lonchura maja", "marks": ["Chocolate-brown munia with a white head and throat", "Black belly; pale grey bill"] },
+    { "scientific": "Foudia madagascariensis", "marks": ["Breeding male bright red, with black marks round the eye; red below too", "Brown wings and tail", "Females and winter males olive-brown and streaked above, greyish below"] },
+    { "scientific": "Foudia sechellarum", "marks": ["Drab olive finch with a black bill", "Breeding male: yellow face", "Female and young like a female Red fody, but less streaked above"] },
+    { "scientific": "Foudia aldabrana", "marks": ["Fody of Aldabra with a long, heavy bill", "Breeding male: orange-scarlet head and breast, yellow belly and an orange rump", "Female sparrow-like but yellower, with dark streaks"] },
+    { "scientific": "Ploceus cucullatus", "marks": ["Stocky weaver with a strong conical bill and dark red eyes", "Breeding male: black face, yellow below, black-and-yellow back and wings", "Non-breeding: yellowish head, grey back, whitish below; yellow in the wings"] },
+    { "scientific": "Pastor roseus", "marks": ["Breeding: pink body with a glossy black head, wings and tail", "Pink bill with a black base; a wispy crest on breeding males", "Winter adults dull greyish-pink; young birds sandy brown"] },
+    { "scientific": "Anthus trivialis", "marks": ["Brown pipit streaked above, with black streaks on a buff breast and a white belly", "A rather heavy bill for a pipit; perches in trees", "Call a strong 'spek'"] },
+
+    { "scientific": "Axis axis", "marks": ["Golden to rufous deer covered in white spots", "White throat, belly and rump; a dark stripe along the tail", "Only stags carry antlers"] },
+    { "scientific": "Rusa timorensis", "marks": ["Dark blackish-brown deer with a grey forehead and coarse hair, longer on the chest", "Fawns born without spots; rather wide antlers", "The Komodo dragon's main prey on Komodo and Rinca"] },
+    { "scientific": "Bubalus bubalis", "marks": ["Massive black or slate-grey buffalo with big, backswept, curving horns", "Wallows in tanks and paddies; often herded"] },
+    { "scientific": "Canis aureus", "marks": ["Slim wild dog with a narrow, pointed muzzle and a short, bushy tail", "Golden to grey-brown coat; alone, in pairs or in small groups"] },
+    { "scientific": "Panthera pardus", "marks": ["Big cat with dark rosettes on a golden coat; a white belly and a long, ringed tail", "Forest leopards are darker and deeper gold than those of dry country"] },
+    { "scientific": "Megaptera novaeangliae", "marks": ["Big whale with very long flippers, about a third of its length", "Short, humped dorsal fin; lifts its tail flukes high when it dives"] },
+    { "scientific": "Globicephala macrorhynchus", "marks": ["Black or dark grey, with a round, bulbous head and no beak", "Broad, sickle-shaped dorsal fin and a thick tail stock", "A pale saddle behind the fin and a pale streak behind the eye"] },
+    { "scientific": "Stenella longirostris", "marks": ["Slim dolphin with a long, thin beak and a triangular dorsal fin", "Dark grey above, lighter grey sides and a pale belly", "Leaps and spins in the air; big schools rest in atoll lagoons by day"] },
+    { "scientific": "Tursiops aduncus", "marks": ["Slimmer than the Common bottlenose, with a longer, thinner beak", "Adults have black spots or flecks on the belly", "Paler sides; often near the coast"] },
+    { "scientific": "Tursiops truncatus", "marks": ["Robust grey dolphin with a short, stubby beak and a tall, hooked dorsal fin", "No spots on the belly"] },
+    { "scientific": "Pteropus medius", "marks": ["Huge fruit bat with a black back, a pale yellow-brown mantle, the upper back, and a brown head", "Roosts by day in noisy colonies in tall trees, often in towns"] },
+    { "scientific": "Pteropus seychellensis", "marks": ["The flying fox of the granitic Seychelles: a big fruit bat with a fox-like face", "Feeds on fruit and spreads the seeds of many trees; common on Silhouette"] },
+    { "scientific": "Pteropus aldabrensis", "marks": ["The flying fox of Aldabra, found nowhere else"] },
+    { "scientific": "Lepus nigricollis", "marks": ["Hare with a black patch on the back of the neck", "Black-and-rufous fur, rufous on the legs and breast; white below", "Tail brown on top and white underneath"] },
+    { "scientific": "Macaca sinica", "marks": ["Reddish-brown macaque with a whorl of hair on the crown, like a brimless cap", "Females' faces turn pinkish with age", "Endemic to Sri Lanka"], "remember": "Toque macaque: it wears a toque, a brimless cap of hair." },
+    { "scientific": "Semnopithecus priam", "marks": ["Grey to brownish-grey langur with a black face and black brows that jut out", "A pointed tuft of hair on the crown; short whitish beard and sideburns", "Pale grey below; hands and feet the same colour as the limbs"] },
+    { "scientific": "Semnopithecus vetulus", "marks": ["Blackish-grey langur with a purplish-black face framed by white sideburns", "Whitish fur on the lower back and legs; long tail mixed black and white", "Endemic to Sri Lanka"] },
+    { "scientific": "Macaca nigra", "marks": ["All jet-black macaque with a tall crest of hair on top of the head", "Long muzzle with high cheeks; reddish-brown eyes", "Almost no tail; a heart-shaped pad on the rump"] },
+    { "scientific": "Presbytis thomasi", "marks": ["Grey langur with a mohawk-like crest, white at the front with a dark stripe", "Tufts of fur on each side of the face; cream belly; amber eyes", "Juveniles creamy white"] },
+    { "scientific": "Trachypithecus auratus", "marks": ["Glossy black langur with a very long tail", "Juveniles orange; a rare adult form stays orange", "Females have a pale yellowish-white patch between the legs"] },
+    { "scientific": "Pongo abelii", "marks": ["Orangutan of northern Sumatra: thinner, with a longer face than the Bornean", "Longer, paler, more ginger hair"] },
+    { "scientific": "Funambulus palmarum", "marks": ["Small grey-brown squirrel with three white stripes down the back", "Bushy tail of mixed black and white hairs; creamy belly", "Small, triangular ears; everywhere in gardens and towns"] },
+    { "scientific": "Ratufa macroura", "marks": ["Huge squirrel with a long, bushy tail frosted with pale or black hairs", "Grizzled brown-and-white or jet-black above; cream to orange-yellow below", "Small, round, tufted ears; pinkish snout"] },
+    { "scientific": "Rattus rattus", "marks": ["Slim rat with big ears, large eyes and a tail longer than the head and body", "Black to light brown above, paler below; climbs well"] },
+    { "scientific": "Suncus murinus", "marks": ["Large grey shrew with a long, pointed snout and tiny ears", "Thick-based tail with scattered long bristles; strong musky smell"] },
+    { "scientific": "Tenrec ecaudatus", "marks": ["Coarse grey to reddish-grey fur with long, sharp spines along the body", "Long, pointed snout and almost no tail; young are striped black and white", "Introduced to the Seychelles; screams and raises a spiny crest when threatened"] },
+
+    { "scientific": "Calotes calotes", "marks": ["Big, bright green lizard with pale crossbands on the body", "A row of flattened spines above the ear; long tail", "Breeding males develop a bright red head and throat"] },
+    { "scientific": "Otocryptis wiegmanni", "marks": ["Slim, dark reddish- to dull-brown lizard with long hind legs", "Males darker, with a maroon patch on the throat sac", "Dashes off on its long hind legs over the forest floor"] },
+    { "scientific": "Ceratophora stoddartii", "marks": ["A long, horn-like spike on the tip of the male's snout; short or none in females", "Brownish-green or yellowish-brown, with dark bands on the tail", "Sri Lanka's highland forests"] },
+    { "scientific": "Lyriocephalus scutatus", "marks": ["A bony hump on the head of adults and a crest down the neck and back", "Bright green, with a yellow throat pouch in males; females often brown", "Short, flattened tail; slow-moving, in wet forest"] },
+    { "scientific": "Bronchocela jubata", "marks": ["Slim green tree lizard with a very long tail, four-fifths of its length", "A soft, jagged crest on the neck like a mane", "Turns brown or black when alarmed; a rusty stain under the throat"] },
+    { "scientific": "Draco volans", "marks": ["Small tree lizard that glides between trunks on wing-like flaps of skin", "Male's flaps tan to bright orange with dark bands; female's irregularly marked", "Tan body flecked dark"] },
+    { "scientific": "Archaius tigris", "marks": ["Small chameleon, grey to yellow-orange, green or brown, usually spotted black", "A pointed spike on the chin among a comb of small spines", "Endemic to the granitic Seychelles"] },
+
+    { "scientific": "Ahaetulla nasuta", "marks": ["Very slender green snake with a long, very pointed snout", "Horizontal pupils", "A yellow line along each side of the belly; black-and-white skin between the scales"] },
+    { "scientific": "Craspedocephalus trigonocephalus", "marks": ["Stout green pit viper with black marks and a broad, triangular head", "A black line behind the eye; a heat pit between eye and nostril", "Sits still in bushes; endemic to Sri Lanka"] },
+    { "scientific": "Trimeresurus insularis", "marks": ["Green or blue-green pit viper of the Lesser Sundas; some are yellow", "Broad, triangular head, heat pits and a thick body"] },
+    { "scientific": "Ptyas mucosa", "marks": ["Big, fast brown to olive snake with black bars on the rear body and tail", "Large eyes; black edges to the lip scales", "Lifts its head high when alarmed, but has no hood"] },
+    { "scientific": "Ptyas korros", "marks": ["Slim brown or olive snake with very large eyes", "Scales on the rear body and tail yellowish and edged black, like a net", "Young with rows of round pale spots or thin yellow bars"] },
+    { "scientific": "Lycodon aulicus", "marks": ["Small brown snake with a flat, broad snout", "Usually pale crossbands, the first forming a collar, fading towards the tail", "Comes into houses at night; often mistaken for a krait"] },
+    { "scientific": "Lycognathophis seychellensis", "marks": ["Slim yellowish- or greyish-brown snake, plain or spotted dark", "A dark streak through the eye; vertical pupil", "Brown spots join into stripes on the tail"] },
+    { "scientific": "Laticauda colubrina", "marks": ["Blue-grey sea snake ringed with black, with a yellow upper lip and snout", "Paddle-shaped tail; comes ashore on rocky islets"] },
+    { "scientific": "Homalopsis buccata", "marks": ["Stout water snake with a broad head and bold dark bands", "Ditches, ponds and canals; rear-fanged, with mild venom"] },
+    { "scientific": "Pareas carinatus", "marks": ["Slim brown snake with a short, blunt head and big eyes", "Hunts snails and slugs at night in trees and shrubs"] },
+    { "scientific": "Malayopython reticulatus", "marks": ["Huge python with a net pattern of black, gold and pale diamonds", "A thin black line down the middle of the head", "Grows longer than any other snake in Asia"] },
+    { "scientific": "Indotyphlops braminus", "marks": ["Tiny, shiny, worm-like snake; the head and tail look alike", "Eyes just dots under the scales; a small spike at the tail tip", "Turns up in flowerpots and garden soil"] },
+    { "scientific": "Takydromus sexlineatus", "marks": ["Slim lizard with a very long tail and a small, pointed head", "Brown, green or beige back with stripes; white to cream below", "Males have white spots along the sides"] },
+
+    { "scientific": "Cyrtodactylus marmoratus", "marks": ["Forest gecko with a marbled brown pattern and scattered warts", "Thin, bent toes without broad pads; a large, flat head"] },
+    { "scientific": "Hemidactylus parvimaculatus", "marks": ["Grey to tan house gecko with three rows of dark blotches along the back", "Many tubercles, small raised scales, on the body; rings of small spines on the tail", "Pinkish-cream belly"] },
+    { "scientific": "Lepidodactylus lugubris", "marks": ["Small tan gecko with dark spots down the back and a brown stripe from ear to nose", "Turns lighter or darker during the day", "All are females, laying eggs without males"] },
+    { "scientific": "Phelsuma sundbergi", "marks": ["Big, bright green day gecko, active by day on palms, trees and houses", "Much bigger and stockier than the Seychelles small day gecko"] },
+    { "scientific": "Phelsuma astriata", "marks": ["Small, bright green day gecko of trees, gardens and houses", "Darkens to near black in shade, and turns bright green again in light"] },
+    { "scientific": "Phelsuma abbotti", "marks": ["The day gecko of Aldabra and Assumption, far from the granitic islands"] },
+    { "scientific": "Ailuronyx seychellensis", "marks": ["Stout, bronze-brown gecko with big bronze eyes", "Endemic to the Seychelles; on trunks and palms"] },
+    { "scientific": "Ailuronyx tachyscopaeus", "marks": ["The small bronze gecko, on palms and low plants in woodland", "Lives at high density on Praslin's palms; also in plantations and houses"] },
+    { "scientific": "Ailuronyx trachygaster", "marks": ["The biggest of the Seychelles' three bronze geckos; rare, in forest"] },
+    { "scientific": "Urocotyledon inexpectata", "marks": ["Small night gecko with a sucker-like pad under the tail tip", "In forests, gardens and houses of the granitic islands"] },
+
+    { "scientific": "Eutropis carinata", "marks": ["Robust, brown to bronze skink with a pale line from above the eye to the tail", "Dark brown or chestnut sides, sometimes spotted pale", "Scaly lower eyelids; whitish or yellowish below"] },
+    { "scientific": "Eutropis madaraszi", "marks": ["Slender brown skink with a dark line along the flank", "Creamy, unmarked belly"] },
+    { "scientific": "Lankascincus fallax", "marks": ["Small brown skink with pale lines down the back", "A yellowish-brown stripe from the eye to past the middle of the tail", "Males: red throat and bright red eye"] },
+    { "scientific": "Riopa albopunctata", "marks": ["Long, slender skink with small, weak legs and a short, round head", "Light or reddish-brown above; tiny black dots on the sides", "White spots on the sides of the neck and forebody"] },
+    { "scientific": "Pamelaescincus gardineri", "marks": ["Small burrowing skink of Seychelles soil and leaf litter"] },
+    { "scientific": "Trachylepis sechellensis", "marks": ["Glossy bronze-brown skink, the common lizard of gardens, paths, walls and beaches", "Often a dark band along the side, edged by pale lines"] },
+    { "scientific": "Trachylepis wrightii", "marks": ["Large, heavy-bodied skink, much bulkier than the Seychelles skink", "Lives on a few small seabird islands, such as Cousin and Aride"] },
+
+    { "scientific": "Varanus komodoensis", "marks": ["Huge, heavy monitor, plain grey-brown as an adult, with a thick neck", "Long, yellow, deeply forked tongue", "Young are slimmer, banded and speckled, and live in trees"] },
+    { "scientific": "Varanus bengalensis", "marks": ["Grey to light brown monitor speckled with dark spots; young barred yellow", "Slit-like nostrils set well back from the snout tip, toward the eye", "Mostly on land, in dry country and gardens"] },
+    { "scientific": "Crocodylus palustris", "marks": ["Crocodile with a broad snout, only slightly longer than wide", "No ridges on the head; big, separate scales on the neck", "Dark olive to grey or brown; in tanks, rivers and lagoons"] },
+
+    { "scientific": "Chelonia mydas", "marks": ["Sea turtle with a short, rounded snout and a smooth shell", "A single pair of scales on top of the snout, where the Hawksbill has two", "Grazes seagrass; the head looks small for the body"] },
+    { "scientific": "Eretmochelys imbricata", "marks": ["Narrow head ending in a sharp, hooked, bird-like beak", "Shell plates overlap like roof tiles, with a jagged rear edge", "Amber shell streaked dark; two claws on each flipper"], "remember": "Hawksbill: a hawk's beak and a roof-tile shell." },
+    { "scientific": "Lepidochelys olivacea", "marks": ["Small sea turtle with a rounded, heart-shaped olive shell", "More plates along each side of the shell than a Green turtle, often uneven left and right"] },
+    { "scientific": "Melanochelys trijuga", "marks": ["Freshwater turtle with a dark brown, green or grey shell", "Head often with pink or yellow spots; in tanks and ponds"] },
+    { "scientific": "Pelusios castanoides", "marks": ["Small freshwater turtle with a yellow belly shell, hinged at the front", "Brown upper shell; marshes and ponds of the granitic islands"] },
+    { "scientific": "Aldabrachelys gigantea", "marks": ["Huge tortoise with a high, domed brown shell and thick, scaly legs", "Very long neck that reaches up to browse"] },
+
+    { "scientific": "Phrynoidis asper", "marks": ["Big, dark toad, grey, green, brown or black, covered all over in tubercles, the warty bumps", "Lives by streams and rivers"] },
+    { "scientific": "Euphlyctis cyanophlyctis", "marks": ["Floats at the water's edge with only its eyes above the surface", "Skitters away across the water when disturbed, hence 'skipper frog'", "Brown or olive with dark spots; toes webbed to the tips"] },
+    { "scientific": "Fejervarya cancrivora", "marks": ["Brown, warty frog of mangroves, brackish marshes and coastal rice fields", "Looks like a big Asian grass frog; the one found in brackish water"] },
+    { "scientific": "Leptobrachium hasseltii", "marks": ["Big head, wider than the body, with large eyes and a scarlet iris", "Dark above with darker rings; white belly blotched black", "Forest-floor leaf litter of Java and Bali; juveniles bluish"] },
+    { "scientific": "Megophrys montana", "marks": ["Leaf-litter frog with 'horns': the upper eyelids drawn out into points", "Large and well hidden among dead leaves on the forest floor"] },
+    { "scientific": "Kaloula baleata", "marks": ["Stout, round-bodied frog with short hind legs and spoon-shaped fingertips", "Dark brown speckled with white-tipped tubercles; a brick-red spot in the groin in Java"] },
+    { "scientific": "Microhyla achatina", "marks": ["Tiny frog with a narrow head and small eyes", "Yellowish brown with two dark stripes and an arrow-shaped mark on the back; dark sides"] },
+    { "scientific": "Ptychadena mascareniensis", "marks": ["Slim, long-legged frog with long ridges of skin down the back", "Pointed snout; often a pale stripe down the middle of the back", "Introduced to the Seychelles; marshes, ditches and gardens"] },
+    { "scientific": "Odorrana hosii", "marks": ["Dark green back and brown sides; pale below; legs barred dark", "Robust, with long, slender legs and grooved discs on the finger and toe tips", "Some are all brown, or spotted green and brown"] },
+    { "scientific": "Polypedates cruciger", "marks": ["Sri Lanka's big whipping frog, with a dark hourglass mark on the back", "Gardens, banana farms, buildings and secondary forest"] },
+    { "scientific": "Polypedates maculatus", "marks": ["Brownish, yellowish or greyish tree frog with dark spots or blotches", "Round yellow spots in a dark brown net on the back of the thighs", "A light line on the upper lip; a fold of skin from the eye to the shoulder"] },
+    { "scientific": "Sechellophryne gardineri", "marks": ["One of the world's smallest frogs; adults barely a centimetre long", "Brown, with a dark stripe from the mouth back to the legs"] },
+    { "scientific": "Sooglossus sechellensis", "marks": ["Small frog of damp forest floor on Mahé, Silhouette and Praslin", "The parent carries its tadpoles on its back"] },
+
+    { "scientific": "Anax guttatus", "marks": ["Big emperor with blue eyes, a pale green thorax and a dark brown abdomen", "Inner half of the hind wing brown", "Orange spots along the abdomen; a blue patch at its base"] },
+    { "scientific": "Anax indicus", "marks": ["Big emperor like Anax guttatus: blue eyes, green thorax, brown on the hind wings", "The yellow-red spots near the tail join into a band; in Anax guttatus they don't"] },
+    { "scientific": "Anax ephippiger", "marks": ["Large migrant emperor with greenish-yellow eyes and an olive-brown thorax", "A bright blue saddle near the base of the abdomen in males", "Clear wings with an amber-yellow patch"] },
+    { "scientific": "Tramea basilaris", "marks": ["Red glider with very long appendages at the tail tip", "Two brownish-black patches at the hind-wing base, ringed golden yellow", "Soars for hours; perches with the abdomen hanging down in wind"] },
+    { "scientific": "Tramea limbata", "marks": ["Glider with a dark brown patch at the hind-wing base and no golden ring round it", "Very long appendages at the tail tip; patrols over open water"] },
+    { "scientific": "Zyxomma petiolatum", "marks": ["Chocolate-brown dragonfly with emerald-green eyes and a long, thin abdomen", "Flies fast and low over water at dusk, hunting midges; hides in plants by day"] },
+    { "scientific": "Macrodiplax cora", "marks": ["Red dragonfly with black, hourglass-shaped patches along the abdomen", "Clear wings with a yellowish patch at the hind-wing base; two-coloured legs"] },
+    { "scientific": "Neurothemis terminata", "marks": ["Male red, with red wings that end in a clear tip", "The red on the wing ends in a straight edge", "Female yellowish"] },
+    { "scientific": "Indothemis carnatica", "marks": ["Small, dark violet-black dragonfly; yellow markings show faintly through", "Pale yellow appendages at the tail tip", "Female golden-yellow, marked black and red-brown"] },
+    { "scientific": "Rhyothemis semihyalina", "marks": ["Small, dark dragonfly with big dark patches at the base of the hind wings", "Outer wings clear; flutters slowly over marshes"] },
+    { "scientific": "Agriocnemis pygmaea", "marks": ["Tiny damselfly: black thorax with apple-green side stripes", "Abdomen black above, the last segments orange-red", "Very old males go chalky white on the head and thorax"] },
+    { "scientific": "Agriocnemis femina", "marks": ["Tiny damselfly; mature males are dusted chalky white", "Dark tail end; at pools and still water"] },
+    { "scientific": "Ischnura rubilio", "marks": ["Small damselfly: apple-green thorax with black stripes", "Rusty-yellow abdomen ending in azure blue"] },
+    { "scientific": "Aciagrion occidentale", "marks": ["Long, very slender damselfly: black thorax with blue side stripes", "Abdomen black above; blue near the tip, with a black spot on top"] },
+    { "scientific": "Ceriagrion glabrum", "marks": ["Male bright orange from head to tail, unmarked", "Greenish eyes with a dark cap; females brown, green or orange"] },
+
+    { "scientific": "Psittacula calthrapae", "marks": ["Green parakeet with a bluish-grey head and back, split by a green collar", "Broad black chin stripe; blue tail tipped yellow", "Male's upper bill red, female's bill all black; endemic to Sri Lanka"] },
+    { "scientific": "Loriculus beryllinus", "marks": ["Tiny, short-tailed green parrot with a red crown and a red rump", "Orange wash on the nape and back; pale blue throat; red bill and white eye", "Endemic to Sri Lanka"] },
+    { "scientific": "Pycnonotus melanicterus", "marks": ["Yellow bulbul with a black cap and almost no crest", "Yellowish green above, yellow below, including the throat; tail tipped white", "Endemic to Sri Lanka; sweet, piping whistles"] },
+    { "scientific": "Pycnonotus penicillatus", "marks": ["Olive bulbul with a grey crown, yellow ear tufts and a yellow patch below the eye", "A white tuft in front of the eye and a white throat; yellowish below", "Endemic to Sri Lanka's highlands; bouncing, woodpecker-like flight"] },
+    { "scientific": "Psilopogon rubricapillus", "marks": ["Small green barbet with a crimson forehead", "Blue band down the side of the head and neck; a black crescent behind the eye", "Endemic to Sri Lanka's lowland and hill forest"] },
+    { "scientific": "Leucopsar rothschildi", "marks": ["Almost all-white myna with a long, drooping crest", "Bare blue skin round the eye; black only at the wing tips and the tail tip", "Critically endangered; north-west Bali only"] },
+    { "scientific": "Acridotheres melanopterus", "marks": ["White myna with glossy black in the wings and tail", "Bare yellow skin round the eye; yellow legs; a short crest", "Endemic to Java and Bali"] },
+    { "scientific": "Ptilinopus melanospilus", "marks": ["Green fruit dove with a yellowish bill and eye", "Male: pale grey head with a black nape, a yellow throat, yellow and pink under the tail", "Female and young all green"] }
+  ],
+  "groups": [
+    {
+      "id": "white-egrets-indonesia-indian-ocean", "title": "White egrets in Indonesia", "where": ["ID"],
+      "members": [
+        { "scientific": "Egretta garzetta", "line": "Slim; black bill and yellow lores; here the feet are blackish too" },
+        { "scientific": "Ardea alba", "line": "Biggest; long kinked neck; yellow bill; gape runs past the eye" },
+        { "scientific": "Egretta intermedia", "name": "Intermediate egret", "line": "Mid-sized; yellow bill; gape stops below the eye" },
+        { "scientific": "Bubulcus coromandus", "line": "Small and stocky; short yellow bill; follows cattle in fields" },
+        { "scientific": "Egretta sacra", "line": "Reef heron, white form: thick bill, short yellowish legs; on the shore" }
+      ],
+      "tell": [
+        "Bill first: a slim black bill is a Little egret; a yellow one is a Great, Intermediate or Cattle egret; a thick, yellowish bill on the shore is a reef heron.",
+        "No golden slippers here: Indonesia's Little egrets are the nigripes form, with blackish feet and yellow skin between bill and eye.",
+        "With a yellow bill, check the gape, the line of the mouth: past the eye on a Great egret, below it on an Intermediate.",
+        "Then shape: the Cattle egret is short and thick-necked; the reef heron is stocky and short-legged, alone on rocks and reefs."
+      ],
+      "mistake": "In Bali and Raja Ampat a black-footed Little egret gets called a reef heron. Check the bill: fine and black on the Little egret, thick and yellowish on the reef heron.",
+      "remember": "Indonesia's Little egret: black slippers, yellow face."
+    },
+    {
+      "id": "herons-maldives-indian-ocean", "title": "Herons and egrets of the Maldives", "where": ["MV"],
+      "members": [
+        { "scientific": "Ardea cinerea", "line": "Big and grey; white neck, black stripe over the eye; beaches and reef flats" },
+        { "scientific": "Ardea purpurea", "line": "Slimmer and darker; thin rufous neck striped black; in marsh and mangrove" },
+        { "scientific": "Butorides striata", "line": "Small and dark grey with a black cap; crouches on reef rocks" },
+        { "scientific": "Ardeola grayii", "line": "Stocky and buff-brown; flies off on all-white wings" },
+        { "scientific": "Egretta garzetta", "line": "Slim and white; black bill, black legs, yellow feet" },
+        { "scientific": "Ardea alba", "line": "Big and white; yellow bill; long kinked neck" },
+        { "scientific": "Bubulcus coromandus", "line": "Small and white; short yellow bill; thick neck; on lawns and fields" }
+      ],
+      "tell": [
+        "Colour first: white birds are egrets; big and grey is a Grey heron; dark with a rufous neck, a Purple heron; small, dark grey and crouching, a Striated heron.",
+        "Make a brown one fly: the Indian pond heron flashes all-white wings; a young Striated heron stays dark.",
+        "White egrets: black bill and yellow feet is the Little; yellow bill and a long neck the Great; a short yellow bill and a thick neck the Cattle egret."
+      ],
+      "mistake": "Young Grey herons, dull and without black plumes, get called Purple herons. The Purple heron has a thin, snake-like neck striped black and rufous.",
+      "remember": "Little egret wears golden slippers."
+    },
+    {
+      "id": "herons-seychelles-indian-ocean", "title": "Herons and egrets of the Seychelles", "where": ["SC"],
+      "members": [
+        { "scientific": "Bubulcus ibis", "line": "Small and stocky; short yellow bill; at markets, lawns and cattle" },
+        { "scientific": "Egretta dimorpha", "line": "Built like a Little egret, white or slaty grey; Aldabra and outer islands" },
+        { "scientific": "Egretta garzetta", "line": "Slim and white; black bill, black legs, yellow feet" },
+        { "scientific": "Ardea cinerea", "line": "Big and grey; white neck, black stripe over the eye" },
+        { "scientific": "Butorides striata", "line": "Small and dark grey with a black cap; on rocks and mangroves" },
+        { "scientific": "Nycticorax nycticorax", "line": "Stocky; black cap and back, grey wings; young brown, spotted white" }
+      ],
+      "tell": [
+        "Size and colour first: the Grey heron is big and grey; the Striated heron small, dark and crouching; the night heron stocky and short-necked.",
+        "A small white egret with a short yellow bill is a Cattle egret, the common egret of Mahé; a slim one with a fine black bill is a Little or Dimorphic egret.",
+        "On Aldabra, a slaty-grey egret is the dark form of the Dimorphic egret, not a young heron."
+      ],
+      "mistake": "Young night herons, brown and spotted white, get taken for Striated herons: the night heron is stockier, with big orange eyes and white spots on the wings."
+    },
+    {
+      "id": "pond-herons-indian-ocean", "title": "Pond herons and small herons", "where": ["ID", "LK"],
+      "members": [
+        { "scientific": "Ardeola grayii", "line": "Sri Lanka; breeding: buff head, maroon back; winter: streaky brown" },
+        { "scientific": "Ardeola speciosa", "line": "Indonesia; breeding: buff-orange head, slaty-black back; winter: streaky" },
+        { "scientific": "Butorides striata", "line": "Blue-grey with a black cap; short yellow legs; dark wings in flight" },
+        { "scientific": "Nycticorax nycticorax", "line": "Stocky; adult grey with a black cap; young brown, spotted white" },
+        { "scientific": "Ixobrychus sinensis", "line": "Small and buff; black flight feathers show in flight; climbs reeds" }
+      ],
+      "tell": [
+        "Make it fly: a pond heron bursts out of a brown body on all-white wings; Striated and night herons stay dark.",
+        "Perched, look at the eye and wings: a young night heron has big orange eyes and white-spotted wings; a winter pond heron has a plain brown back.",
+        "In winter the two pond herons look the same: go by the place, Indian in Sri Lanka and the Maldives, Javan in Indonesia."
+      ],
+      "mistake": "A winter pond heron at rest gets called a bittern or a young night heron. Wait for it to fly, or look for the plain brown back and the short, thick bill.",
+      "remember": "Brown when it sits, white when it flies: pond heron."
+    },
+    {
+      "id": "reef-herons-indian-ocean", "title": "Reef herons and the Little egret", "where": ["ID", "LK", "SC"],
+      "members": [
+        { "scientific": "Egretta sacra", "line": "Indonesia: stocky, short yellow-grey legs, thick bill; slaty grey or white" },
+        { "scientific": "Egretta gularis", "line": "Sri Lanka's west coast: bigger, yellower bill; slaty grey or white" },
+        { "scientific": "Egretta dimorpha", "line": "Seychelles, Aldabra: shaped like a Little egret; white or slaty grey" },
+        { "scientific": "Egretta garzetta", "line": "Slim; fine black bill; long black legs; nearly always white" },
+        { "scientific": "Butorides striata", "line": "Smaller, with a black cap and short yellow legs; crouches on rocks" }
+      ],
+      "tell": [
+        "On the shore, a slaty-grey egret is a reef heron or a dark Dimorphic egret; a dark Little egret is a rarity.",
+        "White birds against a Little egret: the reef herons have a thicker, yellowish or brownish bill; the Little egret's is fine and black.",
+        "Then the legs: the Pacific reef heron's are short and yellowish-grey; the Western reef heron shows yellow up its thicker legs."
+      ],
+      "mistake": "Dark reef herons get called Striated herons. The Striated heron is smaller, with a black cap and short yellow legs; a dark reef heron is plain slate, with a thin white chin stripe."
+    },
+    {
+      "id": "terns-indian-ocean", "title": "Pale terns", "where": ["ID", "LK", "MV", "SC"],
+      "members": [
+        { "scientific": "Thalasseus bergii", "line": "Big; long yellow bill; shaggy crest; darker grey back" },
+        { "scientific": "Thalasseus bengalensis", "line": "Smaller and paler; slim orange bill; grey rump" },
+        { "scientific": "Sterna sumatrana", "line": "Very white; black bill; thin black band from the eye round the nape" },
+        { "scientific": "Sterna dougallii", "line": "Very pale; black cap; long white streamers; bill red at the base" },
+        { "scientific": "Sterna hirundo", "line": "Greyer; winter: black bill, white forehead, a dark bar at the wrist" },
+        { "scientific": "Sternula saundersi", "line": "Small; black-tipped yellow bill; white forehead under the black cap" },
+        { "scientific": "Gygis alba", "line": "All white, no cap; big black eye; fine black bill, blue at the base" }
+      ],
+      "tell": [
+        "Bill colour first: yellow is a Greater crested tern; orange, a Lesser crested; yellow with a black tip, Saunders's; black or red-based, one of the others.",
+        "Then the head: a shaggy crest on the crested terns; a thin black band round the nape on the Black-naped; no black at all on the White tern.",
+        "Size last: the crested terns are big; Saunders's is tiny, and hovers before it dives."
+      ],
+      "mistake": "Winter Roseate and Common terns both have black bills and white foreheads: the Roseate is whiter above, with longer tail streamers and faster wingbeats.",
+      "remember": "Crested terns: the big one's bill is yellow, the small one's orange."
+    },
+    {
+      "id": "noddies-sooty-terns-indian-ocean", "title": "Noddies, Sooty and Bridled terns", "where": ["ID", "LK", "MV", "SC"],
+      "members": [
+        { "scientific": "Anous stolidus", "name": "Brown noddy", "line": "Chocolate brown; whitish forehead; bigger, with a thicker bill" },
+        { "scientific": "Anous tenuirostris", "line": "Smaller, blacker; pale crown fading into the nape; fine bill; not in Indonesia" },
+        { "scientific": "Onychoprion fuscatus", "line": "Black above, white below; broad white forehead that stops at the eye" },
+        { "scientific": "Onychoprion anaethetus", "line": "Grey-brown above; narrow white brow past the eye; pale collar" }
+      ],
+      "tell": [
+        "Tail first: noddies have a long, wedge-shaped tail with no fork; Sooty and Bridled terns have a deep fork.",
+        "Noddies: the Brown noddy is browner and bigger, with a whitish forehead; the Lesser noddy is smaller and darker, its pale crown fading into the nape.",
+        "Sooty or Bridled: a black back and a white forehead that stops at the eye is Sooty; a paler back, a white brow past the eye and a pale collar, Bridled."
+      ],
+      "mistake": "Juvenile Sooty terns, dark all over with pale scaling, get called noddies: check the forked tail.",
+      "remember": "Noddies wedge, terns fork."
+    },
+    {
+      "id": "frigatebirds-indian-ocean", "title": "Frigatebirds", "where": ["ID", "LK", "MV", "SC"],
+      "members": [
+        { "scientific": "Fregata minor", "line": "Bigger; male all black below; female white throat and breast, red eye-ring" },
+        { "scientific": "Fregata ariel", "line": "Smaller; male with white armpit spurs; female black-throated, white collar" }
+      ],
+      "tell": [
+        "Males: a white spur from the flank into the armpit is a Lesser frigatebird; an all-black belly is a Great.",
+        "Females: a white throat and breast is a Great frigatebird; a black throat with a white collar and white armpit spurs is a Lesser."
+      ],
+      "mistake": "Young frigatebirds with rusty-white heads get guessed at: look for white spurs reaching into the armpits, the mark of a Lesser at every age."
+    },
+    {
+      "id": "boobies-indian-ocean", "title": "Boobies", "where": ["ID", "MV", "SC"],
+      "members": [
+        { "scientific": "Sula dactylatra", "line": "Biggest; white, black flight feathers and tail; dark mask; yellow bill" },
+        { "scientific": "Sula sula", "line": "Smallest; red feet; pink-and-blue bill; white, brown or mixed" },
+        { "scientific": "Sula leucogaster", "line": "Dark brown head, breast and back sharply cut off from a white belly" }
+      ],
+      "tell": [
+        "Feet first: bright red feet are a Red-footed booby, whatever its plumage.",
+        "White birds with black flight feathers: a black tail and a dark face mask is a Masked booby; red feet and a pink-and-blue bill, a Red-footed.",
+        "Brown birds: a clean white belly is a Brown booby; brown all over with red feet, a brown Red-footed booby."
+      ],
+      "mistake": "Brown Red-footed boobies get called Brown boobies. The Brown booby always has a white belly, sharply cut off at the breast."
+    },
+    {
+      "id": "tropicbirds-indian-ocean", "title": "Tropicbirds", "where": ["ID", "MV", "SC"],
+      "members": [
+        { "scientific": "Phaethon lepturus", "line": "White streamers; black bar across the inner wing; yellow-orange bill" },
+        { "scientific": "Phaethon rubricauda", "line": "Thin red streamers; red bill; little black above; stockier" }
+      ],
+      "tell": [
+        "Upper wing first: a bold black bar across the inner wing is White-tailed; an almost all-white wing is Red-tailed.",
+        "Then the bill and streamers: yellow-orange with white streamers on the White-tailed; red with thin red streamers on the Red-tailed."
+      ]
+    },
+    {
+      "id": "plovers-indian-ocean", "title": "Plovers on the beach", "where": ["LK", "MV", "SC"],
+      "members": [
+        { "scientific": "Pluvialis fulva", "line": "Slim; spangled gold and buff above; plain grey underwing in flight" },
+        { "scientific": "Pluvialis squatarola", "line": "Stocky and grey; black armpits and a white rump in flight" },
+        { "scientific": "Charadrius leschenaultii", "line": "Long, heavy bill; long, pale greenish legs; bigger" },
+        { "scientific": "Charadrius atrifrons", "line": "Short, blunt bill; dark legs; smaller and rounder-headed" }
+      ],
+      "tell": [
+        "Size first: golden and grey plovers are big and big-eyed; sand plovers are small, with a brown patch on the breast side in winter.",
+        "Golden or grey: spangled gold and slim is the Pacific golden; plain grey and stocky is the Grey. In flight only the Grey shows black armpits.",
+        "Sand plovers: the Greater has a longer, heavier bill and longer, paler legs; the Tibetan's bill is short and blunt."
+      ],
+      "mistake": "A worn winter Pacific golden plover looks grey and gets called a Grey plover: wait for it to fly. It shows a plain grey underwing, never black armpits.",
+      "remember": "Grey plover: black armpits."
+    },
+    {
+      "id": "curlews-godwits-indian-ocean", "title": "Whimbrel, curlew and godwit", "where": ["ID", "LK", "MV", "SC"],
+      "members": [
+        { "scientific": "Numenius phaeopus", "line": "Down-curved bill with a kink; striped crown; the common one here" },
+        { "scientific": "Numenius arquata", "line": "Bigger, with a much longer, smoothly curved bill; plain crown" },
+        { "scientific": "Limosa lapponica", "line": "Long, slightly upturned bill, pink at the base; barred tail" }
+      ],
+      "tell": [
+        "Bill first: curved down is a whimbrel or curlew; slightly upturned is a godwit.",
+        "Whimbrel or curlew: dark stripes on the crown and a shorter bill that bends near the tip is a Whimbrel; a plain head and a very long bill is a Curlew."
+      ],
+      "remember": "Whimbrel: stripes on the head, a kink in the bill."
+    },
+    {
+      "id": "shore-waders-indian-ocean", "title": "Small waders on the shore", "where": ["ID", "LK", "MV", "SC"],
+      "members": [
+        { "scientific": "Arenaria interpres", "line": "Stocky; short orange legs; black-and-white face; turns stones" },
+        { "scientific": "Calidris alba", "line": "Very pale; black wrist mark; runs in and out with the waves" },
+        { "scientific": "Calidris ferruginea", "line": "Long, down-curved bill; white rump and wing stripe in flight" },
+        { "scientific": "Actitis hypoleucos", "line": "Bobs its rear; white notch in front of the wing; flickering flight" },
+        { "scientific": "Xenus cinereus", "line": "Long, upturned bill; short orange-yellow legs; dashes about" }
+      ],
+      "tell": [
+        "Bill shape first: upturned is a Terek sandpiper; down-curved, a Curlew sandpiper; short and straight, one of the others.",
+        "Then behaviour: bobbing is a Common sandpiper; running in and out with the waves, a Sanderling; flipping weed and stones, a turnstone.",
+        "In flight, the Curlew sandpiper's white rump stands out; the Common sandpiper flies low on stiff, flickering wings."
+      ],
+      "mistake": "Winter Sanderlings and Curlew sandpipers are both pale grey: the Sanderling is whiter, with a short, straight bill and a black mark at the wrist."
+    },
+    {
+      "id": "kingfishers-sri-lanka-indian-ocean", "title": "Kingfishers of Sri Lanka", "where": ["LK"],
+      "members": [
+        { "scientific": "Halcyon smyrnensis", "line": "Chestnut head and belly; white bib; big red bill; often far from water" },
+        { "scientific": "Pelargopsis capensis", "line": "Huge red bill; olive-brown head; buff neck and underparts; blue wings" },
+        { "scientific": "Alcedo atthis", "line": "Small; orange patch behind the eye; orange below" },
+        { "scientific": "Alcedo meninting", "line": "Small and deeper blue; blue patch behind the eye; shady streams" },
+        { "scientific": "Ceyx erithaca", "line": "Tiny; rufous and lilac head; red bill; deep in forest" },
+        { "scientific": "Ceryle rudis", "line": "Black and white; hovers over water before it dives" }
+      ],
+      "tell": [
+        "Size and bill first: a huge red bill is Stork-billed; a big red bill and a chestnut head, White-throated; small and black-billed, a blue kingfisher.",
+        "Small blue ones: an orange ear patch behind the eye is a Common kingfisher; a blue one, an adult Blue-eared.",
+        "Black and white and hovering is a Pied kingfisher; tiny, rufous and red-billed, the dwarf kingfisher."
+      ],
+      "mistake": "Blue-eared kingfishers in shade get passed over as Common kingfishers: look at the patch behind the eye, blue on an adult Blue-eared and orange on a Common."
+    },
+    {
+      "id": "kingfishers-indonesia-indian-ocean", "title": "Kingfishers of Indonesia", "where": ["ID"],
+      "members": [
+        { "scientific": "Todiramphus chloris", "line": "Blue-green above, clean white below and a white collar" },
+        { "scientific": "Todiramphus sanctus", "line": "Smaller and greener; buff lores and flanks; a winter visitor" },
+        { "scientific": "Halcyon cyanoventris", "line": "Dark brown head, purple-blue belly, red bill; Java and Bali" },
+        { "scientific": "Pelargopsis capensis", "line": "Huge red bill; olive-brown head; buff underparts" },
+        { "scientific": "Alcedo coerulescens", "line": "Tiny; white below with a blue breast band" },
+        { "scientific": "Alcedo meninting", "line": "Small; deep orange below; blue ear patch; shaded streams" },
+        { "scientific": "Alcedo atthis", "line": "Small; orange below; orange ear patch; open water" }
+      ],
+      "tell": [
+        "Size first: big tree kingfishers (Collared, Sacred, Javan, Stork-billed) or small blue ones (Cerulean, Blue-eared, Common).",
+        "Collared or Sacred: clean white underparts are a Collared; buff-washed flanks and lores, a smaller size and a greener back, a Sacred.",
+        "Small ones: white below is a Cerulean; orange below with a blue ear patch, a Blue-eared; with an orange ear patch, a Common."
+      ],
+      "mistake": "Every white-collared kingfisher on a Bali beach gets called a Collared kingfisher. In the southern winter check for buff flanks and lores: Sacred kingfishers come from Australia."
+    },
+    {
+      "id": "coastal-raptors-indian-ocean", "title": "Kites and fish eagles", "where": ["ID", "LK"],
+      "members": [
+        { "scientific": "Haliastur indus", "line": "Adult chestnut with a white head and breast; young brown; round tail" },
+        { "scientific": "Milvus migrans", "line": "Dull brown; long tail with a shallow fork that twists" },
+        { "scientific": "Haliaeetus leucogaster", "line": "White head and body; short white wedge of a tail; black flight feathers" },
+        { "scientific": "Icthyophaga ichthyaetus", "line": "Sri Lanka: grey head, brown breast; white tail with a black tip" }
+      ],
+      "tell": [
+        "Tail first: rounded is a Brahminy kite; a shallow fork, a Black kite; a short white wedge, the sea eagle; white with a black band, the Grey-headed fish eagle.",
+        "Then the wings: kites are long-winged and buoyant; the sea eagle soars on broad wings raised in a V.",
+        "A brown, streaky kite with a rounded tail and pale patches in the wing is a young Brahminy, not a Black kite."
+      ],
+      "mistake": "Young Brahminy kites are brown and get called Black kites. Look at the tail: rounded on the Brahminy, forked on the Black kite."
+    },
+    {
+      "id": "forest-eagles-indian-ocean", "title": "Serpent eagle, hawk-eagle, honey buzzard", "where": ["ID", "LK"],
+      "members": [
+        { "scientific": "Spilornis cheela", "line": "Black-and-white crest; yellow face; broad white bands under wing and tail" },
+        { "scientific": "Nisaetus cirrhatus", "line": "Pale or dark; broad, rounded wings and a long tail; feathered legs" },
+        { "scientific": "Pernis ptilorhynchus", "line": "Small, pigeon-like head on a long neck; long, barred tail; varies" },
+        { "scientific": "Ictinaetus malayensis", "line": "All black; long, fingered wings; sails low over the forest canopy" }
+      ],
+      "tell": [
+        "Under the wing first: a broad white band through black flight feathers and tail is a serpent eagle; all black with long fingers, a Black eagle.",
+        "Head and neck: a small, pigeon-like head on a long neck is a honey buzzard; a bulky head, often crested, a hawk-eagle.",
+        "Wing shape: the serpent eagle soars on broad paddle wings in a shallow V; the hawk-eagle's wings are broad and rounded, with a long tail."
+      ],
+      "mistake": "Dark Changeable hawk-eagles get called Black eagles. The Black eagle has longer wings, pinched in where they meet the body, and sails slowly just over the canopy."
+    },
+    {
+      "id": "sunbirds-sri-lanka-indian-ocean", "title": "Sunbirds of Sri Lanka", "where": ["LK"],
+      "members": [
+        { "scientific": "Leptocoma zeylonica", "line": "Male: maroon back, green crown, light belly; shortish bill" },
+        { "scientific": "Cinnyris lotenius", "line": "Male glossy purple; very long, curved bill" },
+        { "scientific": "Cinnyris asiaticus", "line": "Male glossy purple-black all over; shorter bill" }
+      ],
+      "tell": [
+        "Bill first: a very long, strongly curved bill is Loten's; the others' are shorter.",
+        "Males: a maroon back and a pale belly is Purple-rumped; glossy purple all over is Purple or Loten's, told by the bill.",
+        "Females: the Purple-rumped has a whitish throat; the Purple shows a faint pale brow, which Loten's lacks."
+      ],
+      "mistake": "Male Purple sunbirds out of breeding plumage keep a dark stripe down the breast and get called Loten's: check the length of the bill."
+    },
+    {
+      "id": "sunbirds-indonesia-indian-ocean", "title": "Sunbirds and flowerpecker in Indonesia", "where": ["ID"],
+      "members": [
+        { "scientific": "Cinnyris jugularis", "line": "Yellow below; male's throat glossy blue-black; olive back" },
+        { "scientific": "Anthreptes malacensis", "line": "Male glossy green and purple above, brown throat, yellow belly" },
+        { "scientific": "Leptocoma sericea", "line": "Raja Ampat: male black, glossed purple and green; female olive-yellow" },
+        { "scientific": "Dicaeum trochileum", "line": "Tiny, with a short bill; male scarlet on the head, back and throat" }
+      ],
+      "tell": [
+        "Bill first: long and down-curved is a sunbird; short and stubby is a flowerpecker.",
+        "Males: a blue-black throat on yellow is Olive-backed; a brown throat under glossy green and purple, Brown-throated; black all over, the Black sunbird."
+      ],
+      "mistake": "Female Olive-backed sunbirds get passed over as warblers: look for the long, curved bill and the white tail corners."
+    },
+    {
+      "id": "bulbuls-sri-lanka-indian-ocean", "title": "Bulbuls of Sri Lanka", "where": ["LK"],
+      "members": [
+        { "scientific": "Pycnonotus cafer", "line": "Black head; scaly brown body; white rump; red vent" },
+        { "scientific": "Pycnonotus luteolus", "line": "Plain olive-grey; white brow and crescent under the eye" },
+        { "scientific": "Pycnonotus melanicterus", "line": "Endemic; black cap; yellow below, olive above; no crest" },
+        { "scientific": "Pycnonotus penicillatus", "line": "Endemic of the hills; grey crown; yellow ear tufts; white throat" },
+        { "scientific": "Hypsipetes ganeesa", "line": "Slaty black; red bill and legs; square tail; forest canopy" }
+      ],
+      "tell": [
+        "Under the tail first: red is the Red-vented bulbul; yellow is the White-browed, Black-capped or Yellow-eared.",
+        "Then the head: black on the Red-vented and Black-capped; a white brow on the White-browed; yellow and white tufts on a grey head on the Yellow-eared.",
+        "Dark all over with a red bill is the Square-tailed bulbul."
+      ],
+      "mistake": "The endemic Black-capped bulbul gets passed over as a Red-vented: it is yellow below, with no crest and no red."
+    },
+    {
+      "id": "bulbuls-indonesia-indian-ocean", "title": "Bulbuls of Java and Bali", "where": ["ID"],
+      "members": [
+        { "scientific": "Pycnonotus aurigaster", "line": "Sooty-black cap and face; short crest; whitish rump" },
+        { "scientific": "Pycnonotus goiavier", "line": "White face and brow, dark line through the eye; yellow vent" },
+        { "scientific": "Pycnonotus bimaculatus", "line": "Dark; orange spots in front of the eye; mountain forest edge" }
+      ],
+      "tell": [
+        "Face first: a sooty-black cap and face is the Sooty-headed bulbul; a white face with a dark line through the eye, the Yellow-vented.",
+        "In the mountains of Java and Bali, a dark bulbul with orange spots in front of the eye is the Orange-spotted."
+      ]
+    },
+    {
+      "id": "green-pigeons-indian-ocean", "title": "Green pigeons and fruit doves", "where": ["ID", "LK"],
+      "members": [
+        { "scientific": "Treron bicinctus", "line": "Male: lilac and orange breast bands; no maroon on the wing" },
+        { "scientific": "Treron pompadora", "name": "Sri Lanka green pigeon", "line": "Sri Lanka: grey crown; male with a maroon back" },
+        { "scientific": "Treron vernans", "line": "Indonesia: male grey head, pink neck, orange breast" },
+        { "scientific": "Ptilinopus melanospilus", "line": "Indonesia: male pale grey head with a black nape; yellow throat" },
+        { "scientific": "Ducula aenea", "line": "Big; pale grey-white head and body; metallic green back; maroon vent" },
+        { "scientific": "Chalcophaps indica", "line": "Small, on the ground; emerald wings, red bill, pinkish body" }
+      ],
+      "tell": [
+        "Size first: the imperial pigeon is big and heavy; green pigeons and fruit doves are medium; the Emerald dove is small and walks on the ground.",
+        "Male green pigeons by the breast: lilac over orange is Orange-breasted; pink neck and orange breast, Pink-necked; plain, with a maroon back, Sri Lanka green.",
+        "A green dove with a pale grey head and a black patch on the nape is a male Black-naped fruit dove."
+      ],
+      "mistake": "Female green pigeons are all green and look alike: check the tail. The Orange-breasted's central tail feathers are grey, not green."
+    },
+    {
+      "id": "parakeets-sri-lanka-indian-ocean", "title": "Parakeets and hanging parrot", "where": ["LK"],
+      "members": [
+        { "scientific": "Psittacula krameri", "line": "Green; red bill; male's thin black-and-pink neck ring; no wing patch" },
+        { "scientific": "Psittacula eupatria", "line": "Biggest; massive red bill; maroon patch on the shoulder" },
+        { "scientific": "Psittacula cyanocephala", "line": "Male plum-red head, female grey; yellowish bill; white tail tip" },
+        { "scientific": "Psittacula calthrapae", "line": "Endemic; blue-grey head and back; green collar; black chin stripe" },
+        { "scientific": "Loriculus beryllinus", "line": "Tiny, short-tailed; red crown and rump; hangs upside down" }
+      ],
+      "tell": [
+        "Size and tail first: the tiny, short-tailed one is the hanging parrot; the rest are long-tailed parakeets.",
+        "Then the shoulder: a maroon patch is an Alexandrine; none, a Rose-ringed.",
+        "Then the head: grey on green is a Layard's or a female Plum-headed; plum-red, a male Plum-headed."
+      ],
+      "mistake": "Layard's parakeet gets passed over as a female Plum-headed. Layard's has a broad black chin stripe, a green collar, a grey back and a blue tail tipped yellow."
+    },
+    {
+      "id": "parrots-indonesia-indian-ocean", "title": "Parrots, lories and cockatoos", "where": ["ID"],
+      "members": [
+        { "scientific": "Eclectus roratus", "line": "Male green; orange upper bill tipped yellow; female red and blue, black bill" },
+        { "scientific": "Lorius lory", "line": "Raja Ampat: red, with a black cap, green wings and a purple-blue body" },
+        { "scientific": "Trichoglossus haematodus", "line": "Raja Ampat: blue head, red breast, green back, orange-red bill" },
+        { "scientific": "Geoffroyus geoffroyi", "line": "Stocky, short-tailed and green; male red cheeks; female brown head" },
+        { "scientific": "Tanygnathus megalorynchos", "line": "Green; massive red bill; blackish shoulders; pale blue rump" },
+        { "scientific": "Cacatua galerita", "line": "Raja Ampat: big white cockatoo, yellow crest, plain white cheeks" },
+        { "scientific": "Cacatua sulphurea", "line": "Komodo: smaller; yellow-orange crest and pale yellow cheeks" }
+      ],
+      "tell": [
+        "Red parrots: red with a blue belly and a black bill is a female Eclectus; with a black cap and an orange bill, a Black-capped lory.",
+        "Green parrots: a massive red bill is a Great-billed parrot; an orange bill tipped yellow, a male Eclectus; short-tailed with red cheeks, a Red-cheeked parrot.",
+        "White cockatoos: Raja Ampat's Sulphur-crested is big, with white cheeks; Komodo's Yellow-crested is smaller, with pale yellow cheeks."
+      ],
+      "mistake": "A green and a red Eclectus side by side get logged as two species: they are the male and the female of one."
+    },
+    {
+      "id": "monitors-indian-ocean", "title": "Komodo dragon and other monitors", "where": ["ID", "LK"],
+      "members": [
+        { "scientific": "Varanus komodoensis", "line": "Komodo, Rinca, Flores: huge, heavy, plain grey-brown; yellow tongue" },
+        { "scientific": "Varanus salvator", "line": "Dark, with yellow-edged bands back from the eye; flat tail; by water" },
+        { "scientific": "Varanus bengalensis", "line": "Sri Lanka: speckled grey-brown; slit nostrils set back toward the eye" }
+      ],
+      "tell": [
+        "In the Komodo area, a huge, heavy, plain grey-brown monitor with a thick neck is the dragon; on Flores the water monitor lives alongside it.",
+        "The water monitor is darker and slimmer, with a long, narrow snout, yellow markings and a tail flattened side to side for swimming.",
+        "In Sri Lanka, a dark monitor with yellow bands by water is a water monitor; a speckled grey-brown one on land, a Bengal or land monitor."
+      ],
+      "mistake": "Young Komodo dragons, slim and banded, get called water monitors: look for the water monitor's yellow-edged band back from the eye and its flattened tail.",
+      "remember": "Sri Lanka: kabaragoya by the water, talagoya on land."
+    },
+    {
+      "id": "sea-turtles-indian-ocean", "title": "Sea turtles", "where": ["ID", "LK", "MV", "SC"],
+      "members": [
+        { "scientific": "Chelonia mydas", "line": "Short, rounded snout; smooth shell, plates meeting edge to edge" },
+        { "scientific": "Eretmochelys imbricata", "line": "Narrow, hooked, bird-like beak; overlapping plates; jagged rear edge" },
+        { "scientific": "Lepidochelys olivacea", "line": "Small; round, olive shell with extra plates along the sides" }
+      ],
+      "tell": [
+        "Head first: a short, rounded snout is a Green turtle; a long, narrow, hooked beak is a Hawksbill.",
+        "Then the carapace, the upper shell: plates meeting edge to edge on a Green; overlapping like roof tiles, with a jagged rear edge, on a Hawksbill.",
+        "A small turtle with a round, heart-shaped olive shell is an Olive ridley."
+      ],
+      "mistake": "On Maldivian and Seychelles reefs, Hawksbills get called Green turtles. Look at the beak and at the overlapping plates on the shell.",
+      "remember": "Hawksbill: a hawk's beak and a roof-tile shell."
+    },
+    {
+      "id": "geckos-indonesia-indian-ocean", "title": "Geckos of Indonesia", "where": ["ID"],
+      "members": [
+        { "scientific": "Gekko gecko", "line": "Big; blue-grey with orange-red spots; loud 'to-kay' call" },
+        { "scientific": "Hemidactylus frenatus", "line": "Plain grey-brown; rows of small spines on the tail; 'chik-chak' call" },
+        { "scientific": "Hemidactylus platyurus", "name": "Flat-tailed house gecko", "line": "A fringe of skin along the sides; a flat, fringed tail; no spines" },
+        { "scientific": "Gekko monarchus", "line": "Rows of dark, paired spots on a warty back" },
+        { "scientific": "Gehyra mutilata", "line": "Smooth, pale and plump; broad toes; skin tears easily" },
+        { "scientific": "Cyrtodactylus marmoratus", "line": "Forest; marbled brown; thin, bent toes without broad pads" }
+      ],
+      "tell": [
+        "Size and colour first: big, blue-grey and orange-spotted is a Tokay.",
+        "House geckos by the tail and sides: spines on the tail is the Common house gecko; a skin fringe along the body and a flat tail, the Flat-tailed.",
+        "Toes: thin, bent toes without pads mean a bow-fingered gecko, a forest gecko."
+      ],
+      "mistake": "At night on walls every pale gecko gets called a house gecko: a smooth, plump one with broad toes and no tail spines is a Stump-toed gecko."
+    },
+    {
+      "id": "lizards-seychelles-indian-ocean", "title": "Skinks and geckos of the Seychelles", "where": ["SC"],
+      "members": [
+        { "scientific": "Trachylepis sechellensis", "line": "Glossy brown skink; on paths, walls and beaches everywhere" },
+        { "scientific": "Trachylepis wrightii", "line": "Big, heavy skink; seabird islands such as Cousin and Aride" },
+        { "scientific": "Phelsuma sundbergi", "line": "Big, bright green day gecko; palms, trees and houses by day" },
+        { "scientific": "Phelsuma astriata", "line": "Small, bright green day gecko; darkens in shade" },
+        { "scientific": "Ailuronyx seychellensis", "name": "Seychelles bronze gecko", "line": "Bronze-brown gecko with bronze eyes; trunks and palms" },
+        { "scientific": "Hemidactylus frenatus", "line": "Introduced house gecko: plain grey-brown, spiny tail; out at night" },
+        { "scientific": "Urocotyledon inexpectata", "line": "Small night gecko with a sucker-like pad under the tail tip" }
+      ],
+      "tell": [
+        "Skink or gecko: skinks are glossy and smooth-scaled and run on the ground; geckos have big eyes, padded toes and soft skin.",
+        "Skinks: an ordinary-sized one is the Seychelles skink; a big, heavy one on a seabird island is a Wright's skink.",
+        "Green by day is a day gecko: big and stocky is the giant, small and slim the small day gecko. Brown with bronze eyes on a palm is a bronze gecko.",
+        "At night on houses, a plain gecko with a spiny tail is the introduced House gecko; the endemic sucker-tailed gecko has a pad under its tail tip."
+      ],
+      "mistake": "Young Wright's skinks are no bigger than Seychelles skinks: off the few seabird islands where Wright's lives, a skink is a Seychelles skink."
+    },
+    {
+      "id": "skinks-sri-lanka-maldives-indian-ocean", "title": "Skinks of Sri Lanka and the Maldives", "where": ["LK", "MV"],
+      "members": [
+        { "scientific": "Eutropis carinata", "line": "Robust, bronze-brown; pale line from above the eye down the back" },
+        { "scientific": "Eutropis madaraszi", "line": "Slender and brown; dark line along the flank; cream belly" },
+        { "scientific": "Lankascincus fallax", "line": "Small; pale lines down the back; male red throat and red eye" },
+        { "scientific": "Riopa albopunctata", "line": "Long, slim body and tiny legs; white spots on the neck sides" }
+      ],
+      "tell": [
+        "Build first: robust with strong legs is a mabuya, a Eutropis; long, slim and weak-legged is the supple skink.",
+        "Mabuyas: robust and bronze with a pale line from the eye is the Keeled; slender with a dark flank line, the Sri Lanka bronze skink.",
+        "Small and striped, the male with a red throat and red eyes, is Peters' skink."
+      ]
+    },
+    {
+      "id": "agamas-indian-ocean", "title": "Garden, forest and horned lizards", "where": ["ID", "LK", "MV"],
+      "members": [
+        { "scientific": "Calotes versicolor", "line": "Brown or grey; breeding males with a red head and throat; gardens" },
+        { "scientific": "Calotes calotes", "line": "Sri Lanka: bright green with pale crossbands; spines above the ear" },
+        { "scientific": "Otocryptis wiegmanni", "line": "Sri Lanka: slim and brown; dashes off on long hind legs" },
+        { "scientific": "Ceratophora stoddartii", "line": "Sri Lanka's hills: a horn on the tip of the male's snout" },
+        { "scientific": "Lyriocephalus scutatus", "line": "Sri Lanka's rain forest: green, with a bony hump on the head" },
+        { "scientific": "Bronchocela jubata", "line": "Indonesia: slim and green; very long tail; soft crest like a mane" },
+        { "scientific": "Draco volans", "line": "Indonesia: glides between trees on flaps of skin; orange in males" }
+      ],
+      "tell": [
+        "Body colour first: brown or grey is a Garden lizard; bright green is a forest lizard, the Green forest lizard in Sri Lanka or the Maned in Indonesia.",
+        "Then the head: a horn on the snout is the horned agama; a bony hump, the hump-snouted lizard.",
+        "A small lizard that spreads wings and glides from tree to tree is a flying dragon."
+      ],
+      "mistake": "Breeding males of both Calotes turn red-headed: look at the body, brownish on the Garden lizard, bright green with pale bands on the Green forest lizard.",
+      "remember": "Sri Lanka's 'bloodsucker' is the Garden lizard, for the male's red throat."
+    },
+    {
+      "id": "green-snakes-indian-ocean", "title": "Green vine snakes and pit vipers", "where": ["ID", "LK"],
+      "members": [
+        { "scientific": "Ahaetulla nasuta", "line": "Sri Lanka: very slim; long, pointed snout; horizontal pupils" },
+        { "scientific": "Ahaetulla prasina", "line": "Indonesia: very slim; long, pointed head; horizontal pupils" },
+        { "scientific": "Craspedocephalus trigonocephalus", "line": "Sri Lanka: stout, green with black marks; broad, triangular head" },
+        { "scientific": "Trimeresurus insularis", "line": "Lesser Sundas: stout, green or blue-green; triangular head; heat pits" },
+        { "scientific": "Trimeresurus albolabris", "line": "Stout and green, with a pale lip; triangular head; heat pits" }
+      ],
+      "tell": [
+        "Body first: a whip-thin body and a long, pointed snout is a vine snake; a stout body and a broad, triangular head on a thin neck is a pit viper.",
+        "Then the eye: vine snakes have a horizontal pupil; pit vipers a vertical pupil and a heat pit between the eye and the nostril."
+      ],
+      "mistake": "Green pit vipers sit still in bushes at head height and get taken for harmless vine snakes: look for the broad head and the thick body before you lean in."
+    },
+    {
+      "id": "small-birds-seychelles-indian-ocean", "title": "Small brown and grey birds, Seychelles", "where": ["SC"],
+      "members": [
+        { "scientific": "Foudia sechellarum", "line": "Endemic; olive, little streaked above; black bill; male's face yellow" },
+        { "scientific": "Foudia madagascariensis", "line": "Introduced; male red; female and winter male streaky olive-brown" },
+        { "scientific": "Zosterops modestus", "line": "Olive-grey; narrow white eye-ring; small, sharp bill" },
+        { "scientific": "Acrocephalus sechellensis", "line": "Greenish-brown; long legs; long, straight bill; pale brow" },
+        { "scientific": "Cinnyris dussumieri", "line": "Grey; long, down-curved bill; male's head glossed violet-green" }
+      ],
+      "tell": [
+        "Bill first: thick and finch-like is a fody; long and curved, the sunbird; long and straight, the warbler; small and sharp, the white-eye.",
+        "Fodies: a female or winter Red fody is streaky above; the endemic Seychelles fody is plainer, with a black bill."
+      ],
+      "mistake": "Female and winter Red fodies, introduced and everywhere, get recorded as Seychelles fodies: check the streaky back."
+    },
+    {
+      "id": "junglefowl-sri-lanka-indian-ocean", "title": "Sri Lanka junglefowl and chickens", "where": ["LK"],
+      "members": [
+        { "scientific": "Gallus lafayettii", "line": "Orange-red body, golden mane; red comb with a yellow centre" },
+        { "scientific": "Gallus gallus", "name": "Village chicken", "line": "Chickens and their crosses: no yellow in the comb; dark breast" }
+      ],
+      "tell": [
+        "Look at the comb first: the Sri Lanka junglefowl's is red with a yellow centre.",
+        "Then the breast: the junglefowl cock is orange-red below, with purple-black wings and tail; a red-type chicken has a blackish breast."
+      ],
+      "mistake": "Near villages, crosses with chickens occur: a cock with no yellow in its comb, or with odd colours, is not a pure junglefowl."
+    },
+    {
+      "id": "barbets-sri-lanka-indian-ocean", "title": "Barbets of Sri Lanka", "where": ["LK"],
+      "members": [
+        { "scientific": "Psilopogon zeylanicus", "line": "Biggest; streaked brown head and breast; yellow patch round the eye" },
+        { "scientific": "Psilopogon flavifrons", "line": "Endemic; yellow forehead and crown; blue cheeks and throat" },
+        { "scientific": "Psilopogon rubricapillus", "line": "Endemic; small; crimson forehead; blue band down the side of the head" },
+        { "scientific": "Psilopogon haemacephalus", "line": "Small; red forehead and a red patch on the breast; yellow throat" }
+      ],
+      "tell": [
+        "Size first: the Brown-headed barbet is big and plain; the other three are smaller and colourful.",
+        "Then the forehead: yellow on the Yellow-fronted; crimson on the Crimson-fronted and the Coppersmith.",
+        "Crimson-fronted or Coppersmith: a red breast patch and a yellow throat is the Coppersmith; plain green below, the Crimson-fronted."
+      ]
+    },
+    {
+      "id": "white-mynas-bali-indian-ocean", "title": "Bali myna and Black-winged myna", "where": ["ID"],
+      "members": [
+        { "scientific": "Leucopsar rothschildi", "line": "Long, drooping crest; blue eye skin; black only at the wing and tail tips" },
+        { "scientific": "Acridotheres melanopterus", "line": "Short crest; yellow eye skin and legs; much black on wings and tail" }
+      ],
+      "tell": [
+        "Look at the bare skin round the eye: blue on a Bali myna, yellow on a Black-winged myna.",
+        "Then the black: just the tips of the wings and tail on the Bali myna; most of the wings and tail on the Black-winged."
+      ],
+      "mistake": "Black-winged mynas get reported as the critically endangered Bali myna: check the colour of the eye skin and how much black is in the wing.",
+      "remember": "Bali myna: blue around the eye, black at the tips."
+    },
+    {
+      "id": "monkeys-sri-lanka-indian-ocean", "title": "Monkeys of Sri Lanka", "where": ["LK"],
+      "members": [
+        { "scientific": "Macaca sinica", "line": "Reddish-brown macaque with a whorl of hair on the crown like a cap" },
+        { "scientific": "Semnopithecus priam", "line": "Grey langur; black face; white beard; pointed tuft on the crown" },
+        { "scientific": "Semnopithecus vetulus", "line": "Dark langur; purplish-black face framed by white sideburns" }
+      ],
+      "tell": [
+        "Macaque or langur: a reddish coat and a cap of hair on the crown is the toque macaque; a slim, long-tailed monkey with a black or purple face is a langur.",
+        "Langurs: grey with a black face is the Tufted grey langur; dark, with white sideburns round a purplish face, the endemic Purple-faced langur."
+      ]
+    },
+    {
+      "id": "dolphins-indian-ocean", "title": "Dolphins and pilot whale", "where": ["ID", "LK", "MV", "SC"],
+      "members": [
+        { "scientific": "Stenella longirostris", "name": "Spinner dolphin", "line": "Slim; long, thin beak; leaps and spins; big schools" },
+        { "scientific": "Tursiops aduncus", "line": "Long, slim beak; adults with dark flecks on the belly; near shore" },
+        { "scientific": "Tursiops truncatus", "line": "Robust; short, stubby beak; tall, hooked fin; no belly spots" },
+        { "scientific": "Globicephala macrorhynchus", "line": "Black; round, bulbous head with no beak; broad, sickle-shaped fin" }
+      ],
+      "tell": [
+        "Head first: no beak and a round, bulbous head is a pilot whale; a long, thin beak is a spinner; a shorter, thicker beak, a bottlenose.",
+        "Bottlenoses: a longer beak and dark flecks on the belly mean Indo-Pacific; a short, stubby beak and a stockier body, Common.",
+        "A dolphin that leaps and twists in the air again and again is a spinner."
+      ]
+    },
+    {
+      "id": "toads-indonesia-indian-ocean", "title": "Toads and toad-like frogs", "where": ["ID"],
+      "members": [
+        { "scientific": "Duttaphrynus melanostictus", "line": "Black bony ridges round the eyes; black-tipped warts; in towns" },
+        { "scientific": "Phrynoidis asper", "line": "Bigger and darker; rough all over; by streams and rivers" },
+        { "scientific": "Kaloula baleata", "line": "Round and small-headed; white-tipped warts; red spot in the groin" },
+        { "scientific": "Megophrys montana", "line": "Horn-like points on the eyelids; dead-leaf brown; forest floor" },
+        { "scientific": "Leptobrachium hasseltii", "line": "Big head; big eyes with a scarlet iris; smooth skin; forest floor" }
+      ],
+      "tell": [
+        "Head first: black ridges round the eyes is the Common toad; horns on the eyelids, the horned frog; a scarlet eye in a big head, the litter frog.",
+        "Shape: round with a small head is the Kaloula; big, very rough and dark, by a stream, the giant river toad."
+      ],
+      "mistake": "Every warty brown toad gets called a Common toad: by forest streams, check for the bigger, darker, rougher river toad."
+    },
+    {
+      "id": "big-dragonflies-indian-ocean", "title": "Emperors and gliders", "where": ["LK", "MV", "SC"],
+      "members": [
+        { "scientific": "Anax guttatus", "name": "Pale-spotted emperor", "line": "Emperor: blue eyes, green thorax; inner half of the hind wing brown" },
+        { "scientific": "Anax indicus", "line": "Like guttatus; the spots near the tail run together into a band" },
+        { "scientific": "Anax ephippiger", "line": "Greenish-yellow eyes; olive-brown body; a blue saddle at the base" },
+        { "scientific": "Pantala flavescens", "line": "Yellow-orange; broad, clear hind wings; soars all day in swarms" },
+        { "scientific": "Tramea basilaris", "line": "Red; dark patches at the hind-wing base, ringed golden" },
+        { "scientific": "Tramea limbata", "line": "Dark brown hind-wing patch, with no golden ring" },
+        { "scientific": "Tholymis tillarga", "line": "Coral-red tail; brown hind-wing patch edged cloudy white; at dusk" }
+      ],
+      "tell": [
+        "Emperors are big, with a green or olive thorax and a long body; gliders are slimmer, with broad hind wings, and soar for hours.",
+        "Gliders by the hind-wing base: plain is the Wandering glider; a dark patch ringed golden, the Keyhole; a dark patch with no ring, the Ferruginous.",
+        "Emperors: a blue saddle and greenish-yellow eyes is the Vagrant emperor; blue eyes and brown inner hind wings, Anax guttatus or indicus."
+      ]
+    },
+    {
+      "id": "damselflies-indian-ocean", "title": "Small damselflies", "where": ["ID", "LK", "MV"],
+      "members": [
+        { "scientific": "Agriocnemis pygmaea", "line": "Tiny; black thorax with green stripes; orange-red tail tip" },
+        { "scientific": "Agriocnemis femina", "line": "Tiny; mature males dusted chalky white; dark tail" },
+        { "scientific": "Ischnura senegalensis", "line": "Green thorax; black abdomen with blue near the tip" },
+        { "scientific": "Ischnura rubilio", "line": "Green thorax; rusty-yellow abdomen ending in blue" },
+        { "scientific": "Aciagrion occidentale", "line": "Very long and thin; black with blue side stripes; blue tip" }
+      ],
+      "tell": [
+        "Tail tip first: orange-red is a Pygmy wisp; blue is a bluetail or a dartlet.",
+        "Then the abdomen before the blue: rusty yellow is the golden dartlet; black and stocky, the Tropical bluetail; black and very thin, the slender dartlet.",
+        "A tiny damselfly dusted chalky white is an old male wisp."
+      ]
+    }
+  ]
+}
