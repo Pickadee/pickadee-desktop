@@ -18,13 +18,13 @@
     <img src=".github/screenshot.webp" alt="Culling a burst of a great cormorant with a fish: the photo at full size with its eye found, and below it the frames suggested as keeps and as rejects">
 </p>
 
-Put a camera card in and Pickadee copies the photos and videos into your library. It sorts each burst into frames to keep and frames to reject, and names the species. You have the final say, and your keepers go on to the photo software you already use.
+Put a camera card in and Pickadee copies the photos and videos into your library. It sorts each burst into frames to keep and frames to reject, and names the species. Your keepers then go on to the photo software you already use.
 
 ## Why Pickadee
 
 - It judges what you judge: is the eye sharp? You can check any frame at 1:1, on the real raw.
-- It works burst by burst, so you choose between look-alikes once, with one key.
-- It never deletes a photo from your library. Rejects move to a folder, and what happens to them is up to you.
+- It sorts each burst for you, sharpest eye first, and one key accepts the result.
+- It never deletes a photo from your library. Rejects move to a folder of their own.
 - Your photos never leave your computer, and culling works offline.
 
 ## Features
@@ -34,7 +34,7 @@ Put a camera card in and Pickadee copies the photos and videos into your library
 <table>
     <tr>
         <td width="50%"><img src=".github/readme/import.webp" width="400" alt="A day found on a camera card: 742 photos and 9 videos, with eight thumbnails and a box to name the event"></td>
-        <td width="50%"><b>From the card to your library</b><ul><li>Each shoot day becomes an event, with a name if you give it one</li><li>Files keep the camera's names</li><li>Photos you starred in the camera are copied first, and you can cull while the rest arrives</li><li>The card is cleared for the next shoot once every copy has been read back and matches. You can turn this off</li></ul></td>
+        <td width="50%"><b>From the card to your library</b><ul><li>Shoot days are told apart, and each becomes an event you can name</li><li>Photos you starred in the camera are copied first, and you can cull while the rest arrives</li><li>The card is cleared for the next shoot once every copy has been read back and matches. You can turn this off</li></ul></td>
     </tr>
 </table>
 
@@ -46,15 +46,15 @@ Put a camera card in and Pickadee copies the photos and videos into your library
         <td width="50%"><b>Is the eye sharp?</b><ul><li>Finds the animal, and the eye when it is a bird</li><li>Measures how sharp it is against the best frame of the burst</li><li><kbd>Z</kbd> shows the eye at 1:1</li><li>If it picked the wrong spot, <kbd>E</kbd> lets you mark the eye yourself</li></ul></td>
     </tr>
     <tr>
-        <td colspan="2"><img src=".github/readme/burst.webp" width="820" alt="A burst of a mallard sorted in two piles: five frames to keep, each with its stars and a close-up of the eye, and one reject marked Soft eye"><br><b>Bursts, already sorted</b><ul><li>Two piles under the photo, with the sharpest eye first and a reason on every suggested reject: soft eye, missed focus, overexposed and so on</li><li><kbd>Enter</kbd> accepts the whole burst, and <kbd>Shift</kbd>+<kbd>K</kbd> keeps one frame and rejects the others</li><li>Every frame that passes the checks is a keep. There is no limit of one per burst</li></ul></td>
+        <td colspan="2"><img src=".github/readme/burst.webp" width="820" alt="A burst of a mallard sorted in two piles: five frames to keep, each with its stars and a close-up of the eye, and one reject marked Soft eye"><br><b>Bursts, already sorted</b><ul><li>Two piles under the photo, keeps and rejects, with the reason on each reject: soft eye, missed focus, overexposed and so on</li><li><kbd>Enter</kbd> accepts the whole burst, and <kbd>Shift</kbd>+<kbd>K</kbd> keeps one frame and rejects the others</li></ul></td>
     </tr>
     <tr>
         <td width="50%"><img src=".github/readme/videos.webp" width="400" alt="A clip of two mallards playing, with the controls under it"></td>
-        <td width="50%"><b>Video clips too</b><ul><li>The same <kbd>K</kbd> and <kbd>X</kbd> as for photos</li><li>Slow motion, and one frame at a time</li></ul></td>
+        <td width="50%"><b>Video clips too</b><ul><li>Cull clips beside the photos of the same event</li><li>Play them in slow motion or frame by frame</li></ul></td>
     </tr>
     <tr>
         <td width="50%"><img src=".github/readme/rejects.webp" width="400" alt="The three rejects of an owl event, their size, 110 MB, and a button that reads: Move 3 to _Rejects"></td>
-        <td width="50%"><b>Get your disk space back</b><ul><li>See how much space each event's rejects take</li><li>Move them to a <code>_Rejects</code> folder inside their event, in one go</li><li>Look through it, then delete it yourself when you are sure</li></ul></td>
+        <td width="50%"><b>Get your disk space back</b><ul><li>See how much space each event's rejects take</li><li>Move them all to one <code>_Rejects</code> folder, ready to delete</li></ul></td>
     </tr>
 </table>
 
@@ -63,15 +63,14 @@ Put a camera card in and Pickadee copies the photos and videos into your library
 <table>
     <tr>
         <td width="50%"><img src=".github/readme/species.webp" width="400" alt="Three species with their names in English, French and Chinese: African scops owl, lesser flamingo and water rail"></td>
-        <td width="50%"><b>It names what you saw</b><ul><li>Birds, mammals, reptiles, amphibians and dragonflies</li><li>Names in English, French and Chinese</li><li>Saved as an English keyword in an XMP sidecar, where other photo programs can read it</li></ul></td>
+        <td width="50%"><b>It names what you saw</b><ul><li>Birds, mammals, reptiles, amphibians and dragonflies</li><li>Names in English, French and Chinese</li><li>Saved as a keyword in an XMP sidecar, so your other photo programs can find it too</li></ul></td>
     </tr>
     <tr>
         <td width="50%"><img src=".github/readme/packs.webp" width="400" alt="Four packs: wild cats complete with three of three, giraffes, zebras and camels at two of three"></td>
         <td width="50%"><b>A life list that fills itself</b><ul><li>Every species you photograph, with how to tell it from its look-alikes</li><li>What you have seen and what is left, by country or for the whole world</li><li>Packs to complete, such as owls or wild cats</li></ul></td>
     </tr>
     <tr>
-        <td width="50%"><img src=".github/readme/search.webp" width="400" alt="Searching for kingfisher: an event, a species, a pack and two photos"></td>
-        <td width="50%"><b>Find the photo you remember</b><ul><li><kbd>Ctrl</kbd>+<kbd>K</kbd> searches events, species, file names, cameras and lenses</li><li>Or describe the scene: "a bird with a fish"</li></ul></td>
+        <td colspan="2"><img src=".github/readme/search.webp" width="820" alt="Results for the search: kingfisher flying. Eight bursts, each showing a kingfisher in flight"><br><b>Find the photo you remember</b><ul><li>Press <kbd>Ctrl</kbd>+<kbd>K</kbd> and describe it: "kingfisher flying"</li><li>It also finds events, species, file names, cameras and lenses</li></ul></td>
     </tr>
 </table>
 
@@ -95,29 +94,28 @@ Press <kbd>?</kbd> on a photo to see them all.
 
 ### File support
 
-| | Imported from a card | Listed when already in your library |
-| --- | --- | --- |
-| Raw | ARW, NEF, DNG | also CR2, CR3, RAF, ORF, RW2 |
-| Photos | JPEG, HEIF (Windows needs an HEVC decoder to show HEIF) | the same |
-| Videos | MP4, MOV | the same |
+| | From a card |
+| --- | --- |
+| Raw | ARW, NEF, DNG |
+| Photos | JPEG, HEIF (Windows needs an HEVC decoder to show HEIF) |
+| Videos | MP4, MOV |
+
+CR2, CR3, RAF, ORF and RW2 raws can't be imported from a card yet. Pickadee lists them when they are already in your library folder.
 
 Pickadee has mostly been used with Sony cameras. If your camera's raws don't open, please [open an issue](https://github.com/Pickadee/pickadee-desktop/issues) with its model.
 
 ## Your photos are safe
 
 - Pickadee never changes, renames or overwrites a camera original. Your decisions go into its own catalog and into XMP sidecars.
-- In your library, files move only when you ask, and nothing is deleted.
-- A file is cleared from the card only after it and its library copy have both been read in full and are identical. If the import is stopped, nothing is cleared.
-- There is no telemetry or crash reporting, not even opt-in. Pickadee goes online to look for updates and to fetch facts about a species you open. Every site is listed in Settings and in [`connections.rs`](src-tauri/src/connections.rs), with what is sent.
-
-After an import, the library may hold your only copy. Keep a backup of it.
+- A file is cleared from the card only after it and its library copy have both been read in full and are identical.
+- There is no telemetry or crash reporting. Pickadee goes online to look for updates and to fetch facts about a species you open. Every site is listed in Settings and in [`connections.rs`](src-tauri/src/connections.rs), with what is sent.
 
 ## Install
 
 > [!IMPORTANT]
 > The models that suggest keepers, name species and search by scene are **not in the installer yet**. Without them, Pickadee still imports, shows, sorts and exports your photos. See [Models](#models).
 
-Download the latest installer from [Releases](https://github.com/Pickadee/pickadee-desktop/releases) and run it. Pickadee looks there for its own updates afterwards.
+Download the latest installer from [Releases](https://github.com/Pickadee/pickadee-desktop/releases) and run it. After that, Pickadee updates itself.
 
 Windows may say it "protected your PC", because the installer isn't signed with a Windows certificate yet. Choose **More info**, then **Run anyway**.
 
@@ -128,7 +126,7 @@ Windows may say it "protected your PC", because the installer isn't signed with 
 
 ### Models
 
-Pickadee's own model for finding a bird's eye is built into the program, but it needs the others to work. Those are not in the installer or in this repository yet: the `export_*.py` scripts in [`tools/`](tools/) build the models folder. [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists every model with its source and licence.
+Until the models come with the installer, the `export_*.py` scripts in [`tools/`](tools/) build the folder they go in. [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists every model with its source and licence.
 
 ## Help
 
