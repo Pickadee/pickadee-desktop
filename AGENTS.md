@@ -92,7 +92,7 @@ Tauri 2, Rust (edition 2024), Svelte 5 with TypeScript 5.9 and Vite 8, SQLite th
 | `crates/pickadee-cli` | The `pickadee-cli` command line |
 | `tools/` | Model and data export scripts, test rigs, measuring scripts |
 
-`data/`, `models/` and `samples/` are git-ignored. Put test data, logs and screenshots in `data/dev/<name>/`. Code comments that cite `TASK-` numbers, specs or plans refer to the maintainer's notes, which aren't in the repository.
+`data/`, `models/` and `samples/` are git-ignored. Put test data, logs and screenshots in `data/dev/<name>/`. Code comments that cite specs or plans refer to the maintainer's notes, which aren't in the repository.
 
 ## Code style
 
@@ -154,4 +154,5 @@ These are deliberate, and a change that breaks one is a bug:
 - Run `git status --short` first, stage explicit paths, and leave changes you didn't make alone.
 - Don't push, tag or change the version unless asked.
 - A commit subject is a plain sentence saying what now happens: `An import keeps every file's own name; only folders are made or named`.
+- No task or ticket number (`TASK-…`) in a commit message, a code comment or any other tracked file. Say the reason itself.
 - Pull requests from outside the project aren't accepted for now: see [CONTRIBUTING.md](CONTRIBUTING.md). You may fork it under the AGPL-3.0.
