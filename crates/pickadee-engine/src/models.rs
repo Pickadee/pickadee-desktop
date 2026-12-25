@@ -1,4 +1,5 @@
-//! Where the engine's models are: `PICKADEE_MODELS` if set, else a `models` folder next to the exe or
+//! Where the engine's models are: `PICKADEE_MODELS` if set, and nowhere else then (the installed
+//! Pickadee always sets it), else a `models` folder next to the exe or
 //! up to four folders above it (in development that finds the repository's git-ignored `models\`
 //! from `target\<profile>\`).
 
@@ -7,7 +8,7 @@ use std::path::{Path, PathBuf};
 /// The models folder, if there is one.
 pub fn dir() -> Option<PathBuf> {
     if let Some(d) = std::env::var_os("PICKADEE_MODELS") {
-        return Some(PathBuf::from(d));
+        return Some(PathBuf::from(d)).filter(|d| d.is_dir());
     }
     find_from(&std::env::current_exe().ok()?)
 }

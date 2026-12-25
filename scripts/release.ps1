@@ -21,6 +21,7 @@ $repo = Split-Path -Parent $PSScriptRoot
 if (-not (Test-Path $Key)) { throw "No update key at $($Key): updates could not be signed." }
 
 . (Join-Path $repo 'scripts\check_versions.ps1')
+. (Join-Path $repo 'scripts\runtime_files.ps1')
 $version = Get-ReleaseVersion $repo   # throws, listing the three places, if they differ
 $env:TAURI_SIGNING_PRIVATE_KEY = $Key
 $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = ''
@@ -28,14 +29,18 @@ $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = ''
 # it. The flags are parted by the unit separator, since a folder's name may hold a space.
 $cargo = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE '.cargo' }
 $env:CARGO_ENCODED_RUSTFLAGS = @("--remap-path-prefix=$repo=/pickadee", "--remap-path-prefix=$cargo=/cargo") -join [char]0x1f
+$runtime = Join-Path $repo 'target\runtime-files'
+$settings = Copy-RuntimeFiles $runtime
 Push-Location $repo
 # PowerShell 5.1 turns a native tool's stderr lines into errors once output is redirected; the
 # build writes its progress there, so only its exit code counts.
 $ErrorActionPreference = 'Continue'
 try {
-    npm run tauri build
+    & .\node_modules\.bin\tauri.cmd build --config $settings
     if ($LASTEXITCODE -ne 0) { throw "tauri build failed ($LASTEXITCODE)" }
 } finally { Pop-Location; $ErrorActionPreference = 'Stop'; Remove-Item Env:CARGO_ENCODED_RUSTFLAGS -ErrorAction SilentlyContinue }
+
+Assert-RuntimeFiles (Join-Path $repo 'target\release\pickadee.exe') $runtime
 
 $name = "Pickadee_${version}_x64-setup.exe"
 $nsis = Join-Path $repo "target\release\bundle\nsis"

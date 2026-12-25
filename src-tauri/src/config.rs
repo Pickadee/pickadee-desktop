@@ -151,10 +151,13 @@ impl Config {
         self.data.join("catalog.sqlite")
     }
 
-    /// The models folder the engine should use: None when `PICKADEE_MODELS` is set (it wins) or the
-    /// configured folder doesn't exist (the engine then looks beside its exe, as in development).
+    /// The models folder the engine should use: None when `PICKADEE_MODELS` is set (it wins), or in a
+    /// developer run whose configured folder doesn't exist (the engine then looks around its exe). The
+    /// installed Pickadee uses its own folder even before it is there: a `models` folder found around
+    /// its exe would be another program's.
     pub fn models_to_use(&self, var: impl Fn(&str) -> Option<String>) -> Option<&Path> {
-        (var("PICKADEE_MODELS").is_none() && self.models.is_dir()).then_some(self.models.as_path())
+        let own = self.models.is_dir() || !dev_overrides(&var);
+        (var("PICKADEE_MODELS").is_none() && own).then_some(self.models.as_path())
     }
 
     /// The pictures kept on this computer (packs.rs), all of which can be made again.
@@ -513,13 +516,15 @@ mod tests {
     }
 
     #[test]
-    fn the_models_folder_is_used_when_it_exists_and_pickadee_models_is_unset() {
+    fn the_installed_pickadee_uses_only_its_own_models_folder() {
         let dir = tempfile::tempdir().unwrap();
         let c = Config { models: dir.path().to_path_buf(), ..Config::default() };
         assert_eq!(c.models_to_use(|_| None), Some(dir.path()));
         assert_eq!(c.models_to_use(|k| (k == "PICKADEE_MODELS").then(|| "x".to_string())), None, "PICKADEE_MODELS wins");
         let missing = Config { models: dir.path().join("nowhere"), ..Config::default() };
-        assert_eq!(missing.models_to_use(|_| None), None, "no folder: the engine looks beside its exe");
+        assert_eq!(missing.models_to_use(|_| None), Some(missing.models.as_path()), "installed: never another folder");
+        let dev = |k: &str| (k == "PICKADEE_DATA").then(|| "x".to_string());
+        assert_eq!(missing.models_to_use(dev), None, "a developer run: the engine looks around its exe");
     }
 
     #[test]
