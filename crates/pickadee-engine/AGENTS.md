@@ -8,5 +8,4 @@ For models, thresholds, suggestions and ranking, in this crate or another. The r
 - The engine's model tests (`analyse`, `detect`) are the slowest part of the workspace run. `Cargo.toml` optimises
   the raw decoder and the engine in developer builds for them: keep it.
 - `ENGINE` in `src/lib.rs` is the engine version. Raise it when a result changes meaning: every photo is then analysed
-  again, and the installed Pickadee Training stops being asked (root file, Checks).
-- What was tried and measured is in `docs/superpowers/engine/` (maintainer's PC only). Look there before testing an idea.
+  again. After raising it, run the whole workspace's tests.
