@@ -1,12 +1,12 @@
 <script lang="ts">
   // Settings' Engine and models (plan shell-a): the title bar chip's lines as rows, each with a
   // green tick or an orange warning: the device the engine runs on, raw viewing, and the models
-  // that find the animal, find the eye and name the species. Before the engine has started (every
+  // that find the animal, find the eye and name the species. Raw viewing has a row of its own only on
+  // another card than the engine's. Before the engine has started (every
   // photo analysed), the models show as waiting. Read every 2 s while it shows (the title bar's
-  // poll, shared). The Models folder form follows it in Settings. The first run's This computer step
-  // shows it too, with its own words for an engine that hasn't started (`idle`).
+  // poll, shared). The Models row is above it (SettingsModels).
   import { onMount } from "svelte";
-  import { engineLines, starting, webgl, type EngineLine } from "../lib/engine";
+  import { drawnByCpu, engineLines, shortName, starting, webgl, type EngineLine } from "../lib/engine";
   import { engine as watch } from "../lib/engine.svelte";
 
   /** What the idle engine's row says, instead of the chip's "Every photo is analysed…". */
@@ -23,21 +23,26 @@
     const of = (about: EngineLine["about"]) => lines.filter((l) => l.about === about);
     const on = starting(engine);
     const deviceLine = of("device")[0] ?? of("idle")[0];
+    const same = device !== null && !drawnByCpu(gl) && shortName(device.name).name === gl.name;
     const out: Row[] = [
       device
         ? {
-            name: device.provider === "cpu" ? "Engine on the CPU" : device.name,
-            detail: [device.provider === "cpu" ? "CPU" : "DirectML", deviceLine?.detail].filter(Boolean).join(" · "),
-            state: device.nvidia ? "ok" : "warn",
+            name: device.provider === "cpu" ? "Engine on the processor" : device.name,
+            detail:
+              device.provider === "cpu"
+                ? ["Suggestions run more slowly", deviceLine?.detail].filter(Boolean).join(" · ")
+                : same
+                  ? "Suggestions and raw viewing"
+                  : "Suggestions",
+            state: device.provider === "cpu" ? "warn" : "ok",
           }
         : {
             name: on ? "Engine starting…" : "Engine idle",
             detail: (idle && deviceLine?.about === "idle" ? idle : deviceLine?.detail) ?? "",
-            state: on ? "wait" : "ok",
+            state: on || idle ? "wait" : "ok",
           },
     ];
-    for (const l of of("raw"))
-      out.push({ name: l.warn ? "Raw viewing not on the NVIDIA card" : "Raw viewing on the NVIDIA card", detail: l.detail, state: l.warn ? "warn" : "ok" });
+    if (!same) for (const l of of("raw")) out.push({ name: "Raw viewing", detail: l.detail, state: l.warn ? "warn" : "ok" });
     const models: [EngineLine["about"], string][] = [
       ["detector", "Finding the animal"],
       ["eyes", "Finding the eye"],

@@ -1,16 +1,16 @@
 import assert from "node:assert/strict";
-import { foundLine, photoOf, problem, readyOf, segments, STEPS } from "../src/lib/firstrun.ts";
+import { foundLine, problem, readyOf, segments, STEPS } from "../src/lib/firstrun.ts";
 
 // The first run (plan shell-a): its progress bar, each step's check before Continue, the Library
 // step's line about the folder shown, and the Ready step's words from the NAS reading.
 
-// ----- The bar: four segments; the welcome comes before them. ---------------------------------
+// ----- The bar: three segments; the welcome comes before them. ---------------------------------
 
-assert.deepEqual([...STEPS], ["Library", "This computer", "Culling", "Ready"]);
-assert.deepEqual(segments(0), ["todo", "todo", "todo", "todo"], "the welcome: nothing started");
-assert.deepEqual(segments(1), ["cur", "todo", "todo", "todo"]);
-assert.deepEqual(segments(3), ["done", "done", "cur", "todo"]);
-assert.deepEqual(segments(4), ["done", "done", "done", "cur"]);
+assert.deepEqual([...STEPS], ["Library", "Culling", "Ready"]);
+assert.deepEqual(segments(0), ["todo", "todo", "todo"], "the welcome: nothing started");
+assert.deepEqual(segments(1), ["cur", "todo", "todo"]);
+assert.deepEqual(segments(2), ["done", "cur", "todo"]);
+assert.deepEqual(segments(3), ["done", "done", "cur"]);
 
 // ----- Continue: what stops each step. --------------------------------------------------------
 
@@ -21,7 +21,7 @@ const s = {
   accent: "#F4B740",
   models: String.raw`D:\Pickadee\models`,
 };
-for (const step of [0, 1, 2, 3, 4]) assert.equal(problem(step, s), null, `step ${step}`);
+for (const step of [0, 1, 2, 3]) assert.equal(problem(step, s), null, `step ${step}`);
 assert.match(problem(1, { ...s, library: "  " })!, /folder that holds your events/);
 assert.match(problem(1, { ...s, data: "" })!, /on this computer/);
 // A relative folder would land beside wherever Pickadee was started: the whole path, as the app asks
@@ -36,8 +36,8 @@ for (const full of [String.raw`\\192.0.2.127\media\events`, String.raw`E:\Photos
   assert.equal(problem(1, { ...s, library: full, data: full }), null, full);
 }
 assert.equal(problem(2, { ...s, library: "" }), null, "only its own step's fields");
-assert.match(problem(3, { ...s, iso_cutoff: 50 })!, /whole number from 100/);
-assert.match(problem(3, { ...s, iso_cutoff: "" as unknown as number })!, /whole number from 100/, "an emptied number field");
+assert.match(problem(2, { ...s, iso_cutoff: 50 })!, /whole number from 100/);
+assert.match(problem(2, { ...s, iso_cutoff: "" as unknown as number })!, /whole number from 100/, "an emptied number field");
 // ----- The Library step: the folder shown, checked. -------------------------------------------
 
 assert.equal(foundLine(null), null, "no folder typed");
@@ -48,15 +48,6 @@ assert.deepEqual(foundLine({ reachable: true, folders: 1 }), { text: "1 event fo
 assert.deepEqual(foundLine({ reachable: true, folders: 1250 }), { text: "1,250 event folders", tone: "ok" });
 assert.deepEqual(foundLine({ reachable: true, folders: 0 }), { text: "No event folders yet", tone: "ok" });
 assert.deepEqual(foundLine({ reachable: false, folders: 0 }), { text: "Can't reach this folder", tone: "warn" });
-
-// ----- The photos: three, one per step in turn. -----------------------------------------------
-
-assert.deepEqual(
-  [0, 1, 2, 3, 4].map((i) => photoOf(i).file),
-  ["leopard.jpg", "egret.jpg", "kingfisher.jpg", "leopard.jpg", "egret.jpg"],
-);
-assert.ok([0, 1, 2].every((i) => photoOf(i).caption.length > 0));
-assert.equal(photoOf(2).focus, "18% 50%", "the kingfisher perches near the left edge: the crop keeps it");
 
 // ----- The Ready step, from the NAS reading. --------------------------------------------------
 

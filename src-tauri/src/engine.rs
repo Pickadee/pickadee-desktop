@@ -280,6 +280,9 @@ impl Worker {
         command.arg("--engine-worker").stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null());
         command.env(crate::problems::DATA_VAR, data);
         command.env("PICKADEE_EYE_MODEL", eye_file(data));
+        if let Some(models) = pickadee_engine::models::dir() {
+            command.env("PICKADEE_MODELS", models);
+        }
         if cpu {
             command.env("PICKADEE_ENGINE_CPU", "1");
         }
@@ -617,6 +620,13 @@ fn run_with<R: Runtime>(
     start: impl Fn(&EngineState, &Path, bool) -> Result<(Worker, Ready)> + Send + 'static,
 ) {
     std::thread::spawn(move || {
+        // Nothing below runs without the models: photos analysed now would count as done, with no animal.
+        while app.try_state::<crate::models::Models>().is_some_and(|m| m.engine_waits()) {
+            if app.state::<AppState>().engine.quitting.load(Ordering::SeqCst) {
+                return;
+            }
+            std::thread::sleep(IDLE);
+        }
         let mut worker: Option<Worker> = None;
         // Why the next worker runs on the CPU: the graphics card failed under an earlier one. It
         // stays so until Pickadee starts again: a card short of memory would fail again and again.

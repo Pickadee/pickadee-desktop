@@ -1,30 +1,30 @@
 <script lang="ts">
   // The first run (plan shell-a): a fresh install (no config file, no event in its catalog) opens
-  // here, below the bare title bar, instead of the sidebar and the screen. A photo on the left
-  // (`ui/public/firstrun/`; without the file, a plain panel with the eye mark, the same size), the
-  // step on the right under a four-segment bar:
-  // 0 Welcome: three promises. "Set up Pickadee".
+  // here, below the bare title bar, instead of the sidebar and the screen. A photo on the left, the
+  // step on the right under a three-segment bar:
+  // 0 Welcome: three promises, and the models' download, ticked. "Set up Pickadee" starts it.
   // 1 Library: the library folder Pickadee would use (the settings, developer folders applied), checked
-  //   with probe_library: only the folder shown, when the step shows and after each change (Change
-  //   opens it for editing; Enter or leaving the field checks it). An unreachable folder doesn't
-  //   stop Continue: the library's drive may be asleep. Then the data folder.
-  // 2 This computer: the engine's rows, as in Settings → Engine and models.
-  // 3 Culling: the ISO cut-off and the accent, which applies at once. Continue saves it all (finish_first_run), which starts finding the events.
-  // 4 Ready: the NAS reading, then three things to do next. "Go to Events" shows the shell.
-  // Back goes one step back on steps 1 to 3. Rules and words are in lib/firstrun.ts. On the dev
+  //   with probe_library when the step shows, when one is picked, and on Enter or leaving the field.
+  //   An unreachable folder doesn't stop Continue: the library's drive may be asleep. Then the data folder.
+  // 2 Culling: the ISO cut-off and the accent, which applies at once. Continue saves it all
+  //   (finish_first_run), which starts finding the events.
+  // 3 Ready: the NAS reading, then two things to do next. "Go to Events" shows the shell.
+  // The download runs meanwhile, above the buttons (ModelsProgress), and the photo shows what each part
+  // of the models finds as it lands (SetupPhoto). Nothing waits for it.
+  // Back goes one step back on steps 1 and 2. Rules and words are in lib/firstrun.ts. On the dev
   // server `?firstrun=<step>` opens on a step.
   import { onMount, tick, untrack } from "svelte";
   import * as api from "../lib/api";
   import { inApp } from "../lib/api";
   import type { LibraryProbe, NasStatus, Settings } from "../lib/api";
-  import { chipOf, webgl } from "../lib/engine";
-  import { engine } from "../lib/engine.svelte";
-  import { foundLine, photoOf, PHOTOS, problem, readyOf, segments, STEPS } from "../lib/firstrun";
+  import { foundLine, problem, readyOf, segments, STEPS } from "../lib/firstrun";
   import { ISO_MAX, isoOf } from "../lib/iso";
+  import { shows, sizeOf, waiting } from "../lib/models";
+  import { models } from "../lib/models.svelte";
   import { applyAccent } from "../lib/router.svelte";
   import AccentSwatches from "../components/AccentSwatches.svelte";
-  import BulbulMark from "../components/BulbulMark.svelte";
-  import SettingsEngine from "../components/SettingsEngine.svelte";
+  import ModelsProgress from "../components/ModelsProgress.svelte";
+  import SetupPhoto from "../components/SetupPhoto.svelte";
 
   let { ondone }: { ondone: () => void } = $props();
 
@@ -39,11 +39,18 @@
   let error = $state<string | null>(null);
   let saving = $state(false);
 
-  // ----- The photos: each asked for once; a missing one leaves the plain panel. ---------------
+  // ----- The models: offered on the welcome, unless they are here already. ----------------------
 
-  let photos = $state<Record<string, "loaded" | "missing">>({});
-  const photo = $derived(photoOf(step));
-  const shown = $derived(photos[photo.file] === "loaded");
+  let want = $state(true);
+  const offered = $derived(!!models.report?.enabled && models.report.state !== "ready");
+  /** Shown from the first step on, when the user wants them. */
+  const downloading = $derived(waiting(models.report));
+  /** The download began in this setup: its end shows too. */
+  let began = $state(false);
+  $effect(() => {
+    if (downloading) began = true;
+  });
+  const seen = $derived(step > 0 ? shows(models.report) : { animal: false, species: false, search: false });
 
   // ----- The NAS reading, for the Ready step: every report from the first run's end. ----------
 
@@ -62,13 +69,6 @@
   }
 
   onMount(() => {
-    const preloads = PHOTOS.map((p) => {
-      const img = new Image();
-      img.onload = () => (photos[p.file] = "loaded");
-      img.onerror = () => (photos[p.file] = "missing");
-      img.src = `/firstrun/${p.file}`;
-      return img;
-    });
     api.settings().then(
       (s) => {
         draft = { ...s };
@@ -78,9 +78,10 @@
     );
     const sub = api.on<NasStatus>("nas-scan", (s) => (nas = s));
     listening = sub.catch(() => {});
+    const unwatch = models.watch();
     if (step === STEPS.length) readStatus();
     return () => {
-      for (const img of preloads) img.onload = img.onerror = null;
+      unwatch();
       sub.then((off) => off()).catch(() => {});
     };
   });
@@ -90,11 +91,11 @@
   let heading = $state<HTMLElement | null>(null);
   let form = $state<HTMLFormElement | null>(null);
 
-  /** Enter on the heading of a step with nothing to fill in (the welcome, This computer, Ready), where
+  /** Enter on the heading of a step with nothing to fill in (the welcome, Ready), where
    * each step puts the focus, continues. */
   function headingKey(e: KeyboardEvent) {
     if (e.key !== "Enter" || e.target !== heading || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
-    if (step !== 0 && step !== 2 && step !== STEPS.length) return;
+    if (step !== 0 && step !== STEPS.length) return;
     e.preventDefault();
     form?.requestSubmit();
   }
@@ -110,6 +111,7 @@
     if (saving) return;
     error = null;
     if (step === 0) {
+      if (offered && want) models.act("download");
       step = 1;
       return;
     }
@@ -123,7 +125,7 @@
       error = why;
       return;
     }
-    if (step < 3) step++;
+    if (step < 2) step++;
     else await finish(draft);
   }
 
@@ -156,15 +158,13 @@
 
   // ----- Library: the folder shown, checked. --------------------------------------------------
 
-  let editing = $state(false);
-  let libraryField = $state<HTMLInputElement | null>(null);
   /** The folder last checked, and what the check found. */
   let probed = $state<{ path: string; result: LibraryProbe | "checking" } | null>(null);
   /** Counts the checks: only the latest one's answer lands. */
   let checks = 0;
 
   /** Checks `path`, once (`again` checks it anew, but not while a check of it is still running),
-   * so a gesture that both leaves the field and presses Check asks once. */
+   * so Enter after leaving the field asks once. */
   async function check(path: string, again = false) {
     const p = path.trim();
     if (!p) {
@@ -185,7 +185,7 @@
   }
 
   // The folder Pickadee would use is checked when the step shows. Its field is read untracked: a
-  // folder being typed is checked on Enter, on leaving the field or with Check, never a keystroke
+  // folder being typed is checked on Enter, on leaving the field or when picked, never a keystroke
   // at a time (a half-typed network path would be asked for).
   $effect(() => {
     if (step !== 1 || !draft) return;
@@ -199,28 +199,29 @@
     return foundLine(!path ? null : !probed ? "checking" : probed.path === path ? probed.result : "unchecked");
   });
 
-  async function change() {
-    if (!editing) {
-      editing = true;
-      await tick();
-      libraryField?.focus();
-      libraryField?.select();
-    } else if (draft) check(draft.library, true);
+  /** The system's folder dialog, for the library or the data folder. */
+  async function browse(field: "library" | "data") {
+    error = null;
+    try {
+      const picked = await api.exportFolder();
+      if (!picked || !draft) return;
+      draft[field] = picked;
+      if (field === "library") check(picked, true);
+    } catch (e) {
+      error = String(e);
+    }
   }
 
   function libraryKey(e: KeyboardEvent) {
     // Enter checks the folder typed; it doesn't leave the step.
     if (e.key === "Enter" && draft) {
       e.preventDefault();
-      check(draft.library);
+      check(draft.library, true);
     }
   }
 
-  // ----- This computer and Ready. -------------------------------------------------------------------
+  // ----- Ready. ----------------------------------------------------------------------------------
 
-  const gl = webgl();
-  const pc = $derived(chipOf(engine.status, gl));
-  const started = $derived(engine.status?.device != null);
   const ready = $derived(readyOf(nas));
   const bar = $derived(segments(step));
 </script>
@@ -228,13 +229,7 @@
 <svelte:window onkeydown={headingKey} />
 
 <div class="ob">
-  <figure class="ob-img" class:photo={shown}>
-    <span class="ob-mark"><BulbulMark size={88} /></span>
-    {#if shown}
-      <img src={`/firstrun/${photo.file}`} alt="" style:object-position={photo.focus} />
-      <figcaption>{photo.caption}</figcaption>
-    {/if}
-  </figure>
+  <SetupPhoto {...seen} />
 
   <form class="ob-main" onsubmit={next} novalidate bind:this={form}>
     <ol class="ob-steps" aria-label="Setup">
@@ -253,7 +248,7 @@
           <span class="ob-eye">Welcome to Pickadee</span>
           <h1 class="ob-h" tabindex="-1" bind:this={heading}>Your wildlife frames, sorted on this computer.</h1>
           <p class="ob-p">
-            Pickadee finds the animal and its eye in every frame, suggests keepers and rejects, and moves nothing until you confirm. Setup takes about two minutes.
+            Pickadee finds the animal and its eye in every frame, suggests keepers and rejects, and moves nothing until you confirm.
           </p>
           <ul class="prom">
             <li>
@@ -266,74 +261,70 @@
             </li>
             <li>
               {@render okMark("accent")}
-              <div class="prom-t">Runs on this computer<span>The detector, eye and species models need no internet.</span></div>
+              <div class="prom-t">Your photos stay on this computer</div>
             </li>
           </ul>
+          {#if offered && models.report}
+            <label class="get">
+              <input class="sr" type="checkbox" bind:checked={want} />
+              <span class="get-box" aria-hidden="true"
+                ><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                  ><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg
+                ></span
+              >
+              <b>Download the models while I set up</b>
+              <span class="get-size">{sizeOf(models.report.total - models.report.done)}</span>
+            </label>
+          {/if}
         {:else if step === 1}
-          <span class="ob-eye">Step 1 of 3</span>
+          <span class="ob-eye">Step 1 of 2</span>
           <h1 class="ob-h" tabindex="-1" bind:this={heading}>Where are your events?</h1>
-          <p class="ob-p">Pickadee reads the event folders in your library, names and photo headers, in the background and newest first. It changes nothing there.</p>
           {#if draft}
             {@const d = draft}
             <div class="form">
               <div class="frow">
-                <label class="frow-l" for="ob-library"><b>Library</b><span>The folder that holds your events</span></label>
+                <label class="frow-l" for="ob-library"><b>Library</b><span>Your events' folder</span></label>
                 <div class="line">
                   <input
                     class="input"
                     id="ob-library"
                     type="text"
                     spellcheck="false"
-                    readonly={!editing && d.library.trim() !== ""}
-                    oninput={() => (editing = true)}
                     title={d.library}
-                    bind:this={libraryField}
                     bind:value={d.library}
                     onchange={() => check(d.library)}
                     onkeydown={libraryKey}
                   />
-                  <button class="btn-s" type="button" onmousedown={(e) => e.preventDefault()} onclick={change}>{editing ? "Check" : "Change"}</button>
+                  <button class="btn-s" type="button" aria-label="Browse for the library" onclick={() => browse("library")}>Browse…</button>
                 </div>
               </div>
               <div class="frow">
-                <div class="frow-l"><b>Found</b><span>At the top of the library</span></div>
+                <div class="frow-l"><b>Found</b><span>In the library</span></div>
                 <div class="found {found?.tone ?? ''}" role="status">
                   {#if found?.tone === "ok"}{@render okMark("plain")}{/if}{found?.text ?? ""}
                 </div>
               </div>
               <div class="frow">
-                <label class="frow-l" for="ob-data"
-                  ><b>Data folder</b><span>The catalog, on this computer</span></label
-                >
-                <input class="input" id="ob-data" type="text" spellcheck="false" bind:value={d.data} />
+                <label class="frow-l" for="ob-data"><b>Data folder</b><span>On this computer</span></label>
+                <div class="line">
+                  <input class="input" id="ob-data" type="text" spellcheck="false" title={d.data} bind:value={d.data} />
+                  <button class="btn-s" type="button" aria-label="Browse for the data folder" onclick={() => browse("data")}>Browse…</button>
+                </div>
               </div>
             </div>
           {/if}
         {:else if step === 2}
-          <span class="ob-eye">Step 2 of 3</span>
-          <h1 class="ob-h" tabindex="-1" bind:this={heading}>
-            {!engine.loaded ? "Checking this computer…" : pc.warn ? "This computer needs a look." : "This computer is ready."}
-          </h1>
-          <p class="ob-p">
-            {started
-              ? "Pickadee checked the graphics card and the models it needs."
-              : "Pickadee checked the graphics card for raw viewing. The engine loads its models when your first photos arrive."}
-            Settings shows this again, under Engine and models.
-          </p>
-          <SettingsEngine idle="Nothing to analyse yet. It starts with your first photos." />
-        {:else if step === 3}
-          <span class="ob-eye">Step 3 of 3</span>
+          <span class="ob-eye">Step 2 of 2</span>
           <h1 class="ob-h" tabindex="-1" bind:this={heading}>How you cull.</h1>
-          <p class="ob-p">Two choices now. Everything else is in Settings.</p>
           {#if draft}
             {@const d = draft}
             <div class="form">
               <div class="frow">
-                <label class="frow-l" for="ob-iso"><b>ISO cut-off for denoising</b><span>Keepers at or above it are denoised first</span></label>
+                <label class="frow-l" for="ob-iso"><b>ISO cut-off</b><span>To denoise first</span></label>
                 <input class="input iso" id="ob-iso" type="number" step="100" min="100" max={ISO_MAX} bind:value={d.iso_cutoff} />
               </div>
               <div class="frow">
-                <div class="frow-l"><b id="ob-accent">Accent</b><span>Current step, buttons and highlights</span></div>
+                <div class="frow-l"><b id="ob-accent">Accent</b><span>Buttons and highlights</span></div>
                 <AccentSwatches
                   value={d.accent}
                   labelledby="ob-accent"
@@ -353,6 +344,7 @@
           {#if ready.done !== null}
             <div class="prog" aria-hidden="true"><i style:width={`${Math.round(ready.done * 1000) / 10}%`}></i></div>
           {/if}
+          {#if downloading}<p class="ob-p">Suggestions start when the models are in.</p>{/if}
           <div class="next">
             <div>
               <b>Open an event</b><span>Your events are listed by year. Opening one starts its analysis.</span><kbd class="kbd">Ctrl K</kbd>
@@ -365,7 +357,8 @@
       </div>
     </div>
 
-    <div class="ob-foot">
+    {#if step > 0 && began}<ModelsProgress />{/if}
+    <div class="ob-foot" class:under={step > 0 && began}>
       {#if step > 0 && step < STEPS.length}
         <button class="skip" type="button" onclick={back} disabled={saving}>Back</button>
       {/if}
@@ -393,39 +386,6 @@
     display: grid;
     grid-template-columns: clamp(320px, 39vw, 560px) minmax(0, 1fr);
   }
-  .ob-img {
-    position: relative;
-    margin: 0;
-    overflow: hidden;
-    display: grid;
-    place-items: center;
-    background: var(--card);
-    border-right: 1px solid var(--line);
-  }
-  .ob-img.photo {
-    background: #070605;
-    border-right-color: transparent;
-  }
-  .ob-img img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-  .ob-img figcaption {
-    position: absolute;
-    left: 20px;
-    bottom: 20px;
-    padding: 7px 12px;
-    border-radius: 999px;
-    background: rgba(14, 12, 11, 0.8);
-    backdrop-filter: blur(6px);
-    font-size: 12px;
-    color: var(--muted);
-  }
-
   .ob-main {
     min-width: 0;
     min-height: 0;
@@ -518,6 +478,11 @@
     border-top: 1px solid var(--line);
     max-width: 600px;
   }
+  /* The download's bar is the line. */
+  .ob-foot.under {
+    padding-top: 20px;
+    border-top: 0;
+  }
   .skip {
     padding: 8px 0;
     border: 0;
@@ -582,6 +547,52 @@
     color: var(--ok);
   }
 
+  .get {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 58px;
+    box-sizing: border-box;
+    padding: 0 16px;
+    border: 1px solid var(--line-2);
+    border-radius: 12px;
+    background: var(--card);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .get:hover {
+    border-color: var(--line-3);
+  }
+  .get b {
+    flex: 1;
+    font-weight: 600;
+  }
+  .get-box {
+    flex: none;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    border: 1.5px solid var(--faint);
+    color: transparent;
+  }
+  .get input:checked + .get-box {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--ground);
+  }
+  .get:has(input:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .get-size {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
   /* Library and Culling: Settings' rows. */
   .form {
     display: flex;
@@ -592,7 +603,7 @@
   }
   .frow {
     display: grid;
-    grid-template-columns: 190px minmax(0, 1fr);
+    grid-template-columns: 150px minmax(0, 1fr);
     gap: 16px;
     align-items: center;
     padding: 14px 16px;
@@ -638,9 +649,6 @@
     border-color: color-mix(in srgb, var(--accent) 60%, var(--line-3));
     outline: none;
   }
-  .input[readonly] {
-    color: var(--muted);
-  }
   .input.iso {
     width: 120px;
   }
@@ -673,38 +681,6 @@
   .found.wait {
     color: var(--faint);
   }
-  .choice {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  /* Real radios, drawn as the mockup's: the circle is the span beside the hidden input. */
-  .opt {
-    position: relative;
-    display: flex;
-    gap: 12px;
-    align-items: flex-start;
-    padding: 12px 14px;
-    border-radius: 10px;
-    border: 1px solid var(--line-2);
-    background: var(--card);
-  }
-  .radio {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 18px;
-    height: 18px;
-    margin-top: 1px;
-    box-sizing: border-box;
-    border-radius: 50%;
-    border: 1.5px solid var(--line-3);
-  }
-  .opt-t span {
-    font-size: 12.5px;
-    color: var(--muted);
-  }
-
   /* Ready: the reading, then what to do next. */
   .prog {
     height: 6px;
@@ -777,10 +753,6 @@
     .frow {
       padding-top: 11px;
       padding-bottom: 11px;
-    }
-    .opt {
-      padding-top: 10px;
-      padding-bottom: 10px;
     }
   }
   @media (prefers-reduced-motion: reduce) {

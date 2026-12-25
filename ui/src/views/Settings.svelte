@@ -9,7 +9,7 @@
   //   the new folders' names, Look again with when it was last read, and Write sidecars (applied
   //   at once). A new library is looked at again at once, and its count shows once its reading
   //   reports. Another folder typed is checked before Save: where the events are in it.
-  // - Engine and models: the engine's rows (SettingsEngine), then the models folder.
+  // - Engine and models: the models' download and folder (SettingsModels), then the engine's rows (SettingsEngine).
   // - Keyboard (SettingsKeys), Privacy (SettingsPrivacy: what is sent, and the report) and About.
   // Each form with folders has its Save; nothing else does. Saves run one at a time, each over
   // the settings as the one before it left them. Esc (unless a field holds an edit not saved yet),
@@ -31,6 +31,8 @@
   import AccentSwatches from "../components/AccentSwatches.svelte";
   import SettingsEngine from "../components/SettingsEngine.svelte";
   import SettingsRemoved from "../components/SettingsRemoved.svelte";
+  import SettingsModels from "../components/SettingsModels.svelte";
+  import { models } from "../lib/models.svelte";
   import SettingsKeys from "../components/SettingsKeys.svelte";
   import SettingsNames from "../components/SettingsNames.svelte";
   import SettingsPrivacy from "../components/SettingsPrivacy.svelte";
@@ -57,17 +59,18 @@
 
   const open = $derived(router.settingsOpen);
   const section = $derived(router.settingsSection);
+  const waitsForModels = $derived(!!models.report?.enabled && models.report.state !== "ready");
 
   // ----- The settings: as saved, and as the forms have them. Read again each time it opens. ----
 
-  type Form = "general" | "library" | "handoff" | "models";
-  type Folder = "library" | "data" | "models" | "lightroom_library" | "dxo_output";
+  type Form = "general" | "library" | "handoff";
+  type Folder = "library" | "data" | "lightroom_library" | "dxo_output";
   let saved = $state<Settings | null>(null);
   let draft = $state<Settings | null>(null);
   /** Why the settings couldn't be read. */
   let loadError = $state<string | null>(null);
   /** Each form's line under it: Saved, or why not. */
-  let notes = $state<Record<Form, { ok: boolean; text: string } | null>>({ general: null, library: null, handoff: null, models: null });
+  let notes = $state<Record<Form, { ok: boolean; text: string } | null>>({ general: null, library: null, handoff: null });
   const timers: Partial<Record<Form, ReturnType<typeof setTimeout>>> = {};
   /** Reads and saves, one at a time and in order. */
   let queue: Promise<unknown> = Promise.resolve();
@@ -314,7 +317,7 @@
         saved = draft = null;
         loadError = null;
         namesSaid = "";
-        notes = { general: null, library: null, handoff: null, models: null };
+        notes = { general: null, library: null, handoff: null };
         // After any save still running, so it reads what that one wrote.
         queue = queue.then(() =>
           api.settings().then(
@@ -788,15 +791,8 @@
               <h3 class="s-h">Engine and models</h3>
               <p class="s-p">Everything runs on this computer. Nothing is sent anywhere.</p>
             </div>
-            <SettingsEngine />
-            {#if draft}
-              <form class="s-fields" onsubmit={(e) => saveFolders(e, "models", ["models"])}>
-                <div class="s-form">
-                  {@render folder("set-models", "models", "Models folder", "Models and the species and place lists. Read when Pickadee starts")}
-                </div>
-                <div class="s-actions"><button class="s-btn pri" type="submit">Save</button>{@render note("models")}</div>
-              </form>
-            {/if}
+            <SettingsModels />
+            <SettingsEngine idle={waitsForModels ? "Starts when the models are in." : undefined} />
           {:else if section === "keys"}
             <div class="s-head">
               <h3 class="s-h">Keyboard</h3>

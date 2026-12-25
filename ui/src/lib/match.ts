@@ -86,7 +86,7 @@ export function photoLine(g: Group<unknown>, query: string, loading: boolean, fi
   if (g.state === "error") {
     const e = g.error ?? "";
     if (/loading the scene search model/.test(e) && /os error 2|cannot find|not found|no such file/i.test(e))
-      return "Photo search needs the scene model (Settings › Engine and models).";
+      return "Photo search needs the models (Settings › Engine and models).";
     return `Search didn't work: ${e}`;
   }
   if (g.state === "done" && g.items.length === 0 && query && files === 0) return `No photo looks like “${query}”.`;

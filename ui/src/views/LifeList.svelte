@@ -414,7 +414,7 @@
       <div class="dex-fail" role="alert">
         <h1 class="dex-title">Life list</h1>
         <p>{failure}</p>
-        <p class="dex-hint">The life list sets your species against the country lists in models\species (tools/export_species_regions_gbif.py).</p>
+        <p class="dex-hint">The life list needs the models (Settings › Engine and models).</p>
       </div>
     {:else}
       <header class="dex-head">

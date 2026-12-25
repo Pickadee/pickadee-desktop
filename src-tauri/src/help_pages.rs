@@ -530,6 +530,7 @@ No. Pickadee never sends your photos or usage data. It analyses them on your com
 | When | Site | What is sent |
 | --- | --- | --- |
 | It looks for an update and downloads it | `github.com` and `release-assets.githubusercontent.com` | Nothing about you or your photos |
+| It downloads its models, during setup or from Settings | `github.com` and `release-assets.githubusercontent.com` | Nothing about you or your photos |
 | You open a species in the life list and its facts need fetching | `en.wikipedia.org` | The species' scientific name |
 | Same moment, for its conservation status | `www.wikidata.org` | The identifier of that species' entry |
 
@@ -935,14 +936,27 @@ The installer is not signed yet, so Windows may say it "protected your PC".
 
 ## First run
 
-1. Press **Set up Pickadee**.
-2. Under **Library**, type the folder that will hold your photos, as a full path from its drive or network share. Press `Enter` to check it. An example is a folder in `Pictures\Pickadee`.
-3. Check the **Data folder**. Pickadee keeps its catalog there, on this computer. The catalog is its record of your photos and decisions.
-4. Press **Continue**. The **This computer** step shows your graphics card and the models. A model is the part of Pickadee that finds the animal, finds a bird's eye or names the species. An orange mark means something needs attention.
-5. Under **Culling** (choosing which photos to keep), set the **ISO cut-off for denoising** and the **Accent** colour. Keepers at or above that ISO are denoised first.
+1. Leave **Download the models while I set up** ticked. A model is the part of Pickadee that finds the animal, finds a bird's eye or names the species. The download is 1.48 GB.
+2. Press **Set up Pickadee**. You can go on with the next steps meanwhile, and pause the download.
+3. Under **Library**, press **Browse…** and pick the folder that holds your photos, or will hold them. You can also type its full path and press `Enter`.
+4. Check the **Data folder**. Pickadee keeps its catalog there, on this computer. The catalog is its record of your photos and decisions.
+5. Press **Continue**. Under **Culling** (choosing which photos to keep), set the **ISO cut-off** and the **Accent** colour. Keepers at or above that ISO are denoised first.
 6. Press **Continue**, then **Go to Events**.
 
+Suggestions start once the models are in. The top of the window shows how far the download is.
+
+## Get the models later
+
+Without the models, Pickadee still imports, shows and sorts your photos, but it suggests nothing.
+
+1. Open **Settings**, then **Engine and models**.
+2. Press **Download 1.48 GB**. To use models copied from another computer, press **Use a folder…** instead.
+
+If the connection drops or you close Pickadee, the download goes on where it stopped. Pickadee checks every file. If one arrives damaged, press **Try again**.
+
 ## What your computer needs
+
+You need about 1.7 GB of free space for the models. If the disk is too full, press **Choose another folder…** and pick one on another disk.
 
 The models run on the graphics card when Pickadee can use it. Otherwise they run on the processor, which is slower.
 

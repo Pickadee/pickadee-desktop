@@ -21,6 +21,7 @@ mod hidden;
 mod jobs;
 mod lifelist;
 mod mcp;
+mod models;
 mod nas;
 mod notes;
 mod notices;
@@ -89,23 +90,18 @@ fn main() {
         std::process::exit(2);
     }
     let config = saved.with_overrides(var);
-    // An installed Pickadee has no models folder beside its exe: point the engine at the configured
-    // one. The engine worker is this exe again and inherits the variable.
-    if let Some(models) = config.models_to_use(var) {
-        // SAFETY: no other thread exists yet; the app's threads start below.
-        unsafe { std::env::set_var("PICKADEE_MODELS", models) };
-    }
     problems::watch_crashes(config.data.clone());
     let settings_locked = config::dev_overrides(var);
     // The installed app runs once, in the tray; a developer run runs next to it (see config::shell).
     let shell = config::shell(&config, var);
     if let Some(folder) = &shell.webview2 {
-        // SAFETY: as above, no other thread exists yet.
+        // SAFETY: no other thread exists yet; the app's threads start below.
         unsafe { std::env::set_var("WEBVIEW2_USER_DATA_FOLDER", folder) };
     }
     let tray = shell.tray;
     // Developer switch: every command runs on the main thread, as they once did, to measure against.
     let commands_on_main = var("PICKADEE_DEV_ON_MAIN").is_some();
+    let models = models::open(&config, !settings_locked, var);
     // The installed Pickadee looks for updates; a developer run only when PICKADEE_UPDATE_URL says where.
     let updates = update::UpdateState::new(!settings_locked, var("PICKADEE_UPDATE_URL"));
     let data = config.data.clone();
@@ -153,12 +149,17 @@ fn main() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(state)
         .manage(updates)
+        .manage(models)
         // Commands run on a thread of their own, in the order they arrive, so none holds the
         // window while it waits for the catalog (stall.rs).
         .invoke_handler(stall::dispatch(tauri::generate_handler![
             update::update_status,
             update::check_for_update,
             update::restart_to_update,
+            models::models_status,
+            models::download_models,
+            models::pause_models,
+            models::choose_models_folder,
             commands::events,
             commands::photos,
             commands::prefetch,
@@ -294,6 +295,7 @@ fn main() {
             // Where this program is, for Training's "Open in Pickadee".
             training::note_where(app.handle());
             training::start(app.handle());
+            models::resume(app.handle());
             engine::run(app.handle().clone());
             packs::run(app.handle().clone());
             search::start(app.handle().clone());

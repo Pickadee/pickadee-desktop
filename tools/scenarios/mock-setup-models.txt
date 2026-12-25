@@ -1,0 +1,23 @@
+# The models download while the setup goes on, and the photo shows what each part finds as it comes.
+runs: mock
+query: ?firstrun
+
+expect Download the models while I set up
+expect 1.48 GB
+expect-js !document.querySelector(".ob-img .mark")
+shot welcome
+click Set up Pickadee
+expect Where are your events?
+click Pause
+expect Models paused
+click Resume
+expect-js document.querySelectorAll(".ob-img .mark").length === 3
+fill LibraryYour events' folder = \\192.0.2.127\media\events
+click Back
+click Set up Pickadee
+expect-js document.querySelector("#ob-library").value.endsWith("events")
+click Continue
+expect How you cull.
+expect Models downloaded
+expect-js document.querySelector(".ob-img").innerText.includes("bird calling on the water")
+shot downloaded

@@ -486,6 +486,9 @@ pub fn save_settings(app: tauri::AppHandle, state: State<'_, AppState>, settings
                 .into(),
         );
     }
+    // The models folder is chosen apart from this form (models.rs), maybe since it was read.
+    let models = state.config.lock().unwrap().models.clone();
+    let settings = Config { models, ..settings };
     let before = state.lines().choice;
     state.save_settings(&crate::config::config_file(|v| std::env::var(v).ok()), settings)?;
     if state.lines().choice != before {

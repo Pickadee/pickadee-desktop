@@ -133,7 +133,7 @@ pub struct AppState {
     /// Scene search's text model and vectors, loaded on the first search (see search.rs).
     pub search: crate::search::SearchState,
     /// The species region filter's files, loaded on first use (see geo.rs).
-    geo: std::sync::OnceLock<Arc<crate::geo::Geo>>,
+    geo: std::sync::RwLock<Option<Arc<crate::geo::Geo>>>,
     /// The species guide's requests (Wikipedia and Wikidata). Developer switch
     /// `PICKADEE_DEV_OFFLINE`: every request fails, as with no network.
     pub fetch: Arc<dyn crate::fetch::Fetch>,
@@ -190,7 +190,7 @@ impl AppState {
             relink: crate::relink::RelinkState::default(),
             storage,
             search: crate::search::SearchState::default(),
-            geo: std::sync::OnceLock::new(),
+            geo: std::sync::RwLock::new(None),
             fetch: if std::env::var_os("PICKADEE_DEV_OFFLINE").is_some() {
                 Arc::new(crate::fetch::Offline)
             } else {
@@ -248,7 +248,9 @@ impl AppState {
         if !self.first_run.load(Ordering::SeqCst) {
             return Err("Pickadee is set up already: Settings changes it.".into());
         }
-        let settings = settings.tidy();
+        // The models folder is chosen apart from this form (models.rs), maybe since it was read.
+        let models = self.config.lock().unwrap().models.clone();
+        let settings = Config { models, ..settings.tidy() };
         // Before anything is made: a relative folder would land beside wherever Pickadee was started.
         crate::config::check_folders(&settings)?;
         let developer = crate::config::dev_overrides(&var);
@@ -300,7 +302,16 @@ impl AppState {
     }
 
     pub fn geo(&self) -> Arc<crate::geo::Geo> {
-        Arc::clone(self.geo.get_or_init(|| Arc::new(crate::geo::Geo::load())))
+        if let Some(geo) = &*self.geo.read().unwrap() {
+            return Arc::clone(geo);
+        }
+        Arc::clone(self.geo.write().unwrap().get_or_insert_with(|| Arc::new(crate::geo::Geo::load())))
+    }
+
+    /// The species lists were downloaded: what was read without them is read again.
+    pub fn forget_geo(&self) {
+        *self.geo.write().unwrap() = None;
+        self.search.forget_animals();
     }
 }
 

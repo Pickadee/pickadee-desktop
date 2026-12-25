@@ -1,7 +1,7 @@
 // The engine in words (plan shell-a), shared by the title bar's chip and Settings' Engine and
 // models: the device the engine runs on, with its detector, eye models and species model, and
-// where raw viewing renders. It warns when the WebView doesn't render on the NVIDIA card (raw
-// viewing is fast only there), the engine has no detector, no species model or no scene search
+// where raw viewing renders. Any graphics card will do; it warns when the engine or raw viewing
+// runs on the processor, the engine has no detector, no species model or no scene search
 // model, or an eye model didn't load.
 import type { EngineStatus } from "./api";
 
@@ -22,6 +22,9 @@ export function shortName(renderer: string): { name: string; nvidia: boolean } {
   const name = (angle ? angle[1] : renderer).replace(/\(R\)|\(TM\)/g, "").trim();
   return { name: name || "Unknown GPU", nvidia };
 }
+
+/** Windows' own renderer, or none: raw viewing runs on the processor. */
+export const drawnByCpu = (gl: Webgl) => /Basic Render|SwiftShader|No WebGL/i.test(`${gl.name} ${gl.renderer}`);
 
 let probed: Webgl | null = null;
 
@@ -61,7 +64,7 @@ export function engineLines(engine: EngineStatus | null, gl: Webgl | null): Engi
   const device = engine?.device ?? null;
   const lines: EngineLine[] = [];
   const line = (about: EngineLine["about"], text: string, detail = text, warn = false) => lines.push({ about, text, detail, warn });
-  if (device?.reason) line("device", device.reason, device.reason, !device.nvidia);
+  if (device?.provider === "cpu" && device.reason) line("device", device.reason, device.reason, true);
   // Which detector finds the animal (plan 2c); without one, photos get no subject facts.
   if (engine?.detector) line("detector", `Detector: ${engine.detector}`, engine.detector);
   else if (device !== null) line("detector", `No detector: ${engine?.detectorError ?? "unknown reason"}`, undefined, true);
@@ -81,8 +84,8 @@ export function engineLines(engine: EngineStatus | null, gl: Webgl | null): Engi
   if (gl) {
     const where = gl.renderer || gl.name;
     // Settings names the card ("Intel UHD Graphics 630"); the chip's title keeps the driver's string.
-    if (gl.nvidia) line("raw", `Raw viewing: ${where}`, gl.name);
-    else line("raw", `Raw viewing: ${where}, not on the NVIDIA card: raw viewing will be slower`, `${gl.name}: raw viewing will be slower`, true);
+    if (drawnByCpu(gl)) line("raw", `Raw viewing: ${where}, on the processor: slower`, "On the processor, more slowly", true);
+    else line("raw", `Raw viewing: ${where}`, gl.name);
   }
   return lines;
 }
@@ -125,6 +128,6 @@ export function chipOf(engine: EngineStatus | null, gl: Webgl | null): { text: s
       ? "Engine starting…"
       : "Engine idle";
   const lines = engineLines(engine, gl);
-  const warn = (device !== null && !device.nvidia) || lines.some((l) => l.warn);
+  const warn = device?.provider === "cpu" || lines.some((l) => l.warn);
   return { text, warn, title: lines.length ? lines.map((l) => l.text).join("\n") : undefined };
 }

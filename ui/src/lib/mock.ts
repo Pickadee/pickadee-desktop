@@ -148,6 +148,12 @@ function analysisNow(): [number, number] {
 }
 function engineStatusNow() {
   const [analysed, total] = analysisNow();
+  // The engine waits for the models.
+  if (modelsState !== "ready")
+    return { ...engineRunning(0, 0), state: "", device: null, detector: null, eyeModels: [], speciesModel: null, sceneModel: null };
+  return engineRunning(analysed, total);
+}
+function engineRunning(analysed: number, total: number) {
   return {
     state: "running",
     device:
@@ -1641,6 +1647,49 @@ let firstRunDone = false;
 const checkpoints: Record<number, unknown> = {};
 let nextEvent = 30;
 
+// The models' download (models.rs): `?models=` none, downloading, paused, offline, full, damaged, refused
+// or ready; else none on `?firstrun` (Set up Pickadee starts it), and ready.
+const modelsParts: [string, number][] = [
+  ["animal", 224_656_899],
+  ["species", 681_981_604],
+  ["search", 573_793_584],
+];
+const modelsTotal = modelsParts.reduce((t, [, n]) => t + n, 0);
+let modelsState = params.get("models") ?? (params.has("firstrun") ? "none" : "ready");
+let modelsDone = modelsState === "ready" ? modelsTotal : ["none", "full"].includes(modelsState) ? 0 : modelsState === "damaged" ? 224_656_899 : 412_000_000;
+let modelsFolder = settingsValue.models;
+let modelsTimer: ReturnType<typeof setInterval> | undefined;
+const modelsListeners: ((payload: unknown) => void)[] = [];
+function modelsNow() {
+  let left = modelsDone;
+  const parts = modelsParts.map(([part, total]) => {
+    const done = Math.min(total, left);
+    left -= done;
+    return { part, done, total };
+  });
+  return {
+    state: modelsState,
+    enabled: true,
+    parts,
+    done: modelsDone,
+    total: modelsTotal,
+    secondsLeft: modelsState === "downloading" ? (modelsTotal - modelsDone) / 6e6 : null,
+    folder: modelsFolder,
+    ...(modelsState === "full" ? { need: 1_680_432_087, free: 900_000_000 } : modelsState === "damaged" ? { part: "species" } : {}),
+  };
+}
+function modelsGo(state: string) {
+  clearInterval(modelsTimer);
+  modelsState = state;
+  if (state === "downloading")
+    modelsTimer = setInterval(() => {
+      modelsDone = Math.min(modelsTotal, modelsDone + modelsTotal / 100);
+      if (modelsDone === modelsTotal) modelsGo("ready");
+      else modelsListeners.forEach((h) => h(modelsNow()));
+    }, 250);
+  modelsListeners.forEach((h) => h(modelsNow()));
+}
+
 function mockUpdate() {
   const looked = { lookedMs: Date.now() - 12 * 60_000, enabled: params.get("update") !== "dev" };
   switch (params.get("update")) {
@@ -2107,9 +2156,22 @@ export async function call<T>(cmd: string, args?: Record<string, unknown>): Prom
     // In-app updates, as on the canvas: `?update=ready` (the title bar's pill and About's
     // Restart to update), `downloading`, `failed`, `dev` (no Updates row); else up to date.
     update_status: () => mockUpdate(),
+    models_status: () => modelsNow(),
+    download_models: () => modelsGo("downloading"),
+    pause_models: () => modelsGo("paused"),
+    choose_models_folder: () => {
+      modelsFolder = String.raw`D:\Pickadee models`;
+      if (args?.download) modelsGo("downloading");
+      else {
+        modelsDone = modelsTotal;
+        modelsGo("ready");
+      }
+      return modelsNow();
+    },
     // Settings › Privacy: connections.rs's list, and a report.
     connections: () => [
       { what: "Updates", sites: ["github.com", "release-assets.githubusercontent.com"], sent: "Nothing about you or your photos" },
+      { what: "Models", sites: ["github.com", "release-assets.githubusercontent.com"], sent: "Nothing about you or your photos" },
       { what: "Species guide", sites: ["en.wikipedia.org", "www.wikidata.org"], sent: "The name of a species" },
     ],
     problem_report: () =>
@@ -2187,9 +2249,9 @@ export function on(event: string, handler: (payload: unknown) => void): () => vo
       if (i >= 0) checkListeners.splice(i, 1);
     };
   }
-  if (event === "nas-scan" || event === "engine" || event === "handoff" || event === "suggestions") {
+  if (event === "nas-scan" || event === "models-status" || event === "engine" || event === "handoff" || event === "suggestions") {
     const list =
-      event === "engine" ? engineListeners : event === "handoff" ? handoffListeners : event === "suggestions" ? suggestListeners : nasListeners;
+      event === "models-status" ? modelsListeners : event === "engine" ? engineListeners : event === "handoff" ? handoffListeners : event === "suggestions" ? suggestListeners : nasListeners;
     list.push(handler);
     return () => {
       const i = list.indexOf(handler);

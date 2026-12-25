@@ -1,14 +1,23 @@
-//! Where the engine's models are: `PICKADEE_MODELS` if set, and nowhere else then (the installed
-//! Pickadee always sets it), else a `models` folder next to the exe or
+//! Where the engine's models are: the folder the app names (`use_dir`, it always does), else
+//! `PICKADEE_MODELS` if set, and nowhere else then, else a `models` folder next to the exe or
 //! up to four folders above it (in development that finds the repository's git-ignored `models\`
 //! from `target\<profile>\`).
 
 use std::path::{Path, PathBuf};
+use std::sync::RwLock;
+
+static NAMED: RwLock<Option<PathBuf>> = RwLock::new(None);
+
+/// The models are in `folder` from now on, which may not be there yet.
+pub fn use_dir(folder: PathBuf) {
+    *NAMED.write().unwrap() = Some(folder);
+}
 
 /// The models folder, if there is one.
 pub fn dir() -> Option<PathBuf> {
-    if let Some(d) = std::env::var_os("PICKADEE_MODELS") {
-        return Some(PathBuf::from(d)).filter(|d| d.is_dir());
+    let named = NAMED.read().unwrap().clone();
+    if let Some(d) = named.or_else(|| std::env::var_os("PICKADEE_MODELS").map(PathBuf::from)) {
+        return Some(d).filter(|d| d.is_dir());
     }
     find_from(&std::env::current_exe().ok()?)
 }

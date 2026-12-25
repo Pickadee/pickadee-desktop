@@ -83,11 +83,11 @@ const noScene = chipOf(status({ ...ready, sceneModel: null, sceneError: "models\
 assert.equal(noScene.warn, true);
 assert.ok(noScene.title?.includes("No search model: models\\scene is empty"), noScene.title);
 
-// Raw viewing elsewhere warns.
+// Raw viewing on the processor warns.
 const basic = chipOf(ready, glBasic);
 assert.equal(basic.text, "Engine on GTX 1050 Ti");
 assert.equal(basic.warn, true);
-assert.ok(basic.title?.endsWith(`Raw viewing: ${BASIC}, not on the NVIDIA card: raw viewing will be slower`), basic.title);
+assert.ok(basic.title?.endsWith(`Raw viewing: ${BASIC}, on the processor: slower`), basic.title);
 
 // On the CPU, with why, and nothing loaded: every gap is a line, and it warns.
 const cpu = chipOf(
@@ -120,8 +120,16 @@ for (const state of ["restarting", "running"]) {
   assert.ok(switched.title?.startsWith("The graphics card ran out of memory\n"), switched.title);
 }
 
-// A device that isn't NVIDIA warns even without a reason line.
-assert.equal(chipOf(status({ state: "running", device: { ...gpu, name: "Intel UHD", nvidia: false }, detector: "d", speciesModel: "s" }), null).warn, true);
+// Any graphics card will do: another brand warns of nothing, and the engine's note on it isn't shown.
+const INTEL = "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x00009A49) Direct3D11 vs_5_0 ps_5_0, D3D11)";
+const intel = chipOf(
+  status({ ...ready, device: { provider: "directMl", name: "Intel(R) Iris(R) Xe Graphics", nvidia: false, reason: "no NVIDIA card found" } }),
+  { ...shortName(INTEL), renderer: INTEL },
+);
+assert.equal(intel.warn, false);
+assert.ok(!intel.title?.includes("NVIDIA"), intel.title);
+// The processor warns even without a reason line.
+assert.equal(chipOf(status({ ...ready, device: { provider: "cpu", name: "CPU", nvidia: false, reason: null } }), glNvidia).warn, true);
 
 // Missing models only count once the worker has a device: before, nothing is missing yet.
 assert.equal(chipOf(status({ state: "idle", eyeErrors: ["stale"] }), null).title, "Every photo is analysed. The engine starts when new photos arrive.");
@@ -136,8 +144,7 @@ assert.deepEqual(
     ["eyes", "learned-eye 2026-12-24", false],
     ["species", "bioclip-2", false],
     ["scene", "siglip2-b16-384", false],
-    // Settings names the card; the chip's title keeps the driver's whole string.
-    ["raw", "Microsoft Basic Render Driver: raw viewing will be slower", true],
+    ["raw", "On the processor, more slowly", true],
   ],
 );
 // A warning keeps its whole text as its detail.

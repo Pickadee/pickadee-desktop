@@ -1,0 +1,74 @@
+[
+  {
+    "part": "animal",
+    "file": "detect/yolo11s-640.json",
+    "bytes": 2466,
+    "sha256": "d86f80a3c5114c13c973688f5e08c93137e4bcc88b65a14357d22304a689bd88"
+  },
+  {
+    "part": "animal",
+    "file": "detect/yolo11s-640.onnx",
+    "bytes": 38082660,
+    "sha256": "d27ce7c4fbf1750f35e5e851c170287cf61e4aee4df7c35f3e4178ad1410da35"
+  },
+  {
+    "part": "animal",
+    "file": "scene/siglip2-b16-384.json",
+    "bytes": 673,
+    "sha256": "babaceaf63043cfe5862b4c6e43c2f49d826781681ad08dd8b7d33e801fe1810"
+  },
+  {
+    "part": "animal",
+    "file": "scene/siglip2-b16-384.vision.onnx",
+    "bytes": 186571100,
+    "sha256": "418d277deee1a405ab1cd569c8fbef9b8ca73eb9a18d9fb90026b05336b29a2c"
+  },
+  {
+    "part": "species",
+    "file": "species/bioclip-2.json",
+    "bytes": 5419162,
+    "sha256": "36921ef1bade77f0d13ae9cfd6799b94dd78a350d2b73f71e74b9fc7d7554562"
+  },
+  {
+    "part": "species",
+    "file": "species/bioclip-2.regions.json",
+    "bytes": 1862720,
+    "sha256": "d4b274b159c1e47e98a2864409a6a983e8183674490ff86059d60080459ee24c"
+  },
+  {
+    "part": "species",
+    "file": "species/names.json",
+    "bytes": 1666341,
+    "sha256": "61f9d534ed55d92d0d2602c53c2e75d896ee31301b2ef54e22931cf47d8b4c48"
+  },
+  {
+    "part": "species",
+    "file": "species/places.json",
+    "bytes": 8602101,
+    "sha256": "70a4280ff17a878a6b0414a0c6c852e390b8c81d1637c62d9a8bfda7f9d2d9eb"
+  },
+  {
+    "part": "species",
+    "file": "species/bioclip-2.taxa.f16",
+    "bytes": 55908864,
+    "sha256": "3a4440fab5c5504ea94ae522ad8e8c1a610bcc51bde5bff28721f59566a5b8b6"
+  },
+  {
+    "part": "species",
+    "file": "species/bioclip-2.onnx",
+    "bytes": 608522215,
+    "sha256": "61cf1f91aaeaabe9fea491dd6132fd3073c6126d72cd34378b2334174553eebf"
+  },
+  {
+    "part": "search",
+    "file": "scene/siglip2-b16-384.tokenizer.json",
+    "bytes": 34363039,
+    "sha256": "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322"
+  },
+  {
+    "part": "search",
+    "file": "scene/siglip2-b16-384.text.onnx",
+    "bytes": 539430545,
+    "sha256": "0b76dc8abd777d0f5df7bfcdb70fc3d9137741b2e532b3151d3eef8de072f256"
+  }
+]

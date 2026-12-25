@@ -1089,6 +1089,34 @@ export type UpdateState =
   | { state: "ready"; version: string; notes: string }
   | { state: "failed"; error: string };
 export type UpdateReport = UpdateState & { lookedMs: number | null; enabled: boolean };
+/** The models' download (models.rs). Also sent as `models-status`. */
+export type ModelsState =
+  | { state: "none" }
+  | { state: "downloading" }
+  | { state: "paused" }
+  | { state: "offline" }
+  | { state: "full"; need: number; free: number }
+  | { state: "damaged"; part: string }
+  | { state: "refused" }
+  | { state: "unwritable"; error: string }
+  | { state: "ready" };
+export type ModelsReport = ModelsState & {
+  /** False in a developer run: nothing to download from. */
+  enabled: boolean;
+  /** "animal", "species" and "search", in the order they come; bytes. */
+  parts: { part: string; done: number; total: number }[];
+  done: number;
+  total: number;
+  secondsLeft: number | null;
+  folder: string;
+};
+export const modelsStatus = () => call<ModelsReport>("models_status");
+/** Starts the download, or goes on with it. */
+export const downloadModels = () => call<void>("download_models");
+export const pauseModels = () => call<void>("pause_models");
+/** Asks for another models folder: one with the models in it, or (`download`) one to download them
+ * to. Null when the dialog is closed without a choice. */
+export const chooseModelsFolder = (download: boolean) => call<ModelsReport | null>("choose_models_folder", { download });
 export const updateStatus = () => call<UpdateReport>("update_status");
 /** Looks now (Settings › About's Check now); answers once the look and any download end. */
 export const checkForUpdate = () => call<UpdateReport>("check_for_update");
@@ -1247,6 +1275,7 @@ export async function on<T>(
     | "cards"
     | "usb-cameras"
     | "import-progress"
+    | "models-status"
     | "import-done"
     | "import-queue"
     | "card-scan"

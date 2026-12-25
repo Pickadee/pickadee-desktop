@@ -31,6 +31,8 @@
   import { router } from "../lib/router.svelte";
   import { shell } from "../lib/shell.svelte";
   import { tabs } from "../lib/tabs.svelte";
+  import { modelsChip } from "../lib/models";
+  import { models } from "../lib/models.svelte";
   import { update } from "../lib/update.svelte";
   import { updateView } from "../lib/update";
   import BulbulMark from "./BulbulMark.svelte";
@@ -69,7 +71,7 @@
   const work = $derived(analysisOf(engine.status, 5));
   /** The ring's circumference (r 6) and the part drawn. */
   const RING = 2 * Math.PI * 6;
-  const ringDash = $derived(work ? `${((RING * work.analysed) / work.total).toFixed(2)} ${RING.toFixed(2)}` : "");
+  const dash = (share: number) => `${(RING * share).toFixed(2)} ${RING.toFixed(2)}`;
 
   // Where the photos live, whether it answers (storage.rs, lib/storage.svelte.ts) and how full its
   // disk is (lib/space.ts): a bar in green, yellow or red, with the free space in figures from
@@ -123,6 +125,10 @@
   // An update downloaded (lib/update.svelte.ts): "Restart to update" before the library.
   const pill = $derived(updateView(update.report, now).pill);
   onMount(() => update.watch());
+
+  // The models not here yet: how far their download is, or that it needs a look.
+  const missing = $derived(modelsChip(models.report));
+  onMount(() => models.watch());
 
   // ----- The event's bar: what gives way so its name stays whole ----------------------------------
   const culling = $derived(!bare && router.screen === "cull" && cullBar.host !== null);
@@ -182,6 +188,25 @@
           {#if !tight}Restart to update{/if}
         </button>
       {/if}
+      {#if missing}
+        <button class="gpu store" type="button" title={missing.title} aria-label={missing.title} disabled={veiled} onclick={() => router.settings("engine")}>
+          {#if missing.share !== null}
+            <svg class="ring" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"
+              ><circle class="ring-track" cx="8" cy="8" r="6" stroke-width="2.5"></circle><circle
+                class="ring-arc"
+                cx="8"
+                cy="8"
+                r="6"
+                stroke-width="2.5"
+                stroke-dasharray={dash(missing.share)}
+              ></circle></svg
+            >
+          {:else}
+            <span class="pulse" class:low={missing.warn} class:idle={!missing.warn}></span>
+          {/if}
+          {missing.text}
+        </button>
+      {/if}
       {#if work}
         <span class="gpu work" title={work.title}>
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"
@@ -192,7 +217,7 @@
               r="6"
               stroke-width="2.5"
               stroke-linecap="round"
-              stroke-dasharray={ringDash}
+              stroke-dasharray={dash(work.analysed / work.total)}
             ></circle></svg
           >
           {#if !tight}
@@ -394,6 +419,7 @@
     white-space: nowrap;
   }
   /* The analysis' count: a ring that fills from the top, and the numbers in the text colour. */
+  .ring,
   .work svg {
     flex: none;
     transform: rotate(-90deg);
@@ -411,6 +437,10 @@
   .pulse.warn {
     background: var(--reject);
     box-shadow: 0 0 0 3px rgba(238, 90, 60, 0.18);
+  }
+  .pulse.low {
+    background: var(--low);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--low) 18%, transparent);
   }
   /* The storage chip: a button (it looks again), drawn as the engine's chip. */
   .store {

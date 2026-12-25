@@ -108,12 +108,9 @@ If your camera's raws don't open, please [open an issue](https://github.com/Pick
 
 - Pickadee never changes, renames or overwrites a camera original. Your decisions go into its own catalog and into XMP sidecars.
 - A file is cleared from the card only after it and its library copy have both been read in full and are identical.
-- There is no telemetry or crash reporting. Pickadee goes online to look for updates and to fetch facts about a species you open. Every site is listed in Settings and in [`connections.rs`](src-tauri/src/connections.rs), with what is sent.
+- There is no telemetry or crash reporting. Pickadee goes online to download its models, to look for updates and to fetch facts about a species you open. Every site is listed in Settings and in [`connections.rs`](src-tauri/src/connections.rs), with what is sent.
 
 ## Install
-
-> [!IMPORTANT]
-> The models that suggest keepers, name species and search by scene are **not in the installer yet**. Without them, Pickadee still imports, shows, sorts and exports your photos. See [Models](#models).
 
 Download the latest installer from [Releases](https://github.com/Pickadee/pickadee-desktop/releases) and run it. After that, Pickadee updates itself.
 
@@ -121,7 +118,7 @@ Windows may say it "protected your PC", because the installer isn't signed with 
 
 ### Models
 
-Until the models come with the installer, the `export_*.py` scripts in [`tools/`](tools/) build the folder they go in. [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists every model with its source and licence.
+The first setup downloads the models that suggest keepers, name species and search by scene (1.48 GB). You can skip them: Pickadee still imports, shows, sorts and exports your photos, and **Settings** offers them again. The `export_*.py` scripts in [`tools/`](tools/) made them. [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists every model with its source and licence.
 
 ## Help
 

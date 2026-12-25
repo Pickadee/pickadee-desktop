@@ -1,0 +1,21 @@
+# Unticked, nothing is downloaded, the setup goes on, and Settings offers the models.
+runs: mock
+query: ?firstrun
+
+expect Download the models while I set up
+expect-js (document.querySelector(".get input").click(), !document.querySelector(".get input").checked)
+click Set up Pickadee
+expect Where are your events?
+expect-not Pause
+fill LibraryYour events' folder = \\192.0.2.127\media\events
+click Continue
+click Continue
+click Go to Events
+expect No models
+click Models: not downloaded
+expect Use a folder…
+click Download 1.48 GB
+expect Pause
+expect-js /Models [5-9]\d%/.test(document.body.innerText)
+expect Models downloaded
+expect-not No models

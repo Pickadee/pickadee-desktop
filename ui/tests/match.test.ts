@@ -72,7 +72,7 @@ assert.equal(photoLine(g("done", 3), "a fish", false), null);
 assert.equal(photoLine(g("idle"), "", false), null);
 assert.equal(
   photoLine(g("error", 0, "loading the scene search model: reading siglip2-b16-384.json: The system cannot find the file specified. (os error 2)"), "x", false),
-  "Photo search needs the scene model (Settings › Engine and models).",
+  "Photo search needs the models (Settings › Engine and models).",
 );
 assert.equal(photoLine(g("error", 0, "disk on fire"), "x", false), "Search didn't work: disk on fire");
 

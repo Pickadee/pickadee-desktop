@@ -12,6 +12,7 @@ pub struct Connection {
 
 pub const CONNECTIONS: &[Connection] = &[
     Connection { what: "Updates", sites: &["github.com", "release-assets.githubusercontent.com"], sent: "Nothing about you or your photos" },
+    Connection { what: "Models", sites: &["github.com", "release-assets.githubusercontent.com"], sent: "Nothing about you or your photos" },
     Connection {
         what: "Species guide",
         sites: &["en.wikipedia.org", "www.wikidata.org"],

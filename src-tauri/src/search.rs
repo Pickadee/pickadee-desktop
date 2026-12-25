@@ -81,6 +81,13 @@ pub struct SearchState {
     refreshing: AtomicBool,
 }
 
+impl SearchState {
+    /// The species seen are read again at the next search: their names and places have changed.
+    pub fn forget_animals(&self) {
+        *self.animals.lock().unwrap() = None;
+    }
+}
+
 /// The species seen as they were at `version` of the search's connection to the catalog at `path`.
 struct Snapshot {
     path: PathBuf,
