@@ -67,7 +67,7 @@ npm run tauri dev
 ## How to work
 
 1. **Plan first** when a task has three steps or more, or a design decision. Write down what will change and how you'll prove it. If the work goes wrong, stop and plan again.
-2. **Keep the context small.** Give research and independent pieces to subagents, one task each.
+2. **Keep the context small.** If your tool has subagents, give them research and independent pieces, one task each.
 3. **Fix bugs without hand-holding.** Start from the log, the error or the failing test, reproduce the problem, and fix its cause. No temporary fixes.
 4. **Make the smallest change that fully works.** Touch only what the task needs and reuse what is there. If a larger change feels hacky, look for the simpler design before presenting it. Skip that for obvious fixes.
 5. **Prove it before calling it done.** Run the tests, read the logs, and compare the behaviour with `main` when that matters. Ask whether a senior reviewer would approve it.
