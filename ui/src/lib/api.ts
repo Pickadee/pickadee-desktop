@@ -110,7 +110,7 @@ export interface HomeData {
 
 /** "Locate folder": the folders under one, and the way there. */
 export interface LocateListing {
-  /** From the library, or from "This PC", down to this folder. `path` null: the list of drives. */
+  /** From the library, or from "This computer", down to this folder. `path` null: the list of drives. */
   trail: { name: string; path: string | null }[];
   path: string | null;
   folders: { name: string; path: string; event: EventRef | null }[];
@@ -158,7 +158,7 @@ export interface Settings {
   /** The languages a species is named in, the main one first: "en", "fr", "zh" (Settings, General;
    * lib/names.ts). */
   species_names: string[];
-  /** How many GB of this PC's disk the newest events' copies may take (Settings, Library). */
+  /** How many GB of this computer's disk the newest events' copies may take (Settings, Library). */
   local_copies_gb: number;
   suggest: SuggestLines;
 }
@@ -1057,7 +1057,7 @@ export interface Disk {
   total: number;
 }
 export const storageStatus = () => call<StorageStatus>("storage_status");
-/** What the newest events' copies on this PC take now (Settings, Library; lib/localcopies.ts). */
+/** What the newest events' copies on this computer take now (Settings, Library; lib/localcopies.ts). */
 export const localCopies = () => call<import("./localcopies").LocalCopiesUse>("local_copies");
 /** Looks at the library folder and its disk now and answers with what it found (4 s at most). */
 export const libraryDisk = () => call<StorageStatus>("library_disk");
@@ -1177,7 +1177,7 @@ export const photoPlaces = (photos: number[]) => call<Record<number, [number, nu
 // ----- Export to ---------------------------------------------------------------------------
 /** Which file of a photo goes: its denoised version when it has one, or its own file. */
 export type ExportVersion = "denoised" | "original";
-/** A program photos can be exported to: found on this PC, or chosen by hand. */
+/** A program photos can be exported to: found on this computer, or chosen by hand. */
 export interface ExportProgram {
   id: string;
   name: string;

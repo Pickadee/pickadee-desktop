@@ -1037,7 +1037,7 @@ const history: { undo: PhotoSummary[][]; redo: PhotoSummary[][] } = { undo: [], 
 
 /** The mock's version of `apply` in pickadee-library's decisions.rs. */
 // ----- Export to -----------------------------------------------------------------------------------
-// What a PC with a few photo programs would list. `?export=new` starts with nothing exported yet
+// What a computer with a few photo programs would list. `?export=new` starts with nothing exported yet
 // (no quick actions) and nothing remembered.
 const EXPORT_FOUND: [string, string, boolean][] = [
   ["lightroom", "Adobe Lightroom", false],
@@ -1571,7 +1571,7 @@ function libraryListing(path: string | null, events: EventCard[]): FolderListing
   };
 }
 
-// "Locate folder": the library's folders (or this PC's drives), and what each would give the event.
+// "Locate folder": the library's folders (or this computer's drives), and what each would give the event.
 const LOCATE: Record<string, string[]> = {
   "": ["2026", "2025", "2026-09_Birding"],
   "2026": ["Hills and views", "All of it", "Counting", "Somewhere else", "ElmPark2"],
@@ -1585,7 +1585,7 @@ function locateListing(path: string | null, pc: boolean): LocateListing {
     const parts = at?.split("\\") ?? [];
     const names = at === null ? ["C:", "D:"] : parts.length === 1 ? ["Photos"] : [];
     return {
-      trail: [{ name: "This PC", path: null }, ...parts.map((name, i) => ({ name, path: parts.slice(0, i + 1).join("\\") }))],
+      trail: [{ name: "This computer", path: null }, ...parts.map((name, i) => ({ name, path: parts.slice(0, i + 1).join("\\") }))],
       path: at,
       folders: names.map((name) => ({ name, path: at === null ? name : `${at}\\${name}`, event: null })),
     };
@@ -1966,7 +1966,7 @@ export async function call<T>(cmd: string, args?: Record<string, unknown>): Prom
     export_to: (): ExportResult => {
       const ids = args?.photos as number[];
       const p = exportList().find((x) => x.id === args?.program);
-      if (!p) throw new Error("That program isn't on this PC any more.");
+      if (!p) throw new Error("That program isn't on this computer any more.");
       const chose = (args?.version ?? null) as ExportVersion | null;
       const version = chose ?? (p.original ? "original" : "denoised");
       const denoised = version === "denoised" ? denoisedOf(ids).length : 0;
@@ -2235,7 +2235,7 @@ const PICTURE: [number, number] = [3000, 2000];
 /**
  * `?unreadable` in mock mode: the egrets' first photo is a .jpg that isn't a JPEG, as phones and
  * chat apps save them (the app's thumbnail route answers 415 with UNREADABLE's text). `?unsupported`:
- * it is the raw of a camera Pickadee can't decode. `?nodecoder`: a HEIF photo, on a PC with nothing
+ * it is the raw of a camera Pickadee can't decode. `?nodecoder`: a HEIF photo, on a computer with nothing
  * to decode it.
  */
 export const unreadable = (id: number): string | null => {

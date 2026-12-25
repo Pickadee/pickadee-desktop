@@ -160,7 +160,7 @@ fn a_library_that_does_not_answer_is_an_error_within_seconds() {
         serde_json::from_str(client.tool("list_events", json!({}))["content"][0]["text"].as_str().unwrap()).unwrap();
     client.tool("list_photos", json!({ "event": events["events"][0]["id"] }));
     println!("the catalog's tools: {:?}", start.elapsed());
-    assert!(start.elapsed() < Duration::from_secs(5), "the catalog is on this PC");
+    assert!(start.elapsed() < Duration::from_secs(5), "the catalog is on this computer");
     for view in ["eye", "whole"] {
         let start = Instant::now();
         let args = json!({ "photo": 1, "view": view });

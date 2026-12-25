@@ -1100,7 +1100,7 @@ mod tests {
     }
 
     /// Stage B (criterion 4): an import packs each photo from the card. Once it is over, the
-    /// library taken away, every photo's thumbnail and preview still come, from this PC. With real raws
+    /// library taken away, every photo's thumbnail and preview still come, from this computer. With real raws
     /// from `samples\` (skipped without them); prints how long the import took.
     #[test]
     fn an_imported_cards_pictures_come_without_the_library() {

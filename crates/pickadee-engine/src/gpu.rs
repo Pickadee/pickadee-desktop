@@ -28,7 +28,7 @@ pub fn pick(adapters: &[Adapter]) -> Option<&Adapter> {
     adapters.iter().filter(|a| !a.software).max_by_key(|a| (a.is_nvidia(), a.memory_mb))
 }
 
-/// This PC's adapters, in DXGI order. Empty if DXGI can't be reached.
+/// This computer's adapters, in DXGI order. Empty if DXGI can't be reached.
 #[cfg(windows)]
 pub fn adapters() -> Vec<Adapter> {
     use windows::Win32::Graphics::Dxgi::{CreateDXGIFactory1, DXGI_ADAPTER_FLAG_SOFTWARE, IDXGIFactory1};

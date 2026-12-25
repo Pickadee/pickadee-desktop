@@ -681,10 +681,10 @@
                     <div class="s-row-l"><b>New event folders</b><span>Named by day and event</span></div>
                     <div class="s-input s-show"><span>2026-10-28_Pyrenees</span></div>
                   </div>
-                  {@render folder("set-data", "data", "Data folder", "Catalog, thumbnails and backups on this PC. Read when Pickadee starts")}
-                  <!-- How much of this PC's disk the newest events' copies may take; saved at once. -->
+                  {@render folder("set-data", "data", "Data folder", "Catalog, thumbnails and backups on this computer. Read when Pickadee starts")}
+                  <!-- How much of this computer's disk the newest events' copies may take; saved at once. -->
                   <div class="s-row">
-                    <label class="s-row-l" for="set-copies"><b>Local copies</b><span>The newest events, on this PC</span></label>
+                    <label class="s-row-l" for="set-copies"><b>Local copies</b><span>The newest events, on this computer</span></label>
                     <div class="s-line">
                       <span class="gb-in">
                         <input
@@ -786,7 +786,7 @@
           {:else if section === "engine"}
             <div class="s-head">
               <h3 class="s-h">Engine and models</h3>
-              <p class="s-p">Everything runs on this PC. Nothing is sent anywhere.</p>
+              <p class="s-p">Everything runs on this computer. Nothing is sent anywhere.</p>
             </div>
             <SettingsEngine />
             {#if draft}

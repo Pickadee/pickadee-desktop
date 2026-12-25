@@ -1,8 +1,13 @@
 # Pickadee
 
-Pickadee is a Windows app for culling wildlife photos, mostly birds. Put a camera card in and it copies the photos and videos into your library. Each raw opens at full size so you can check focus on the eye at 1:1, and you keep or reject photos burst by burst from the keyboard. Pickadee suggests keepers and names the species. You decide, and the keepers go on to the photo software you already use.
+Pickadee is a desktop app for culling wildlife photos (windows only for now). 
+Put a camera card in and it copies the photos and videos into your library. 
+Each raw opens at full size so you can check focus on the eye at 1:1, and you keep or reject photos burst by burst from the keyboard. Pickadee suggests keepers and names the species. 
+You decide, and the keepers go on to the photo software you already use.
 
-All the analysis runs on your PC. Nothing about your photos leaves it.
+All the analysis runs on your computer. Nothing about your photos leaves it.
+
+![Culling a burst of a great cormorant with a fish: the photo at full size with its eye found, and below it the frames suggested as keeps and as rejects](.github/screenshot.webp)
 
 ## What it does
 
@@ -10,7 +15,7 @@ All the analysis runs on your PC. Nothing about your photos leaves it.
 - **Cull.** Full-size raws, burst by burst, with the next photo shown as soon as you give a verdict. Rejects move to a `_Rejects` folder inside their event. Pickadee never deletes a photo.
 - **Suggestions.** Local models (see [Models](#models)) find the animal and a bird's eye, measure sharpness and suggest which frames to keep.
 - **Species.** Names are written to XMP sidecars as keywords. The life list shows every species you've seen.
-- **Export to** any photo program found on your PC, or one you pick.
+- **Export to** any photo program found on your computer, or one you pick.
 
 ## Your photos are safe
 

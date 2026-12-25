@@ -1,5 +1,5 @@
 // Settings > Library, Local copies (the canvas's SettingsLocalCopies and LocalCopiesStates
-// boards): the size the newest events' copies may take on this PC, and what they take now.
+// boards): the size the newest events' copies may take on this computer, and what they take now.
 
 export interface LocalCopiesUse {
   /** Bytes the copies take now: pictures and raws. */

@@ -2,7 +2,7 @@
   // An event's cover: the camera's JPEG of one photo, turned upright by the photo's EXIF orientation
   // (the preview is served as stored), cropped to fill a box of the given aspect ratio. One that
   // can't be read shows the plain box, and asks again when the NAS comes back (covers.svelte.ts).
-  // The 320 px thumbnail is already upright and mostly kept on this PC. Search shows up to a hundred
+  // The 320 px thumbnail is already upright and mostly kept on this computer. Search shows up to a hundred
   // covers at once: `thumb="only"` in its small boxes, `thumb="first"` in the results' large
   // tiles, where the preview comes over it.
   import { previewUrl, thumbUrl } from "../lib/api";

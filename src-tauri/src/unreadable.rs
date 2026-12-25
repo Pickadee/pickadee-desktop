@@ -1,6 +1,6 @@
 //! A photo Pickadee can't read. A `.jpg` that isn't a JPEG (phones and chat apps save WebP or WeChat's
 //! own format under that name; a HEIC one opens), a raw it can't decode, such as a new camera's,
-//! or a HEIF photo on a PC with nothing to decode it.
+//! or a HEIF photo on a computer with nothing to decode it.
 //! The image routes say so (`UNREADABLE` starts the text, status 415) instead of a decoder's error. The page
 //! shows what the file is and never retries it as if the NAS had failed.
 
@@ -55,7 +55,7 @@ pub fn read_jpeg(path: &Path) -> Result<Vec<u8>> {
     Ok(bytes)
 }
 
-/// What a HEIF photo needs that this PC doesn't have.
+/// What a HEIF photo needs that this computer doesn't have.
 const NO_DECODER: &str = if cfg!(windows) {
     "to open it, Windows needs the HEIF Image Extensions and HEVC Video Extensions from the Microsoft Store"
 } else {
@@ -162,7 +162,7 @@ mod tests {
         assert_eq!(read_jpeg(&real).unwrap().len(), 6);
     }
 
-    /// A HEIF photo that can't be decoded says whether the file or the PC is why; the second isn't
+    /// A HEIF photo that can't be decoded says whether the file or the computer is why; the second isn't
     /// kept in the catalog, as it passes once Windows has its decoder.
     #[test]
     fn a_heif_that_cant_be_decoded_says_why() {

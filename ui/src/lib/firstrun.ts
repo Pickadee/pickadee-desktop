@@ -10,7 +10,7 @@ const count = (n: number) => n.toLocaleString("en-GB");
 const plural = (n: number, one: string) => `${count(n)} ${n === 1 ? one : `${one}s`}`;
 
 /** The progress bar's steps. The welcome comes before them (step 0); Ready is the last (4). */
-export const STEPS = ["Library", "This PC", "Culling", "Ready"] as const;
+export const STEPS = ["Library", "This computer", "Culling", "Ready"] as const;
 
 /** Each segment of the bar at `step`. */
 export function segments(step: number): ("done" | "cur" | "todo")[] {
@@ -23,14 +23,14 @@ export const isFullPath = (p: string) => /^([A-Za-z]:[\\/]|[\\/]{2}[^\\/])/.test
 
 /** The app's words for a folder that isn't a full path (config::check_folders). */
 export const LIBRARY_PATH = String.raw`Type the library folder's full path, from its drive (E:\…) or its network share (\\…).`;
-export const DATA_PATH = String.raw`Type the data folder's full path on this PC, from its drive (D:\…).`;
+export const DATA_PATH = String.raw`Type the data folder's full path on this computer, from its drive (D:\…).`;
 
 /** Why `step`'s Continue can't go on with `s`, or null. An unreachable library doesn't stop it:
  * the NAS may be asleep, and Pickadee looks again every 10 minutes. */
 export function problem(step: number, s: Settings): string | null {
   if (step === 1) {
     if (!s.library.trim()) return "Type the folder that holds your events.";
-    if (!s.data.trim()) return "Type a folder on this PC for Pickadee's catalog.";
+    if (!s.data.trim()) return "Type a folder on this computer for Pickadee's catalog.";
     if (!isFullPath(s.library)) return LIBRARY_PATH;
     if (!isFullPath(s.data)) return DATA_PATH;
   }

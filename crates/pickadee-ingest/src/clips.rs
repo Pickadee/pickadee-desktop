@@ -16,7 +16,7 @@ pub struct ScannedClip {
     /// The camera's name, e.g. `C0397.MP4`.
     pub original_name: String,
     pub size: u64,
-    /// The start: the sidecar's, else the file's modified time read in this PC's zone and kept
+    /// The start: the sidecar's, else the file's modified time read in this computer's zone and kept
     /// with no zone (its `captured_ms` is that local time as UTC, as for a photo without EXIF time).
     pub capture: Capture,
     /// True when the start came from the file's time.
@@ -201,7 +201,7 @@ fn plain_clip(path: PathBuf) -> Result<ScannedClip> {
         path,
         original_name,
         size: info.len(),
-        // No zone, as a photo without EXIF time: the PC's zone today is not the clip's, and a
+        // No zone, as a photo without EXIF time: the computer's zone today is not the clip's, and a
         // time-zone or DST change would move its start and lose it in the catalog.
         capture: Capture { local: local.naive_local(), offset_minutes: None },
         time_from_file: true,
@@ -289,7 +289,7 @@ mod tests {
         sony_card_with_clips(card.path());
         let clips = scan_clips(card.path()).unwrap();
         for c in clips.iter().filter(|c| c.time_from_file) {
-            // As a photo without EXIF time: the local time read as UTC, whatever this PC's zone.
+            // As a photo without EXIF time: the local time read as UTC, whatever this computer's zone.
             assert_eq!(c.capture.offset_minutes, None, "{}", c.original_name);
             assert_eq!(c.captured_ms(), c.local().and_utc().timestamp_millis(), "{}", c.original_name);
         }

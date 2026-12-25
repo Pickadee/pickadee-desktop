@@ -1,4 +1,4 @@
-//! A photo's pack (fast-newest-events spec §6.1): the small pictures Pickadee keeps on the PC's own
+//! A photo's pack (fast-newest-events spec §6.1): the small pictures Pickadee keeps on the computer's own
 //! disk, under the data folder's `cache`, so a recent event opens without the library. The thumbnail,
 //! the camera's preview as the file has it, and the 1:1 eye inset. Whoever already holds a photo's
 //! bytes makes them: the import from the card, the engine worker from the raw it analyses, the app's
@@ -55,7 +55,7 @@ impl Places {
         self.cache.join("previews").join(format!("{id}-small.jpg"))
     }
 
-    /// The copy on this PC of the original at `original` (spec §7.1): `raws\<id>.<ext>`, its
+    /// The copy on this computer of the original at `original` (spec §7.1): `raws\<id>.<ext>`, its
     /// extension in lower case. None for an extension a copy's name can't carry.
     pub fn raw(&self, id: i64, original: &Path) -> Option<PathBuf> {
         let ext = original.extension()?.to_str()?.to_ascii_lowercase();

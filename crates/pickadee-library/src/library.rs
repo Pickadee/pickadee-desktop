@@ -1,4 +1,4 @@
-//! The catalog: one SQLite file on this PC (spec §5.2, §7.1).
+//! The catalog: one SQLite file on this computer (spec §5.2, §7.1).
 
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};

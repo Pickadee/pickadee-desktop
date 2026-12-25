@@ -173,7 +173,7 @@ pub fn prefetch(state: State<'_, AppState>, raws: Vec<i64>, previews: Vec<i64>, 
     if current.is_some() {
         *state.raws_focus.lock().unwrap() = current;
     }
-    // While the NAS doesn't answer, raws are read ahead only from their copies on this PC (a read
+    // While the NAS doesn't answer, raws are read ahead only from their copies on this computer (a read
     // of another fails at once), and no preview: each read would wait on the share.
     state.raws.prefetch(raws);
     if state.storage.offline() {
@@ -182,7 +182,7 @@ pub fn prefetch(state: State<'_, AppState>, raws: Vec<i64>, previews: Vec<i64>, 
     state.previews.prefetch(previews);
 }
 
-/// What the newest events' copies on this PC take now (Settings > Library, Local copies).
+/// What the newest events' copies on this computer take now (Settings > Library, Local copies).
 #[tauri::command]
 pub fn local_copies(state: State<'_, AppState>) -> crate::packs::InUse {
     state.packs.in_use()
@@ -2788,7 +2788,7 @@ pub async fn unreadable_photos(app: tauri::AppHandle, event: i64) -> Result<Vec<
     .await
 }
 
-/// The photo's small JPEG (share.rs) and its original. Made from its copy on this PC when there is
+/// The photo's small JPEG (share.rs) and its original. Made from its copy on this computer when there is
 /// a good one: over Wi-Fi, reading the original again took over half the wait.
 fn shared_of(state: &AppState, photo: i64) -> anyhow::Result<(Vec<u8>, std::path::PathBuf)> {
     let p = state.reader.lock().unwrap().photo(pickadee_library::PhotoId(photo))?;

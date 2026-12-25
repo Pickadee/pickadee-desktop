@@ -1,4 +1,4 @@
-//! The engine's start-up check on this PC (spec §8.6, §16.1). The first test needs the GTX
+//! The engine's start-up check on this computer (spec §8.6, §16.1). The first test needs the GTX
 //! 1050 Ti: if DirectML can't run here, it fails with the reason, which is the point.
 
 use pickadee_engine::runtime::{Provider, Runtime};

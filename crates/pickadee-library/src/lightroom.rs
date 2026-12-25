@@ -1,4 +1,4 @@
-//! Lightroom (cloud)'s library as the desktop app keeps it on this PC (spec 2026-11-18 §3.3):
+//! Lightroom (cloud)'s library as the desktop app keeps it on this computer (spec 2026-11-18 §3.3):
 //! `%LOCALAPPDATA%\Adobe\Lightroom CC\Data\<account>\Managed Catalog.wfindex`, SQLite. Read only,
 //! never written. Its `assets` table lists the whole cloud library, the phone's photos too, once
 //! the desktop app has synced.
@@ -333,12 +333,12 @@ mod tests {
         assert!(e.downcast_ref::<SchemaChanged>().is_none(), "{e:#}");
     }
 
-    /// Reads the real file on this PC and prints what it holds (manual check; run with --ignored).
+    /// Reads the real file on this computer and prints what it holds (manual check; run with --ignored).
     #[test]
     #[ignore]
     fn the_real_library_on_this_pc() {
         let data = PathBuf::from(std::env::var("LOCALAPPDATA").unwrap()).join(r"Adobe\Lightroom CC\Data");
-        let file = find(&data).expect("no Lightroom library on this PC");
+        let file = find(&data).expect("no Lightroom library on this computer");
         let lr = Index::read(&file).unwrap();
         println!("{}: {} assets, {} names", file.display(), lr.assets, lr.by_stem.len());
         assert!(lr.assets > 0);

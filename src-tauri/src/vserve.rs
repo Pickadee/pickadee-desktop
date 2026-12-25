@@ -1,5 +1,5 @@
 //! A clip for the web view (video review design, §6): the original or the proxy by byte ranges,
-//! read from the library as asked (a seek reads only what it shows; nothing is copied to this PC
+//! read from the library as asked (a seek reads only what it shows; nothing is copied to this computer
 //! or transcoded), and its thumbnail from the cache.
 
 use std::io::{Read, Seek, SeekFrom};

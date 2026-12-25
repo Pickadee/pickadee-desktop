@@ -6,7 +6,7 @@ import { svelte } from "@sveltejs/vite-plugin-svelte";
 export default defineConfig(({ command }) => ({
   root: "ui",
   plugins: [svelte()],
-  // Where the mock finds its dev clips. A build gets "", so no path of this PC is in the app.
+  // Where the mock finds its dev clips. A build gets "", so no path of this computer is in the app.
   define: { __REPO__: JSON.stringify(command === "serve" ? fileURLToPath(new URL(".", import.meta.url)).replace(/\\/g, "/").replace(/\/$/, "") : "") },
   clearScreen: false,
   server: { port: 1420, strictPort: true },

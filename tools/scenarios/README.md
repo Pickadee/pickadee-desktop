@@ -16,7 +16,7 @@ never a configured or installed Pickadee's; the app is asked where it is before 
 with `PICKADEE_ENGINE_CPU`, `PICKADEE_DEV_OFFLINE` and no models.
 
 Results are in `data\dev\scenarios\latest\` (`report.html` shows a changed screenshot beside the accepted
-one). Accepted screenshots are in `data\dev\scenarios\accepted\`, local to this PC: nothing is accepted by
+one). Accepted screenshots are in `data\dev\scenarios\accepted\`, local to this computer: nothing is accepted by
 itself. Exit code 1: a step failed; 3: all steps passed but a screenshot differs.
 
 ## Writing one

@@ -1,4 +1,4 @@
-//! Raws kept on this PC (fast-newest-events spec §7, plan 2026-12-15-raw-read-ahead): copies of the
+//! Raws kept on this computer (fast-newest-events spec §7, plan 2026-12-15-raw-read-ahead): copies of the
 //! originals, byte for byte, in the cache's `raws` folder, so a raw is read from the local disk in a
 //! few hundredths of a second instead of most of a second over the library's link. They take the
 //! half of Local copies the packs leave. A copy is used only while its original still has the size
@@ -74,7 +74,7 @@ impl Packs {
         match pack::save(&place, bytes) {
             Ok(_) => self.with(|c| c.note_raw(&place, Some(event), size, modified)).is_some(),
             Err(e) => {
-                eprintln!("pickadee: a raw wasn't kept on this PC: {e:#}");
+                eprintln!("pickadee: a raw wasn't kept on this computer: {e:#}");
                 false
             }
         }
@@ -99,7 +99,7 @@ impl Packs {
 /// How long the filler waits when it has nothing to do, or no room.
 const REST: Duration = Duration::from_secs(5);
 
-/// Copies the open event's raws to this PC ahead of the user, from the photo on screen on in
+/// Copies the open event's raws to this computer ahead of the user, from the photo on screen on in
 /// capture order; one at a time, and only while no raw is being read for the screen or the memory
 /// read-ahead, which come first. Those ahead are ranked so, nearest first: copies behind the user
 /// make room first, and one further ahead never takes the room of a nearer one.

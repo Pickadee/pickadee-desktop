@@ -1,6 +1,6 @@
 //! The personal ranker, as Pickadee uses it (spec §15): a model of which frame of a burst the user
 //! keeps, that puts a burst's frames in order. Pickadee Training, a separate program, learns it from
-//! the user's own decisions on this PC; nothing here learns.
+//! the user's own decisions on this computer; nothing here learns.
 //!
 //! - `features` turns a frame's engine facts into numbers, compared within its burst.
 //! - `score` weighs them.

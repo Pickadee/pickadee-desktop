@@ -1,7 +1,7 @@
 //! The `pickadee://` protocol: binary data for the page, at `http://pickadee.localhost/<route>`.
 //! - `GET /thumb/<id>`: the 320 px thumbnail (JPEG)
 //! - `GET /preview/<id>`: the camera's smallest JPEG at least 1600 px wide, from the read-ahead cache,
-//!   else the photo's pack on this PC (packs.rs), else the library. A photo that is a JPG itself is
+//!   else the photo's pack on this computer (packs.rs), else the library. A photo that is a JPG itself is
 //!   its original; while the library is away, the smaller copy its pack has
 //! - `GET /jpeg/<id>`: the full-size embedded JPEG (or the JPG itself)
 //! - `GET /portrait/<id>`: the life list's 480 px square around the photo's animal (JPEG)

@@ -1,6 +1,6 @@
 # The species guide
 
-The ID notes behind the life list's **How to tell it**. They are written by hand (by Claude, from field-guide knowledge checked against Wikipedia),
+The ID notes behind the life list's **How to tell it**. They are written by AI, from field-guide knowledge checked against Wikipedia,
 one JSON file per region, and merged into `crates/pickadee-engine/guide.json`, which the engine
 compiles in.
 

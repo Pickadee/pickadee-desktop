@@ -1,4 +1,4 @@
-//! `pickadee engine probe`: this PC's adapters, the one the engine picks, and the check model on it
+//! `pickadee engine probe`: this computer's adapters, the one the engine picks, and the check model on it
 //! and on the CPU. `pickadee-cli engine-worker`: the worker loop on stdin/stdout, as the app runs it.
 
 use anyhow::Result;

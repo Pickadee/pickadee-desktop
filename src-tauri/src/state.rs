@@ -25,7 +25,7 @@ pub const PIECE: usize = 4 * 1024 * 1024;
 /// The read-ahead of raws starts once the photo on screen has stayed this long (§5.3).
 pub const SETTLE: Duration = Duration::from_millis(120);
 
-/// Memory for decoded raws read ahead (plan 2026-12-15-raw-read-ahead): a quarter of the PC's, from
+/// Memory for decoded raws read ahead (plan 2026-12-15-raw-read-ahead): a quarter of the computer's, from
 /// 1 to 6 GB; 2 GB when it isn't known. A 61 MP raw takes 122 MB, a 26 MP one 52 MB: 4 GB holds
 /// about 30 and 75.
 pub fn raw_budget(memory_gb: u64) -> u64 {
@@ -47,7 +47,7 @@ pub struct Decoded {
     pub exposure: f32,
     pub read_ms: f64,
     pub decode_ms: f64,
-    /// Read from its copy on this PC, not from the library (packs/raws.rs).
+    /// Read from its copy on this computer, not from the library (packs/raws.rs).
     pub local: bool,
 }
 
@@ -102,7 +102,7 @@ pub struct AppState {
     /// The photo on screen, as the last read-ahead said: the raws' filler copies from it on.
     pub raws_focus: Mutex<Option<i64>>,
     pub previews: Cache<i64, Vec<u8>>,
-    /// The newest events' pictures kept on this PC (packs.rs).
+    /// The newest events' pictures kept on this computer (packs.rs).
     pub packs: Arc<crate::packs::Packs>,
     /// Card import state (see `cards.rs`).
     pub cards: crate::cards::CardState,
@@ -159,7 +159,7 @@ impl AppState {
         .budget(raw_budget(crate::report::this_pc().memory_gb), Decoded::weight);
         let (of, kept) = (Arc::clone(&paths), Arc::clone(&packs));
         let previews = Cache::new(PREVIEW_CACHE, 2, move |id: &i64, _: &dyn Fn() -> bool| {
-            // The pack's first: read ahead from this PC, the library's link stays free.
+            // The pack's first: read ahead from this computer, the library's link stays free.
             if let Some(jpeg) = kept.preview(*id) {
                 return Ok(jpeg);
             }
@@ -381,7 +381,7 @@ pub fn read_in_pieces(mut from: impl Read, size: u64, keep_going: &dyn Fn() -> b
     }
 }
 
-/// Photo `id`'s raw for the screen and the read-ahead (spec §7.2): from its copy on this PC when
+/// Photo `id`'s raw for the screen and the read-ahead (spec §7.2): from its copy on this computer when
 /// there is a good one, else from the library (`online`), whose bytes are then kept as its copy,
 /// after the decode and without holding anything up.
 fn load_raw_kept(
@@ -402,7 +402,7 @@ fn load_raw_kept(
             return decode_ahead(&photo.path, &bytes, read_ms).map(|d| Decoded { local: true, ..d });
         }
     }
-    anyhow::ensure!(online, "the library is away and {} isn't kept on this PC", photo.path.display());
+    anyhow::ensure!(online, "the library is away and {} isn't kept on this computer", photo.path.display());
     let (bytes, read_ms) = read_raw(&photo.path, keep_going)?;
     let decoded = decode_ahead(&photo.path, &bytes, read_ms)?;
     let packs = Arc::clone(packs);
@@ -459,8 +459,8 @@ pub mod tests {
 
     /// Plan 2026-12-15-raw-read-ahead, measured on the raws of `PICKADEE_PACK_RIG` (a library as a
     /// network path, each event's raws in `camera`): one raw from the library and from its copy on
-    /// this PC, then how long the next ten take to be ready in memory after the user stops, as before
-    /// (one reader, the library) and after (two readers, copies on this PC).
+    /// this computer, then how long the next ten take to be ready in memory after the user stops, as before
+    /// (one reader, the library) and after (two readers, copies on this computer).
     #[test]
     #[ignore = "measures a rig named by PICKADEE_PACK_RIG"]
     fn measure_read_ahead_on_the_rig() {
@@ -495,7 +495,7 @@ pub mod tests {
         let size = raws.iter().take(10).map(|p| p.metadata().unwrap().len()).sum::<u64>() / 10;
         println!("raws of {:.0} MB on average", size as f64 / 1e6);
         println!(
-            "one raw, read / read and decoded: library {:.0} / {:.0} ms, this PC {:.0} / {:.0} ms",
+            "one raw, read / read and decoded: library {:.0} / {:.0} ms, this computer {:.0} / {:.0} ms",
             median(lib.iter().map(|t| t.0).collect()),
             median(lib.iter().map(|t| t.1).collect()),
             median(local.iter().map(|t| t.0).collect()),
@@ -539,9 +539,9 @@ pub mod tests {
         };
         for (label, readers, copies, first, one) in [
             ("before: one reader, library over the link", 1, false, 0, false),
-            ("after, not on this PC yet: two readers, one decode at a time, the link", 2, false, 10, true),
-            ("two readers on this PC, decodes together", 2, true, 20, false),
-            ("after, on this PC: two readers, one decode at a time", 2, true, 30, true),
+            ("after, not on this computer yet: two readers, one decode at a time, the link", 2, false, 10, true),
+            ("two readers on this computer, decodes together", 2, true, 20, false),
+            ("after, on this computer: two readers, one decode at a time", 2, true, 30, true),
         ] {
             let t = ten(readers, copies, first, one);
             println!(

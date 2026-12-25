@@ -1,5 +1,5 @@
 # The checks that need neither models nor photos: neither is in the repository, so the tests that use
-# them skip here. scripts\verify.ps1 runs the rest on the maintainer's PC.
+# them skip here. scripts\verify.ps1 runs the rest on the maintainer's computer.
 name: Checks
 on:
   push:

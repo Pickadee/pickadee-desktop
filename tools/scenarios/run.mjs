@@ -16,7 +16,7 @@ const out = join(repo, "data", "dev", "scenarios");
 const SIZES = [[1440, 900], [1024, 700]];
 const PATIENCE = 20_000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-// What differs from run to run by itself, hidden before a screenshot: this PC's free disk space, the caret.
+// What differs from run to run by itself, hidden before a screenshot: this computer's free disk space, the caret.
 const MASK = ".store .disk, .store .disk-free, .room { visibility: hidden !important } * { caret-color: transparent !important }";
 const args = process.argv.slice(2);
 const flags = new Set(args.filter((a) => a.startsWith("--")));

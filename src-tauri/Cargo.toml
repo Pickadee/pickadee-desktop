@@ -64,7 +64,7 @@ windows = { version = "0.62", features = [
     # The library folder's change notices (notices.rs).
     "Win32_Storage_FileSystem",
     "Win32_System_Com",
-    # The problems log and the report: an exception that ends the app, and the PC it ran on.
+    # The problems log and the report: an exception that ends the app, and the computer it ran on.
     "Win32_System_Diagnostics_Debug",
     "Win32_System_Kernel",
     "Win32_System_LibraryLoader",

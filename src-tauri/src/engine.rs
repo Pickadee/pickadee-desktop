@@ -582,7 +582,7 @@ fn next_job(state: &AppState, prefer: &mut Option<EventId>) -> Option<EngineJob>
     lib.waiting_for_engine(ENGINE, *prefer, 1).ok()?.into_iter().next()
 }
 
-/// The job with the photo's copy on this PC in place of its original (spec §7.2, packs/raws.rs).
+/// The job with the photo's copy on this computer in place of its original (spec §7.2, packs/raws.rs).
 /// A photo of the event on screen without one is copied first, when there is room: it crosses the
 /// library's link once, for the engine and then the viewer. The copy stops for the screen's reads.
 fn from_this_pc(state: &AppState, job: &EngineJob) -> EngineJob {

@@ -1,5 +1,5 @@
 // The problems log, the page's side: an error nothing caught and a command that failed,
-// posted to the host's `POST /problem` (problems.rs), which keeps them in a file on this PC.
+// posted to the host's `POST /problem` (problems.rs), which keeps them in a file on this computer.
 // Never an error's message: it can name a photo, an event or a folder. No imports, so the tests run
 // it under node.
 

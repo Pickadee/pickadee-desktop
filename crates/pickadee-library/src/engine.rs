@@ -229,7 +229,7 @@ impl Library {
 
     /// Failures that may not happen again wait again (once a run of the app): the worker stopped on
     /// the photo (a hang or a crash, often the GPU), or its file couldn't be read (a drive or the NAS
-    /// away), or was a HEIF photo with no decoder on this PC (the user can add Windows' own).
+    /// away), or was a HEIF photo with no decoder on this computer (the user can add Windows' own).
     /// A file that doesn't decode stays failed, except the A7R VI's lossy compressed raws
     /// (Sony ARW 6) that an older build refused: only the old decoder names that mode, so
     /// these rows go once. Returns how many wait again.
@@ -237,7 +237,7 @@ impl Library {
         Ok(self.conn.execute(
             "DELETE FROM engine_results WHERE engine = ?1 AND status = 'failed'
                AND (error = ?2 OR error LIKE 'reading %' OR error LIKE 'decoding %, mode: ''arw6''%'
-                    OR error LIKE '%no HEIF decoder on this PC%')",
+                    OR error LIKE '%no HEIF decoder on this %')",
             params![engine, CRASHED],
         )?)
     }
@@ -669,6 +669,17 @@ mod tests {
         assert!(lib.engine_job(ids[0], E).unwrap().is_some(), "the worker stopped on it: tried again");
         assert!(lib.engine_job(ids[1], E).unwrap().is_some(), "the library was away: tried again");
         assert!(lib.engine_job(ids[2], E).unwrap().is_none(), "a file that doesn't decode stays failed");
+    }
+
+    /// An earlier version kept the error as "on this PC": those rows are in people's catalogs.
+    #[test]
+    fn a_heif_photo_without_a_decoder_waits_again_in_both_wordings() {
+        let (lib, _, _, ids) = setup();
+        for (id, on) in ids.iter().zip(["PC", "computer"]) {
+            let failed = EngineResult::Failed(format!("decoding x.HIF: no HEIF decoder on this {on}"));
+            lib.save_engine_result(*id, E, &failed, None).unwrap();
+        }
+        assert_eq!(lib.retry_passing_failures(E).unwrap(), 2);
     }
 
     #[test]

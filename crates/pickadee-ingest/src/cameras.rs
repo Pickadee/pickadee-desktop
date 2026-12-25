@@ -214,7 +214,7 @@ mod tests {
 
     #[test]
     fn a_camera_maker_s_portable_device_on_usb_is_a_camera() {
-        // The A1 II in MTP mode, as this PC listed it on 2026-12-06 (PortableDeviceType 1).
+        // The A1 II in MTP mode, as this computer listed it on 2026-12-06 (PortableDeviceType 1).
         let a1 = camera_of(A1, "ILCE-1M2", Some(1)).unwrap();
         assert_eq!(a1, UsbCamera { name: "ILCE-1M2".into(), id: A1.into(), mass_storage: true });
         assert_eq!(camera_of(r"USB\VID_04B0&PID_0450\1", " Z 8 ", Some(1)).unwrap().name, "Z 8", "trimmed");
@@ -249,7 +249,7 @@ mod tests {
         assert_eq!(camera_of("", "x", None), None);
     }
 
-    /// What this PC has plugged in now (`--ignored --nocapture`): every portable device (a camera's
+    /// What this computer has plugged in now (`--ignored --nocapture`): every portable device (a camera's
     /// drives too, whose entries software makes), those on the USB bus, and the cameras among them.
     /// The A1 II in MTP mode prints as a camera.
     #[test]

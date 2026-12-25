@@ -3,7 +3,7 @@
     python tools/perf/summary.py [<data folder>] [--since 2026-11-26T10:00] [--until 2026-11-26T12:00]
 
 Reads every `<data>/cache/logs/perf-*.jsonl`. Times are compared as text, so give `--since` and
-`--until` in the PC's local time, as the log writes them. The data folder defaults to
+`--until` in the computer's local time, as the log writes them. The data folder defaults to
 this repo's data folder. Reads only.
 """
 

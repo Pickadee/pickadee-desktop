@@ -8,7 +8,7 @@
   //   with probe_library: only the folder shown, when the step shows and after each change (Change
   //   opens it for editing; Enter or leaving the field checks it). An unreachable folder doesn't
   //   stop Continue: the library's drive may be asleep. Then the data folder.
-  // 2 This PC: the engine's rows, as in Settings → Engine and models.
+  // 2 This computer: the engine's rows, as in Settings → Engine and models.
   // 3 Culling: the ISO cut-off and the accent, which applies at once. Continue saves it all (finish_first_run), which starts finding the events.
   // 4 Ready: the NAS reading, then three things to do next. "Go to Events" shows the shell.
   // Back goes one step back on steps 1 to 3. Rules and words are in lib/firstrun.ts. On the dev
@@ -90,7 +90,7 @@
   let heading = $state<HTMLElement | null>(null);
   let form = $state<HTMLFormElement | null>(null);
 
-  /** Enter on the heading of a step with nothing to fill in (the welcome, This PC, Ready), where
+  /** Enter on the heading of a step with nothing to fill in (the welcome, This computer, Ready), where
    * each step puts the focus, continues. */
   function headingKey(e: KeyboardEvent) {
     if (e.key !== "Enter" || e.target !== heading || e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
@@ -216,7 +216,7 @@
     }
   }
 
-  // ----- This PC and Ready. -------------------------------------------------------------------
+  // ----- This computer and Ready. -------------------------------------------------------------------
 
   const gl = webgl();
   const pc = $derived(chipOf(engine.status, gl));
@@ -251,7 +251,7 @@
 
         {#if step === 0}
           <span class="ob-eye">Welcome to Pickadee</span>
-          <h1 class="ob-h" tabindex="-1" bind:this={heading}>Your wildlife frames, sorted on this PC.</h1>
+          <h1 class="ob-h" tabindex="-1" bind:this={heading}>Your wildlife frames, sorted on this computer.</h1>
           <p class="ob-p">
             Pickadee finds the animal and its eye in every frame, suggests keepers and rejects, and moves nothing until you confirm. Setup takes about two minutes.
           </p>
@@ -266,7 +266,7 @@
             </li>
             <li>
               {@render okMark("accent")}
-              <div class="prom-t">Runs on this PC<span>The detector, eye and species models need no internet.</span></div>
+              <div class="prom-t">Runs on this computer<span>The detector, eye and species models need no internet.</span></div>
             </li>
           </ul>
         {:else if step === 1}
@@ -303,7 +303,7 @@
               </div>
               <div class="frow">
                 <label class="frow-l" for="ob-data"
-                  ><b>Data folder</b><span>The catalog, on this PC</span></label
+                  ><b>Data folder</b><span>The catalog, on this computer</span></label
                 >
                 <input class="input" id="ob-data" type="text" spellcheck="false" bind:value={d.data} />
               </div>
@@ -312,7 +312,7 @@
         {:else if step === 2}
           <span class="ob-eye">Step 2 of 3</span>
           <h1 class="ob-h" tabindex="-1" bind:this={heading}>
-            {!engine.loaded ? "Checking this PC…" : pc.warn ? "This PC needs a look." : "This PC is ready."}
+            {!engine.loaded ? "Checking this computer…" : pc.warn ? "This computer needs a look." : "This computer is ready."}
           </h1>
           <p class="ob-p">
             {started

@@ -3,7 +3,7 @@
     python tools/perf/nas_bench.py <event camera folder> [--out data/dev/perf/nas_bench.json]
 
 Opens files for reading only. Picks files spread across the event, and a different set for each
-test, so each test reads files this PC has not just read (the NAS's own cache may still hold them).
+test, so each test reads files this computer has not just read (the NAS's own cache may still hold them).
 """
 
 import json

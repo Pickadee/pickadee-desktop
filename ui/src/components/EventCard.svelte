@@ -79,7 +79,7 @@
         >
       </div>
     {:else}
-      <!-- A missing event's cover too: kept on this PC it shows, else the plain dark box. -->
+      <!-- A missing event's cover too: kept on this computer it shows, else the plain dark box. -->
       <Cover id={event.cover} orientation={event.coverOrientation} alt="Cover of {event.name || dates}" ratio="16 / 10" lazy />
       {#if event.days > 1}<span class="ev-badge">{found ? `${event.days} shoot days` : `Joined · ${event.days} shoot days`}</span>{/if}
     {/if}

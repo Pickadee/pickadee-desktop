@@ -41,7 +41,7 @@ pub struct Job {
     /// `embedded`.
     #[serde(default)]
     pub embed: Option<EmbedJob>,
-    /// Keep the photo's small pictures on the PC too, from the bytes read for its facts
+    /// Keep the photo's small pictures on the computer too, from the bytes read for its facts
     /// (fast-newest-events spec §6.2). The app sends it when there is room for them.
     #[serde(default)]
     pub pack: Option<PackJob>,
@@ -361,7 +361,7 @@ mod tests {
         assert!(Places::new(cache).thumb(5).exists());
     }
 
-    /// With the real models on this PC's graphics card: a model that fails there is said, for every
+    /// With the real models on this computer's graphics card: a model that fails there is said, for every
     /// kind of job it breaks, and no facts come without their subject. A worker on the CPU then finds
     /// the same animal, and a failure there leaves the part out, as before.
     #[test]

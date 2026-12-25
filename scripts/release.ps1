@@ -24,7 +24,7 @@ if (-not (Test-Path $Key)) { throw "No update key at $($Key): updates could not 
 $version = Get-ReleaseVersion $repo   # throws, listing the three places, if they differ
 $env:TAURI_SIGNING_PRIVATE_KEY = $Key
 $env:TAURI_SIGNING_PRIVATE_KEY_PASSWORD = ''
-# The compiler writes the place of every source file into the program: keep this PC's folders out of
+# The compiler writes the place of every source file into the program: keep this computer's folders out of
 # it. The flags are parted by the unit separator, since a folder's name may hold a space.
 $cargo = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $env:USERPROFILE '.cargo' }
 $env:CARGO_ENCODED_RUSTFLAGS = @("--remap-path-prefix=$repo=/pickadee", "--remap-path-prefix=$cargo=/cargo") -join [char]0x1f

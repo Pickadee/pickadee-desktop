@@ -1,5 +1,5 @@
 //! Export to: photos go to a program the user picks, Pickadee naming none itself. The list is
-//! the programs on this PC that say they open the photos' file type (the ones Windows recommends
+//! the programs on this computer that say they open the photos' file type (the ones Windows recommends
 //! under "Open with"), then the ones the user chose by hand. Exporting keeps the photos.
 //!
 //! A photo with a denoised version (the DNG the hand-off found for it) sends that one, unless the
@@ -300,7 +300,7 @@ pub async fn export_to(app: AppHandle, program: String, photos: Vec<i64>, versio
         let paths: Vec<PathBuf> = targets.iter().map(|(_, p)| p.clone()).collect();
         let (list, mut memory) = listed(&state, &paths);
         let Some((found, listed)) = list.into_iter().find(|(_, p)| p.id == program) else {
-            return Err("That program isn't on this PC any more.".into());
+            return Err("That program isn't on this computer any more.".into());
         };
         let remembered = memory.programs.get(&program).and_then(|r| r.version);
         let (all, denoised) = files(&targets, &dngs, version_for(version, remembered));
@@ -844,11 +844,11 @@ mod tests {
         assert_eq!(extensions(&paths), [".arw", ".nef"]);
     }
 
-    /// What Windows recommends on this PC, printed: `cargo test -p pickadee-app export::tests::this_pc
+    /// What Windows recommends on this computer, printed: `cargo test -p pickadee-app export::tests::this_pc
     /// -- --ignored --nocapture`. With `PICKADEE_EXPORT_TRY` set to a program's name as listed and
     /// `PICKADEE_EXPORT_FILES` to files (`;` between them), it also starts that program with them.
     #[test]
-    #[ignore = "reads this PC's programs, and starts one when asked"]
+    #[ignore = "reads this computer's programs, and starts one when asked"]
     fn this_pc() {
         for ext in [".arw", ".dng", ".nef", ".jpg"] {
             for f in shell::handlers(ext) {

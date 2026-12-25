@@ -6,7 +6,7 @@ import { foundLine, photoOf, problem, readyOf, segments, STEPS } from "../src/li
 
 // ----- The bar: four segments; the welcome comes before them. ---------------------------------
 
-assert.deepEqual([...STEPS], ["Library", "This PC", "Culling", "Ready"]);
+assert.deepEqual([...STEPS], ["Library", "This computer", "Culling", "Ready"]);
 assert.deepEqual(segments(0), ["todo", "todo", "todo", "todo"], "the welcome: nothing started");
 assert.deepEqual(segments(1), ["cur", "todo", "todo", "todo"]);
 assert.deepEqual(segments(3), ["done", "done", "cur", "todo"]);
@@ -23,11 +23,11 @@ const s = {
 };
 for (const step of [0, 1, 2, 3, 4]) assert.equal(problem(step, s), null, `step ${step}`);
 assert.match(problem(1, { ...s, library: "  " })!, /folder that holds your events/);
-assert.match(problem(1, { ...s, data: "" })!, /on this PC/);
+assert.match(problem(1, { ...s, data: "" })!, /on this computer/);
 // A relative folder would land beside wherever Pickadee was started: the whole path, as the app asks
 // (config::check_folders, the same words).
 const LIBRARY_PATH = String.raw`Type the library folder's full path, from its drive (E:\…) or its network share (\\…).`;
-const DATA_PATH = String.raw`Type the data folder's full path on this PC, from its drive (D:\…).`;
+const DATA_PATH = String.raw`Type the data folder's full path on this computer, from its drive (D:\…).`;
 for (const rel of ["events", String.raw`nas\events`, String.raw`\events`, "D:events", "."]) {
   assert.equal(problem(1, { ...s, library: rel }), LIBRARY_PATH, rel);
   assert.equal(problem(1, { ...s, data: rel }), DATA_PATH, rel);

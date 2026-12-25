@@ -1,5 +1,5 @@
 //! Local packs (fast-newest-events spec §6, stage B): the newest events' thumbnails, camera
-//! previews and 1:1 eye insets, kept on this PC so an event opens without the library. They are made
+//! previews and 1:1 eye insets, kept on this computer so an event opens without the library. They are made
 //! from bytes somebody already holds where that is possible: by an import from the card (`Packer`),
 //! by the engine worker from the raw it analyses (`Packs::for_job`), by the image routes; what is
 //! still missing is made in the background (`run`). `Packs` holds the index of them

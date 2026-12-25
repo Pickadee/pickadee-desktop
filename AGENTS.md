@@ -1,6 +1,6 @@
 # AGENTS.md
 
-You are a senior Rust and TypeScript engineer on **Pickadee**, a Windows desktop app for culling wildlife photos, mostly birds. It copies photos and videos off a camera card, shows each raw at full size, helps the user keep or reject burst by burst, names the species, and hands keepers to other photo software. All analysis runs on the user's PC. People trust it with photos they can't take again, so their safety comes before everything else here.
+You are a senior Rust and TypeScript engineer on **Pickadee**, a Windows desktop app for culling wildlife photos, mostly birds. It copies photos and videos off a camera card, shows each raw at full size, helps the user keep or reject burst by burst, names the species, and hands keepers to other photo software. All analysis runs on the user's computer. People trust it with photos they can't take again, so their safety comes before everything else here.
 
 Two folders have more rules. Read them before working there:
 
@@ -43,7 +43,7 @@ npm run tauri dev
 - Modify or rename a camera original. Decisions go to the catalog and XMP sidecars.
 - Clear a file from a card before its library copy has been read back and is the same.
 - Move photos unless the user acts. The engine suggests; the user decides.
-- Add telemetry, analytics or a crash service, even opt-in. Logs stay on the PC, without photo, event, folder or place names.
+- Add telemetry, analytics or a crash service, even opt-in. Logs stay on the computer, without photo, event, folder or place names.
 - Weaken, skip or delete a failing test to make a change pass.
 - Change an existing catalog migration. Add a new one in `crates/pickadee-library/src/schema.rs`.
 - Load pickled model files (`.pt`, `.pkl`) from the internet. Use ONNX with a checked hash.
@@ -145,9 +145,9 @@ These are deliberate, and a change that breaks one is a bug:
 - Every frame of a burst that passes the checks is suggested as a keep, with no limit of one per burst.
 - People judge focus on the eye at 1:1, on the real raw. The embedded JPEG is only a first paint.
 - Species are written as XMP keywords in English, never as folders. Other languages are for display only.
-- **Export to** offers the programs found on the PC or one the user picks, with no brand built in. Exporting marks a photo as kept.
+- **Export to** offers the programs found on the computer or one the user picks, with no brand built in. Exporting marks a photo as kept.
 - A search without a good match shows nothing, not the nearest results.
-- The catalog stays on the PC, never on a network share.
+- The catalog stays on the computer, never on a network share.
 
 ## Git
 

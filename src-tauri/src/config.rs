@@ -15,7 +15,7 @@ use serde::{Deserialize, Serialize};
 pub struct Config {
     /// The events folder on the NAS.
     pub library: PathBuf,
-    /// Catalog, caches and backups, on this PC.
+    /// Catalog, caches and backups, on this computer.
     pub data: PathBuf,
     /// Keepers at or above this ISO go to DxO PureRAW (hand-off spec 2026-11-18 §3.1).
     pub iso_cutoff: u32,
@@ -41,7 +41,7 @@ pub struct Config {
     /// The languages a species is named in, the main one first (Settings, General): the
     /// ones of `NAME_LANGUAGES` switched on, in the user's order. See `name_languages`.
     pub species_names: Vec<String>,
-    /// How many GB of this PC's disk the newest events' local copies may take (packs.rs).
+    /// How many GB of this computer's disk the newest events' local copies may take (packs.rs).
     pub local_copies_gb: u32,
     /// The Keep cut-off and the score for each star (Settings, General). Last: a table.
     /// A file saved before they existed has them off, as that install always ran: only a new
@@ -157,7 +157,7 @@ impl Config {
         (var("PICKADEE_MODELS").is_none() && self.models.is_dir()).then_some(self.models.as_path())
     }
 
-    /// The pictures kept on this PC (packs.rs), all of which can be made again.
+    /// The pictures kept on this computer (packs.rs), all of which can be made again.
     pub fn cache(&self) -> PathBuf {
         self.data.join("cache")
     }
@@ -208,7 +208,7 @@ pub const LIBRARY_PATH: &str =
 pub const LIBRARY_PATH: &str = "Type the library folder's full path, from / (a network share is under /Volumes/…).";
 /// The data folder isn't a full path.
 #[cfg(windows)]
-pub const DATA_PATH: &str = r"Type the data folder's full path on this PC, from its drive (D:\…).";
+pub const DATA_PATH: &str = r"Type the data folder's full path on this computer, from its drive (D:\…).";
 #[cfg(not(windows))]
 pub const DATA_PATH: &str = "Type the data folder's full path on this computer, from /.";
 

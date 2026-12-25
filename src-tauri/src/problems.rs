@@ -172,7 +172,7 @@ fn page_place(place: &str, ours: impl Fn(&str) -> bool) -> bool {
         && numbers.iter().all(|n| !n.is_empty() && n.chars().all(|c| c.is_ascii_digit()))
 }
 
-/// Where a panic happened, without the folders of the PC that built the app.
+/// Where a panic happened, without the folders of the computer that built the app.
 fn source_place(file: &str, line: u32) -> String {
     let file = file.replace('\\', "/");
     let parts: Vec<&str> = file.split('/').collect();

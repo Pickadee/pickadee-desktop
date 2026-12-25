@@ -912,7 +912,7 @@ fn standing(lib: &Library, root: &Path, id: EventId, to: &Path) -> Result<Standi
 }
 
 /// The folders of `path` for "Locate folder": of the library (its own when None, or the nearest folder still
-/// there above where the event was), or with `pc` of this PC (its drives when None, and the library's share).
+/// there above where the event was), or with `pc` of this computer (its drives when None, and the library's share).
 fn folders_at(state: &AppState, event: EventId, path: Option<&Path>, pc: bool) -> Result<LocateListing, String> {
     not_importing(state)?;
     // What is counted now isn't waited for.
@@ -933,7 +933,7 @@ fn folders_at(state: &AppState, event: EventId, path: Option<&Path>, pc: bool) -
         let mut drives = pickadee_ingest::volumes::drives();
         drives.extend(root.ancestors().last().filter(|share| share.starts_with(r"\\")).map(Path::to_path_buf));
         let folders = drives.into_iter().map(|d| entry((drive_name(&d), d))).collect();
-        return Ok(LocateListing { trail: vec![crumb("This PC", None)], path: None, folders });
+        return Ok(LocateListing { trail: vec![crumb("This computer", None)], path: None, folders });
     }
     answers(state, path.unwrap_or(&root))?;
     let dir = match path {
@@ -951,7 +951,7 @@ fn folders_at(state: &AppState, event: EventId, path: Option<&Path>, pc: bool) -
         let mut down: Vec<&Path> = dir.ancestors().collect();
         down.reverse();
         let named = |d: &Path| d.file_name().map_or_else(|| drive_name(d), |n| n.to_string_lossy().into_owned());
-        std::iter::once(crumb("This PC", None)).chain(down.into_iter().map(|d| crumb(&named(d), Some(d)))).collect()
+        std::iter::once(crumb("This computer", None)).chain(down.into_iter().map(|d| crumb(&named(d), Some(d)))).collect()
     } else {
         crate::folders::inside_library(&root, &dir).map_err(|_| "This folder isn't in the library.".to_string())?;
         let crumbs = crate::folders::trail(&root, &dir).into_iter();
@@ -2941,7 +2941,7 @@ mod tests {
         assert!(list(Some(dir.path()), false).is_err(), "outside the library");
 
         let drives = list(None, true).unwrap();
-        assert_eq!((drives.path.clone(), trail(&drives)), (None, vec!["This PC".to_string()]));
+        assert_eq!((drives.path.clone(), trail(&drives)), (None, vec!["This computer".to_string()]));
         assert_eq!(drives.trail[0].path, None);
         let drive = r.ancestors().last().unwrap();
         assert!(drives.folders.iter().any(|d| Path::new(&d.path) == drive), "{:?}", drives.folders);

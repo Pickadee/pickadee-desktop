@@ -23,7 +23,7 @@ const DAYS: i64 = 30;
 /// The problems listed, most often first; the rest are counted.
 const PROBLEMS: usize = 60;
 
-/// The PC, as the report names it: nothing that tells one PC from another of the same make.
+/// The computer, as the report names it: nothing that tells one computer from another of the same make.
 #[derive(Clone, Debug, Default)]
 pub struct Pc {
     pub system: String,

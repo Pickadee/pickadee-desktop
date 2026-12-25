@@ -199,7 +199,7 @@ To send only some photos, select them first. From a single photo, click **Export
 
 ## Good to know
 
-- The list shows programs on your PC that say they open your type of file, plus any you chose yourself.
+- The list shows programs on your computer that say they open your type of file, plus any you chose yourself.
 - The programs you use most appear as quick buttons.
 - Exporting marks the photos sent as kept.
 - If one launch cannot take every file, Pickadee tells you how many are left. Export those next.
@@ -523,7 +523,7 @@ description: No. Pickadee goes online only to update itself and to fetch facts a
 
 # Does Pickadee send my photos anywhere?
 
-No. Pickadee never sends your photos or usage data. It analyses them on your PC.
+No. Pickadee never sends your photos or usage data. It analyses them on your computer.
 
 ## What goes over the internet
 
@@ -535,7 +535,7 @@ No. Pickadee never sends your photos or usage data. It analyses them on your PC.
 
 The life list is your record of photographed species. As with any web request, these sites see your internet address. Requests for species facts also say they come from Pickadee and give its version number.
 
-Pickadee looks for updates shortly after it starts and every few hours. Species facts are kept on your PC and fetched again only after a while.
+Pickadee looks for updates shortly after it starts and every few hours. Species facts are kept on your computer and fetched again only after a while.
 
 ## Links you click
 
@@ -681,12 +681,12 @@ When nothing looks close enough, you get no photos. Bursts Pickadee has not anal
 "##),
 ("names/species", r##"---
 title: How does Pickadee name the animal in a photo?
-description: Pickadee compares the animal with a list of species on your PC and writes the name when it is sure enough.
+description: Pickadee compares the animal with a list of species on your computer and writes the name when it is sure enough.
 ---
 
 # How does Pickadee name the animal in a photo?
 
-Pickadee compares the animal in the photo with a list of species, on your own PC. It names a burst (photos taken in quick succession) as a whole, and writes the name when it is at least 50% sure.
+Pickadee compares the animal in the photo with a list of species, on your own computer. It names a burst (photos taken in quick succession) as a whole, and writes the name when it is at least 50% sure.
 
 ## What it can name
 
@@ -731,7 +731,7 @@ Click that button to list the sightings. Each shows the species and the photo, w
 
 ## Why a mark can be missing
 
-Pickadee learns a species' status when you open that species in the life list (your record of photographed species). This needs an internet connection the first time, and the status is then kept on your PC. Until you have done this, that species has no mark.
+Pickadee learns a species' status when you open that species in the life list (your record of photographed species). This needs an internet connection the first time, and the status is then kept on your computer. Until you have done this, that species has no mark.
 
 The mark also needs the photo to have a species name. After opening a species in the life list, open the event again to see the mark.
 "##),
@@ -923,7 +923,7 @@ description: Run the setup file on 64-bit Windows, allow it past the unsigned-ap
 
 # How do I install Pickadee?
 
-Download the Pickadee setup file and run it on a 64-bit Windows PC. The first time Pickadee opens, it walks you through a short setup.
+Download the Pickadee setup file and run it on a 64-bit Windows computer. The first time Pickadee opens, it walks you through a short setup.
 
 ## Run the setup file
 
@@ -937,12 +937,12 @@ The installer is not signed yet, so Windows may say it "protected your PC".
 
 1. Press **Set up Pickadee**.
 2. Under **Library**, type the folder that will hold your photos, as a full path from its drive or network share. Press `Enter` to check it. An example is a folder in `Pictures\Pickadee`.
-3. Check the **Data folder**. Pickadee keeps its catalog there, on this PC. The catalog is its record of your photos and decisions.
-4. Press **Continue**. The **This PC** step shows your graphics card and the models. A model is the part of Pickadee that finds the animal, finds a bird's eye or names the species. An orange mark means something needs attention.
+3. Check the **Data folder**. Pickadee keeps its catalog there, on this computer. The catalog is its record of your photos and decisions.
+4. Press **Continue**. The **This computer** step shows your graphics card and the models. A model is the part of Pickadee that finds the animal, finds a bird's eye or names the species. An orange mark means something needs attention.
 5. Under **Culling** (choosing which photos to keep), set the **ISO cut-off for denoising** and the **Accent** colour. Keepers at or above that ISO are denoised first.
 6. Press **Continue**, then **Go to Events**.
 
-## What your PC needs
+## What your computer needs
 
 The models run on the graphics card when Pickadee can use it. Otherwise they run on the processor, which is slower.
 
@@ -959,7 +959,7 @@ description: In the library folder you choose, with one folder per event and you
 
 # Where does Pickadee keep my photos?
 
-Your photos are ordinary files in the library folder you chose during setup, for example a folder in `Pictures\Pickadee`. It can be on this PC or on a network share.
+Your photos are ordinary files in the library folder you chose during setup, for example a folder in `Pictures\Pickadee`. It can be on this computer or on a network share.
 
 ## One folder per event
 
@@ -980,7 +980,7 @@ Pickadee lists the folders at the top of your library as events. Reading them do
 
 ## What is stored elsewhere
 
-The catalog, Pickadee's record of your photos and decisions, is in the data folder on this PC. Your photos are not stored inside the catalog.
+The catalog, Pickadee's record of your photos and decisions, is in the data folder on this computer. Your photos are not stored inside the catalog.
 
 To open an event's folder, open the event, click its name in the top bar and choose **Open the folder**.
 

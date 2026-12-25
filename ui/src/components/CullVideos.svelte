@@ -5,7 +5,7 @@
   // the footer's counts with Move N to _Rejects. Selecting a clip starts it playing; a verdict (K, X,
   // the buttons, stars on a clip not yet kept) selects the next undecided clip the filters show, while
   // stars on a kept clip and Clear stay on it. Rejecting keeps a clip's stars. The proxy plays when
-  // the clip has one and the choice is Proxy (remembered on this PC); a file that fails falls back to
+  // the clip has one and the choice is Proxy (remembered on this computer); a file that fails falls back to
   // the other, and when both fail the clip reads "Pickadee can't play this video". While the library
   // doesn't answer, playback waits and nothing says it can't play. A clip with no thumbnail gets a
   // frame taken the first time it plays. Cull passes its keys here (`key`) while the view shows, and
@@ -51,7 +51,7 @@
   let clips = $state<VideoSummary[]>([]);
   let loaded = $state(false);
   let selected = $state<number | null>(null);
-  /** The proxy or the original; remembered on this PC (spec §3). */
+  /** The proxy or the original; remembered on this computer (spec §3). */
   let source = $state<Source>(readSource());
   /** What the player plays now: the choice, or the other file after a fallback. */
   let using = $state<Source>("proxy");
@@ -83,7 +83,7 @@
   let loop = $state(false);
   let speedOpen = $state(false);
   let speedEl = $state<HTMLElement | undefined>();
-  /** The volume and sound off, kept on this PC (as Proxy or Original is). */
+  /** The volume and sound off, kept on this computer (as Proxy or Original is). */
   const SOUND_KEY = "pickadee.videoSound";
   function readSound(): { volume: number; muted: boolean } {
     try {

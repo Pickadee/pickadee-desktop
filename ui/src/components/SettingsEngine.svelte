@@ -3,7 +3,7 @@
   // green tick or an orange warning: the device the engine runs on, raw viewing, and the models
   // that find the animal, find the eye and name the species. Before the engine has started (every
   // photo analysed), the models show as waiting. Read every 2 s while it shows (the title bar's
-  // poll, shared). The Models folder form follows it in Settings. The first run's This PC step
+  // poll, shared). The Models folder form follows it in Settings. The first run's This computer step
   // shows it too, with its own words for an engine that hasn't started (`idle`).
   import { onMount } from "svelte";
   import { engineLines, starting, webgl, type EngineLine } from "../lib/engine";
@@ -56,7 +56,7 @@
 </script>
 
 {#if watch.loaded}
-  <ul class="check" aria-label="The engine on this PC">
+  <ul class="check" aria-label="The engine on this computer">
     {#each rows as r, i (i)}
       <li class="check-row">
         <span class="tick {r.state}" aria-hidden="true">

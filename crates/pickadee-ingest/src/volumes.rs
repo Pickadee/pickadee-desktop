@@ -645,7 +645,7 @@ mod tests {
         assert_eq!(link_of(Some(4), None), UsbLink::Usb3OrFaster);
         assert_eq!(link_of(None, None), UsbLink::Unknown);
         assert_eq!(link_of(None, Some(0)), UsbLink::Unknown);
-        // As this PC's hub answered (2026-11-28): a Realtek USB 3 reader at SuperSpeed, and a
+        // As this computer's hub answered (2026-11-28): a Realtek USB 3 reader at SuperSpeed, and a
         // SuperSpeed+ capable SSD linked at High Speed.
         assert_eq!(link_of(Some(2), Some(0b0011)), UsbLink::Usb3OrFaster);
         assert_eq!(link_of(Some(2), Some(0b1010)), UsbLink::Usb2);

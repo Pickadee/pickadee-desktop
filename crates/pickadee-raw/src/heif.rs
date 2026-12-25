@@ -1,7 +1,7 @@
 //! HEIF photos: a camera's `.HIF`, a phone's `.HEIC`, and one saved as `.jpg`. Windows' own
 //! decoder makes JPEGs of one, upright, and `io` gives them as it gives a raw's embedded JPEGs: a small
 //! one from the preview inside the file (a camera's is 1616 px wide), and the full-size one. No HEVC
-//! decoder comes with Pickadee: on a PC without Microsoft's, and elsewhere than on Windows, a HEIF photo
+//! decoder comes with Pickadee: on a computer without Microsoft's, and elsewhere than on Windows, a HEIF photo
 //! can't be read, and `NoDecoder` tells that from a damaged file.
 
 use std::path::Path;
@@ -21,13 +21,13 @@ pub fn named_heif(path: &Path) -> bool {
     path.extension().is_some_and(|ext| HEIF_EXTENSIONS.iter().any(|e| ext.eq_ignore_ascii_case(e)))
 }
 
-/// This PC has nothing that decodes a HEIF photo.
+/// This computer has nothing that decodes a HEIF photo.
 #[derive(Debug)]
 pub struct NoDecoder;
 
 impl std::fmt::Display for NoDecoder {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("no HEIF decoder on this PC")
+        f.write_str("no HEIF decoder on this computer")
     }
 }
 

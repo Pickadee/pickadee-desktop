@@ -1,7 +1,7 @@
 <script lang="ts">
   // The menu a right-click on a photo opens, and Export to's list on its own (the grid footer's
   // Export to, the photo view's export button): the canvas's "Photo menu" (PhotoMenu.dc.html).
-  // Export to lists the programs found on this PC and the ones chosen by hand, then Choose a
+  // Export to lists the programs found on this computer and the ones chosen by hand, then Choose a
   // program; the two exported to most are quick actions under it. When a photo has a denoised
   // version the list says which one goes, Denoised unless the user says Original (remembered per
   // program; a row that differs from the switch says so). State and actions: lib/export.svelte.ts.

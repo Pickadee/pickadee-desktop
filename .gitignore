@@ -19,10 +19,11 @@ node_modules/
 /src-tauri/gen/
 /models/
 
-# Specs, plans, records and the design canvas: kept on the maintainer's PC for now
+# Specs, plans, records and the design canvas: kept on the maintainer's computer for now
 /docs/
+/tools/design-export/
 
-# The tasks: the maintainer's own notes and plans, kept on their PC
+# The tasks: the maintainer's own notes and plans, kept on their computer
 /backlog/
 
 # Each person's own editor and agent settings

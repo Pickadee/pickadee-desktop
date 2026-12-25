@@ -4,7 +4,7 @@
     python tools/check_public.py --history  # every file of every commit on every branch as well
     python tools/check_public.py --repo ../pickadee-web  # another repository, with this one's private lists
 
-Fails on this PC's user name, home and workspace folders, home network addresses, keys and tokens,
+Fails on this computer's user name, home and workspace folders, home network addresses, keys and tokens,
 the words listed in data/private-words.txt (one regular expression per line, # for comments; the file
 is git-ignored, so private names never enter the repository), photos that hold a GPS position, and
 the photos listed in data/private-photos.txt (paths, also git-ignored), under any name.
@@ -53,7 +53,7 @@ def words() -> dict[str, str]:
 
 
 def private_photos() -> tuple[set[str], set[str]]:
-    """The paths in data/private-photos.txt, and the hashes of those still on this PC."""
+    """The paths in data/private-photos.txt, and the hashes of those still on this computer."""
     if not PHOTOS_FILE.exists():
         print("note: no data/private-photos.txt, so private photos were not looked for")
         return set(), set()

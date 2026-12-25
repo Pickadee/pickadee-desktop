@@ -5,7 +5,7 @@
   // can't be one, or opens it when it is an event already. The event is read only, as found events
   // are: nothing on the NAS is created, moved or renamed. Only folders inside the library show.
   //
-  // With `locate`, "Locate folder": the same list and trail, over the library or this PC's drives.
+  // With `locate`, "Locate folder": the same list and trail, over the library or this computer's drives.
   // Each folder opened is counted at once (how many of the event's photos it has); Relink makes it
   // the event's folder.
   import { onMount, tick } from "svelte";
@@ -24,7 +24,7 @@
   }: { locate?: EventCard; onclose: () => void; onadded?: (event: number) => void; onopen?: (event: number) => void } = $props();
 
   let listing = $state<FolderListing | LocateListing | null>(null);
-  /** Locate: this PC's drives rather than the library, and what the folder on show has. */
+  /** Locate: this computer's drives rather than the library, and what the folder on show has. */
   let pc = $state(false);
   let check = $state<LocateCheck | "looking" | null>(null);
   let library = $state("");
@@ -205,7 +205,7 @@
     {/if}
     <div class="fd-actions">
       {#if locate}
-        <button class="btn btn-ghost fd-pc" type="button" onclick={browse}>{pc ? "Browse the library…" : "Browse this PC…"}</button>
+        <button class="btn btn-ghost fd-pc" type="button" onclick={browse}>{pc ? "Browse the library…" : "Browse this computer…"}</button>
       {/if}
       <button class="btn btn-ghost" type="button" disabled={!!locate && adding} onclick={close}>Cancel</button>
       {#if locate}

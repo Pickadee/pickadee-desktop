@@ -4,7 +4,7 @@
 
 Makes a folder `pickadee-duplex-bench` in the given folder, and in it:
   1. writes file A alone (fsync'd)                         -> what an import's copy gets
-  2. reads A back alone, past this PC's cache              -> what the read-back gets
+  2. reads A back alone, past this computer's cache              -> what the read-back gets
   3. writes file B while reading A back, at the same time  -> what the import gets when it checks one
                                                               photo while the next one copies
 With --raws, also 4: writes file C while reading raws in that folder (read only), files the NAS has

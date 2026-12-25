@@ -21,7 +21,7 @@ Pickadee's own web view through the `pickadee` protocol (`/video/<id>`, `/vproxy
 
 ## Results, 29 Nov 2026
 
-Event EastBayCormorantSolo on the NAS (USB GbE), WebView2 158, this PC's graphics card:
+Event EastBayCormorantSolo on the NAS (USB GbE), WebView2 158, this computer's graphics card:
 the rescan added 732 photos and 61 clips. The biggest clip with a proxy, C0415.MP4 (1.56 GB, 81.6 s):
 
 | | Proxy (HEVC 10-bit 1080p50) | Original (HEVC 10-bit 2160p50, 166 Mbit/s) |

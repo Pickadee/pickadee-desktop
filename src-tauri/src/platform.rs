@@ -34,7 +34,7 @@ pub fn alert(message: &str) {
 }
 
 /// The data folder by default (catalog, caches): `%LOCALAPPDATA%\Pickadee Data` (Windows, it isn't
-/// copied between PCs as `%APPDATA%` can be), the settings folder on macOS, `$XDG_DATA_HOME/pickadee-desktop` else.
+/// copied between computers as `%APPDATA%` can be), the settings folder on macOS, `$XDG_DATA_HOME/pickadee-desktop` else.
 pub fn data_dir(var: impl Fn(&str) -> Option<String>) -> PathBuf {
     if cfg!(windows) {
         base(&var("LOCALAPPDATA")).join("Pickadee Data")

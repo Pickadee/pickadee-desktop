@@ -227,7 +227,7 @@
         {/if}
 
         {#if guide.marks.length || guide.groups.length}
-          <p class="dd-foot">ID notes written by Claude from field-guide knowledge. Check them against a field guide.</p>
+          <p class="dd-foot">ID notes written by AI from field-guide knowledge. Check them against a field guide.</p>
         {/if}
       </section>
     {/if}

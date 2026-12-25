@@ -1,8 +1,8 @@
-"""Looks for this PC's details inside the built programs, before a release is published.
+"""Looks for this computer's details inside the built programs, before a release is published.
 
     python tools/check_installer.py
 
-Reads target/release/pickadee.exe and its pages in ui/dist. Fails on this PC's user name, the repo's folder, any `workspace` or user folder,
+Reads target/release/pickadee.exe and its pages in ui/dist. Fails on this computer's user name, the repo's folder, any `workspace` or user folder,
 and home network addresses. The page files are read from dist because the exe holds them compressed.
 """
 
