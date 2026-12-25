@@ -131,10 +131,10 @@ You need Rust (the version is pinned in `rust-toolchain.toml`), the Visual Studi
 ```powershell
 npm install
 npm run dev          # the interface alone, on mock data, at http://127.0.0.1:1420
-npm run tauri dev    # the whole app
+.\scripts\dev.cmd    # the whole app, beside an installed one
 ```
 
-A developer run won't open the installed app's catalog, so give it its own folders first. [AGENTS.md](AGENTS.md) covers this, along with the tests, the layout of the code and the rules a change has to follow.
+`dev.cmd` keeps its own catalog, settings and photos, and `dev.cmd -Fresh` starts again from the first-run setup. [AGENTS.md](AGENTS.md) covers this, along with the tests, the layout of the code and the rules a change has to follow.
 
 ## Licence
 

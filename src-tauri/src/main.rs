@@ -84,8 +84,8 @@ fn main() {
             (config::Config::default(), Err(e))
         }
     };
-    // A developer run never opens the installed Pickadee's catalog by default (config::on_default_data).
-    if config::on_default_data(&no_file, var) {
+    // Neither a developer run nor a developer build opens the installed Pickadee's catalog (config::on_default_data).
+    if config::on_default_data(&no_file, cfg!(debug_assertions) || tauri::is_dev(), var) {
         eprintln!("{}", config::DEFAULT_DATA_REFUSED);
         std::process::exit(2);
     }

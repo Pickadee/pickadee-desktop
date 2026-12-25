@@ -4,7 +4,8 @@
 //! Cards are only read, until a whole import is done: then, with Clear the card after import on,
 //! the photos whose library copy reads back the same are removed from it (spec §6.5), each one
 //! logged in `card-clear.log` in the data folder. Only the root of a removable drive is cleared.
-//! Developer override: `PICKADEE_DEV_CARD=<folder with a DCIM inside>` is reported as a card, and is
+//! A developer run leaves real cards alone: its library may be thrown away, and the photos with it.
+//! There, only `PICKADEE_DEV_CARD=<folder with a DCIM inside>` is reported as a card, and it is
 //! cleared only with `PICKADEE_DEV_CLEAR=1` as well.
 //! The drawer shows a few of each day's new photos (`CardState::thumb`), read from the card one at a time.
 //! The same thread tells the page about cameras plugged in by USB in a mode with no drive (MTP,
@@ -323,14 +324,39 @@ pub struct ClearOutcome {
 
 /// Why a card that isn't a removable drive's root is not cleared.
 pub const NOT_REMOVABLE: &str = "the card isn't a removable drive";
+/// Why a developer run doesn't clear a card.
+pub const DEVELOPER: &str = "a developer run clears only PICKADEE_DEV_CARD, with PICKADEE_DEV_CLEAR=1";
 
 /// Whether `card` may be cleared at all. Import reads any drive with a camera folder, but only the
 /// root of a removable drive is cleared: a fixed disk holding old card dumps never is. The one
-/// exception is the developer card folder (`PICKADEE_DEV_CARD`), and only with `PICKADEE_DEV_CLEAR=1`.
-pub fn clear_allowed(card: &Path, removable: bool, dev_card: Option<&Path>, dev_clear: bool) -> Result<(), String> {
+/// exception is the developer card folder (`PICKADEE_DEV_CARD`), and only with `PICKADEE_DEV_CLEAR=1`:
+/// a `developer` run clears nothing else.
+pub fn clear_allowed(
+    card: &Path,
+    removable: bool,
+    developer: bool,
+    dev_card: Option<&Path>,
+    dev_clear: bool,
+) -> Result<(), String> {
     use pickadee_ingest::volumes::is_under;
     let is_dev_card = dev_card.is_some_and(|d| is_under(card, d) && is_under(d, card));
-    if removable || (dev_clear && is_dev_card) { Ok(()) } else { Err(NOT_REMOVABLE.to_string()) }
+    if (removable && !developer) || (dev_clear && is_dev_card) {
+        Ok(())
+    } else {
+        Err(if developer { DEVELOPER } else { NOT_REMOVABLE }.to_string())
+    }
+}
+
+/// The cards to report: the real ones (`real`), but none of them in a `developer` run; then the
+/// developer card folder.
+fn cards_here(developer: bool, real: impl FnOnce() -> Vec<PathBuf>, dev_card: Option<PathBuf>) -> Vec<PathBuf> {
+    let mut cards = if developer { Vec::new() } else { real() };
+    cards.extend(dev_card);
+    cards
+}
+
+fn dev_card() -> Option<PathBuf> {
+    std::env::var_os("PICKADEE_DEV_CARD").map(PathBuf::from)
 }
 
 /// Why a clear (or an import) that panicked stopped, with the panic's message when it has one.
@@ -401,11 +427,11 @@ pub fn after_import(
 
 /// Whether `card` may be cleared, as this computer sees it now.
 fn clear_allowed_now(card: &Path) -> Result<(), String> {
-    let dev_card = std::env::var_os("PICKADEE_DEV_CARD").map(PathBuf::from);
     clear_allowed(
         card,
         pickadee_ingest::volumes::is_removable_root(card),
-        dev_card.as_deref(),
+        crate::config::dev_overrides(|k| std::env::var(k).ok()),
+        dev_card().as_deref(),
         std::env::var("PICKADEE_DEV_CLEAR").is_ok_and(|v| v == "1"),
     )
 }
@@ -564,11 +590,8 @@ pub fn watch<R: Runtime>(app: AppHandle<R>) {
                 let _ = app.emit("usb-cameras", &cameras);
             }
             let library = state.config.lock().unwrap().library.clone();
-            let mut now = pickadee_ingest::volumes::candidate_cards(&markers, &[library]);
-            if let Ok(dev) = std::env::var("PICKADEE_DEV_CARD") {
-                now.push(PathBuf::from(dev));
-            }
-            let changes = watcher.update(now);
+            let real = || pickadee_ingest::volumes::candidate_cards(&markers, &[library]);
+            let changes = watcher.update(cards_here(state.settings_locked, real, dev_card()));
             if !changes.is_empty() {
                 let present = watcher.present();
                 *state.cards.present.lock().unwrap() = present.clone();
@@ -1056,17 +1079,28 @@ mod tests {
     #[test]
     fn only_a_removable_card_is_cleared() {
         let card = Path::new(r"E:\");
-        assert_eq!(clear_allowed(card, true, None, false), Ok(()));
+        assert_eq!(clear_allowed(card, true, false, None, false), Ok(()));
         let no = Err(NOT_REMOVABLE.to_string());
-        assert_eq!(clear_allowed(card, false, None, false), no, "a fixed drive: a backup disk of old cards");
+        assert_eq!(clear_allowed(card, false, false, None, false), no, "a fixed drive: a backup disk of old cards");
         assert_eq!(NOT_REMOVABLE, "the card isn't a removable drive");
 
         // The developer card folder, only with PICKADEE_DEV_CLEAR=1 too.
         let dev = Path::new(r"D:\dev\card");
-        assert_eq!(clear_allowed(dev, false, Some(dev), false), no);
-        assert_eq!(clear_allowed(dev, false, Some(dev), true), Ok(()));
-        assert_eq!(clear_allowed(Path::new(r"d:\DEV\card\"), false, Some(dev), true), Ok(()), "the same folder");
-        assert_eq!(clear_allowed(Path::new(r"D:\dumps\card"), false, Some(dev), true), no, "another folder");
+        let no = Err(DEVELOPER.to_string());
+        assert_eq!(clear_allowed(dev, false, true, Some(dev), false), no);
+        assert_eq!(clear_allowed(dev, false, true, Some(dev), true), Ok(()));
+        assert_eq!(clear_allowed(Path::new(r"d:\DEV\card\"), false, true, Some(dev), true), Ok(()), "the same folder");
+        assert_eq!(clear_allowed(Path::new(r"D:\dumps\card"), false, true, Some(dev), true), no, "another folder");
+        assert_eq!(clear_allowed(card, true, true, Some(dev), true), no, "a real card, in a developer run");
+    }
+
+    #[test]
+    fn a_developer_run_sees_no_real_card() {
+        let real = || vec![PathBuf::from(r"E:\")];
+        let dev = PathBuf::from(r"D:\dev\card");
+        assert_eq!(cards_here(false, real, None), real());
+        assert_eq!(cards_here(true, real, None), Vec::<PathBuf>::new());
+        assert_eq!(cards_here(true, real, Some(dev.clone())), vec![dev]);
     }
 
     #[test]

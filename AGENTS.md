@@ -27,15 +27,18 @@ cargo test --workspace --no-fail-fast          # everything
 .\scripts\verify.ps1                 # whatever the changed files need, with a table of results
 ```
 
-The whole app refuses to start on the installed app's data, so give it folders of its own:
+The whole app runs from the source beside the installed one, on its own catalog, settings and photos:
 
 ```powershell
-$env:PICKADEE_DATA = "$PWD\data\dev\my-check\data"
-$env:PICKADEE_LIBRARY = "$PWD\data\dev\my-check\library"
-npm run tauri dev
+.\scripts\dev.cmd                    # goes on with the last session; a double-click does the same
+.\scripts\dev.cmd -Fresh             # a new session, from the first-run setup
+.\scripts\dev.cmd -Fresh -DownloadModels       # the setup downloads the models too
+.\scripts\dev.cmd -Library <copies of photos> -Card <folder with a DCIM inside>
 ```
 
-`PICKADEE_DEV_CARD=<folder with a DCIM inside>` acts as a camera card, `PICKADEE_DEV_OFFLINE` fails every network request, and `PICKADEE_ENGINE_CPU` skips the GPU. In the browser, `?scenario=` and `?screen=` open a given state: the top comments of `ui/src/lib/mock.ts` and `ui/src/App.svelte` list them.
+What it prints is kept in `data\dev\app\dev.log`, and F12 opens the page's developer tools. A check with folders of its own sets `PICKADEE_DATA` and `PICKADEE_LIBRARY` and runs `npm run tauri dev`: without them, a developer build refuses to start, as it would open the installed app's catalog.
+
+A developer run ignores real camera cards. `PICKADEE_DEV_CARD=<folder with a DCIM inside>` acts as one, cleared only with `PICKADEE_DEV_CLEAR=1`, `PICKADEE_DEV_OFFLINE` fails every network request, and `PICKADEE_ENGINE_CPU` skips the GPU. In the browser, `?scenario=` and `?screen=` open a given state: the top comments of `ui/src/lib/mock.ts` and `ui/src/App.svelte` list them.
 
 ## Boundaries
 

@@ -192,16 +192,17 @@ pub fn dev_overrides(var: impl Fn(&str) -> Option<String>) -> bool {
     ["PICKADEE_CONFIG", "PICKADEE_DATA", "PICKADEE_LIBRARY", "PICKADEE_SAMPLES"].iter().any(|k| var(k).is_some())
 }
 
-/// A developer run would open the installed Pickadee's data folder only by default: no `PICKADEE_DATA`, and
-/// no config file of its own naming another (`no_file` from `Config::load_or_first`; one that
-/// can't be read counts as none). Pickadee then refuses to start (main.rs) rather than open the real
-/// catalog.
-pub fn on_default_data(no_file: &Result<bool>, var: impl Fn(&str) -> Option<String>) -> bool {
-    dev_overrides(&var) && var("PICKADEE_DATA").is_none() && !matches!(no_file, Ok(false))
+/// A developer run, or any run of a developer build (`dev_build`), would open the installed Pickadee's data
+/// folder: no `PICKADEE_DATA`, and no config file of its own (`PICKADEE_CONFIG`; `no_file` from
+/// `Config::load_or_first`; one that can't be read counts as none). Pickadee then refuses to start
+/// (main.rs) rather than open the real catalog, which a newer build would migrate.
+pub fn on_default_data(no_file: &Result<bool>, dev_build: bool, var: impl Fn(&str) -> Option<String>) -> bool {
+    let own_file = var("PICKADEE_CONFIG").is_some() && matches!(no_file, Ok(false));
+    (dev_build || dev_overrides(&var)) && var("PICKADEE_DATA").is_none() && !own_file
 }
 
 /// What a developer run on the default data folder is told, before it stops.
-pub const DEFAULT_DATA_REFUSED: &str = "A developer run needs its own data folder: set PICKADEE_DATA, or point PICKADEE_CONFIG at a config file that names one. The default data folder is the installed Pickadee's.";
+pub const DEFAULT_DATA_REFUSED: &str = "A developer run needs its own data folder: start it with scripts\\dev.cmd, set PICKADEE_DATA, or point PICKADEE_CONFIG at a config file that names one. The default data folder is the installed Pickadee's.";
 
 /// The library folder isn't a full path.
 #[cfg(windows)]
@@ -617,18 +618,28 @@ mod tests {
     }
 
     #[test]
+    fn a_developer_build_never_opens_the_installed_data_folder() {
+        assert!(on_default_data(&Ok(true), true, |_| None), "no config file");
+        assert!(on_default_data(&Ok(false), true, |_| None), "the installed Pickadee's config file");
+        assert!(!on_default_data(&Ok(false), true, vars(&["PICKADEE_DATA"])));
+        assert!(!on_default_data(&Ok(false), true, vars(&["PICKADEE_CONFIG"])), "its own config file");
+    }
+
+    #[test]
     fn a_developer_run_never_opens_the_default_data_folder() {
         // No PICKADEE_DATA and no config file: the data folder would be the installed Pickadee's.
-        assert!(on_default_data(&Ok(true), vars(&["PICKADEE_CONFIG"])));
-        assert!(on_default_data(&Ok(true), vars(&["PICKADEE_LIBRARY", "PICKADEE_SAMPLES"])));
-        assert!(on_default_data(&Err(anyhow::anyhow!("unreadable")), vars(&["PICKADEE_CONFIG"])), "unknown: refused");
+        assert!(on_default_data(&Ok(true), false, vars(&["PICKADEE_CONFIG"])));
+        assert!(on_default_data(&Ok(true), false, vars(&["PICKADEE_LIBRARY", "PICKADEE_SAMPLES"])));
+        assert!(on_default_data(&Err(anyhow::anyhow!("unreadable")), false, vars(&["PICKADEE_CONFIG"])), "unknown: refused");
+        // Without PICKADEE_CONFIG, the config file read is the installed Pickadee's: it names the real data folder.
+        assert!(on_default_data(&Ok(false), false, vars(&["PICKADEE_LIBRARY"])));
         // Its own data folder, or a config file that names one.
-        assert!(!on_default_data(&Ok(true), vars(&["PICKADEE_CONFIG", "PICKADEE_DATA", "PICKADEE_LIBRARY"])));
-        assert!(!on_default_data(&Ok(true), vars(&["PICKADEE_DATA"])));
-        assert!(!on_default_data(&Ok(false), vars(&["PICKADEE_CONFIG"])));
+        assert!(!on_default_data(&Ok(true), false, vars(&["PICKADEE_CONFIG", "PICKADEE_DATA", "PICKADEE_LIBRARY"])));
+        assert!(!on_default_data(&Ok(true), false, vars(&["PICKADEE_DATA"])));
+        assert!(!on_default_data(&Ok(false), false, vars(&["PICKADEE_CONFIG"])));
         // The installed app is no developer run: its defaults are its own.
-        assert!(!on_default_data(&Ok(true), |_| None));
-        assert!(!on_default_data(&Err(anyhow::anyhow!("unreadable")), |_| None));
+        assert!(!on_default_data(&Ok(true), false, |_| None));
+        assert!(!on_default_data(&Err(anyhow::anyhow!("unreadable")), false, |_| None));
     }
 
     #[test]
