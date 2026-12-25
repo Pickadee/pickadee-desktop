@@ -21,6 +21,7 @@
   import { ISO_MAX, isoOf } from "../lib/iso";
   import { shows, sizeOf, waiting } from "../lib/models";
   import { models } from "../lib/models.svelte";
+  import { fill, run } from "../lib/app.svelte";
   import { applyAccent } from "../lib/router.svelte";
   import AccentSwatches from "../components/AccentSwatches.svelte";
   import ModelsProgress from "../components/ModelsProgress.svelte";
@@ -106,33 +107,60 @@
     untrack(() => tick().then(() => heading?.focus()));
   });
 
-  async function next(e: SubmitEvent) {
-    e.preventDefault();
-    if (saving) return;
+  // What the app's commands do here (appcommands.ts). Each says why it did nothing.
+  async function next(): Promise<string | null> {
+    if (saving) return "Pickadee is saving its settings.";
     error = null;
     if (step === 0) {
-      if (offered && want) models.act("download");
+      if (offered && want) run("models.download");
       step = 1;
-      return;
+      return null;
     }
     if (step === STEPS.length) {
       ondone();
-      return;
+      return null;
     }
-    if (!draft) return;
+    if (!draft) return "Pickadee is still reading its settings.";
     const why = problem(step, draft);
-    if (why) {
-      error = why;
-      return;
-    }
+    if (why) return (error = why);
     if (step < 2) step++;
     else await finish(draft);
+    return error;
   }
 
-  function back() {
+  function back(): string | null {
+    if (saving || step === 0 || step === STEPS.length) return "There is no step to go back to.";
     error = null;
-    if (step > 0 && step < STEPS.length) step--;
+    step--;
+    return null;
   }
+
+  /** On the settings, once they are read. */
+  async function withDraft(job: (d: Settings) => unknown): Promise<string | null> {
+    if (!draft) return "Pickadee is still reading its settings.";
+    await job(draft);
+    return null;
+  }
+
+  onMount(() =>
+    fill("setup", {
+      next,
+      back,
+      models: (on) => (want = on),
+      folder: (which, path) =>
+        withDraft((d) => {
+          d[which] = path;
+          if (which === "library") return check(path, true);
+        }),
+      browse,
+      iso: (iso) => withDraft((d) => (d.iso_cutoff = iso)),
+      accent: (color) =>
+        withDraft((d) => {
+          d.accent = color;
+          applyAccent(color);
+        }),
+    }),
+  );
 
   /** Saves and applies the settings; the NAS reading starts. */
   async function finish(d: Settings) {
@@ -200,15 +228,16 @@
   });
 
   /** The system's folder dialog, for the library or the data folder. */
-  async function browse(field: "library" | "data") {
+  async function browse(field: "library" | "data"): Promise<string | null> {
     error = null;
     try {
       const picked = await api.exportFolder();
-      if (!picked || !draft) return;
+      if (!picked || !draft) return "No folder was chosen.";
       draft[field] = picked;
       if (field === "library") check(picked, true);
+      return null;
     } catch (e) {
-      error = String(e);
+      return (error = String(e));
     }
   }
 
@@ -231,7 +260,7 @@
 <div class="ob">
   <SetupPhoto {...seen} />
 
-  <form class="ob-main" onsubmit={next} novalidate bind:this={form}>
+  <form class="ob-main" onsubmit={(e) => (e.preventDefault(), run("setup.next"))} novalidate bind:this={form}>
     <ol class="ob-steps" aria-label="Setup">
       {#each STEPS as label, i (label)}
         <li class={bar[i]} aria-current={bar[i] === "cur" ? "step" : undefined}><i></i>{label}</li>
@@ -266,7 +295,7 @@
           </ul>
           {#if offered && models.report}
             <label class="get">
-              <input class="sr" type="checkbox" bind:checked={want} />
+              <input class="sr" type="checkbox" checked={want} onchange={(e) => run("setup.models", { on: e.currentTarget.checked })} />
               <span class="get-box" aria-hidden="true"
                 ><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
                   ><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg
@@ -295,7 +324,7 @@
                     onchange={() => check(d.library)}
                     onkeydown={libraryKey}
                   />
-                  <button class="btn-s" type="button" aria-label="Browse for the library" onclick={() => browse("library")}>Browse…</button>
+                  <button class="btn-s" type="button" aria-label="Browse for the library" onclick={() => run("setup.folder", { which: "library" })}>Browse…</button>
                 </div>
               </div>
               <div class="frow">
@@ -308,7 +337,7 @@
                 <label class="frow-l" for="ob-data"><b>Data folder</b><span>On this computer</span></label>
                 <div class="line">
                   <input class="input" id="ob-data" type="text" spellcheck="false" title={d.data} bind:value={d.data} />
-                  <button class="btn-s" type="button" aria-label="Browse for the data folder" onclick={() => browse("data")}>Browse…</button>
+                  <button class="btn-s" type="button" aria-label="Browse for the data folder" onclick={() => run("setup.folder", { which: "data" })}>Browse…</button>
                 </div>
               </div>
             </div>
@@ -328,10 +357,7 @@
                 <AccentSwatches
                   value={d.accent}
                   labelledby="ob-accent"
-                  onpick={(color) => {
-                    d.accent = color;
-                    applyAccent(color);
-                  }}
+                  onpick={(color) => run("setup.accent", { color })}
                 />
               </div>
             </div>
@@ -360,7 +386,7 @@
     {#if step > 0 && began}<ModelsProgress />{/if}
     <div class="ob-foot" class:under={step > 0 && began}>
       {#if step > 0 && step < STEPS.length}
-        <button class="skip" type="button" onclick={back} disabled={saving}>Back</button>
+        <button class="skip" type="button" onclick={() => run("setup.back")} disabled={saving}>Back</button>
       {/if}
       <span class="ob-err" role="alert">{error ?? ""}</span>
       <button class="btn btn-primary go" type="submit" disabled={saving || (step > 0 && step < STEPS.length && !draft)}>

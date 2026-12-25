@@ -65,6 +65,7 @@
     type Focused,
     type TileMode,
   } from "../lib/cull";
+  import { fill } from "../lib/app.svelte";
   import { commandOf, runCommand, type CullHost, type Decision, type Params } from "../lib/commands";
   import { cullBar, type CullBarHost, type SubFilter } from "../lib/cullbar.svelte";
   import { PileKeys } from "../lib/cullkeys.svelte";
@@ -179,8 +180,9 @@
     });
   }
 
-  function toggleUnreadable() {
-    hideUnreadable = !hideUnreadable;
+  function setHideUnreadable(hide = !hideUnreadable) {
+    if (hide === hideUnreadable) return;
+    hideUnreadable = hide;
     localStorage.setItem(HIDE, hideUnreadable ? "1" : "0");
     // The photo on screen went: the next one, or the one before.
     if (!order[index]?.gone) return;
@@ -684,14 +686,19 @@
     note: (text, error) => showNote(text, error, true),
   });
 
-  function step(dir: 1 | -1) {
-    if (index < 0) return;
-    go(order[nextIndex(order, index, dir, filter)].id);
+  /** The next or previous photo shown; at the end, it says there is none. */
+  function step(dir: 1 | -1): string | null {
+    const next = nextIndex(order, index, dir, filter);
+    if (index < 0 || next === index) return `This is the ${dir === 1 ? "last" : "first"} photo shown.`;
+    go(order[next].id);
+    return null;
   }
 
-  function jumpBurst(dir: 1 | -1) {
+  function jumpBurst(dir: 1 | -1): string | null {
     const next = nextBurst(groups, burstIndex, dir, filter);
-    if (next) go(groups[next[0]][next[1]].id);
+    if (!next) return `This is the ${dir === 1 ? "last" : "first"} burst shown.`;
+    go(groups[next[0]][next[1]].id);
+    return null;
   }
 
   function pickBurst(i: number) {
@@ -1127,7 +1134,10 @@
     get clips() {
       return cullVideos;
     },
+    exports: exporter.commands,
     has: (id) => byId.has(id),
+    inEvent: (id) => byId.get(id)?.location === "event",
+    frames: (i) => groups[i]?.length ?? 0,
     setView,
     canBack: () => keySheet || full || marking || fromGrid || pileKeys.selected.size > 0,
     // The key list first, then full screen, the marking, the selection, and back to the grid.
@@ -1142,6 +1152,7 @@
     toggleFull: () => setFull(!full),
     history,
     show: (id) => (view === "photo" ? go(id) : openFromGrid(id)),
+    showInFolder: (ids) => exporter.showInFolder(ids),
     step,
     jumpBurst,
     pickBurst,
@@ -1198,6 +1209,7 @@
       else if (view === "videos") clipFilter = k as VideoFilter;
     },
     cycleFilter: (dir) => setFilter(cycleFilter(filter, dir)),
+    hideUnreadable: setHideUnreadable,
     toggleZoom: () => setZoom(!zoomed),
     zoomEye: setZoom,
     zoomBy: (dir) => viewer?.zoomBy(dir),
@@ -1222,6 +1234,7 @@
     },
   };
   const run = (id: string, params?: Params) => runCommand(host, id, params);
+  onMount(() => fill("cull", host));
 
   /** The inspector's own changes: the photo stays on screen. */
   function set({ kind, ...params }: Decision) {
@@ -1251,8 +1264,8 @@
     // Selected text still copies.
     if (hit.command.id.endsWith("Jpeg") && window.getSelection()?.toString()) return;
     const ran = e.repeat && hit.command.once ? null : run(hit.command.id, hit.params);
-    // Alt+arrows are taken even without an eye, so the webview doesn't go back a page.
-    if (ran === null || hit.command.says || e.altKey) e.preventDefault();
+    // Arrows are taken even past the last photo or without an eye: the webview would scroll, or go back a page.
+    if (ran === null || hit.command.says || e.key.startsWith("Arrow")) e.preventDefault();
   }
 
   /**
@@ -1342,7 +1355,7 @@
     {:else}
       <aside class="col" style:--rail-w="{railW}px" aria-label="View">
         <ViewColumn onhide={() => run("panel.hide", { panel: "column" })} />
-        {#if view === "photo"}<BurstRail bursts={groups} {assess} current={burstIndex} {filter} {lost} hiding={hideUnreadable} onpick={(i) => run("burst.show", { burst: i + 1 })} onhide={toggleUnreadable} />{/if}
+        {#if view === "photo"}<BurstRail bursts={groups} {assess} current={burstIndex} {filter} {lost} hiding={hideUnreadable} onpick={(i) => run("burst.show", { burst: i + 1 })} onhide={() => run("filter.unreadable")} />{/if}
       </aside>
       <Splitter
         axis="x"
@@ -1478,7 +1491,7 @@
               >
                 {#snippet unreadableActions()}
                   <button class="btn btn-primary" type="button" onclick={() => run("photo.next")}>Next photo →</button>
-                  <button class="btn" type="button" onclick={() => current && api.showPhotoInFolder(current.id).catch(() => {})}>Show in folder</button>
+                  <button class="btn" type="button" onclick={() => current && run("photo.showInFolder", { photos: [current.id] })}>Show in folder</button>
                 {/snippet}
               </RawView>
               {#if comparing && current}<span class="vtag">Current · {current.original.replace(/\.[^.]+$/, "")}</span>{/if}
@@ -1536,7 +1549,7 @@
             title={full ? "Leave full screen (F11, Esc)" : "Full screen (F11)"}
             onclick={() => run("view.fullScreen")}><Icon name={full ? "unfull" : "full"} size={17} /></button
           >
-          {#if keySheet}<KeySheet onclose={() => (keySheet = false)} />{/if}
+          {#if keySheet}<KeySheet onclose={() => run("view.back")} />{/if}
         </div>
         </main>
 
@@ -1624,8 +1637,8 @@
   </div>
   </div>
   <!-- Export to: the right-click menu and the lists, and the warning before a denoiser gets denoised photos. -->
-  <PhotoMenu />
-  {#if exporter.ask || exporter.report}<ExportAsk />{/if}
+  <PhotoMenu oncommand={run} />
+  {#if exporter.ask || exporter.report}<ExportAsk oncommand={run} />{/if}
 </div>
 
 <style>

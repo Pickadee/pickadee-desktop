@@ -1,51 +1,18 @@
 // Cull's command list: everything the screen does, by name. A key, a button and the key
 // lists (keys.ts) all go through it, so whatever runs a command by its id does what the user can do.
-// After LightCraft's command registry. The rules, and what is not in it yet: AGENTS.md, Commands.
-// What a command acts on is a `CullHost`: Cull.svelte is one, the tests have another.
+// After LightCraft's command registry. The other screens' list is appcommands.ts; the rules: AGENTS.md,
+// Commands. What a command acts on is a `CullHost`: Cull.svelte is one, the tests have another.
 
 import type { Change } from "./api";
 import type { Show, TileMode } from "./cull";
 import type { CullView } from "./cullbar.svelte";
+import { type Answer, type Command as Base, CommandList, type Param, type Params, press } from "./registry.ts";
 import { SPEEDS } from "./videos.ts";
 
-/** One setting of a command. */
-export interface Param {
-  type: "integer" | "number" | "text" | "integers" | "texts";
-  about: string;
-  /** The only values it takes. */
-  of?: readonly (string | number)[];
-  min?: number;
-  max?: number;
-  /** May be left out. */
-  optional?: true;
-}
+export { type Params, press, wrongParams } from "./registry.ts";
+export type Command = Base<CullHost, CullView>;
 /** A change the screens make; the denoise switch is no longer one. */
 export type Decision = Exclude<Change, { kind: "dxo" }>;
-export type Params = Record<string, unknown>;
-
-/** Key presses, as `press` writes them, with what each gives the command. */
-type Keys = Record<string, Params>;
-
-export interface Command {
-  id: string;
-  /** Its name on the screens. */
-  label: string;
-  /** The views it works in. */
-  views: readonly CullView[];
-  params?: Record<string, Param>;
-  /** Its keys, by view: the ones the key lists show. */
-  keys?: Partial<Record<CullView, Keys>>;
-  /** Other keys that do the same, which no list shows. */
-  also?: Partial<Record<CullView, Keys>>;
-  /** A held key runs it once: its repeats would act on what shows next. */
-  once?: true;
-  /** Why it can't run now; null when it can. */
-  off?: (h: CullHost) => string | null;
-  /** Its own run says on screen why it can't, so a key or a button runs it even then. */
-  says?: true;
-  /** Returns why it did nothing, if it did. `p` is checked against `params` first. */
-  run: (h: CullHost, p: any) => string | null | void;
-}
 
 /** The grid (EventGrid.svelte), while it shows. */
 export interface GridHost {
@@ -54,6 +21,23 @@ export interface GridHost {
   canBack(): boolean;
   back(): void;
   decide(to: "keep" | "reject"): void;
+  /** What Export to acts on: the selected photos, else the keepers shown. */
+  toExport(): number[];
+  /** Rejects still in the event's folder. */
+  rejectsLeft(): number;
+  moveRejects(): Said;
+  /** Rejects among the selected photos. */
+  rejectsSelected(): number;
+  putBack(to: "keep" | "undecided"): Said;
+  /** The scenes' keys, in order, while the grid groups by them; else none. */
+  sceneKeys(): string[];
+  /** Null: out on their own. */
+  moveToScene(key: string | null): Said;
+  /** Without `on`, the other way. */
+  foldScene(key: string, on?: boolean): void;
+  wholeScene(key: string, on?: boolean): void;
+  /** `burst` counts from 0. */
+  openStack(burst: number, on?: boolean): void;
 }
 
 /** The videos (CullVideos.svelte), while they show. */
@@ -82,7 +66,28 @@ export interface VideoHost {
   stepClip(dir: -1 | 1): void;
   /** False when the event has no such clip. */
   show(clip: number): boolean;
+  showInFolder(): Said;
+  openInPlayer(): Said;
+  /** Rejected clips still in the event's folder. */
+  rejectsLeft(): number;
+  moveRejects(): Said;
 }
+
+/** Export to: its dialogs too (export.svelte.ts). */
+export interface ExportHost {
+  readonly busy: boolean;
+  /** What a dialog asks: which version goes, or whether to write a file. */
+  readonly asking: "version" | "file" | null;
+  readonly programs: readonly { id: string; name: string }[];
+  to(program: string, photos: number[], version: "denoised" | "original" | null): Said;
+  choose(photos: number[], version: "denoised" | "original" | null): Said;
+  crops(photos: number[]): void;
+  ebird(): void;
+  answer(version: "denoised" | "original" | null): Said;
+  write(unsure: boolean): Said;
+}
+/** Null once done, else why not. */
+type Said = Promise<string | null>;
 
 export interface CullHost {
   readonly view: CullView;
@@ -99,7 +104,12 @@ export interface CullHost {
   readonly hasMark: boolean;
   readonly grid: GridHost | undefined;
   readonly clips: VideoHost | undefined;
+  readonly exports: ExportHost;
   has(photo: number): boolean;
+  /** Not moved to _Rejects: an export can send it. */
+  inEvent(photo: number): boolean;
+  /** How many frames a burst has, counted from 0. */
+  frames(burst: number): number;
   setView(v: CullView): void;
   canBack(): boolean;
   back(): void;
@@ -107,8 +117,10 @@ export interface CullHost {
   toggleFull(): void;
   history(which: "undo" | "redo"): void;
   show(photo: number): void;
-  step(dir: 1 | -1): void;
-  jumpBurst(dir: 1 | -1): void;
+  showInFolder(photos: number[]): Said;
+  /** Why not, at either end. */
+  step(dir: 1 | -1): string | null;
+  jumpBurst(dir: 1 | -1): string | null;
   pickBurst(i: number): void;
   /** Why not, for frames of another burst. */
   select(photos: number[]): string | null;
@@ -126,11 +138,13 @@ export interface CullHost {
   rejectAll(): void;
   species(name: string | null): void;
   analyseAgain(): void;
-  share(save: boolean): void;
+  share(save: boolean): Promise<void>;
   showOnly(show: Show): void;
   showStars(stars: number): void;
   showFiner(key: string): void;
   cycleFilter(dir: 1 | -1): void;
+  /** Without `hide`, the other way. */
+  hideUnreadable(hide?: boolean): void;
   toggleZoom(): void;
   zoomEye(on: boolean): void;
   zoomBy(dir: 1 | -1): void;
@@ -167,18 +181,44 @@ const movable = (h: CullHost) =>
           ? "No photo is selected."
           : null;
 function move(h: CullHost, to: "keep" | "reject", what?: string) {
-  if (h.view === "videos") return to === "keep" ? h.clips?.keep() : h.clips?.reject();
-  if (h.view === "grid") return h.grid?.decide(to);
-  h.move(to, what !== "photo");
+  if (h.view === "grid") return void h.grid?.decide(to);
+  if (h.view === "photo") h.move(to, what !== "photo");
+  else if (to === "keep") h.clips?.keep();
+  else h.clips?.reject();
 }
 const WHAT: Record<string, Param> = {
   what: { type: "text", about: "In the photo view: photo leaves the selection alone; without it, the selection goes first", of: ["selection", "photo"], optional: true },
 };
 
+const PHOTOS: Record<string, Param> = {
+  photos: { type: "integers", about: "Their ids; without it, the selection, else the photo on screen or the keepers the grid shows", optional: true },
+};
+const VERSION: Record<string, Param> = {
+  version: { type: "text", about: "Which goes when there are two; without it, the one last chosen for the program", of: ["denoised", "original"], optional: true },
+};
+const ON = (about: string): Record<string, Param> => ({ on: { type: "boolean", about: `${about}; without it, the other way`, optional: true } });
+const SCENE: Record<string, Param> = { scene: { type: "text", about: "The scene's key; none for the photos in no scene" } };
+const BURST: Record<string, Param> = { burst: { type: "integer", about: "Its place in the event, from 1", min: 1 } };
+/** What an export sends when nobody says: the grid's selection or keepers shown, else the photo on screen. */
+const toSend = (h: CullHost) => (h.view === "grid" ? (h.grid?.toExport() ?? []) : h.photo !== null && h.inEvent(h.photo) ? [h.photo] : []);
+/** Runs an export on the photos asked for, once they can all go. */
+function send(h: CullHost, photos: number[] | undefined, job: (photos: number[]) => Said | undefined) {
+  const ids = photos ?? toSend(h);
+  if (!ids.every((id) => h.has(id))) return "The event has no such photo.";
+  if (!ids.every((id) => h.inEvent(id))) return "A photo moved to _Rejects can't be exported.";
+  return ids.length ? job(ids) : "There is no photo to export.";
+}
+const exporting = (h: CullHost) => (h.exports.busy ? "An export is running." : h.exports.asking ? "An export waits for an answer." : null);
+const asked = (what: "version" | "file") => (h: CullHost) => (h.exports.asking === what ? null : "No export waits for that answer.");
+const sceneOf = (h: CullHost, key: string, job: (g: GridHost) => Said | undefined) =>
+  h.grid?.sceneKeys().includes(key) ? job(h.grid) : `The scenes are ${h.grid?.sceneKeys().join(", ")}.`;
+const inScenes = (h: CullHost) => (h.grid?.sceneKeys().length ? null : "The grid doesn't group its photos by scenes.");
+const rejectsLeft = (h: CullHost) => ((h.view === "videos" ? h.clips : h.grid)?.rejectsLeft() ? null : "No reject is left to move.");
+
 export const CULL: readonly Command[] = [
   // ----- The views
-  { id: "view.grid", label: "Grid", views: ["photo", "grid", "videos"], keys: { photo: { g: {} }, videos: { g: {} } }, once: true, run: (h) => h.setView("grid") },
-  { id: "view.photo", label: "Photo", views: ["photo", "grid", "videos"], keys: { grid: { g: {} } }, once: true, run: (h) => h.setView("photo") },
+  { id: "view.grid", label: "Grid", views: ["photo", "grid", "videos"], keys: { photo: { g: {} }, videos: { g: {} } }, once: true, run: (h) => void h.setView("grid") },
+  { id: "view.photo", label: "Photo", views: ["photo", "grid", "videos"], keys: { grid: { g: {} } }, once: true, run: (h) => void h.setView("photo") },
   {
     id: "view.videos",
     label: "Videos",
@@ -186,7 +226,7 @@ export const CULL: readonly Command[] = [
     keys: { grid: { v: {} } },
     once: true,
     off: (h) => (h.videos > 0 ? null : "The event has no videos."),
-    run: (h) => h.setView("videos"),
+    run: (h) => void h.setView("videos"),
   },
   {
     // Esc: one step out of whatever is open.
@@ -195,45 +235,58 @@ export const CULL: readonly Command[] = [
     views: ["photo", "grid", "videos"],
     also: { photo: { Escape: {} }, grid: { Escape: {} }, videos: { Escape: {} } },
     off: (h) => ((h.view === "grid" ? h.grid?.canBack() : h.view === "videos" ? h.clips?.canBack() : h.canBack()) ? null : "There is nothing to leave."),
-    run: (h) => (h.view === "grid" ? h.grid?.back() : h.view === "videos" ? h.clips?.back() : h.back()),
+    run: (h) => void (h.view === "grid" ? h.grid?.back() : h.view === "videos" ? h.clips?.back() : h.back()),
   },
-  { id: "view.keys", label: "Keys", views: ["photo"], also: { photo: { "?": {} } }, once: true, run: (h) => h.toggleKeys() },
+  { id: "view.keys", label: "Keys", views: ["photo"], also: { photo: { "?": {} } }, once: true, run: (h) => void h.toggleKeys() },
   {
     id: "view.fullScreen",
     label: "Full screen",
     views: ["photo", "videos"],
     keys: { photo: { F11: {} }, videos: { f: {} } },
     once: true,
-    run: (h) => (h.view === "videos" ? h.clips?.toggleFull() : h.toggleFull()),
+    run: (h) => void (h.view === "videos" ? h.clips?.toggleFull() : h.toggleFull()),
   },
   {
     id: "panel.show",
     label: "Show a panel",
     views: ["photo", "grid", "videos"],
     params: { panel: { type: "text", about: "Which; details and frames are the photo view's", of: ["column", "details", "frames"] } },
-    run: (h, p) => h.setPanel(p.panel, false),
+    run: (h, p) => void h.setPanel(p.panel, false),
   },
   {
     id: "panel.hide",
     label: "Hide a panel",
     views: ["photo", "grid", "videos"],
     params: { panel: { type: "text", about: "Which; details and frames are the photo view's", of: ["column", "details", "frames"] } },
-    run: (h, p) => h.setPanel(p.panel, true),
+    run: (h, p) => void h.setPanel(p.panel, true),
   },
   {
     id: "grid.group",
     label: "Group by",
     views: ["grid"],
     params: { by: { type: "text", about: "How the grid groups its photos", of: ["scenes", "bursts", "singles"] } },
-    run: (h, p) => h.groupBy(p.by),
+    run: (h, p) => void h.groupBy(p.by),
   },
   {
     id: "grid.tiles",
     label: "Tile size",
     views: ["grid"],
     params: { size: { type: "text", about: "Small, medium or large", of: ["s", "m", "l"] } },
-    run: (h, p) => h.tileSize(p.size),
+    run: (h, p) => void h.tileSize(p.size),
   },
+  {
+    id: "burst.open",
+    label: "Open a stack",
+    views: ["grid"],
+    params: { ...BURST, ...ON("Open, or closed") },
+    run(h, p) {
+      if (p.burst > h.bursts) return `The event has ${h.bursts} bursts.`;
+      if (h.frames(p.burst - 1) < 2) return "That burst has one photo.";
+      h.grid?.openStack(p.burst - 1, p.on);
+    },
+  },
+  { id: "scene.fold", label: "Fold a scene", views: ["grid"], params: { ...SCENE, ...ON("Folded, or open") }, off: inScenes, run: (h, p) => sceneOf(h, p.scene, (g) => void g.foldScene(p.scene, p.on)) },
+  { id: "scene.showAll", label: "Show all", views: ["grid"], params: { ...SCENE, ...ON("Every tile, or its first ones") }, off: inScenes, run: (h, p) => sceneOf(h, p.scene, (g) => void g.wholeScene(p.scene, p.on)) },
 
   // ----- What shows
   {
@@ -241,14 +294,14 @@ export const CULL: readonly Command[] = [
     label: "Show",
     views: ["photo", "grid", "videos"],
     params: { show: { type: "text", about: "Which photos or clips", of: ["all", "kept", "rejected"] } },
-    run: (h, p) => h.showOnly(p.show),
+    run: (h, p) => void h.showOnly(p.show),
   },
   {
     id: "filter.stars",
     label: "Show a rating",
     views: ["photo", "grid", "videos"],
     params: { stars: { type: "integer", about: "The least rating shown, among the kept; 0 for any", min: 0, max: 5 } },
-    run: (h, p) => h.showStars(p.stars),
+    run: (h, p) => void h.showStars(p.stars),
   },
   {
     id: "filter.finer",
@@ -256,10 +309,14 @@ export const CULL: readonly Command[] = [
     views: ["grid", "videos"],
     params: { key: { type: "text", about: "One of the choices under All or Kept" } },
     off: (h) => (h.finer.length ? null : "There is no finer choice here."),
-    run: (h, p) => (h.finer.includes(p.key) ? h.showFiner(p.key) : `The choices are ${h.finer.join(", ")}.`),
+    run(h, p) {
+      if (!h.finer.includes(p.key)) return `The choices are ${h.finer.join(", ")}.`;
+      h.showFiner(p.key);
+    },
   },
-  { id: "filter.next", label: "Next filter", views: ["photo"], keys: { photo: { f: {} } }, off: photo, run: (h) => h.cycleFilter(1) },
-  { id: "filter.previous", label: "Previous filter", views: ["photo"], keys: { photo: { "shift+f": {} } }, off: photo, run: (h) => h.cycleFilter(-1) },
+  { id: "filter.next", label: "Next filter", views: ["photo"], keys: { photo: { f: {} } }, off: photo, run: (h) => void h.cycleFilter(1) },
+  { id: "filter.previous", label: "Previous filter", views: ["photo"], keys: { photo: { "shift+f": {} } }, off: photo, run: (h) => void h.cycleFilter(-1) },
+  { id: "filter.unreadable", label: "Hide unreadable files", views: ["photo"], params: { hide: { type: "boolean", about: "Without it, the other way", optional: true } }, run: (h, p) => void h.hideUnreadable(p.hide) },
 
   // ----- Moving
   { id: "photo.previous", label: "Previous photo", views: ["photo"], keys: { photo: { ArrowLeft: {} } }, off: photo, run: (h) => h.step(-1) },
@@ -271,7 +328,10 @@ export const CULL: readonly Command[] = [
     label: "Show a photo",
     views: ["photo", "grid", "videos"],
     params: { photo: { type: "integer", about: "The photo's id" } },
-    run: (h, p) => (h.has(p.photo) ? h.show(p.photo) : "The event has no such photo."),
+    run(h, p) {
+      if (!h.has(p.photo)) return "The event has no such photo.";
+      h.show(p.photo);
+    },
   },
   {
     id: "photo.open",
@@ -279,14 +339,17 @@ export const CULL: readonly Command[] = [
     views: ["grid"],
     keys: { grid: { Enter: {} } },
     off: (h) => (h.selected.length ? null : "No photo is selected."),
-    run: (h) => h.show(h.selected[0]),
+    run: (h) => void h.show(h.selected[0]),
   },
   {
     id: "burst.show",
     label: "Show a burst",
     views: ["photo"],
-    params: { burst: { type: "integer", about: "Its place in the event, from 1", min: 1 } },
-    run: (h, p) => (p.burst <= h.bursts ? h.pickBurst(p.burst - 1) : `The event has ${h.bursts} bursts.`),
+    params: BURST,
+    run(h, p) {
+      if (p.burst > h.bursts) return `The event has ${h.bursts} bursts.`;
+      h.pickBurst(p.burst - 1);
+    },
   },
   {
     id: "photo.select",
@@ -328,7 +391,7 @@ export const CULL: readonly Command[] = [
     },
     once: true,
     off: (h) => (h.view === "videos" ? clip(h) : photo(h)),
-    run: (h, p) => (h.view === "videos" ? h.clips?.rate(p.stars) : h.rate(p.stars)),
+    run: (h, p) => void (h.view === "videos" ? h.clips?.rate(p.stars) : h.rate(p.stars)),
   },
   {
     id: "photo.unrate",
@@ -337,9 +400,9 @@ export const CULL: readonly Command[] = [
     keys: { photo: { 0: {} }, videos: { 0: {} } },
     once: true,
     off: (h) => (h.view === "videos" ? clip(h) : photo(h)),
-    run: (h) => (h.view === "videos" ? h.clips?.rate(0) : h.rate(0)),
+    run: (h) => void (h.view === "videos" ? h.clips?.rate(0) : h.rate(0)),
   },
-  { id: "photo.accept", label: "Accept", views: ["photo"], keys: { photo: { " ": {} } }, once: true, says: true, off: (h) => h.whyNotAccept(), run: (h) => h.accept() },
+  { id: "photo.accept", label: "Accept", views: ["photo"], keys: { photo: { " ": {} } }, once: true, says: true, off: (h) => h.whyNotAccept(), run: (h) => void h.accept() },
   {
     id: "photo.setVerdict",
     label: "Set the verdict",
@@ -369,7 +432,10 @@ export const CULL: readonly Command[] = [
     label: "Clear the decision",
     views: ["photo", "videos"],
     off: (h) => (h.view === "videos" ? clip(h) : photo(h)),
-    run: (h) => (h.view === "videos" ? h.clips?.clear() : h.decide({ kind: "clear" })),
+    run(h) {
+      if (h.view !== "videos") return h.decide({ kind: "clear" });
+      h.clips?.clear();
+    },
   },
   {
     id: "photo.setSpecies",
@@ -377,18 +443,18 @@ export const CULL: readonly Command[] = [
     views: ["photo"],
     params: { name: { type: "text", about: "The English name; empty takes it off" } },
     off: photo,
-    run: (h, p) => h.species(p.name.trim() || null),
+    run: (h, p) => void h.species(p.name.trim() || null),
   },
-  { id: "photo.analyseAgain", label: "Analyse again", views: ["photo"], off: photo, run: (h) => h.analyseAgain() },
-  { id: "burst.keepOnly", label: "Keep only this", views: ["photo"], keys: { photo: { "shift+k": {} } }, once: true, off: photo, run: (h) => h.keepOnly() },
-  { id: "burst.reject", label: "Reject burst", views: ["photo"], keys: { photo: { "shift+x": {} } }, once: true, off: photo, run: (h) => h.rejectAll() },
-  { id: "burst.accept", label: "Accept burst", views: ["photo"], keys: { photo: { Enter: {} } }, once: true, off: photo, run: (h) => h.acceptBurst() },
+  { id: "photo.analyseAgain", label: "Analyse again", views: ["photo"], off: photo, run: (h) => void h.analyseAgain() },
+  { id: "burst.keepOnly", label: "Keep only this", views: ["photo"], keys: { photo: { "shift+k": {} } }, once: true, off: photo, run: (h) => void h.keepOnly() },
+  { id: "burst.reject", label: "Reject burst", views: ["photo"], keys: { photo: { "shift+x": {} } }, once: true, off: photo, run: (h) => void h.rejectAll() },
+  { id: "burst.accept", label: "Accept burst", views: ["photo"], keys: { photo: { Enter: {} } }, once: true, off: photo, run: (h) => void h.acceptBurst() },
   {
     id: "edit.undo",
     label: "Undo",
     views: ["photo", "grid", "videos"],
     keys: { photo: { "ctrl+z": {} }, grid: { "ctrl+z": {} }, videos: { "ctrl+z": {} } },
-    run: (h) => (h.view === "videos" ? h.clips?.undo("undo") : h.history("undo")),
+    run: (h) => void (h.view === "videos" ? h.clips?.undo("undo") : h.history("undo")),
   },
   {
     id: "edit.redo",
@@ -400,17 +466,97 @@ export const CULL: readonly Command[] = [
       grid: { "ctrl+shift+z": {}, "ctrl+shift+y": {} },
       videos: { "ctrl+shift+z": {}, "ctrl+shift+y": {} },
     },
-    run: (h) => (h.view === "videos" ? h.clips?.undo("redo") : h.history("redo")),
+    run: (h) => void (h.view === "videos" ? h.clips?.undo("redo") : h.history("redo")),
+  },
+
+  // ----- The rejects, and the scenes the user corrects
+  {
+    id: "rejects.move",
+    label: "Move to _Rejects",
+    views: ["grid", "videos"],
+    off: rejectsLeft,
+    run: (h) => (h.view === "videos" ? h.clips : h.grid)?.moveRejects(),
+  },
+  {
+    id: "rejects.putBack",
+    label: "Put back",
+    views: ["grid"],
+    params: { to: { type: "text", about: "Kept, or undecided again; it takes the selected rejects", of: ["keep", "undecided"] } },
+    off: (h) => (h.grid?.rejectsSelected() ? null : "No reject is selected."),
+    run: (h, p) => h.grid?.putBack(p.to),
+  },
+  {
+    id: "scene.move",
+    label: "Move to a scene",
+    views: ["grid"],
+    params: { scene: { type: "text", about: "The scene the selected photos' bursts go to; without it, one of their own", optional: true } },
+    off: (h) => inScenes(h) ?? (h.selected.length ? null : "No photo is selected."),
+    run: (h, p) => (p.scene === undefined ? h.grid?.moveToScene(null) : sceneOf(h, p.scene, (g) => g.moveToScene(p.scene))),
+  },
+
+  // ----- Export to
+  {
+    id: "export.to",
+    label: "Export to",
+    views: ["photo", "grid"],
+    params: {
+      program: { type: "text", about: "The program's id" },
+      ...VERSION,
+      ...PHOTOS,
+    },
+    off: exporting,
+    run: (h, p) =>
+      h.exports.programs.some((x) => x.id === p.program)
+        ? send(h, p.photos, (ids) => h.exports.to(p.program, ids, p.version ?? null))
+        : `The programs are ${h.exports.programs.map((x) => `${x.id} (${x.name})`).join(", ")}.`,
+  },
+  { id: "export.choose", label: "Choose a program…", views: ["photo", "grid"], params: { ...VERSION, ...PHOTOS }, off: exporting, run: (h, p) => send(h, p.photos, (ids) => h.exports.choose(ids, p.version ?? null)) },
+  { id: "export.crops", label: "Cropped JPEGs…", views: ["photo", "grid"], params: PHOTOS, off: exporting, run: (h, p) => send(h, p.photos, (ids) => void h.exports.crops(ids)) },
+  { id: "export.ebird", label: "eBird checklist…", views: ["photo", "grid"], off: exporting, run: (h) => void h.exports.ebird() },
+  {
+    id: "export.answer",
+    label: "Send this version",
+    views: ["photo", "grid"],
+    params: { version: { type: "text", about: "Which goes", of: ["denoised", "original"] } },
+    off: asked("version"),
+    run: (h, p) => h.exports.answer(p.version),
+  },
+  {
+    id: "export.write",
+    label: "Choose folder…",
+    views: ["photo", "grid"],
+    params: { unsure: { type: "boolean", about: "Cropped JPEGs of the photos with an unsure species instead of the chosen ones", optional: true } },
+    off: asked("file"),
+    run: (h, p) => h.exports.write(p.unsure ?? false),
+  },
+  {
+    id: "export.cancel",
+    label: "Cancel the export",
+    views: ["photo", "grid"],
+    off: (h) => (h.exports.asking ? null : "No export waits for an answer."),
+    run: (h) => h.exports.answer(null),
+  },
+  {
+    id: "photo.showInFolder",
+    label: "Show in folder",
+    views: ["photo", "grid", "videos"],
+    params: { photos: { type: "integers", about: "Their ids; without it, the selection, else the photo or clip on screen", optional: true } },
+    off: (h) => (h.view === "videos" ? clip(h) : null),
+    run(h, p) {
+      if (h.view === "videos") return p.photos ? "In the videos, it shows the clip on screen." : h.clips?.showInFolder();
+      const ids = p.photos ?? (h.selected.length ? h.selected : h.view === "photo" && h.photo !== null ? [h.photo] : []);
+      return !ids.length ? NO_PHOTO : ids.every((id: number) => h.has(id)) ? h.showInFolder([...ids]) : "The event has no such photo.";
+    },
   },
 
   // ----- Looking
-  { id: "zoom.toggle", label: "Fit or 100%", views: ["photo"], keys: { photo: { z: {} } }, off: photo, run: (h) => h.toggleZoom() },
-  { id: "zoom.fit", label: "Fit", views: ["photo"], also: { photo: { "ctrl+0": {} } }, off: photo, run: (h) => h.zoomEye(false) },
-  { id: "zoom.eye", label: "100% at the eye", views: ["photo"], off: photo, run: (h) => h.zoomEye(true) },
-  { id: "zoom.in", label: "Zoom in", views: ["photo"], keys: { photo: { "+": {} } }, also: { photo: { "=": {}, "ctrl++": {}, "ctrl+=": {} } }, off: photo, run: (h) => h.zoomBy(1) },
-  { id: "zoom.out", label: "Zoom out", views: ["photo"], keys: { photo: { "-": {} } }, also: { photo: { _: {}, "ctrl+-": {}, "ctrl+_": {} } }, off: photo, run: (h) => h.zoomBy(-1) },
-  { id: "look.boxes", label: "Eye and animal", views: ["photo"], keys: { photo: { b: {} } }, once: true, run: (h) => h.toggleBoxes() },
-  { id: "look.lens", label: "Eye lens", views: ["photo"], keys: { photo: { l: {} } }, off: photo, run: (h) => h.toggleLens() },
+  { id: "zoom.toggle", label: "Fit or 100%", views: ["photo"], keys: { photo: { z: {} } }, off: photo, run: (h) => void h.toggleZoom() },
+  { id: "zoom.fit", label: "Fit", views: ["photo"], also: { photo: { "ctrl+0": {} } }, off: photo, run: (h) => void h.zoomEye(false) },
+  { id: "zoom.eye", label: "100% at the eye", views: ["photo"], off: photo, run: (h) => void h.zoomEye(true) },
+  { id: "zoom.in", label: "Zoom in", views: ["photo"], keys: { photo: { "+": {} } }, also: { photo: { "=": {}, "ctrl++": {}, "ctrl+=": {} } }, off: photo, run: (h) => void h.zoomBy(1) },
+  { id: "zoom.out", label: "Zoom out", views: ["photo"], keys: { photo: { "-": {} } }, also: { photo: { _: {}, "ctrl+-": {}, "ctrl+_": {} } }, off: photo, run: (h) => void h.zoomBy(-1) },
+  { id: "look.boxes", label: "Eye and animal", views: ["photo"], keys: { photo: { b: {} } }, once: true, run: (h) => void h.toggleBoxes() },
+  { id: "look.lens", label: "Eye lens", views: ["photo"], keys: { photo: { l: {} } }, off: photo, run: (h) => void h.toggleLens() },
   {
     id: "look.frames",
     label: "Frames show",
@@ -418,14 +564,14 @@ export const CULL: readonly Command[] = [
     params: { mode: { type: "text", about: "What the frames' thumbnails show; without it, the next one", of: ["frame", "eye", "subject"], optional: true } },
     keys: { photo: { v: {} } },
     off: photo,
-    run: (h, p) => h.setTiles(p.mode ?? null),
+    run: (h, p) => void h.setTiles(p.mode ?? null),
   },
-  { id: "look.compare", label: "Pin and compare", views: ["photo"], keys: { photo: { c: {} } }, off: photo, run: (h) => h.togglePin() },
-  { id: "look.clipping", label: "Clipping", views: ["photo"], keys: { photo: { o: {} } }, off: photo, run: (h) => h.toggleClipping() },
-  { id: "look.noise", label: "Noise reduction", views: ["photo"], keys: { photo: { n: {} } }, off: photo, run: (h) => h.toggleNoise() },
+  { id: "look.compare", label: "Pin and compare", views: ["photo"], keys: { photo: { c: {} } }, off: photo, run: (h) => void h.togglePin() },
+  { id: "look.clipping", label: "Clipping", views: ["photo"], keys: { photo: { o: {} } }, off: photo, run: (h) => void h.toggleClipping() },
+  { id: "look.noise", label: "Noise reduction", views: ["photo"], keys: { photo: { n: {} } }, off: photo, run: (h) => void h.toggleNoise() },
 
   // ----- The eye, and the photo as a JPEG
-  { id: "eye.mark", label: "Mark the eye", views: ["photo"], keys: { photo: { e: {} } }, off: photo, run: (h) => h.toggleMarking() },
+  { id: "eye.mark", label: "Mark the eye", views: ["photo"], keys: { photo: { e: {} } }, off: photo, run: (h) => void h.toggleMarking() },
   {
     id: "eye.set",
     label: "Set the eye",
@@ -435,7 +581,7 @@ export const CULL: readonly Command[] = [
       y: { type: "number", about: "Down the photo as stored: 0 to 1", min: 0, max: 1 },
     },
     off: photo,
-    run: (h, p) => h.markEye(p.x, p.y),
+    run: (h, p) => void h.markEye(p.x, p.y),
   },
   {
     id: "eye.nudge",
@@ -448,21 +594,21 @@ export const CULL: readonly Command[] = [
     keys: { photo: { "alt+ArrowLeft": { dx: -1, dy: 0 }, "alt+ArrowRight": { dx: 1, dy: 0 } } },
     also: { photo: { "alt+ArrowUp": { dx: 0, dy: -1 }, "alt+ArrowDown": { dx: 0, dy: 1 } } },
     off: (h) => photo(h) ?? (h.marking ? "The eye is being marked." : null),
-    run: (h, p) => h.nudgeEye(p.dx, p.dy),
+    run: (h, p) => void h.nudgeEye(p.dx, p.dy),
   },
   {
     id: "eye.reset",
     label: "Back to the engine's eye",
     views: ["photo"],
     off: (h) => photo(h) ?? (h.hasMark ? null : "The eye has no mark of yours."),
-    run: (h) => h.resetEye(),
+    run: (h) => void h.resetEye(),
   },
   { id: "photo.copyJpeg", label: "Copy as JPEG", views: ["photo"], keys: { photo: { "ctrl+c": {} } }, once: true, off: photo, run: (h) => h.share(false) },
   { id: "photo.saveJpeg", label: "Save as JPEG", views: ["photo"], keys: { photo: { "ctrl+s": {} } }, once: true, off: photo, run: (h) => h.share(true) },
 
   // ----- The videos' player
-  { id: "video.play", label: "Play or pause", views: ["videos"], keys: { videos: { " ": {} } }, off: playable, run: (h) => h.clips?.togglePlay() },
-  { id: "video.stop", label: "Stop", views: ["videos"], keys: { videos: { s: {} } }, off: playable, run: (h) => h.clips?.stop() },
+  { id: "video.play", label: "Play or pause", views: ["videos"], keys: { videos: { " ": {} } }, off: playable, run: (h) => void h.clips?.togglePlay() },
+  { id: "video.stop", label: "Stop", views: ["videos"], keys: { videos: { s: {} } }, off: playable, run: (h) => void h.clips?.stop() },
   {
     id: "video.seek",
     label: "Move in the clip",
@@ -470,7 +616,7 @@ export const CULL: readonly Command[] = [
     params: { seconds: { type: "number", about: "Forward, or back below 0" } },
     keys: { videos: { ArrowLeft: { seconds: -1 }, ArrowRight: { seconds: 1 }, "shift+ArrowLeft": { seconds: -5 }, "shift+ArrowRight": { seconds: 5 } } },
     off: playable,
-    run: (h, p) => h.clips?.seekBy(p.seconds),
+    run: (h, p) => void h.clips?.seekBy(p.seconds),
   },
   {
     id: "video.frame",
@@ -479,35 +625,35 @@ export const CULL: readonly Command[] = [
     params: { dir: { type: "integer", about: "1 on, -1 back", of: [-1, 1] } },
     keys: { videos: { ",": { dir: -1 }, ".": { dir: 1 } } },
     off: playable,
-    run: (h, p) => h.clips?.frameStep(p.dir),
+    run: (h, p) => void h.clips?.frameStep(p.dir),
   },
-  { id: "video.slower", label: "Slower", views: ["videos"], keys: { videos: { "[": {} } }, run: (h) => h.clips?.stepSpeed(-1) },
-  { id: "video.faster", label: "Faster", views: ["videos"], keys: { videos: { "]": {} } }, run: (h) => h.clips?.stepSpeed(1) },
+  { id: "video.slower", label: "Slower", views: ["videos"], keys: { videos: { "[": {} } }, run: (h) => void h.clips?.stepSpeed(-1) },
+  { id: "video.faster", label: "Faster", views: ["videos"], keys: { videos: { "]": {} } }, run: (h) => void h.clips?.stepSpeed(1) },
   {
     id: "video.speed",
     label: "Speed",
     views: ["videos"],
     params: { speed: { type: "number", about: "1 is the clip's own speed", of: SPEEDS } },
-    run: (h, p) => h.clips?.setSpeed(p.speed),
+    run: (h, p) => void h.clips?.setSpeed(p.speed),
   },
   {
     id: "video.source",
     label: "Proxy or original",
     views: ["videos"],
     params: { source: { type: "text", about: "Which file plays", of: ["proxy", "original"] } },
-    run: (h, p) => h.clips?.pickSource(p.source),
+    run: (h, p) => void h.clips?.pickSource(p.source),
   },
   {
     id: "video.volume",
     label: "Volume",
     views: ["videos"],
     params: { volume: { type: "number", about: "0 is silent, 1 is full", min: 0, max: 1 } },
-    run: (h, p) => h.clips?.setVolume(p.volume),
+    run: (h, p) => void h.clips?.setVolume(p.volume),
   },
-  { id: "video.loop", label: "Loop", views: ["videos"], keys: { videos: { l: {} } }, run: (h) => h.clips?.toggleLoop() },
-  { id: "video.mute", label: "Sound on or off", views: ["videos"], keys: { videos: { m: {} } }, run: (h) => h.clips?.toggleMute() },
-  { id: "clip.previous", label: "Previous clip", views: ["videos"], keys: { videos: { ArrowUp: {} } }, run: (h) => h.clips?.stepClip(-1) },
-  { id: "clip.next", label: "Next clip", views: ["videos"], keys: { videos: { ArrowDown: {} } }, run: (h) => h.clips?.stepClip(1) },
+  { id: "video.loop", label: "Loop", views: ["videos"], keys: { videos: { l: {} } }, run: (h) => void h.clips?.toggleLoop() },
+  { id: "video.mute", label: "Sound on or off", views: ["videos"], keys: { videos: { m: {} } }, run: (h) => void h.clips?.toggleMute() },
+  { id: "clip.previous", label: "Previous clip", views: ["videos"], keys: { videos: { ArrowUp: {} } }, run: (h) => void h.clips?.stepClip(-1) },
+  { id: "clip.next", label: "Next clip", views: ["videos"], keys: { videos: { ArrowDown: {} } }, run: (h) => void h.clips?.stepClip(1) },
   {
     id: "clip.show",
     label: "Show a clip",
@@ -515,71 +661,13 @@ export const CULL: readonly Command[] = [
     params: { clip: { type: "integer", about: "The clip's id" } },
     run: (h, p) => (h.clips?.show(p.clip) ? null : "The event has no such clip."),
   },
+  { id: "clip.openInPlayer", label: "Open in the default player", views: ["videos"], off: clip, run: (h) => h.clips?.openInPlayer() },
 ];
 
-const BY_ID = new Map(CULL.map((c) => [c.id, c]));
-export const command = (id: string): Command | undefined => BY_ID.get(id);
-
-/** Why a command can't run now; null when it can. */
-export function whyNot(h: CullHost, c: Command): string | null {
-  if (!c.views.includes(h.view)) return `${c.label} works in ${c.views.join(" and ")}, not in ${h.view}.`;
-  return c.off?.(h) ?? null;
-}
-
-/** What is wrong with a command's settings; null when nothing is. */
-export function wrongParams(c: Command, p: Params): string | null {
-  const known = c.params ?? {};
-  for (const k of Object.keys(p)) if (!Object.hasOwn(known, k)) return `${c.id} has no ${k}.`;
-  for (const [k, spec] of Object.entries(known)) {
-    const v = p[k];
-    if (v === undefined) {
-      if (spec.optional) continue;
-      return `${c.id} needs ${k}.`;
-    }
-    const list = spec.type === "integers" || spec.type === "texts";
-    if (list !== Array.isArray(v)) return `${k} is ${list ? "a list" : "one value"}.`;
-    const text = spec.type === "text" || spec.type === "texts";
-    for (const one of list ? (v as unknown[]) : [v]) {
-      if (text ? typeof one !== "string" : !Number.isFinite(one)) return `${k} is ${text ? "text" : "a number"}.`;
-      if (spec.type.startsWith("integer") && !Number.isInteger(one)) return `${k} is a whole number.`;
-      if (spec.of && !spec.of.includes(one as string | number)) return `${k} is one of ${spec.of.join(", ")}.`;
-      if ((spec.min !== undefined && (one as number) < spec.min) || (spec.max !== undefined && (one as number) > spec.max)) return `${k} is out of range.`;
-    }
-  }
-  return null;
-}
-
+const LIST = new CommandList(CULL);
+export const command = (id: string): Command | undefined => LIST.get(id);
+export const whyNot = (h: CullHost, c: Command): string | null => LIST.whyNot(h, c);
 /** Runs a command by its id. Null once it ran, else why it didn't. */
-export function runCommand(h: CullHost, id: string, p: Params = {}): string | null {
-  const c = BY_ID.get(id);
-  if (!c) return `There is no command ${id}.`;
-  const wrong = wrongParams(c, p);
-  if (wrong) return wrong;
-  const why = whyNot(h, c);
-  if (why && !(c.says && c.views.includes(h.view))) return why;
-  return c.run(h, p) ?? why;
-}
-
-/** A key press as the list writes it: "k", "shift+k", "ctrl+z", "alt+ArrowLeft". */
-export function press(e: Pick<KeyboardEvent, "key" | "ctrlKey" | "metaKey" | "altKey" | "shiftKey">): string {
-  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-  return (e.ctrlKey || e.metaKey ? "ctrl+" : e.altKey ? "alt+" : "") + (e.shiftKey ? "shift+" : "") + k;
-}
-
-const KEYS: Record<CullView, Map<string, { command: Command; params: Params }>> = { photo: new Map(), grid: new Map(), videos: new Map() };
-for (const c of CULL) {
-  for (const by of [c.keys, c.also]) {
-    for (const [view, keys] of Object.entries(by ?? {}) as [CullView, Keys][]) for (const [k, params] of Object.entries(keys)) KEYS[view].set(k, { command: c, params });
-  }
-}
-
-/**
- * What a key press runs in a view, or null. Shift counts only where the list says so: some keyboards
- * need it for a digit or a sign. With Ctrl and a letter it is another shortcut (Ctrl+Shift+C).
- */
-export function commandOf(view: CullView, e: Parameters<typeof press>[0]): { command: Command; params: Params } | null {
-  const p = press(e);
-  const found = KEYS[view].get(p);
-  if (found || !e.shiftKey || /^ctrl\+shift\+[a-z]$/.test(p)) return found ?? null;
-  return KEYS[view].get(p.replace("shift+", "")) ?? null;
-}
+export const runCommand = (h: CullHost, id: string, p?: Params): Answer => LIST.run(h, id, p);
+/** What a key press runs in a view, or null. */
+export const commandOf = (view: CullView, e: Parameters<typeof press>[0]) => LIST.of(view, e);

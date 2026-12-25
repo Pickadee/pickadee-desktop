@@ -36,6 +36,8 @@ export interface CullBarHost {
 
 class CullBar {
   host: CullBarHost | null = $state.raw(null);
+  /** The last region change: the picker says how many photos it renamed. */
+  region: RegionSet | null = null;
   /** Whose bar it is, outside Svelte's state: in the old Cull's onDestroy, `host` still reads as the
    * old one, which blanked the bar and the column of the event just opened. */
   #holder: CullBarHost | null = null;

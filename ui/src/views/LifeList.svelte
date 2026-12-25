@@ -31,9 +31,10 @@
   import type { DexDetail, DexPack, DexRow, DexSighting, LifeSummary, Tally } from "../lib/api";
   import { DEFAULT_SORT, GROUP_LABELS, SORT_LABELS } from "../lib/dex";
   import { count, dateOf, plural } from "../lib/format";
+  import { fill as fillIn, run } from "../lib/app.svelte";
+  import { appCommandOf } from "../lib/appcommands";
   import { router } from "../lib/router.svelte";
   import { shell } from "../lib/shell.svelte";
-  import { tabs } from "../lib/tabs.svelte";
   import DexCard from "../components/DexCard.svelte";
   import DexDetailView from "../components/DexDetail.svelte";
   import DexPacks from "../components/DexPacks.svelte";
@@ -286,9 +287,9 @@
 
   /** The open species' pack; a sheet over the grid gives way to it. */
   function packOfDetail(p: DexPack) {
-    pickScope(p.scope);
-    openPack(p.id);
-    if (narrow) open = false;
+    run("lifeList.place", { place: p.scope });
+    run("lifeList.pack", { pack: p.id });
+    if (narrow) run("lifeList.closeSpecies");
   }
 
   function pickShow(s: DexShow) {
@@ -306,13 +307,13 @@
   let detailEl = $state<HTMLElement | null>(null);
   /** A look-alike in the detail opens its own detail, in the same scope, from its top. */
   function openMember(key: string) {
-    select(key);
+    run("lifeList.species", { species: key });
     detailEl?.scrollTo({ top: 0 });
   }
 
   /** A photo opens in its event's tab, at that photo. */
   function openPhoto(s: DexSighting) {
-    tabs.open(s.event, s.photo);
+    run("event.open", { event: s.event, photo: s.photo });
   }
 
   /** The cards in one row of the grid, from their positions. */
@@ -359,6 +360,48 @@
     to.scrollIntoView({ block: "nearest" });
   }
 
+  let detailView = $state<{ readAgain(): Promise<string | null> } | null>(null);
+  // What the app's commands do here (appcommands.ts).
+  onMount(() =>
+    fillIn("lifeList", {
+      get places() {
+        return ["world", ...(summary?.places.map((p) => p.code) ?? []), ...(summary?.unplaced ? ["none"] : [])];
+      },
+      get species() {
+        return selected;
+      },
+      scope: pickScope,
+      show: pickShow,
+      group: pickGroup,
+      sort: (by) => (sort = by),
+      find: (t) => (text = t),
+      confirmed: (on) => (confirmedOnly = on),
+      newOnly: (on) => (newOnly = on),
+      select,
+      pack(id) {
+        if (scope === "none") return "The events without a country have no packs.";
+        openPack(id);
+        return null;
+      },
+      move(to) {
+        if (packs) moveInPacks({ left: "ArrowLeft", right: "ArrowRight", up: "ArrowUp", down: "ArrowDown" }[to]);
+        else move({ left: -1, right: 1, up: -columns(), down: columns() }[to]);
+      },
+      canBack: () => open || (packs && pack !== null),
+      back() {
+        if (open) open = false;
+        else openPack(null);
+      },
+      close: () => (open = false),
+      focusSearch: () => search?.focus(),
+      readAgain: async () => detailView?.readAgain() ?? "No species is open.",
+    }),
+  );
+  const showPack = (id: string | null) => (id === null ? run("lifeList.packs") : run("lifeList.pack", { pack: id }));
+  const goPlace = (code: string) => run("lifeList.place", { place: code });
+  const openSpecies = (key: string) => run("lifeList.species", { species: key });
+  const closeSpecies = () => run("lifeList.closeSpecies");
+
   function key(e: KeyboardEvent) {
     // Settings or a dialog shows over the life list: the keys are theirs, and so is a key
     // one of them already acted on (the Esc that closed Settings).
@@ -366,27 +409,18 @@
     const target = e.target as HTMLElement | null;
     const typing = target?.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target?.tagName ?? "");
     if (e.ctrlKey || e.metaKey || e.altKey) return;
-    if (e.key === "Escape") {
-      if (typing) target?.blur();
-      else if (open) open = false;
-      else if (packs && pack !== null) openPack(null);
-      else return;
+    if (typing) {
+      if (e.key !== "Escape") return;
+      target?.blur();
       e.preventDefault();
       return;
     }
-    if (typing) return;
-    if (e.key === "/") search?.focus();
-    else if (packs) {
-      // Enter is the focused card's own.
-      if (!e.key.startsWith("Arrow")) return;
-      moveInPacks(e.key);
-    }
-    else if (e.key === "ArrowRight") move(1);
-    else if (e.key === "ArrowLeft") move(-1);
-    else if (e.key === "ArrowDown") move(columns());
-    else if (e.key === "ArrowUp") move(-columns());
-    else if (e.key === "Enter" && selected !== null) open = true;
-    else return;
+    const id = appCommandOf("lifelist", e)?.command.id;
+    if (!id) return;
+    // In the packs Enter is the focused card's own; elsewhere it needs a species selected.
+    if (e.key === "Enter" && (packs || selected === null)) return;
+    if (e.key === "Escape" && !open && !(packs && pack !== null)) return;
+    run(id);
     e.preventDefault();
   }
 
@@ -405,7 +439,7 @@
 <div class="dex" class:narrow bind:clientWidth={width}>
   {#if !narrow && summary}
     <div class="dex-rail">
-      <DexRail {summary} {scope} onpick={pickScope} />
+      <DexRail {summary} {scope} onpick={goPlace} />
     </div>
   {/if}
 
@@ -419,7 +453,7 @@
     {:else}
       <header class="dex-head">
         {#if narrow && summary}
-          <DexRail {summary} {scope} chips onpick={pickScope} />
+          <DexRail {summary} {scope} chips onpick={goPlace} />
         {/if}
         <div class="dex-titlerow">
           <h1 class="dex-title">{scopeName}</h1>
@@ -437,7 +471,7 @@
         {/if}
         {#if tally && tally.groups.length > 0}
           <div class="dex-groups" role="group" aria-label="Groups">
-            <button class="dex-chip" class:on={group === null} type="button" aria-pressed={group === null} onclick={() => pickGroup(null)}>
+            <button class="dex-chip" class:on={group === null} type="button" aria-pressed={group === null} onclick={() => run("lifeList.group")}>
               All <span class="mono">{count(tally.seen)}/{count(tally.known)}</span>
             </button>
             {#each tally.groups as g (g.group)}
@@ -446,7 +480,7 @@
                 class:on={group === g.group}
                 type="button"
                 aria-pressed={group === g.group}
-                onclick={() => pickGroup(group === g.group ? null : g.group)}
+                onclick={() => run("lifeList.group", group === g.group ? {} : { group: g.group })}
               >
                 {GROUP_LABELS[g.group]} <span class="mono">{count(g.seen)}/{count(g.known)}</span>
               </button>
@@ -457,17 +491,17 @@
 
       <div class="dex-tools">
         <div class="dex-seg" role="group" aria-label="Show">
-          <button class="dex-segb" class:on={!packs && show === "seen"} type="button" aria-pressed={!packs && show === "seen"} onclick={() => pickShow("seen")}>
+          <button class="dex-segb" class:on={!packs && show === "seen"} type="button" aria-pressed={!packs && show === "seen"} onclick={() => run("lifeList.show", { show: "seen" })}>
             Seen <span class="mono">{count(counts.seen)}</span>
           </button>
-          <button class="dex-segb" class:on={!packs && show === "left"} type="button" aria-pressed={!packs && show === "left"} onclick={() => pickShow("left")}>
+          <button class="dex-segb" class:on={!packs && show === "left"} type="button" aria-pressed={!packs && show === "left"} onclick={() => run("lifeList.show", { show: "left" })}>
             Left to see <span class="mono">{count(counts.left)}</span>
           </button>
-          <button class="dex-segb" class:on={!packs && show === "all"} type="button" aria-pressed={!packs && show === "all"} onclick={() => pickShow("all")}>
+          <button class="dex-segb" class:on={!packs && show === "all"} type="button" aria-pressed={!packs && show === "all"} onclick={() => run("lifeList.show", { show: "all" })}>
             All <span class="mono">{count(counts.all)}</span>
           </button>
           {#if scope !== "none"}
-            <button class="dex-segb" class:on={packs} type="button" aria-pressed={packs} onclick={() => openPack(null)}>Packs</button>
+            <button class="dex-segb" class:on={packs} type="button" aria-pressed={packs} onclick={() => showPack(null)}>Packs</button>
           {/if}
         </div>
         {#if !packs}
@@ -477,7 +511,7 @@
               ></path></svg
             >
             <span class="sr">Sort</span>
-            <select bind:value={sort}>
+            <select value={sort} onchange={(e) => run("lifeList.sort", { by: e.currentTarget.value })}>
               {#each Object.entries(SORT_LABELS) as [value, label] (value)}
                 <option {value}>{label}</option>
               {/each}
@@ -501,9 +535,9 @@
         {/if}
         {#if !packs}
           <div class="dex-toggles">
-            <label class="dex-toggle"><input type="checkbox" bind:checked={confirmedOnly} /><span>Confirmed only</span></label>
+            <label class="dex-toggle"><input type="checkbox" checked={confirmedOnly} onchange={(e) => run("lifeList.confirmed", { on: e.currentTarget.checked })} /><span>Confirmed only</span></label>
             {#if show === "left"}
-              <label class="dex-toggle"><input type="checkbox" bind:checked={newOnly} /><span>New species only</span></label>
+              <label class="dex-toggle"><input type="checkbox" checked={newOnly} onchange={(e) => run("lifeList.newOnly", { on: e.currentTarget.checked })} /><span>New species only</span></label>
             {/if}
           </div>
           <!-- The count only when the search or a toggle narrows the tab's own count. -->
@@ -513,7 +547,7 @@
 
       <div class="dex-scroll" bind:this={scroller}>
         {#if packs}
-          <DexPacks {scope} {scopeName} {group} {text} {pack} {size} {here} {selected} onpack={openPack} onselect={select} />
+          <DexPacks {scope} {scopeName} {group} {text} {pack} {size} {here} {selected} onpack={showPack} onselect={openSpecies} />
         {:else}
           {#if pageError}
             <p class="dex-empty err" role="alert">{pageError}</p>
@@ -525,7 +559,7 @@
           {/if}
           <div class="dex-grid" bind:this={gridEl}>
             {#each rows as row (row.key)}
-              <DexCard {row} {size} {here} selected={row.key === selected} onselect={() => select(row.key)} />
+              <DexCard {row} {size} {here} selected={row.key === selected} onselect={() => openSpecies(row.key)} />
             {/each}
           </div>
           <div class="dex-sentinel" bind:this={sentinel} aria-hidden="true">
@@ -537,9 +571,10 @@
   </main>
 
   {#if open && selected !== null && !failure}
-    {#if narrow}<button class="dex-scrim" type="button" aria-label="Close the species" onclick={() => (open = false)}></button>{/if}
+    {#if narrow}<button class="dex-scrim" type="button" aria-label="Close the species" onclick={closeSpecies}></button>{/if}
     <div class="dex-detail" class:sheet={narrow} bind:this={detailEl}>
       <DexDetailView
+        bind:this={detailView}
         {detail}
         {scope}
         onmember={openMember}
@@ -549,7 +584,7 @@
         worldSize={summary?.world.known ?? 0}
         failure={detailError}
         overlay={narrow}
-        onclose={() => (open = false)}
+        onclose={closeSpecies}
         onopen={openPhoto}
       />
     </div>

@@ -40,29 +40,26 @@ class Tabs {
   }
 
   /** Opens `event` (added at the end of the open events, or already there) at its checkpoint, or at
-   * `photo` if given (the life list opens a photo this way). */
-  open(event: number, photo?: number) {
+   * `photo` if given (the life list opens a photo this way). Whether the event could be read. */
+  async open(event: number, photo?: number): Promise<boolean> {
     const since = performance.now();
     router.focus = photo ?? null;
-    if (!this.list.includes(event)) {
-      this.list = [...this.list, event];
-      this.refresh(event);
-    }
+    const known = this.list.includes(event);
+    if (!known) this.list = [...this.list, event];
     this.show(event, since);
+    return known || this.refresh(event);
   }
 
-  /** Updates an open event's card: the one given (a screen already fetched it), else a fresh one. */
-  refresh(event: number, card?: EventCard) {
-    if (card) {
-      if (this.list.includes(event)) this.cards[event] = card;
-      return;
+  /** Updates an open event's card: the one given (a screen already fetched it), else a fresh one.
+   * False when it couldn't be read. */
+  async refresh(event: number, card?: EventCard): Promise<boolean> {
+    try {
+      const c = card ?? (await api.eventCard(event));
+      if (this.list.includes(event)) this.cards[event] = c;
+      return true;
+    } catch {
+      return false;
     }
-    api
-      .eventCard(event)
-      .then((c) => {
-        if (this.list.includes(event)) this.cards[event] = c;
-      })
-      .catch(() => {});
   }
 
   /** Shows the open event in Cull. */

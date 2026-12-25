@@ -1,23 +1,26 @@
 // The keys as the screens name them: every key of Cull's photo view in the list ? opens (KeySheet),
-// and Settings' Keyboard. Cull's come from its command list (commands.ts); a row here only says which
-// commands go together, and in what words. Tested in ui/tests/keys.test.ts.
+// and Settings' Keyboard. They come from the command lists (commands.ts, appcommands.ts); a row here
+// only says which commands go together, and in what words. Tested in ui/tests/keys.test.ts.
 
+import { APP_LIST } from "./appcommands.ts";
 import { command } from "./commands.ts";
 
 const CAPS: Record<string, string> = { ctrl: "Ctrl", alt: "Alt", shift: "Shift", ArrowLeft: "←", ArrowRight: "→", ArrowUp: "↑", ArrowDown: "↓", " ": "Space", "-": "−" };
 
 /** The photo view's keys of some commands, as on their keycaps: "Alt ← →", "1–5", "Shift K". */
-export function caps(...ids: string[]): string {
+export const caps = (...ids: string[]): string => capsOf(ids.flatMap((id) => Object.keys(command(id)?.keys?.photo ?? {})));
+
+function capsOf(presses: string[]): string {
   const out: string[] = [];
   let held = "";
-  for (const press of ids.flatMap((id) => Object.keys(command(id)?.keys?.photo ?? {}))) {
+  for (const press of presses) {
     const [, mods, key] = /^((?:\w+\+)*)(.+)$/s.exec(press)!;
     // Keys under the same Ctrl, Alt or Shift name it once.
     if (mods !== held) out.push(...mods.split("+").filter(Boolean).map((m) => CAPS[m]));
     held = mods;
     out.push(CAPS[key] ?? (key.length === 1 ? key.toUpperCase() : key));
   }
-  return out.length > 2 && out.every((c) => /^\d$/.test(c)) ? `${out[0]}–${out.at(-1)}` : out.join(" ");
+  return out.join(" ").replace(/\d(?: \d){2,}/, (digits) => `${digits[0]}–${digits.at(-1)}`);
 }
 
 /** A row of the ? list: a command under its own name, or several under one. */
@@ -46,19 +49,17 @@ export const SHEET: { name: string; keys: [cap: string, label: string][] }[] = [
 /** A row of Settings: each group of commands' keys, apart. */
 const line = (label: string, ...groups: string[][]): [string, string] => [groups.map((ids) => caps(...ids)).join(" · "), label];
 
+/** A row of Settings: one of the app's commands, under its own name. */
+const everywhere = (id: string): [string, string] => [capsOf(Object.keys(APP_LIST.get(id)!.keys!.any!)), APP_LIST.get(id)!.label];
+const SEARCH = APP_LIST.get("search.focus")!;
+const [SEARCH_KEY, SEARCH_TOO] = Object.keys(SEARCH.keys!.any!);
+
 /** Settings' Keyboard: the keys that work everywhere, then Cull's. */
 export const SETTINGS_KEYS: [string, string][] = [
-  ["Ctrl K", "Search events, animals and photos"],
-  ["Ctrl Shift F", "Search too"],
-  ["/", "Search (outside fields; in Cull and Rejects it's a cull key, on the Life list it searches the list)"],
-  ["Ctrl Tab", "Next open event"],
-  ["Ctrl Shift Tab", "Previous open event"],
-  ["Ctrl W", "Close the event on screen"],
-  ["Ctrl 1", "All events"],
-  ["Ctrl 2–8", "Open events, in order"],
-  ["Ctrl 9", "The last open event"],
-  ["Ctrl B", "Fold or open the sidebar"],
-  ["Ctrl ,", "Settings"],
+  [capsOf([SEARCH_KEY]), SEARCH.label],
+  [capsOf([SEARCH_TOO]), "Search too"],
+  [capsOf(Object.keys(SEARCH.keys!.home!)), "Search (outside fields; in Cull and Rejects it's a cull key, on the Life list it searches the list)"],
+  ...["event.next", "event.previous", "event.close", "go.events", "event.jump", "event.last", "sidebar.toggle", "settings.toggle"].map(everywhere),
   ["?", "In Cull, on the photo: all its keys"],
   line("In Cull: keep · reject · accept the suggestion", ["photo.keep"], ["photo.reject"], ["photo.accept"]),
   line("Keep only this photo of its burst", ["burst.keepOnly"]),

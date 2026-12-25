@@ -22,8 +22,7 @@
   import { card, type Slot } from "../lib/card.svelte";
   import { count, listDays, media, plural } from "../lib/format";
   import { countOf, drive } from "../lib/importing";
-  import { shell } from "../lib/shell.svelte";
-  import { tabs } from "../lib/tabs.svelte";
+  import { run } from "../lib/app.svelte";
   import CardPeek from "./CardPeek.svelte";
 
   let { folded }: { folded: boolean } = $props();
@@ -89,18 +88,10 @@
     };
   }
 
-  /** Shows All events with the import drawer open for the card. */
-  function importCard(s: Slot) {
-    if (!s.scan) return;
-    shell.importCard = s.path;
-    tabs.home();
-  }
-
   /** Shows All events with the import's drawer: its progress, or its result. */
   function showImport(s: Slot) {
     peek = null;
-    card.show(s.path);
-    tabs.home();
+    run("card.open", { card: s.path });
   }
 
   /** The card whose import shows beside its box, and where. */
@@ -176,9 +167,9 @@
       {#if box.live2}<span class="line" aria-hidden="true">{box.live2}</span>{/if}
     </span>
     {#if box.kind === "new"}
-      <button class="device-btn" type="button" aria-label="Import the card in {drive(s.path)}" onclick={() => importCard(s)}>Import</button>
+      <button class="device-btn" type="button" aria-label="Import the card in {drive(s.path)}" onclick={() => run("card.open", { card: s.path })}>Import</button>
     {:else if box.kind === "error"}
-      <button class="device-btn retry stretch" type="button" onclick={() => s.read()}>Try again</button>
+      <button class="device-btn retry stretch" type="button" onclick={() => run("card.readAgain", { card: s.path })}>Try again</button>
     {:else if more || box.kind === "imported"}
       <button
         class="device-btn cover"

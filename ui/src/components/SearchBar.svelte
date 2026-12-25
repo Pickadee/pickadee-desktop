@@ -14,6 +14,7 @@
   import { fileLine, flatItems, photoLine, step, type Item } from "../lib/match";
   import { router } from "../lib/router.svelte";
   import { DROP, search } from "../lib/search.svelte";
+  import { fill, run } from "../lib/app.svelte";
   import { shell } from "../lib/shell.svelte";
   import Cover from "./Cover.svelte";
   import GroupIcon from "./GroupIcon.svelte";
@@ -68,7 +69,14 @@
   }
 
   function choose(item: Item | undefined) {
-    search.pick(item);
+    const text = search.query;
+    search.close();
+    router.closeSettings();
+    if (!item || item.kind === "all") run("search.find", { text });
+    else if (item.kind === "event") run("event.open", { event: item.id });
+    else if (item.kind === "photo") run("event.open", { event: item.event, photo: item.photo });
+    else if (item.kind === "pack") run("lifeList.pack", { pack: item.id, place: item.scope });
+    else run("search.species", { species: item.key });
     field?.blur();
   }
 
@@ -97,27 +105,8 @@
     if (h >= 0) tick().then(() => document.getElementById(idOf(h))?.scrollIntoView({ block: "nearest" }));
   });
 
-  const typing = (t: EventTarget | null) =>
-    t instanceof HTMLElement && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName));
-
-  /** Screens where `/` is their own key: Cull's and Rejects' cull keys, the Life list's search. */
-  const OWN_SLASH = ["cull", "rejects", "lifelist"];
-
-  function globalKey(e: KeyboardEvent) {
-    if (disabled || e.altKey || e.defaultPrevented) return;
-    const ctrl = e.ctrlKey || e.metaKey;
-    const k = e.key.toLowerCase();
-    const hit =
-      (ctrl && !e.shiftKey && (e.code === "KeyK" || k === "k")) ||
-      (ctrl && e.shiftKey && (e.code === "KeyF" || k === "f")) ||
-      (!ctrl && e.key === "/" && !typing(e.target) && !OWN_SLASH.includes(router.screen));
-    if (!hit) return;
-    e.preventDefault();
-    focusBar();
-  }
-
   onMount(() => {
-    window.addEventListener("keydown", globalKey);
+    const gone = fill("search", { focus: focusBar });
     const start = new URLSearchParams(location.search).get("bar");
     if (start) {
       search.loadEvents().then(() => {
@@ -125,7 +114,7 @@
         search.type(start);
       });
     }
-    return () => window.removeEventListener("keydown", globalKey);
+    return gone;
   });
 </script>
 

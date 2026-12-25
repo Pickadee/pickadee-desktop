@@ -3,6 +3,7 @@ runs: mock
 query: ?screen=cull&event=1
 
 expect Group by
+expect-js /Export [1-9]\d* to/.test(document.body.innerText)
 click Bursts
 expect-js document.querySelector(".ggroup-b.on").textContent === "Bursts"
 click Small tiles
@@ -67,6 +68,7 @@ shot photo
 # Esc goes back to the grid, and G and Esc do as they did.
 key Escape
 expect Group by
+expect-js /Export [1-9]\d* to/.test(document.body.innerText)
 
 # The videos.
 key v
@@ -88,3 +90,4 @@ expect-js !document.querySelector("[aria-label='Leave full screen (F, Esc)']")
 shot videos
 key g
 expect Group by
+expect-js /Export [1-9]\d* to/.test(document.body.innerText)

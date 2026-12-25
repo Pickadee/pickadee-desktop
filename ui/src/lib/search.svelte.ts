@@ -5,9 +5,8 @@
 import * as api from "./api";
 import type { DexDetail, DexPack, DexRow, EventCard, FileHit, SceneHit } from "./api";
 import { Latest } from "./latest";
-import { matchEvents, matchPacks, type Group, type Item } from "./match";
+import { matchEvents, matchPacks, type Group } from "./match";
 import { router } from "./router.svelte";
-import { tabs } from "./tabs.svelte";
 
 /** How many of each the dropdown shows. */
 export const DROP = { events: 4, animals: 4, packs: 3, files: 4, photos: 8 } as const;
@@ -205,20 +204,6 @@ class Search {
         }),
       PHOTO_WAIT,
     );
-  }
-
-  /** An item of the dropdown was picked (Enter or a click); undefined is Enter on nothing. */
-  pick(item: Item | undefined) {
-    this.close();
-    router.closeSettings();
-    if (!item || item.kind === "all") this.showQuery();
-    else if (item.kind === "event") tabs.open(item.id);
-    else if (item.kind === "photo") tabs.open(item.event, item.photo);
-    else if (item.kind === "pack") router.openPack(item.scope, item.id);
-    else {
-      const key = item.key;
-      this.showSpecies(key, this.animals.items.find((r) => r.key === key) ?? null);
-    }
   }
 
   /** The results page on the field's text. The dropdown's photos (every event) are reused. */

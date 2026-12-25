@@ -1,0 +1,115 @@
+# The app's commands outside Cull: on each screen a key and its button do the same thing.
+runs: mock
+query: ?scenario=tabs-home
+
+# The sidebar, by its key and its button.
+expect Mai Po
+expect-js !!(window.wide = () => document.querySelector("aside.side").getBoundingClientRect().width > 64)
+expect-js wide()
+key ctrl+b
+expect-js !wide()
+click Open the sidebar
+expect-js wide()
+
+# The open events.
+expect-js !!(window.at = () => document.querySelector(".eb-title")?.textContent ?? "All events")
+expect-js at() === "All events"
+key ctrl+2
+expect-js at() !== "All events"
+expect-js !!(window.first = at())
+key ctrl+Tab
+expect-js at() !== first && at() !== "All events"
+key ctrl+shift+Tab
+expect-js at() === first
+expect-js (document.querySelector(".all-main").click(), true)
+expect-js at() === "All events"
+
+# Settings: its keys, a switch and a section.
+key ctrl+,
+expect Accent
+key ctrl+,
+expect-not Accent
+click Settings
+expect Accent
+click Library
+expect Import videos
+expect-js !!(window.videos = () => document.querySelector("[aria-labelledby=set-import-videos]").getAttribute("aria-checked")) && videos() === "true"
+expect-js (document.querySelector("[aria-labelledby=set-import-videos]").click(), true)
+expect-js videos() === "false"
+click General
+expect-js (document.querySelector("[aria-labelledby=set-stars]").click(), true)
+expect-js !!document.querySelector("#set-star-2")
+click Privacy
+click Open the report
+expect Save as a file
+click Back to Privacy
+expect What is sent, and where
+click Keyboard
+expect Fold or open the sidebar
+shot settings
+key ctrl+w
+expect-not Fold or open the sidebar
+
+# Events: the filters, then a rename and the removal's question, from an event's menu.
+expect-js (document.querySelector(".all-main").click(), true)
+expect-js !!(window.cards = () => document.querySelectorAll("article.ev").length)
+expect-js !!(window.all = cards())
+expect-js (document.querySelectorAll(".chip")[2].click(), true)
+expect-js cards() < all
+expect-js (document.querySelectorAll(".chip")[0].click(), true)
+expect-js cards() === all
+key ctrl+2
+expect-js at() === first
+expect-js (document.querySelector(".eb-name").click(), true)
+click Rename
+expect-js !!document.querySelector(".eb-field")
+fill Event name = Reed warblers
+click Rename
+expect-js at() === "Reed warblers"
+click Remove from Pickadee
+expect-js !!document.querySelector(".rd-back")
+key ctrl+1
+expect-js at() === "Reed warblers"
+click Cancel
+expect-js !document.querySelector(".rd-back")
+
+# The one search, and what it opens.
+key ctrl+k
+expect-js document.activeElement.closest(".sb, .tb-search, label, div") !== null && document.activeElement.tagName === "INPUT"
+key e
+key g
+key r
+key e
+key t
+key Enter
+expect “egret”
+expect-js ([...document.querySelectorAll(".fs-chip")].find((b) => b.textContent.startsWith("Animals"))?.click(), true)
+expect-js [...document.querySelectorAll(".fs-chip")].find((b) => b.classList.contains("on")).textContent.startsWith("Animals")
+shot search
+
+# The Life list: its keys, and a species by Enter and by a click.
+click Life list
+expect-js document.querySelectorAll(".dc").length > 4
+expect-js !!(window.sel = () => document.activeElement?.dataset?.key)
+key ArrowRight
+expect-js !!(window.one = sel())
+key ArrowRight
+expect-js sel() !== one
+key ArrowLeft
+expect-js sel() === one
+key Enter
+expect-js !!document.querySelector(".dex-detail")
+key Escape
+expect-js !document.querySelector(".dex-detail")
+key /
+expect-js document.activeElement.type === "search"
+key Escape
+expect-js (document.querySelectorAll(".dex-segb")[1].click(), true)
+expect New species only
+click Packs
+expect-js !!document.querySelector(".dp")
+expect-js (document.querySelector(".dp").click(), true)
+expect-js !!document.querySelector(".dp-back")
+key Escape
+expect-js !document.querySelector(".dp-back")
+shot life-list

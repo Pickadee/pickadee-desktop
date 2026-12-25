@@ -10,7 +10,7 @@
   import { engine } from "../lib/engine.svelte";
   import { count, dateOf, dayRange, eventTitle, plural } from "../lib/format";
   import { fileLine, photoLine, sightingsByEvent } from "../lib/match";
-  import { router } from "../lib/router.svelte";
+  import { run } from "../lib/app.svelte";
   import { FILES, search, type Chip } from "../lib/search.svelte";
   import { tabs } from "../lib/tabs.svelte";
   import Cover from "../components/Cover.svelte";
@@ -63,7 +63,7 @@
   );
 
   const groups = $derived(sp?.detail ? sightingsByEvent(sp.detail.sightings) : []);
-  const openSighting = (s: DexSighting) => tabs.open(s.event, s.photo);
+  const openSighting = (s: DexSighting) => run("event.open", { event: s.event, photo: s.photo });
 
   onMount(() => {
     const stop = engine.watch();
@@ -105,14 +105,14 @@
     <div class="fs-bar">
       <div class="fs-chips" role="tablist" aria-label="Show">
         {#each chips as [c, label, n] (c)}
-          <button class="fs-chip" class:on={q.chip === c} type="button" role="tab" aria-selected={q.chip === c} onclick={() => search.chip(c)}
+          <button class="fs-chip" class:on={q.chip === c} type="button" role="tab" aria-selected={q.chip === c} onclick={() => run("search.part", { part: c })}
             >{label}{#if n !== null}<span class="fs-n">{n}</span>{/if}</button
           >
         {/each}
       </div>
       <label class="fs-scope">
         <span class="fs-faint">Photos in</span>
-        <select value={q.event ?? ""} onchange={(e) => search.rescope(e.currentTarget.value === "" ? null : Number(e.currentTarget.value))}>
+        <select value={q.event ?? ""} onchange={(e) => run("search.in", e.currentTarget.value === "" ? {} : { event: Number(e.currentTarget.value) })}>
           <option value="">All events</option>
           {#each scopes as s (s.id)}
             <option value={s.id}>{s.name}</option>
@@ -127,7 +127,7 @@
         <ul class="fs-list">
           {#each q.events.slice(0, cap(4)) as ev (ev.id)}
             <li>
-              <button class="fs-row" type="button" onclick={() => tabs.open(ev.id)}>
+              <button class="fs-row" type="button" onclick={() => run("event.open", { event: ev.id })}>
                 <span class="fs-rthumb"><Cover thumb="only" id={ev.cover} alt="" ratio="3 / 2" /></span>
                 <span class="fs-rmain"><span class="fs-rname">{eventTitle(ev)}</span><span class="fs-faint">{dayRange(ev.firstDay, ev.lastDay)}</span></span>
                 <span class="fs-faint">{plural(ev.photos, "photo")}</span>
@@ -143,7 +143,7 @@
         <ul class="fs-list">
           {#each q.animals.items.slice(0, cap(6)) as a (a.key)}
             <li>
-              <button class="fs-row" type="button" onclick={() => search.showSpecies(a.key, a)}>
+              <button class="fs-row" type="button" onclick={() => run("search.species", { species: a.key })}>
                 <span class="fs-rthumb round">{#if a.best !== null}<img src={portraitUrl(a.best)} alt="" loading="lazy" decoding="async" />{/if}</span>
                 <span class="fs-rmain"><span class="fs-rname">{a.name}</span>{#if a.scientific}<i class="fs-faint">{a.scientific}</i>{/if}</span>
                 <span class="fs-faint">{plural(a.photos, "photo")}</span>
@@ -161,7 +161,7 @@
         <ul class="fs-list">
           {#each q.packs.slice(0, cap(6)) as p (p.id)}
             <li>
-              <button class="fs-row" type="button" onclick={() => router.openPack(p.scope, p.id)}>
+              <button class="fs-row" type="button" onclick={() => run("lifeList.pack", { pack: p.id, place: p.scope })}>
                 <span class="fs-rthumb round">{#if p.best.length}<img src={portraitUrl(p.best[0])} alt="" loading="lazy" decoding="async" />{:else}<GroupIcon group={p.group} size={32} stroke={1.2} />{/if}</span>
                 <span class="fs-rmain"><span class="fs-rname">{p.title}</span><span class="fs-faint">{p.place}</span></span>
                 <PackCount pack={p} />
@@ -177,7 +177,7 @@
         <ul class="fs-list">
           {#each q.files.items.slice(0, cap(6)) as f (f.photo)}
             <li>
-              <button class="fs-row" type="button" title={fileLine(f)} onclick={() => tabs.open(f.event, f.photo)}>
+              <button class="fs-row" type="button" title={fileLine(f)} onclick={() => run("event.open", { event: f.event, photo: f.photo })}>
                 <span class="fs-rthumb"><Cover thumb="only" id={f.photo} orientation={f.orientation} alt="" ratio="3 / 2" lazy /></span>
                 <span class="fs-rmain"><span class="fs-rname">{f.name}</span><span class="fs-faint fs-rname">{fileLine(f)}</span></span>
               </button>
@@ -194,7 +194,7 @@
         <ol class="fs-grid" aria-label="Photos, best first">
           {#each q.photos.items as h, i (h.photo)}
             <li>
-              <button class="fs-tile" type="button" title="Open in Cull: {h.eventName}" onclick={() => tabs.open(h.event, h.photo)}>
+              <button class="fs-tile" type="button" title="Open in Cull: {h.eventName}" onclick={() => run("event.open", { event: h.event, photo: h.photo })}>
                 <span class="fs-img"><Cover thumb="first" id={h.photo} orientation={h.orientation} alt="" ratio="3 / 2" lazy={i > 11} /></span>
                 <span class="fs-meta">
                   <!-- The event only when the bursts come from more than one: the line above names a single one. -->
@@ -220,7 +220,7 @@
         <p class="fs-sub">
           {#if sp.row?.scientific}<i>{sp.row.scientific}</i>{/if}
           {#if sp.detail}<span>{plural(sp.detail.sightings.length, "photo")} in {plural(groups.length, "event")}</span>{/if}
-          <button class="fs-link" type="button" onclick={() => router.lifeList("world", sp.key, true)}>Life list card ↗</button>
+          <button class="fs-link" type="button" onclick={() => run("lifeList.species", { species: sp.key, place: "world" })}>Life list card ↗</button>
         </p>
       </div>
     </header>

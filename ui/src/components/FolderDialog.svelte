@@ -14,14 +14,13 @@
   import { pickNote, pickTitle, refTitle } from "../lib/folders";
   import { eventTitle } from "../lib/format";
   import { footLines, inLibrary, latest } from "../lib/relink";
-  import { relinking } from "../lib/relinking.svelte";
+  import { run } from "../lib/app.svelte";
 
   let {
     locate,
     onclose,
-    onadded,
     onopen,
-  }: { locate?: EventCard; onclose: () => void; onadded?: (event: number) => void; onopen?: (event: number) => void } = $props();
+  }: { locate?: EventCard; onclose: () => void; onopen?: (event: number) => void } = $props();
 
   let listing = $state<FolderListing | LocateListing | null>(null);
   /** Locate: this computer's drives rather than the library, and what the folder on show has. */
@@ -94,27 +93,18 @@
     if (!locate || !listing?.path || !foot.can || adding) return;
     adding = true;
     error = null;
-    try {
-      await api.relinkTo(locate.id, listing.path);
-    } catch (e) {
-      error = String(e);
-      adding = false;
-      return;
-    }
-    relinking.changed().catch(() => {});
-    onclose();
+    error = await run("event.relink", { event: locate.id, folder: listing.path });
+    if (error) adding = false;
+    else onclose();
   }
 
   async function add() {
     if (!listing?.path || !here || here.refusal || adding) return;
     adding = true;
     error = null;
-    try {
-      onadded?.(await api.addFolderEvent(listing.path));
-    } catch (e) {
-      error = String(e);
-      adding = false;
-    }
+    // Added, it opens, and this dialog goes.
+    error = await run("event.add", { folder: listing.path });
+    adding = false;
   }
 
   function key(e: KeyboardEvent) {

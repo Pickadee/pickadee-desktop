@@ -6,6 +6,7 @@
   // version the list says which one goes, Denoised unless the user says Original (remembered per
   // program; a row that differs from the switch says so). State and actions: lib/export.svelte.ts.
   import { tick } from "svelte";
+  import type { Params } from "../lib/commands";
   import { exporter } from "../lib/export.svelte";
   import { exportLabel, quickTitle, rowNote, switchSide } from "../lib/export";
 
@@ -13,6 +14,14 @@
   const EDGE = 8;
   const o = $derived(exporter.open);
   const n = $derived(o?.photos.length ?? 0);
+
+  let { oncommand }: { oncommand: (id: string, params?: Params) => void } = $props();
+  /** The menu goes, and Cull's command runs on what the menu was opened on. */
+  function run(id: string, params?: Params) {
+    exporter.close();
+    oncommand(id, params);
+  }
+  const version = $derived(exporter.chose ? { version: exporter.chose } : {});
   /** Export to's list shows beside the menu. */
   let sub = $state(false);
   let root = $state<HTMLElement | undefined>();
@@ -119,15 +128,15 @@
   {/if}
   {#each exporter.programs as p (p.id)}
     {@const note = rowNote(p, exporter.chose, exporter.denoised)}
-    <button class="pm-i" type="button" role="menuitem" title={p.name} onclick={() => o && exporter.run(p, o.photos, exporter.chose)}
+    <button class="pm-i" type="button" role="menuitem" title={p.name} onclick={() => o && run("export.to", { program: p.id, photos: o.photos, ...version })}
       ><span class="pm-l">{p.name}</span>{#if note}<span class="pm-n">{note}</span>{/if}</button
     >
   {/each}
   {#if exporter.programs.length}<div class="pm-sep"></div>{/if}
-  <button class="pm-i pm-choose" type="button" role="menuitem" onclick={() => o && exporter.choose(o.photos)}><span class="pm-l">Choose a program…</span></button>
+  <button class="pm-i pm-choose" type="button" role="menuitem" onclick={() => o && run("export.choose", { photos: o.photos, ...version })}><span class="pm-l">Choose a program…</span></button>
   <div class="pm-sep"></div>
-  <button class="pm-i pm-choose" type="button" role="menuitem" onclick={() => o && exporter.offerCrops(o.photos)}><span class="pm-l">Cropped JPEGs…</span></button>
-  <button class="pm-i pm-choose" type="button" role="menuitem" onclick={() => exporter.offer({ kind: "ebird" })}><span class="pm-l">eBird checklist…</span></button>
+  <button class="pm-i pm-choose" type="button" role="menuitem" onclick={() => o && run("export.crops", { photos: o.photos })}><span class="pm-l">Cropped JPEGs…</span></button>
+  <button class="pm-i pm-choose" type="button" role="menuitem" onclick={() => run("export.ebird")}><span class="pm-l">eBird checklist…</span></button>
 {/snippet}
 
 {#if o && place}
@@ -157,13 +166,13 @@
         {#if n > 0}
           <!-- Quick actions: the programs exported to most often, one click each. -->
           {#each exporter.quick as p (p.id)}
-            <button class="pm-i pm-q" type="button" role="menuitem" title={quickTitle(p, n, exporter.denoised)} onpointerenter={() => (sub = false)} onclick={() => exporter.run(p, o.photos, null)}
+            <button class="pm-i pm-q" type="button" role="menuitem" title={quickTitle(p, n, exporter.denoised)} onpointerenter={() => (sub = false)} onclick={() => run("export.to", { program: p.id, photos: o.photos })}
               ><span class="pm-l">{p.name}</span></button
             >
           {/each}
         {/if}
         <div class="pm-sep"></div>
-        <button class="pm-i" type="button" role="menuitem" onpointerenter={() => (sub = false)} onclick={() => exporter.showInFolder(o.folder)}
+        <button class="pm-i" type="button" role="menuitem" onpointerenter={() => (sub = false)} onclick={() => run("photo.showInFolder", { photos: o.folder })}
           ><svg class="pm-ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
             ><path d="M3 7.5a2 2 0 0 1 2-2h4l2 2.2h8a2 2 0 0 1 2 2v7.8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg
           ><span class="pm-l">Show in folder</span></button

@@ -4,16 +4,17 @@
   // originals or Send denoised exports, and the answer is kept for that program, so it asks once
   // per program; Esc, Cancel or a click beside it sends nothing.
   import { onMount } from "svelte";
+  import type { Params } from "../lib/commands";
   import { exporter } from "../lib/export.svelte";
   import { askText, askTitle } from "../lib/export";
 
+  let { oncommand }: { oncommand: (id: string, params?: Params) => void } = $props();
   const a = $derived(exporter.ask);
   const r = $derived(exporter.report);
   let first: HTMLButtonElement | undefined = $state();
-  const cancel = () => (r ? exporter.dismiss() : exporter.answer(null));
+  const cancel = () => oncommand("export.cancel");
   /** Cropped JPEGs: the photos asked about, or the ones whose species is unsure. */
   let unsure = $state(false);
-  const cropIds = $derived(r?.kind === "crops" ? (unsure ? r.unsure : r.photos) : []);
 
   function key(e: KeyboardEvent) {
     if (e.key === "Escape") {
@@ -42,20 +43,20 @@
     {/if}
     <div class="ea-actions">
       <button class="btn ea-cancel" type="button" onclick={cancel}>Cancel</button>
-      <button class="btn btn-primary" type="button" bind:this={first} onclick={() => (r.kind === "ebird" ? exporter.ebird() : exporter.crops(cropIds))}>Choose folder…</button>
+      <button class="btn btn-primary" type="button" bind:this={first} onclick={() => oncommand("export.write", { unsure })}>Choose folder…</button>
     </div>
   </div>
 {:else if a}
-  <div class="ea-back" aria-hidden="true" onclick={() => exporter.answer(null)}></div>
+  <div class="ea-back" aria-hidden="true" onclick={cancel}></div>
   <div class="ea" role="alertdialog" aria-modal="true" aria-labelledby="ea-title" aria-describedby="ea-text">
     <div class="ea-say">
       <h2 id="ea-title" class="ea-title">{askTitle(a.denoised, a.photos.length)}</h2>
       <p id="ea-text" class="ea-text">{askText(a.program.name, a.denoised)}</p>
     </div>
     <div class="ea-actions">
-      <button class="btn ea-cancel" type="button" onclick={() => exporter.answer(null)}>Cancel</button>
-      <button class="btn btn-ghost" type="button" onclick={() => exporter.answer("denoised")}>Send denoised</button>
-      <button class="btn btn-primary" type="button" bind:this={first} onclick={() => exporter.answer("original")}>{a.photos.length === 1 ? "Send original" : "Send originals"}</button>
+      <button class="btn ea-cancel" type="button" onclick={cancel}>Cancel</button>
+      <button class="btn btn-ghost" type="button" onclick={() => oncommand("export.answer", { version: "denoised" })}>Send denoised</button>
+      <button class="btn btn-primary" type="button" bind:this={first} onclick={() => oncommand("export.answer", { version: "original" })}>{a.photos.length === 1 ? "Send original" : "Send originals"}</button>
     </div>
   </div>
 {/if}

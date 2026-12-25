@@ -1,6 +1,7 @@
 // The keys the screens name (keys.ts): the list on ? and Settings agree, and every key the
 // command list has for the photo view is in both.
 import assert from "node:assert/strict";
+import { APP } from "../src/lib/appcommands.ts";
 import { CULL } from "../src/lib/commands.ts";
 import { caps, SETTINGS_KEYS, SHEET } from "../src/lib/keys.ts";
 
@@ -23,5 +24,9 @@ for (const c of CULL.filter((c) => c.keys?.photo)) {
   // Shift+F is in Settings only.
   if (c.id !== "filter.previous") assert.ok(lists(sheet, caps(c.id)), `? lists ${c.id} (${caps(c.id)})`);
 }
+
+// The keys that work on every screen are in Settings, each command under its own name.
+for (const c of APP.filter((c) => c.keys?.any)) assert.ok(SETTINGS_KEYS.some(([, label]) => label === c.label), `Settings lists ${c.id}`);
+for (const cap of ["Ctrl K", "Ctrl Shift F", "/", "Ctrl Tab", "Ctrl 1", "Ctrl 2–8", "Ctrl ,"]) assert.ok(settings.includes(cap), cap);
 
 console.log("keys: ok");

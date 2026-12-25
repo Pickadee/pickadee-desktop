@@ -9,14 +9,12 @@
   // turns into a field in the menu: Enter saves the name, Esc leaves it as it was.
   import { isEmpty } from "../lib/api";
   import { cullBar } from "../lib/cullbar.svelte";
-  import * as api from "../lib/api";
+  import { run } from "../lib/app.svelte";
   import { dayRange, eventTitle, plural, size } from "../lib/format";
   import { openKey } from "../lib/library";
   import { tabs } from "../lib/tabs.svelte";
   import Cover from "./Cover.svelte";
-  import { removal } from "../lib/removal.svelte";
-  import { relinking } from "../lib/relinking.svelte";
-  import { Rescan } from "../lib/rescan.svelte";
+  import { rescan } from "../lib/rescan.svelte";
   import { space } from "../lib/space.svelte";
   import { shell } from "../lib/shell.svelte";
   import { storage } from "../lib/storage.svelte";
@@ -51,7 +49,6 @@
     open = false;
   }
 
-  const rescan = new Rescan();
   /** What the event takes on disk; read again as files come in. */
   const bytes = $derived(card ? (space.of(card.id)?.bytes ?? 0) : 0);
   const files = $derived(card ? `${card.id} ${card.photos} ${card.videos}` : "");
@@ -85,20 +82,16 @@
     }
     saving = true;
     renamed = null;
-    try {
-      const c = await api.renameEvent(was.id, name);
-      tabs.refresh(c.id, c);
-      if (host === on) {
-        // The region guessed from the name may be another: the species' names with it.
-        on.regionChanged({ card: c, changed: 0 });
-        typed = null;
-        if (c.folder !== was.folder) renamed = { text: `Folder: ${c.folder.split(/[\\/]/).pop()}`, error: false };
-      }
-    } catch (e) {
-      if (host === on) renamed = { text: String(e), error: true };
-    } finally {
-      saving = false;
+    const why = await run("event.rename", { event: was.id, name });
+    saving = false;
+    if (host !== on) return;
+    if (why) {
+      renamed = { text: why, error: true };
+      return;
     }
+    typed = null;
+    const folder = tabs.cards[was.id]?.folder ?? was.folder;
+    if (folder !== was.folder) renamed = { text: `Folder: ${folder.split(/[\\/]/).pop()}`, error: false };
   }
   function nameKey(e: KeyboardEvent) {
     if (e.key !== "Escape") return;
@@ -117,8 +110,8 @@
   const others = $derived(tabs.ordered);
   function go(id: number | null) {
     open = false;
-    if (id === null) tabs.home();
-    else if (id !== card?.id) tabs.show(id);
+    if (id === null) run("go.events");
+    else if (id !== card?.id) run("event.open", { event: id });
   }
 </script>
 
@@ -171,7 +164,7 @@
                 title={storage.offline ? "When the library was last seen" : undefined}>{size(bytes)}</span
               >{/if}
           </p>
-          <div class="eb-region"><RegionPicker event={card.id} region={card.region} onchange={(r) => host.regionChanged(r)} /></div>
+          <div class="eb-region"><RegionPicker event={card.id} region={card.region} /></div>
           <hr />
           {#if typed !== null}
             <form class="eb-form" onsubmit={save}>
@@ -204,7 +197,7 @@
                 open = false;
                 // The dialog gives the focus back to the event's name.
                 button?.focus();
-                relinking.ask(card);
+                run("event.locate", { event: card.id });
               }}><Icon name="folder" />Locate folder…</button
             >
           {:else if hasFolder}
@@ -213,10 +206,10 @@
               type="button"
               onclick={() => {
                 open = false;
-                api.openEventFolder(card.id).catch(() => {});
+                run("event.openFolder", { event: card.id });
               }}><Icon name="folder" />Open the folder</button
             >
-            <button class="eb-item" type="button" aria-busy={rescan.running} disabled={rescan.running} onclick={() => rescan.run(card.id, (c) => host.rescanned(c))}
+            <button class="eb-item" type="button" aria-busy={rescan.running} disabled={rescan.running} onclick={() => run("event.rescan", { event: card.id })}
               ><span class="eb-ico" class:spin={rescan.running}><Icon name="rescan" /></span>Rescan the folder</button
             >
           {/if}
@@ -226,7 +219,7 @@
             title="Its photos stay where they are, untouched"
             onclick={() => {
               open = false;
-              removal.ask(card);
+              run("event.remove", { event: card.id });
             }}><Icon name="remove" />Remove from Pickadee</button
           >
           {#if rescan.note}<p class="eb-said" class:err={rescan.note.error} role="status">{rescan.note.text}</p>{/if}

@@ -11,7 +11,8 @@ function cull(over: Record<string, unknown> = {}) {
     new Proxy(known, { get: (t, k) => t[k as string] ?? (k in t ? null : (...a: unknown[]) => void did.push([name + String(k), ...a].join(" "))) });
   const grid = part("grid.", { deciding: () => true, canBack: () => true });
   const clips = part("clips.", { clip: () => 7, playable: () => true, canBack: () => true, show: (id: number) => id === 7 });
-  const state = { view: "photo", photo: 1, marking: false, bursts: 2, selected: [], videos: 1, finer: [], hasMark: false, grid, clips };
+  const exports = part("exports.", { asking: null, busy: false });
+  const state = { view: "photo", photo: 1, marking: false, bursts: 2, selected: [], videos: 1, finer: [], hasMark: false, grid, clips, exports };
   const answers = { has: (id: number) => id < 10, canBack: () => false, whyNotAccept: () => null };
   return { h: part("", { ...state, ...answers, ...over }) as CullHost, did };
 }
@@ -117,6 +118,29 @@ assert.deepEqual(commandOf("photo", key("4"))?.params, { stars: 4 });
   runCommand(some.h, "photo.keep");
   runCommand(some.h, "photo.open");
   assert.deepEqual(some.did, ["grid.decide keep", "show 4"]);
+}
+{
+  // What a dialog or the selection must allow first.
+  const { h, did } = cull({ view: "grid", selected: [4, 5] });
+  h.grid!.rejectsSelected = () => 0;
+  h.grid!.rejectsLeft = () => 0;
+  h.grid!.sceneKeys = () => [];
+  for (const [id, p, why] of [
+    ["rejects.putBack", { to: "keep" }, /No reject is selected/],
+    ["rejects.move", {}, /No reject is left/],
+    ["scene.move", {}, /doesn't group/],
+    ["export.answer", { version: "denoised" }, /./],
+    ["export.cancel", {}, /No export waits/],
+    ["photo.showInFolder", { photos: [99] }, /no such photo/],
+  ] as const)
+    assert.match((runCommand(h, id, p) as string | null) ?? "ran", why, id);
+  assert.deepEqual(did, [], "nothing moved, nothing sent");
+  h.grid!.rejectsSelected = () => 2;
+  h.grid!.rejectsLeft = () => 2;
+  assert.equal(runCommand(h, "rejects.putBack", { to: "keep" }), null);
+  assert.equal(runCommand(h, "rejects.move"), null);
+  assert.equal(runCommand(h, "photo.showInFolder"), null);
+  assert.deepEqual(did, ["grid.putBack keep", "grid.moveRejects", "showInFolder 4,5"]);
 }
 
 console.log("commands: ok");

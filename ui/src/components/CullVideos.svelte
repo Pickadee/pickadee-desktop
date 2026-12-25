@@ -576,8 +576,10 @@
   }
 
   /** Move N to _Rejects: Pickadee's own rejected clips move with their proxy and sidecar; found ones are marked only. */
-  async function moveRejects() {
-    if (busy || rejectsHere.length === 0) return;
+  export const rejectsLeft = () => rejectsHere.length;
+  /** Null once done, else why not. */
+  export async function moveRejects(): Promise<string | null> {
+    if (busy) return "The videos are still at the last change.";
     busy = true;
     try {
       const r = await enqueue(() => api.confirmVideoRejects(event));
@@ -588,8 +590,10 @@
       const done = [r.moved > 0 ? `${r.moved} moved` : null, r.markedOnly > 0 ? `${r.markedOnly} marked only` : null].filter((x) => x !== null);
       if (r.failed.length) say([...(done.length ? [done.join(" · ")] : []), ...r.failed], true);
       else if (done.length) say([done.join(" · ")], false);
+      return r.failed.length ? r.failed.join("; ") : null;
     } catch (e) {
       say([String(e)], true);
+      return String(e);
     } finally {
       busy = false;
     }
@@ -597,16 +601,19 @@
 
   // ----- The clip's menu ---------------------------------------------------------------------------
 
-  function showInFolder() {
+  /** The clip in Explorer or in the default player; null, else why not (it shows too). */
+  function outsideApp(open: (video: number) => Promise<void>): Promise<string | null> {
     menuOpen = false;
-    if (current) api.showVideoInFolder(current.id).catch((e) => say([String(e)], true));
+    if (!current) return Promise.resolve("No clip is on screen.");
+    return open(current.id).then(
+      () => null,
+      (e) => (say([String(e)], true), String(e)),
+    );
   }
-
-  function openElsewhere() {
-    menuOpen = false;
-    if (!current) return;
+  export const showInFolder = () => outsideApp(api.showVideoInFolder);
+  export function openInPlayer() {
     player?.pause();
-    api.openVideoInPlayer(current.id).catch((e) => say([String(e)], true));
+    return outsideApp(api.openVideoInPlayer);
   }
 
   /** A click outside the menu closes it. */
@@ -703,7 +710,7 @@
           <div class="vcant">
             <b>Pickadee can't play this video</b>
             {#if format}<span>{format}</span>{/if}
-            <button class="btn btn-ghost vcant-b" type="button" onclick={openElsewhere}>Open in the default player</button>
+            <button class="btn btn-ghost vcant-b" type="button" onclick={() => oncommand("clip.openInPlayer")}>Open in the default player</button>
           </div>
         {/if}
         <!-- While the speed isn't 1×, and while looping: on the clip, top right (under the full screen's top). -->
@@ -930,8 +937,8 @@
               >
               {#if menuOpen}
                 <div class="vmenu" role="menu" aria-label="This clip">
-                  <button class="vmenu-i" type="button" role="menuitem" onclick={showInFolder}>Show in folder</button>
-                  <button class="vmenu-i" type="button" role="menuitem" onclick={openElsewhere}>Open in the default player</button>
+                  <button class="vmenu-i" type="button" role="menuitem" onclick={() => oncommand("photo.showInFolder")}>Show in folder</button>
+                  <button class="vmenu-i" type="button" role="menuitem" onclick={() => oncommand("clip.openInPlayer")}>Open in the default player</button>
                 </div>
               {/if}
             </div>
@@ -990,7 +997,7 @@
         {#each note.lines as line, i (i)}<span class="gf-hint" class:error={note.error}>{line}</span>{/each}
       {/if}
     </div>
-    <button class="btn vmove" type="button" disabled={busy || rejectsHere.length === 0} onclick={moveRejects}>Move {rejectsHere.length} to _Rejects</button>
+    <button class="btn vmove" type="button" disabled={busy || rejectsHere.length === 0} onclick={() => oncommand("rejects.move")}>Move {rejectsHere.length} to _Rejects</button>
   </footer>
 </div>
 

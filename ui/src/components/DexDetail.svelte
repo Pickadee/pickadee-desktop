@@ -8,6 +8,7 @@
   // look-alike opens its own detail in the same scope.
   import { untrack } from "svelte";
   import * as api from "../lib/api";
+  import { run } from "../lib/app.svelte";
   import { portraitUrl, thumbUrl, type About, type DexDetail, type DexPack, type DexSighting, type MemberView } from "../lib/api";
   import { compact, confusedTitle, dexNumber, fromWikipedia, GROUP_LABELS, isCountry, IUCN_NAMES, observations, relatedTitle } from "../lib/dex";
   import { count, dateOf, plural } from "../lib/format";
@@ -65,19 +66,25 @@
   /** Counts About's requests, so an older answer never replaces a newer one. */
   let aboutSeq = 0;
 
-  async function loadAbout(sci: string, refresh: boolean) {
+  /** Null once read, else why not. */
+  async function loadAbout(sci: string, refresh: boolean): Promise<string | null> {
     const n = ++aboutSeq;
     aboutLoading = true;
     aboutError = null;
     try {
       const a = await api.speciesAbout(sci, refresh);
       if (n === aboutSeq) about = a;
+      return null;
     } catch (e) {
       if (n === aboutSeq) aboutError = message(e);
+      return message(e);
     } finally {
       if (n === aboutSeq) aboutLoading = false;
     }
   }
+
+  /** The article asked for again. */
+  export const readAgain = async () => (scientific ? loadAbout(scientific, true) : "It has no article.");
 
   // A new species: its About, once (a new scope keeps it).
   $effect(() => {
@@ -98,7 +105,7 @@
 
   function openLink(e: MouseEvent, url: string) {
     e.preventDefault();
-    api.openWikipedia(url).catch(() => {});
+    run("lifeList.article", { url });
   }
 
   const row = $derived(detail?.row ?? null);
@@ -247,11 +254,11 @@
             <span></span><span></span>
           </div>
         {:else if aboutError}
-          <p class="dd-off">{aboutError} <button class="dd-link" type="button" onclick={() => loadAbout(scientific, true)}>Retry</button></p>
+          <p class="dd-off">{aboutError} <button class="dd-link" type="button" onclick={() => run("lifeList.readAgain")}>Retry</button></p>
         {:else if about?.offline}
           <p class="dd-off">
             {about.offline}
-            {#if aboutLoading}<span class="dd-retrying">Trying again…</span>{:else}<button class="dd-link" type="button" onclick={() => loadAbout(scientific, true)}>Retry</button>{/if}
+            {#if aboutLoading}<span class="dd-retrying">Trying again…</span>{:else}<button class="dd-link" type="button" onclick={() => run("lifeList.readAgain")}>Retry</button>{/if}
           </p>
         {:else if note}
           {#each note.lead as p, i (i)}<p class="dd-para">{p}</p>{/each}

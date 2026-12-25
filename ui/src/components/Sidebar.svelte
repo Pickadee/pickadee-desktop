@@ -18,12 +18,14 @@
   // an event. Under the import drawer the sidebar takes no clicks and only Ctrl+B
   // works. Under Settings it takes no clicks either; the keys that go somewhere close Settings
   // first, Ctrl+W closes only Settings, and Ctrl+B still folds.
-  import { onMount, tick, untrack } from "svelte";
+  import { onMount, tick } from "svelte";
   import * as api from "../lib/api";
   import type { EventCard } from "../lib/api";
   import { count, dayRange, eventTitle, plural } from "../lib/format";
   import { stepNow } from "../lib/library";
   import { EVENT_SCREENS, router } from "../lib/router.svelte";
+  import { run } from "../lib/app.svelte";
+  import { appCommandOf } from "../lib/appcommands";
   import { shell } from "../lib/shell.svelte";
   import { sideEvents } from "../lib/sideevents.svelte";
   import { tabs } from "../lib/tabs.svelte";
@@ -62,52 +64,17 @@
     return s.count ? `${s.name} · ${s.count}` : s.name;
   }
 
-  // Where Ctrl+Tab and Ctrl+1–9 lead, as tabs.cycle and tabs.jump go: an open event, null for All
-  // events, undefined for nowhere.
-  function cycleTarget(dir: 1 | -1): number | null {
-    const all: (number | null)[] = [null, ...tabs.ordered];
-    return all[(all.indexOf(tabs.active) + dir + all.length) % all.length];
-  }
-  function jumpTarget(n: number): number | null | undefined {
-    if (n === 1) return null;
-    const shown = tabs.ordered;
-    return n === 9 ? shown[shown.length - 1] : shown[n - 2];
-  }
-  /** The screen would change: another event, or All events from elsewhere. */
-  const goesSomewhere = (to: number | null | undefined) =>
-    to === undefined ? false : to === null ? router.screen !== "home" : to !== tabs.active;
+  const typing = (t: EventTarget | null) =>
+    t instanceof HTMLElement && (t.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName));
 
+  // The keys that work on every screen, and / on the ones where it has no use of its own. The Life
+  // list and Cull have theirs.
   function key(e: KeyboardEvent) {
-    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
-    const k = e.key.toLowerCase();
-    const fold = !e.shiftKey && (e.code === "KeyB" || k === "b");
-    // Under the import drawer, only Ctrl+B.
-    if (shell.veiled && !fold) return;
-    const digit = /^Digit([1-9])$/.exec(e.code)?.[1] ?? (/^[1-9]$/.test(e.key) ? e.key : null);
-    // The keys that go somewhere close Settings first; one that would stay put leaves it open.
-    const leave = () => router.closeSettings();
-    if (e.key === "Tab") {
-      if (goesSomewhere(cycleTarget(e.shiftKey ? -1 : 1))) leave();
-      tabs.cycle(e.shiftKey ? -1 : 1);
-      e.preventDefault();
-      return;
-    }
-    if (e.shiftKey) return;
-    if (e.code === "KeyW" || k === "w") {
-      // A held key closes one thing, not one per repeat: Settings when it shows (the layer on top),
-      // else the event on screen.
-      if (!e.repeat) {
-        if (router.settingsOpen) leave();
-        else if (tabs.active !== null) tabs.close(tabs.active);
-      }
-    } else if (digit) {
-      if (goesSomewhere(jumpTarget(Number(digit)))) leave();
-      tabs.jump(Number(digit));
-    } else if (fold) {
-      if (!e.repeat) shell.toggleFold();
-    } else if (e.code === "Comma" || e.key === ",") {
-      if (!e.repeat) router.toggleSettings();
-    } else return;
+    const own = router.screen !== "lifelist" && !e.defaultPrevented && !typing(e.target);
+    const hit = appCommandOf("any", e) ?? (own ? appCommandOf(router.screen, e) : null);
+    // Under a dialog or the import, only the sidebar folds.
+    if (!hit || (shell.veiled && hit.command.id !== "sidebar.toggle")) return;
+    if (!e.repeat || !hit.command.once) run(hit.command.id, hit.params);
     e.preventDefault();
   }
 
@@ -115,13 +82,13 @@
   function middle(e: MouseEvent, id: number) {
     if (e.button !== 1) return;
     e.preventDefault();
-    if (e.type === "auxclick") tabs.close(id);
+    if (e.type === "auxclick") run("event.close", { event: id });
   }
 
   /** The ×: closes the event; the focus moves to the next row, else the previous, else All events. */
   async function closeRow(id: number) {
     const i = tabs.ordered.indexOf(id);
-    tabs.close(id); // the row goes at once; showing a neighbour may take a moment
+    run("event.close", { event: id }); // the row goes at once; showing a neighbour may take a moment
     await tick();
     const rows = aside?.querySelectorAll<HTMLElement>(".open .kid-main") ?? [];
     (rows[i] ?? rows[i - 1] ?? aside?.querySelector<HTMLElement>(".all-main"))?.focus();
@@ -168,7 +135,7 @@
     <!-- The sidebar's own fold button (Ctrl+B): the right end of its top row when open, the rail's
          first icon when folded. -->
     {#if folded}
-      <button class="nav" type="button" title="Open the sidebar (Ctrl+B)" aria-label="Open the sidebar" aria-expanded="false" aria-keyshortcuts="Control+B" onclick={() => shell.toggleFold()}>
+      <button class="nav" type="button" title="Open the sidebar (Ctrl+B)" aria-label="Open the sidebar" aria-expanded="false" aria-keyshortcuts="Control+B" onclick={() => run("sidebar.toggle")}>
         {@render foldIcon(true)}
       </button>
     {/if}
@@ -181,7 +148,7 @@
       title={folded ? "Life list" : undefined}
       aria-label={folded ? "Life list" : undefined}
       aria-current={lifeOn ? "page" : undefined}
-      onclick={() => router.go("lifelist")}
+      onclick={() => run("go.lifeList")}
     >
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
         ><circle cx="7" cy="15.5" r="3.6"></circle><circle cx="17" cy="15.5" r="3.6"></circle><path
@@ -191,7 +158,7 @@
       <span class="nav-l">Life list</span>
     </button>
     {#if !folded}
-      <button class="caret" type="button" title="Fold the sidebar (Ctrl+B)" aria-label="Fold the sidebar" aria-expanded="true" aria-keyshortcuts="Control+B" onclick={() => shell.toggleFold()}>
+      <button class="caret" type="button" title="Fold the sidebar (Ctrl+B)" aria-label="Fold the sidebar" aria-expanded="true" aria-keyshortcuts="Control+B" onclick={() => run("sidebar.toggle")}>
         {@render foldIcon(false)}
       </button>
     {/if}
@@ -205,7 +172,7 @@
       title={folded ? "All events" : undefined}
       aria-label={folded ? "Events" : undefined}
       aria-current={allOn ? "page" : undefined}
-      onclick={() => tabs.home()}
+      onclick={() => run("go.events")}
     >
       <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"
         ><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"></rect><rect
@@ -227,7 +194,7 @@
         aria-expanded={!sideEvents.collapsed}
         aria-label={sideEvents.collapsed ? "Expand the open events" : "Collapse the open events"}
         title={sideEvents.collapsed ? "Expand" : "Collapse"}
-        onclick={() => sideEvents.toggle()}
+        onclick={() => run("sidebar.events")}
       >
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
           ><path d="M6 9l6 6 6-6"></path></svg
@@ -248,7 +215,7 @@
                 type="button"
                 aria-current={on ? "page" : undefined}
                 aria-label={folded ? title : undefined}
-                onclick={() => tabs.show(id)}
+                onclick={() => run("event.open", { event: id })}
                 onmousedown={(e) => middle(e, id)}
                 onauxclick={(e) => middle(e, id)}
               >

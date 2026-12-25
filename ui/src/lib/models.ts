@@ -38,6 +38,15 @@ export const ACTIONS: Record<NonNullable<ModelsView["action"]>, string> = {
   folder: "Choose another folder…",
 };
 
+/** The command each one runs. */
+export const ACTION_COMMANDS: Record<NonNullable<ModelsView["action"]>, [id: string, params?: { download: boolean }]> = {
+  download: ["models.download"],
+  pause: ["models.pause"],
+  resume: ["models.download"],
+  retry: ["models.download"],
+  folder: ["models.chooseFolder", { download: true }],
+};
+
 /** Null until the report is read. */
 export function modelsView(r: ModelsReport | null): ModelsView | null {
   if (!r) return null;

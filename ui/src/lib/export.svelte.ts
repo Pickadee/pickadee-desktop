@@ -3,6 +3,7 @@
 // export kept (`host`), and shows the line an export leaves (`note`).
 import * as api from "./api";
 import type { ExportProgram, ExportResult, ExportVersion } from "./api";
+import type { ExportHost } from "./commands";
 import { croppedText, ebirdText, quickPrograms, sentText } from "./export";
 import { shell } from "./shell.svelte";
 
@@ -91,9 +92,11 @@ class Exporter {
   /**
    * Exports `photos` to `program`. `version` is the user's choice (the switch, the warning's
    * answer), remembered for the program; null follows its memory, and may come back asking.
+   * Returns null, or why nothing went.
    */
-  async run(program: ExportProgram, photos: number[], version: ExportVersion | null) {
-    if (this.busy || photos.length === 0) return;
+  async run(program: ExportProgram, photos: number[], version: ExportVersion | null): Promise<string | null> {
+    if (this.busy) return "An export is running.";
+    if (photos.length === 0) return "There is no photo to export.";
     this.close();
     this.busy = true;
     this.note = null;
@@ -102,25 +105,32 @@ class Exporter {
       if (r.asked) {
         this.ask = { program, photos, denoised: r.denoised };
         shell.exportAsk = true;
-        return;
+        return null;
       }
       this.note = { text: sentText(r, program.name), error: false };
       this.host?.sent(r, photos);
       // The counts changed: the quick actions may have too.
       this.load(photos);
+      return null;
     } catch (e) {
-      this.note = { text: String(e), error: true };
+      return this.failed(e);
     } finally {
       this.busy = false;
     }
   }
 
+  /** The line says why; returned too. */
+  private failed(e: unknown): string {
+    this.note = { text: String(e), error: true };
+    return this.note.text;
+  }
+
   /** The warning's answer: a version, or null to send nothing. */
-  answer(version: ExportVersion | null) {
+  async answer(version: ExportVersion | null): Promise<string | null> {
     const a = this.ask;
     this.ask = null;
     shell.exportAsk = false;
-    if (a && version) this.run(a.program, a.photos, version);
+    return a && version ? this.run(a.program, a.photos, version) : null;
   }
 
   /** Opens a file export's dialog. */
@@ -140,28 +150,30 @@ class Exporter {
   }
 
   /** Asks for the folder, then writes; a cancelled folder dialog writes nothing. */
-  async write(job: (folder: string) => Promise<string>) {
+  async write(job: (folder: string) => Promise<string>): Promise<string | null> {
     this.dismiss();
-    if (this.busy) return;
+    if (this.busy) return "An export is running.";
     this.busy = true;
     this.note = null;
     try {
       const folder = await api.exportFolder();
-      if (folder !== null) this.note = { text: await job(folder), error: false };
+      if (folder === null) return "No folder was chosen.";
+      this.note = { text: await job(folder), error: false };
+      return null;
     } catch (e) {
-      this.note = { text: String(e), error: true };
+      return this.failed(e);
     } finally {
       this.busy = false;
     }
   }
 
-  ebird() {
+  async ebird(): Promise<string | null> {
     const event = this.host?.event;
-    if (event !== undefined) this.write(async (folder) => ebirdText(await api.exportEbird(event, folder)));
+    return event === undefined ? "No event is open." : this.write(async (folder) => ebirdText(await api.exportEbird(event, folder)));
   }
 
   crops(photos: number[]) {
-    this.write(async (folder) => {
+    return this.write(async (folder) => {
       const r = await api.exportCrops(photos, folder);
       this.host?.sent(r, photos);
       if (r.failed.length && !r.written) throw new Error(r.failed.join("; "));
@@ -170,21 +182,52 @@ class Exporter {
   }
 
   /** "Choose a program…": the program picked is exported to at once, and stays in the list. */
-  async choose(photos: number[]) {
-    const chose = this.chose;
+  async choose(photos: number[], version: ExportVersion | null): Promise<string | null> {
     this.close();
     try {
       const p = await api.exportChoose();
-      if (p) await this.run(p, photos, chose);
+      return p ? await this.run(p, photos, version) : "No program was chosen.";
     } catch (e) {
-      this.note = { text: String(e), error: true };
+      return this.failed(e);
     }
   }
 
-  showInFolder(photos: number[]) {
+  showInFolder(photos: number[]): Promise<string | null> {
     this.close();
-    api.showInFolder(photos).catch((e) => (this.note = { text: String(e), error: true }));
+    return api.showInFolder(photos).then(
+      () => null,
+      (e) => this.failed(e),
+    );
   }
+
+  /** The dialog's own Choose folder…: the checklist, or the crops of the chosen photos or the unsure ones. */
+  async writeReport(unsure: boolean): Promise<string | null> {
+    const r = this.report;
+    if (!r) return "No export waits for a folder.";
+    return r.kind === "ebird" ? this.ebird() : this.crops(unsure ? r.unsure : r.photos);
+  }
+
+  /** What Cull's commands do with it (commands.ts, ExportHost). */
+  readonly commands: ExportHost = (() => {
+    const self = this;
+    return {
+      get busy() {
+        return self.busy;
+      },
+      get asking() {
+        return self.ask ? "version" : self.report ? "file" : null;
+      },
+      get programs() {
+        return self.programs;
+      },
+      to: (id, photos, version) => self.run(self.programs.find((p) => p.id === id)!, photos, version),
+      choose: (photos, version) => self.choose(photos, version),
+      crops: (photos) => self.offerCrops(photos),
+      ebird: () => self.offer({ kind: "ebird" }),
+      answer: (version) => (self.report ? (self.dismiss(), Promise.resolve(null)) : self.answer(version)),
+      write: (unsure) => self.writeReport(unsure),
+    } satisfies ExportHost;
+  })();
 }
 
 export const exporter = new Exporter();

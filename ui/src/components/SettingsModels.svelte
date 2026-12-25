@@ -1,7 +1,8 @@
 <script lang="ts">
   // Settings' Models row: whether they are here, their download, and the folder they are in.
   import { onMount } from "svelte";
-  import { ACTIONS, modelsView, sizeOf } from "../lib/models";
+  import { run } from "../lib/app.svelte";
+  import { ACTION_COMMANDS, ACTIONS, modelsView, sizeOf } from "../lib/models";
   import { models } from "../lib/models.svelte";
 
   const view = $derived(modelsView(models.report));
@@ -19,11 +20,11 @@
       {#if models.error}<span class="err" role="alert">{models.error}</span>{/if}
     </div>
     {#if report.state !== "downloading" && report.state !== "offline" && view.action !== "folder"}
-      <button type="button" onclick={() => models.choose(false)}>Use a folder…</button>
+      <button type="button" onclick={() => run("models.chooseFolder")}>Use a folder…</button>
     {/if}
     {#if view.action}
       {@const action = view.action}
-      <button type="button" class:pri={action === "download"} onclick={() => models.act(action)}
+      <button type="button" class:pri={action === "download"} onclick={() => run(...ACTION_COMMANDS[action])}
         >{action === "download" ? `Download ${sizeOf(report.total - report.done)}` : ACTIONS[action]}</button
       >
     {/if}

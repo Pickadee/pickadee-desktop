@@ -103,14 +103,16 @@
   const sections = $derived(grouped ? sceneSections(tiles, scenes!, sceneOf) : []);
   let folded = $state(new Set<string>());
   let whole = $state(new Set<string>());
-  const toggled = (set: Set<string>, key: string) => {
+  /** With `key`, or without it; the other way when nobody says. */
+  const put = <T,>(set: Set<T>, key: T, on = !set.has(key)) => {
     const next = new Set(set);
-    if (next.has(key)) next.delete(key);
-    else next.add(key);
+    if (on) next.add(key);
+    else next.delete(key);
     return next;
   };
+  const keyOf = (s: SceneSection<GridTile>) => s.scene?.key ?? "none";
   const visibleOf = (s: SceneSection<GridTile>) => {
-    const key = s.scene?.key ?? "none";
+    const key = keyOf(s);
     return folded.has(key) ? [] : whole.has(key) ? s.tiles : s.tiles.slice(0, CAP);
   };
   /** "35 bursts · 11:45–14:11 · 1 moved here". */
@@ -167,13 +169,6 @@
     anchor = id;
   }
 
-  function toggleStack(b: number) {
-    const next = new Set(open);
-    if (next.has(b)) next.delete(b);
-    else next.add(b);
-    open = next;
-  }
-
   // What Cull's commands do here (commands.ts, GridHost): Esc closes the menu, then clears the
   // selection; under Undecided, K keeps and X rejects the selection.
   export const deciding = () => filter === "sug";
@@ -183,6 +178,18 @@
     else selected = [];
   }
   export const decide = (to: "keep" | "reject") => void decideSel(to);
+  export const openStack = (burst: number, on?: boolean) => void (open = put(open, burst, on));
+  export const sceneKeys = () => sections.map(keyOf);
+  export const foldScene = (key: string, on?: boolean) => void (folded = put(folded, key, on));
+  export const wholeScene = (key: string, on?: boolean) => void (whole = put(whole, key, on));
+  export function moveToScene(key: string | null) {
+    const target = key === null ? null : scenes?.find((s) => s.key === key);
+    return target === undefined ? Promise.resolve("Those photos are in no scene: leave the scene out to give them one.") : moveTo(target);
+  }
+  export const rejectsSelected = () => selRejects.length;
+  export const rejectsLeft = () => inFolder;
+  /** What the footer's export acts on: the selected photos, else the keepers shown. */
+  export const toExport = () => sending;
 
   // ----- The footer ------------------------------------------------------------------------------
   const picked = $derived(selected.flatMap((id) => byId.get(id) ?? []));
@@ -190,17 +197,16 @@
   /** The selected photos an export can send: all but those moved to _Rejects already. */
   const sendable = $derived(picked.filter((p) => p.location === "event").map((p) => p.id));
   const any = $derived(selected.length > 0);
-  /** What the footer's export acts on: the selected photos, else the keepers shown. */
-  const toExport = $derived(any ? sendable : shownKeepers(groups.flat(), filter, (id) => progressOf(id, handoff), minStars));
+  const sending = $derived(any ? sendable : shownKeepers(groups.flat(), filter, (id) => progressOf(id, handoff), minStars));
   /** How many of them have a denoised version (the quick actions' tooltips say what goes). */
-  const exportDenoised = $derived(toExport.filter((id) => handoff.dng.has(id)).length);
+  const exportDenoised = $derived(sending.filter((id) => handoff.dng.has(id)).length);
   let exportBtn = $state<HTMLButtonElement | undefined>();
   const listOpen = $derived(exporter.open?.kind === "list");
 
   /** The footer's Export to: the list of programs over the button; a second click closes it. */
   function toggleList() {
     if (listOpen) exporter.close();
-    else if (exportBtn) exporter.show("list", { at: "box", box: exportBtn.getBoundingClientRect(), below: false }, toExport);
+    else if (exportBtn) exporter.show("list", { at: "box", box: exportBtn.getBoundingClientRect(), below: false }, sending);
   }
 
   /** A right-click: the menu on this tile (selected now), or on the selection it is part of. */
@@ -214,15 +220,18 @@
     exporter.show("menu", { at: "point", x: e.clientX, y: e.clientY }, ids, [...selected]);
   }
 
-  async function run(job: () => Promise<string | void>) {
-    if (busy) return;
+  /** Null once done, else why not (it shows in the footer too). */
+  async function run(job: () => Promise<string | void>): Promise<string | null> {
+    if (busy) return "The grid is still at the last change.";
     busy = true;
     status = null;
     try {
       const text = await job();
       if (text) status = { text, error: false };
+      return null;
     } catch (e) {
       status = { text: String(e), error: true };
+      return status.text;
     } finally {
       busy = false;
     }
@@ -252,7 +261,7 @@
   // Back as kept, or put back to decide again: one undoable action while they're all in the event
   // folder; one by one (each out of _Rejects) once some were moved. A refused one may be back all
   // the same (its sidecar or JPG stayed behind): the photos are read again and the refusal shown.
-  const putBack = (verdict: "keep" | "undecided") =>
+  export const putBack = (verdict: "keep" | "undecided") =>
     run(async () => {
       const moved = selRejects.some((id) => byId.get(id)?.location !== "event");
       if (!moved) {
@@ -270,7 +279,7 @@
       onchanged(results.flatMap((r) => (r.status === "fulfilled" ? [r.value] : [])));
     });
 
-  const moveRejects = () =>
+  export const moveRejects = () =>
     run(async () => {
       const r = await api.confirmRejects(event);
       onmoved();
@@ -349,7 +358,7 @@
               type="button"
               aria-expanded={t.open}
               title={t.open ? "Close the stack" : `${t.badge} frames in this burst${t.kept > 1 ? `, ${t.kept} kept` : ""}: open the stack`}
-              onclick={() => toggleStack(t.burst)}
+              onclick={() => oncommand("burst.open", { burst: t.burst + 1 })}
               ><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"
                 ><rect x="3" y="8" width="13" height="13" rx="2"></rect><path d="M7 4.5h11a2 2 0 0 1 2 2V17"></path></svg
               >{t.open ? `× ${t.badge}` : t.badge}</button
@@ -363,7 +372,7 @@
      most are one click each beside it, the one used most as the main button. -->
 {#snippet exportTo(quick: boolean)}
   {@const fast = quick ? exporter.quick : []}
-  {@const off = busy || exporter.busy || toExport.length === 0}
+  {@const off = busy || exporter.busy || sending.length === 0}
   <button
     class="btn gexp"
     class:btn-ghost={fast.length > 0 || !quick}
@@ -377,7 +386,7 @@
     onclick={toggleList}
     ><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
       ><path d="M13 4h7v7"></path><path d="M20 4l-9 9"></path><path d="M18 14.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h3.5"></path></svg
-    >{footerLabel(toExport.length)}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+    >{footerLabel(sending.length)}<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
       ><path d="M6 15l6-6 6 6"></path></svg
     ></button
   >
@@ -387,9 +396,9 @@
       class:btn-ghost={i < fast.length - 1}
       class:btn-primary={i === fast.length - 1}
       type="button"
-      title={quickTitle(p, toExport.length, exportDenoised)}
+      title={quickTitle(p, sending.length, exportDenoised)}
       disabled={off}
-      onclick={() => exporter.run(p, toExport, null)}><span class="gq">{p.name}</span></button
+      onclick={() => oncommand("export.to", { program: p.id })}><span class="gq">{p.name}</span></button
     >
   {/each}
 {/snippet}
@@ -421,7 +430,7 @@
         {@const shut = folded.has(key)}
         <section class="gscene" aria-label={s.scene?.label ?? "Not in a scene yet"}>
           <div class="gscene-h">
-            <button class="gscene-fold" type="button" aria-expanded={!shut} aria-label="{shut ? 'Open' : 'Fold'} {s.scene?.label ?? 'these photos'}" onclick={() => (folded = toggled(folded, key))}
+            <button class="gscene-fold" type="button" aria-expanded={!shut} aria-label="{shut ? 'Open' : 'Fold'} {s.scene?.label ?? 'these photos'}" onclick={() => oncommand("scene.fold", { scene: key })}
               ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
                 ><path d="M9 6l6 6-6 6"></path></svg
               ></button
@@ -429,7 +438,7 @@
             <h3>{s.scene?.label ?? "Not in a scene yet"}</h3>
             {#if s.scene}<span class="gscene-m">{sceneMeta(s.scene)}</span>{/if}
             {#if !shut && s.tiles.length > CAP}
-              <button class="gscene-more" type="button" onclick={() => (whole = toggled(whole, key))}>{whole.has(key) ? "Show less" : `Show all ${s.tiles.length}`}</button>
+              <button class="gscene-more" type="button" onclick={() => oncommand("scene.showAll", { scene: key })}>{whole.has(key) ? "Show less" : `Show all ${s.tiles.length}`}</button>
             {/if}
           </div>
           {#if !shut}
@@ -503,13 +512,13 @@
         >
         {#if menu}
           <div class="gmenu" role="menu" aria-label="Move to scene">
-            <button class="gmenu-i" type="button" role="menuitem" onclick={() => moveTo(null)}
+            <button class="gmenu-i" type="button" role="menuitem" onclick={() => oncommand("scene.move")}
               ><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg
               >New scene</button
             >
             <div class="gmenu-sep"></div>
             {#each targets as s (s.key)}
-              <button class="gmenu-i" type="button" role="menuitem" onclick={() => moveTo(s)}
+              <button class="gmenu-i" type="button" role="menuitem" onclick={() => oncommand("scene.move", { scene: s.key })}
                 ><span class="gmenu-l">{s.label}</span><span class="gmenu-n">{s.from} · {s.bursts.length}</span></button
               >
             {/each}
@@ -519,10 +528,10 @@
     {/if}
     {#if filter === "rejects"}
       {#if any}
-        <button class="btn btn-ghost" type="button" disabled={busy || selRejects.length === 0} onclick={() => putBack("keep")}>Keep</button>
-        <button class="btn btn-ghost" type="button" disabled={busy || selRejects.length === 0} onclick={() => putBack("undecided")}>Put back</button>
+        <button class="btn btn-ghost" type="button" disabled={busy || selRejects.length === 0} onclick={() => oncommand("rejects.putBack", { to: "keep" })}>Keep</button>
+        <button class="btn btn-ghost" type="button" disabled={busy || selRejects.length === 0} onclick={() => oncommand("rejects.putBack", { to: "undecided" })}>Put back</button>
       {:else}
-        <button class="btn btn-primary" type="button" disabled={busy || inFolder === 0} onclick={moveRejects}>Move {inFolder} to _Rejects</button>
+        <button class="btn btn-primary" type="button" disabled={busy || inFolder === 0} onclick={() => oncommand("rejects.move")}>Move {inFolder} to _Rejects</button>
       {/if}
     {:else if filter === "sug"}
       {#if any}{@render exportTo(false)}{/if}

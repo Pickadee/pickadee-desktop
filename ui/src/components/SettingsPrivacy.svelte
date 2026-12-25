@@ -3,9 +3,10 @@
   // them (connections.rs), and the report of the last 30 days' delays and errors. The report opens
   // in place of the list, whole, before it is copied or saved; "Save as a file" writes what is
   // shown here (report.rs). The app sends it nowhere.
-  import { onDestroy, tick } from "svelte";
+  import { onDestroy, onMount, tick } from "svelte";
   import * as api from "../lib/api";
   import type { Connection } from "../lib/api";
+  import { fill, run } from "../lib/app.svelte";
 
   let sites = $state<Connection[]>([]);
   /** The report's text while it is open; null while the list shows. */
@@ -24,6 +25,18 @@
     (e) => (error = String(e)),
   );
   onDestroy(() => clearTimeout(timer));
+  // What the app's commands do here (appcommands.ts). Each says why it failed, as the page does.
+  onMount(() =>
+    fill("report", {
+      get shown() {
+        return report !== null;
+      },
+      open,
+      back,
+      copy,
+      save,
+    }),
+  );
 
   function say(what: "copied" | "saved") {
     clearTimeout(timer);
@@ -31,7 +44,7 @@
     timer = setTimeout(() => (done = null), 2000);
   }
 
-  async function open() {
+  async function open(): Promise<string | null> {
     opening = true;
     error = null;
     try {
@@ -43,6 +56,7 @@
     } finally {
       opening = false;
     }
+    return error;
   }
 
   async function back() {
@@ -53,7 +67,7 @@
     openBtn?.focus();
   }
 
-  async function copy() {
+  async function copy(): Promise<string | null> {
     error = null;
     try {
       await navigator.clipboard.writeText(report ?? "");
@@ -61,9 +75,10 @@
     } catch (e) {
       error = String(e);
     }
+    return error;
   }
 
-  async function save() {
+  async function save(): Promise<string | null> {
     saving = true;
     error = null;
     try {
@@ -74,6 +89,7 @@
     } finally {
       saving = false;
     }
+    return error;
   }
 </script>
 
@@ -97,13 +113,13 @@
     <div class="row report">
       <b>Report</b>
       <span class="what">Delays and errors of the last 30 days, without names</span>
-      <button class="p-btn sec" type="button" aria-label="Open the report" disabled={opening} bind:this={openBtn} onclick={open}>Open</button>
+      <button class="p-btn sec" type="button" aria-label="Open the report" disabled={opening} bind:this={openBtn} onclick={() => run("report.open")}>Open</button>
     </div>
   </div>
   {#if error}<p class="err" role="alert">{error}</p>{/if}
 {:else}
   <div class="head back">
-    <button class="back-btn" type="button" aria-label="Back to Privacy" title="Back" onclick={back}>
+    <button class="back-btn" type="button" aria-label="Back to Privacy" title="Back" onclick={() => run("report.back")}>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
         ><path d="M15 5l-7 7 7 7"></path></svg
       >
@@ -115,8 +131,8 @@
   <pre class="text" tabindex="0" aria-label="The report" bind:this={textEl}>{report}</pre>
   <div class="acts">
     {#if error}<p class="err" role="alert">{error}</p>{/if}
-    <button class="p-btn sec" type="button" onclick={copy}>{done === "copied" ? "Copied" : "Copy"}</button>
-    <button class="p-btn pri" type="button" disabled={saving} onclick={save}>{done === "saved" ? "Saved" : "Save as a file"}</button>
+    <button class="p-btn sec" type="button" onclick={() => run("report.copy")}>{done === "copied" ? "Copied" : "Copy"}</button>
+    <button class="p-btn pri" type="button" disabled={saving} onclick={() => run("report.save")}>{done === "saved" ? "Saved" : "Save as a file"}</button>
     <span class="sr" role="status">{done === "copied" ? "Copied" : done === "saved" ? "Saved" : ""}</span>
   </div>
 {/if}

@@ -6,7 +6,7 @@
   import { isEmpty } from "../lib/api";
   import type { EventCard } from "../lib/api";
   import { eventTitle, plural } from "../lib/format";
-  import { removal } from "../lib/removal.svelte";
+  import { run } from "../lib/app.svelte";
 
   let { card }: { card: EventCard } = $props();
 
@@ -27,18 +27,16 @@
     if (busy) return;
     busy = true;
     error = null;
-    try {
-      await removal.remove(card);
-    } catch (e) {
-      error = String(e);
-      busy = false;
-    }
+    error = await run("event.confirmRemove");
+    busy = false;
   }
+
+  const cancel = () => run("event.cancelRemove");
 
   function key(e: KeyboardEvent) {
     if (e.key === "Escape") {
       e.preventDefault();
-      removal.cancel();
+      cancel();
     }
   }
 
@@ -47,7 +45,7 @@
 
 <svelte:window onkeydown={key} />
 
-<div class="rd-back" aria-hidden="true" onclick={() => removal.cancel()}></div>
+<div class="rd-back" aria-hidden="true" onclick={cancel}></div>
 <div class="rd" role="alertdialog" aria-modal="true" aria-labelledby="rd-title" aria-describedby="rd-text">
   <h2 id="rd-title" class="rd-title">Remove {eventTitle(card)} from Pickadee?</h2>
   <div id="rd-text" class="rd-text">
@@ -57,7 +55,7 @@
   </div>
   {#if error}<p class="rd-err" role="alert">{error}</p>{/if}
   <div class="rd-actions">
-    <button class="btn btn-ghost" type="button" onclick={() => removal.cancel()}>Cancel</button>
+    <button class="btn btn-ghost" type="button" onclick={cancel}>Cancel</button>
     <button class="btn btn-primary" type="button" disabled={busy} bind:this={removeBtn} onclick={remove}>{busy ? "Removing…" : "Remove from Pickadee"}</button>
   </div>
 </div>

@@ -2,7 +2,6 @@
 // lib/update.svelte.ts does for updates.
 import * as api from "./api";
 import type { ModelsReport } from "./api";
-import type { ModelsView } from "./models";
 
 class ModelsWatch {
   report: ModelsReport | null = $state(null);
@@ -25,19 +24,26 @@ class ModelsWatch {
     };
   }
 
-  act(action: NonNullable<ModelsView["action"]>) {
-    this.error = null;
-    if (action === "folder") this.choose(true);
-    else (action === "pause" ? api.pauseModels() : api.downloadModels()).catch((e) => (this.error = String(e)));
-  }
+  download = () => this.ask(() => api.downloadModels().then(() => null));
+  pause = () => this.ask(() => api.pauseModels().then(() => null));
 
   /** Another folder: with the models in it already, or (`download`) to download them to. */
-  choose(download: boolean) {
+  choose = (download: boolean) =>
+    this.ask(async () => {
+      const r = await api.chooseModelsFolder(download);
+      if (!r) return "No folder was chosen.";
+      this.report = r;
+      return null;
+    });
+
+  /** Null once done, else why not; a failure also shows. */
+  private async ask(job: () => Promise<string | null>): Promise<string | null> {
     this.error = null;
-    api.chooseModelsFolder(download).then(
-      (r) => r && (this.report = r),
-      (e) => (this.error = String(e)),
-    );
+    try {
+      return await job();
+    } catch (e) {
+      return (this.error = String(e));
+    }
   }
 
   private follow(): () => void {

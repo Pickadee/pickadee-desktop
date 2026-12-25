@@ -32,6 +32,7 @@
   import { alreadyThere, count, eventTitle, hours, longDay, media, plural, size } from "../lib/format";
   import { brings, bytesAhead, countOf, drive } from "../lib/importing";
   import { LEVEL_COLOR, roomFor } from "../lib/space";
+  import { fill, run } from "../lib/app.svelte";
   import { storage } from "../lib/storage.svelte";
   import CopySpeed from "./CopySpeed.svelte";
   import CountMeter from "./CountMeter.svelte";
@@ -127,9 +128,11 @@
     slot.draft.joined[day] = on;
   }
 
-  async function importNow() {
+  /** Null once it started, else why not. */
+  async function importNow(): Promise<string | null> {
     const s = slot;
-    if (!s.scan || s.starting || looking) return;
+    if (phase !== "choose" || !s.scan || s.starting || looking) return "This card can't be imported now.";
+    if (s.scan.newPhotos + s.scan.newVideos === 0) return "Nothing on this card is new.";
     s.refused = null;
     // The disk as it is now. If the card no longer fits, the drawer says so and waits for another
     // press, on "Import what fits".
@@ -138,7 +141,8 @@
     await storage.look();
     looking = false;
     // Closed meanwhile (Cancel, Esc), or on another card: nothing starts.
-    if (closed || slot !== s || !s.scan || room?.none || (fitted && room?.short)) return;
+    if (closed || slot !== s || !s.scan) return "The card changed meanwhile.";
+    if (room?.none || (fitted && room?.short)) return "The library's disk has no room for all of it.";
     const keys = groups.map((g) => g[0].day);
     await card.import(
       s,
@@ -148,6 +152,7 @@
         groups.map((g) => joinFor(g)),
       ),
     );
+    return s.refused;
   }
 
   /** Esc and a click beside the drawer: close it, or, while it copies or clears, hide it. */
@@ -162,6 +167,28 @@
       away();
     }
   }
+
+  // What the app's commands do here (appcommands.ts): on the card the drawer shows.
+  const choosing = () => (phase === "choose" ? null : "The import has started.");
+  const heads = (day: string) => (groups.some((g) => g[0].day === day) ? null : "That day is joined to the one before it.");
+  onMount(() =>
+    fill("drawer", {
+      start: importNow,
+      close: away,
+      hide: () => (card.importing(slot) ? onhide() : "Nothing is importing.") ?? null,
+      days: () => fresh.map((d) => d.day),
+      join: (day, on) => choosing() ?? (indexOf(day) > 0 ? (setJoin(day, on), null) : "The first day has none before it."),
+      name: (day, name) => choosing() ?? heads(day) ?? ((names[day] = name), null),
+      into(day, event) {
+        if (event !== null && !events.some((e) => e.id === event)) return "Photos can't be added to that event.";
+        const why = choosing() ?? heads(day);
+        if (why) return why;
+        reveal[day] = true;
+        joinOf[day] = event;
+        return null;
+      },
+    }),
+  );
 
   onMount(() => {
     drawer?.focus();
@@ -196,7 +223,7 @@
   {#if others.length > 1}
     <div class="cards" role="group" aria-label="Cards">
       {#each others as s (s.path)}
-        <button class="card-btn" type="button" aria-pressed={s === slot} aria-label={tabSay(s)} onclick={() => card.show(s.path)}>
+        <button class="card-btn" type="button" aria-pressed={s === slot} aria-label={tabSay(s)} onclick={() => run("card.open", { card: s.path })}>
           <span class="ring" style:--done="{ringOf(s)}%" aria-hidden="true"></span>
           <b>{drive(s.path)}</b>
           {#if s.done}<span>Done</span>{:else if s.time?.finish}<span>{s.time.finish}</span>{/if}
@@ -233,7 +260,7 @@
               type="button"
               aria-pressed="false"
               aria-label="Join {longDay(groups[gi - 1][groups[gi - 1].length - 1].day)} and {longDay(key)} into one event"
-              onclick={() => setJoin(key, true)}>Join</button
+              onclick={() => run("card.joinDay", { day: key, on: true })}>Join</button
             >
           </div>
         {/if}
@@ -247,7 +274,7 @@
                   type="button"
                   aria-pressed="true"
                   aria-label="Joined: {longDay(g[di - 1].day)} and {longDay(d.day)} are one event. Press to split."
-                  onclick={() => setJoin(d.day, false)}>Joined</button
+                  onclick={() => run("card.joinDay", { day: d.day, on: false })}>Joined</button
                 >
               </div>
             {/if}
@@ -317,7 +344,7 @@
               <select
                 class="input"
                 value={target === null ? "" : String(target)}
-                onchange={(e) => (joinOf[key] = e.currentTarget.value === "" ? null : Number(e.currentTarget.value))}
+                onchange={(e) => run("card.into", { day: key, ...(e.currentTarget.value === "" ? {} : { event: Number(e.currentTarget.value) }) })}
               >
                 <option value="">{other ? "(none: a separate event)" : "(none)"}</option>
                 {#each events as e (e.id)}
@@ -348,12 +375,12 @@
         </div>
       {/if}
       <div class="actions">
-        <button class="btn btn-ghost" type="button" onclick={onclose}>Cancel</button>
+        <button class="btn btn-ghost" type="button" onclick={() => run("card.close")}>Cancel</button>
         <button
           class="btn btn-primary"
           type="button"
           disabled={scan.newPhotos + scan.newVideos === 0 || slot.starting || looking || room?.none}
-          onclick={importNow}
+          onclick={() => run("card.import")}
         >
           {room?.short ? "Import what fits" : `Import ${media(scan.newPhotos, scan.newVideos)}`}
         </button>
@@ -380,8 +407,8 @@
     </div>
     <footer class="foot">
       <div class="actions">
-        <button class="btn btn-ghost" type="button" onclick={() => card.stop(slot)}>Don't import</button>
-        <button class="btn btn-primary" type="button" onclick={onhide}>Keep culling</button>
+        <button class="btn btn-ghost" type="button" onclick={() => run("card.stop", { card: slot.path })}>Don't import</button>
+        <button class="btn btn-primary" type="button" onclick={() => run("card.hide")}>Keep culling</button>
       </div>
     </footer>
   {:else if phase === "copying"}
@@ -426,10 +453,10 @@
     </div>
     <footer class="foot">
       <div class="actions">
-        <button class="btn btn-ghost" type="button" disabled={slot.stopping} onclick={() => card.stop(slot)}>
+        <button class="btn btn-ghost" type="button" disabled={slot.stopping} onclick={() => run("card.stop", { card: slot.path })}>
           {slot.stopping ? "Stopping after this file…" : "Stop"}
         </button>
-        <button class="btn btn-primary" type="button" onclick={onhide}>Keep culling</button>
+        <button class="btn btn-primary" type="button" onclick={() => run("card.hide")}>Keep culling</button>
       </div>
     </footer>
   {:else if phase === "clearing" && slot.clearing}
@@ -448,10 +475,10 @@
     </div>
     <footer class="foot">
       <div class="actions">
-        <button class="btn btn-ghost" type="button" disabled={slot.stopping} onclick={() => card.stop(slot)}>
+        <button class="btn btn-ghost" type="button" disabled={slot.stopping} onclick={() => run("card.stop", { card: slot.path })}>
           {slot.stopping ? "Stopping after this photo…" : "Stop"}
         </button>
-        <button class="btn btn-primary" type="button" onclick={onhide}>Keep culling</button>
+        <button class="btn btn-primary" type="button" onclick={() => run("card.hide")}>Keep culling</button>
       </div>
     </footer>
   {:else if phase === "done" && done}
@@ -489,7 +516,7 @@
     </div>
     <footer class="foot">
       <div class="actions">
-        <button class="btn btn-ghost" type="button" onclick={onclose}>Close</button>
+        <button class="btn btn-ghost" type="button" onclick={() => run("card.close")}>Close</button>
         {#if done.events.length > 0}
           <button class="btn btn-primary" type="button" onclick={() => onopenevent(done.events[0])}>
             Open {firstEvent ? eventTitle(firstEvent) : "the event"}

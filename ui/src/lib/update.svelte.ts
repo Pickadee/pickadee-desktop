@@ -24,13 +24,25 @@ class UpdateWatch {
     };
   }
 
-  check() {
-    api.checkForUpdate().then((r) => (this.report = r)).catch(() => {});
+  /** Null once looked, else why not. */
+  async check(): Promise<string | null> {
+    try {
+      this.report = await api.checkForUpdate();
+      return null;
+    } catch (e) {
+      return String(e);
+    }
   }
 
-  restart() {
+  async restart(): Promise<string | null> {
     this.restarting = true;
-    api.restartToUpdate().catch(() => (this.restarting = false));
+    try {
+      await api.restartToUpdate();
+      return null;
+    } catch (e) {
+      this.restarting = false;
+      return String(e);
+    }
   }
 
   private follow(): () => void {

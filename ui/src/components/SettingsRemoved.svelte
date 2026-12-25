@@ -6,7 +6,7 @@
   import * as api from "../lib/api";
   import type { RemovedEvent } from "../lib/api";
   import { dayRange, longDay, plural } from "../lib/format";
-  import { removal } from "../lib/removal.svelte";
+  import { run } from "../lib/app.svelte";
 
   let list = $state<RemovedEvent[] | null>(null);
   let error = $state<string | null>(null);
@@ -27,15 +27,13 @@
 
   async function bringBack(e: RemovedEvent) {
     bringing = e.id;
-    try {
-      await removal.bringBack(e.id);
+    const why = await run("event.bringBack", { event: e.id });
+    if (why) error = why;
+    else {
       said = `${title(e)} is back in All events.`;
       await load();
-    } catch (err) {
-      error = String(err);
-    } finally {
-      bringing = null;
     }
+    bringing = null;
   }
 
   onMount(load);

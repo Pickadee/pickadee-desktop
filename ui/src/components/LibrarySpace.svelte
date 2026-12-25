@@ -9,10 +9,9 @@
   import { onMount } from "svelte";
   import type { StorageStatus } from "../lib/api";
   import { eventTitle, size } from "../lib/format";
-  import { router } from "../lib/router.svelte";
   import { diskSize, fillOf, LEVEL_COLOR, mostRejects, spaceParts } from "../lib/space";
   import { space } from "../lib/space.svelte";
-  import { tabs } from "../lib/tabs.svelte";
+  import { run } from "../lib/app.svelte";
 
   let {
     status,
@@ -57,10 +56,8 @@
   });
 
   function openRejects(event: number) {
-    router.rejectsOf = event;
-    router.closeSettings();
     onclose(false);
-    tabs.open(event);
+    run("event.openRejects", { event });
   }
 
   function onkeydown(e: KeyboardEvent) {

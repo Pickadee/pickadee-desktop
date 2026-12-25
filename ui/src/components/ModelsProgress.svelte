@@ -2,7 +2,8 @@
   // The models' download above the first run's buttons: how far it is or why it stopped, its one
   // button, and a thin bar that stands in for the footer's line.
   import { models } from "../lib/models.svelte";
-  import { ACTIONS, modelsView } from "../lib/models";
+  import { run } from "../lib/app.svelte";
+  import { ACTION_COMMANDS, ACTIONS, modelsView } from "../lib/models";
 
   const view = $derived(modelsView(models.report));
 </script>
@@ -19,7 +20,7 @@
       {#if view.tone !== "ok"}<span class="what">{view.detail}</span>{/if}
       {#if view.action}
         {@const action = view.action}
-        <button type="button" onclick={() => models.act(action)}>{ACTIONS[action]}</button>
+        <button type="button" onclick={() => run(...ACTION_COMMANDS[action])}>{ACTIONS[action]}</button>
       {/if}
     </div>
     {#if models.error}<p class="err" role="alert">{models.error}</p>{/if}

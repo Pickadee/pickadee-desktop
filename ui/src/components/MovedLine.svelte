@@ -5,7 +5,7 @@
   import * as api from "../lib/api";
   import type { HomeData } from "../lib/api";
   import { followedLine } from "../lib/relink";
-  import { relinking } from "../lib/relinking.svelte";
+  import { run } from "../lib/app.svelte";
 
   let { followed }: { followed: HomeData["followed"] } = $props();
 
@@ -14,21 +14,14 @@
   let busy = $state(false);
   let error = $state<string | null>(null);
 
-  async function run(what: () => Promise<void>) {
+  async function act(command: string, params: Record<string, number>) {
     if (busy) return;
     busy = true;
-    error = null;
-    try {
-      await what();
-      await relinking.changed();
-    } catch (e) {
-      error = String(e);
-    } finally {
-      busy = false;
-    }
+    error = await run(command, params);
+    busy = false;
   }
-  const undo = (id: number) => run(() => api.undoRelink(id));
-  const close = () => run(() => api.closeFollowed(Math.max(...followed.map((f) => f.id))));
+  const undo = (id: number) => act("event.undoRelink", { relink: id });
+  const close = () => act("events.closeRelinks", { upTo: Math.max(...followed.map((f) => f.id)) });
 </script>
 
 {#if line}

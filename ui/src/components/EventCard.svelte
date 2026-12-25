@@ -11,12 +11,11 @@
   // at the end of the decided line, from 1 GB up; `asLastSeen` while the library is away:
   // they go faint and the card's title says so.
   import { tick } from "svelte";
-  import * as api from "../lib/api";
   import type { EventCard, EventSize } from "../lib/api";
   import { count, dayRange, plural, size as bytes } from "../lib/format";
   import { decidedOf } from "../lib/library";
   import { offerLine } from "../lib/relink";
-  import { relinking } from "../lib/relinking.svelte";
+  import { run } from "../lib/app.svelte";
   import { REJECTS_SHOWN_FROM } from "../lib/space";
   import Cover from "./Cover.svelte";
 
@@ -51,20 +50,15 @@
   let busy = $state(false);
   let card: HTMLElement | undefined = $state();
   let failed = $state<{ offer: number; why: string } | null>(null);
-  async function answer(id: number, what: (offer: number) => Promise<void>) {
+  async function answer(id: number, command: "event.acceptOffer" | "event.refuseOffer") {
     busy = true;
     failed = null;
-    try {
-      await what(id);
-      await relinking.changed();
-    } catch (e) {
-      failed = { offer: id, why: String(e) };
-    } finally {
-      busy = false;
-      await tick();
-      // The button pressed was disabled, or is gone: the keyboard stays on this card.
-      if (document.activeElement === document.body) card?.querySelector<HTMLElement>(".ev-open")?.focus();
-    }
+    const why = await run(command, { offer: id });
+    if (why) failed = { offer: id, why };
+    busy = false;
+    await tick();
+    // The button pressed was disabled, or is gone: the keyboard stays on this card.
+    if (document.activeElement === document.body) card?.querySelector<HTMLElement>(".ev-open")?.focus();
   }
 </script>
 
@@ -121,12 +115,12 @@
           <span class="ev-meta">{offerLine(offer)}</span>
         {/if}
         <div class="ev-find">
-          <button class="btn btn-primary" type="button" disabled={busy} onclick={() => answer(offer.id, api.acceptOffer)}>Relink</button>
-          <button class="btn btn-ghost" type="button" disabled={busy} onclick={() => answer(offer.id, api.refuseOffer)}>Not this one</button>
+          <button class="btn btn-primary" type="button" disabled={busy} onclick={() => answer(offer.id, "event.acceptOffer")}>Relink</button>
+          <button class="btn btn-ghost" type="button" disabled={busy} onclick={() => answer(offer.id, "event.refuseOffer")}>Not this one</button>
         </div>
       {:else if !event.away}
         <div class="ev-find">
-          <button class="btn btn-ghost" type="button" onclick={() => relinking.ask(event)}>Locate folder…</button>
+          <button class="btn btn-ghost" type="button" onclick={() => run("event.locate", { event: event.id })}>Locate folder…</button>
         </div>
       {/if}
     {:else if empty}

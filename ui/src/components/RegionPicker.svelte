@@ -4,10 +4,12 @@
   // applies at once; the engine's keywords follow.
   import { onMount } from "svelte";
   import * as api from "../lib/api";
-  import type { Country, EventRegion, RegionSet } from "../lib/api";
+  import type { Country, EventRegion } from "../lib/api";
+  import { run } from "../lib/app.svelte";
+  import { cullBar } from "../lib/cullbar.svelte";
   import { plural } from "../lib/format";
 
-  let { event, region, onchange }: { event: number; region: EventRegion; onchange: (r: RegionSet) => void } = $props();
+  let { event, region }: { event: number; region: EventRegion } = $props();
 
   let open = $state(false);
   let list = $state<Country[] | null>(null);
@@ -67,15 +69,15 @@
 
   /** Applies `codes` (null: back to the guess from the name, []: no region). */
   async function apply(codes: string[] | null) {
-    try {
-      const r = await api.setEventRegion(event, codes);
-      chosen = [...r.card.region.codes];
-      changed += r.changed;
-      onchange(r);
-      fetchCountries();
-    } catch (e) {
-      error = String(e);
+    const why = await (codes ? run("event.setRegion", { event, countries: codes }) : run("event.regionFromName", { event }));
+    const r = cullBar.region;
+    if (why || !r) {
+      error = why;
+      return;
     }
+    chosen = [...r.card.region.codes];
+    changed += r.changed;
+    fetchCountries();
   }
 
   function toggle(code: string) {

@@ -30,7 +30,7 @@
   import { storage } from "../lib/storage.svelte";
   import { router } from "../lib/router.svelte";
   import { shell } from "../lib/shell.svelte";
-  import { tabs } from "../lib/tabs.svelte";
+  import { run } from "../lib/app.svelte";
   import { modelsChip } from "../lib/models";
   import { models } from "../lib/models.svelte";
   import { update } from "../lib/update.svelte";
@@ -168,7 +168,7 @@
     {#if !culling || !shell.folded}<span class="tb-word">Pickadee</span>{/if}
   </div>
   {#if culling && shell.folded}
-    <button class="tb-back" type="button" title="All events (Ctrl+1)" aria-keyshortcuts="Control+1" disabled={veiled || settingsOn} onclick={() => tabs.home()}>
+    <button class="tb-back" type="button" title="All events (Ctrl+1)" aria-keyshortcuts="Control+1" disabled={veiled || settingsOn} onclick={() => run("go.events")}>
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
         ><path d="M15 6l-6 6 6 6"></path></svg
       >Events
@@ -181,7 +181,7 @@
     {#if !culling}<div class="tb-fill"></div>{/if}
     <div class="tb-tools">
       {#if pill}
-        <button class="upd" type="button" title={pill} aria-label={pill} disabled={update.restarting} onclick={() => update.restart()}>
+        <button class="upd" type="button" title={pill} aria-label={pill} disabled={update.restarting} onclick={() => run("update.restart")}>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
             ><path d="M20 11a8 8 0 1 0-2.3 5.7"></path><path d="M20 5v6h-6"></path></svg
           >
@@ -189,7 +189,7 @@
         </button>
       {/if}
       {#if missing}
-        <button class="gpu store" type="button" title={missing.title} aria-label={missing.title} disabled={veiled} onclick={() => router.settings("engine")}>
+        <button class="gpu store" type="button" title={missing.title} aria-label={missing.title} disabled={veiled} onclick={() => run("settings.open", { section: "engine" })}>
           {#if missing.share !== null}
             <svg class="ring" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"
               ><circle class="ring-track" cx="8" cy="8" r="6" stroke-width="2.5"></circle><circle
@@ -256,7 +256,7 @@
         aria-expanded={settingsOn}
         aria-keyshortcuts="Control+Comma"
         disabled={veiled}
-        onclick={() => router.toggleSettings()}
+        onclick={() => run("settings.toggle")}
       >
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"
           ><path

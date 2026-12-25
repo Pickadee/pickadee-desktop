@@ -18,7 +18,8 @@
   import { onMount, tick, untrack } from "svelte";
   import * as api from "../lib/api";
   import { inApp } from "../lib/api";
-  import type { LibraryCheck, NasStatus, Settings, SuggestLines } from "../lib/api";
+  import type { LibraryCheck, NasStatus, Settings } from "../lib/api";
+  import { fill, run } from "../lib/app.svelte";
   import { engine } from "../lib/engine.svelte";
   import { update } from "../lib/update.svelte";
   import { updateView } from "../lib/update";
@@ -39,7 +40,7 @@
   import { applyNames } from "../lib/names.svelte";
   import { latest, noneFound, tallyRows } from "../lib/relink";
   import { relinking } from "../lib/relinking.svelte";
-  import { orderOf, orderSaid, type Lang } from "../lib/names";
+  import { orderOf, orderSaid } from "../lib/names";
 
   const LABELS: Record<SettingsSection, string> = {
     general: "General",
@@ -108,20 +109,64 @@
     }
   }
 
-  /** A form's Save: its folders as typed. A new library is looked at again at once. */
-  async function saveFolders(e: SubmitEvent, form: Form, fields: Folder[]) {
-    e.preventDefault();
-    if (!draft) return;
+  /** A setting that applies at once, and is saved. If it can't be, the saved one comes back (with the
+   * error), so the screen keeps showing what Settings shows when it opens again. Null once saved. */
+  async function apply<K extends keyof Settings>(form: Form, key: K, value: Settings[K], show: (v: Settings[K]) => void = () => {}): Promise<string | null> {
+    if (!draft || !saved) return "Pickadee is still reading its settings.";
     const d = draft;
+    d[key] = value;
+    show(value);
+    if (await save(form, { [key]: value })) return null;
+    const why = notes[form]?.text ?? "Pickadee couldn't save it.";
+    if (saved && JSON.stringify(d[key]) === JSON.stringify(value)) {
+      d[key] = saved[key];
+      show(saved[key]);
+    }
+    return why;
+  }
+
+  // What the app's commands do here (appcommands.ts).
+  $effect(() => {
+    if (!open || !draft) return;
+    return untrack(() =>
+      fill("settings", {
+        accent: (color) => apply("general", "accent", color, applyAccent),
+        names: (order) =>
+          apply("general", "species_names", order, (v) => {
+            applyNames(v);
+            namesSaid = v === order ? orderSaid(order) : "";
+          }),
+        // Cull sorts its piles again at once.
+        suggest: (change) => apply("general", "suggest", { ...$state.snapshot(draft!.suggest), ...change }),
+        iso: (iso) => apply("general", "iso_cutoff", iso),
+        async localCopies(gb) {
+          const why = await apply("library", "local_copies_gb", gb);
+          if (!why) readCopies();
+          return why;
+        },
+        turn: (what, on) => apply("library", what, on ?? !draft![what]),
+        folders: saveFolders,
+      }),
+    );
+  });
+
+  /** A form's Save. A new library is looked at again at once. Null once saved, else why not. */
+  async function saveFolders(form: "library" | "handoff", typed: Partial<Record<Folder, string>>): Promise<string | null> {
+    if (!draft) return "Pickadee is still reading its settings.";
     const library = saved?.library;
-    const changes: Partial<Settings> = {};
-    for (const f of fields) changes[f] = d[f];
-    const path = d.library;
-    const moved = fields.includes("library") && path !== library;
+    const changes: Partial<Settings> = { ...typed };
+    Object.assign(draft, typed);
+    const path = draft.library;
+    const moved = form === "library" && path !== library;
     // Enter in the field before the check ran: it is checked first.
-    if (moved && path.trim() && looked?.path !== path) return look(path);
+    if (moved && path.trim() && looked?.path !== path) {
+      look(path);
+      return "Pickadee is looking for your events in that folder first. Save it again to use it.";
+    }
+    if (moved && looking) return "Pickadee is still looking for your events in that folder.";
     const elsewhere = moved ? (looked?.result?.elsewhere ?? 0) : 0;
-    if ((await save(form, changes)) && fields.includes("library") && saved && saved.library !== library) {
+    if (!(await save(form, changes))) return notes[form]?.text ?? "Pickadee couldn't save them.";
+    if (form === "library" && saved && saved.library !== library) {
       // Until the NAS reading reports on the new library, the old one's count stays hidden.
       countStale = true;
       if (elsewhere > 0) {
@@ -134,6 +179,7 @@
       }
       lookAgain();
     }
+    return null;
   }
 
   // ----- Another library folder: where the events are in it, before Save. ----------------------
@@ -184,113 +230,34 @@
     };
   });
 
-  /** The accent applies at once, and is saved. If it can't be saved, the saved one comes back
-   * (with the error), so the screen keeps showing what Settings shows when it opens again. */
-  async function pick(color: string) {
-    if (!draft) return;
-    const d = draft;
-    d.accent = color;
-    applyAccent(color);
-    if (!(await save("general", { accent: color })) && saved && d.accent === color) {
-      d.accent = saved.accent;
-      applyAccent(saved.accent);
-    }
-  }
-
-  /** The species names' languages: applied at once, and saved. If they can't be saved, the saved
-   * ones come back (with the error), as the accent does. */
-  async function namesChange(order: Lang[]) {
-    if (!draft) return;
-    const d = draft;
-    d.species_names = order;
-    applyNames(order);
-    namesSaid = orderSaid(order);
-    if (!(await save("general", { species_names: order })) && saved && d.species_names.join() === order.join()) {
-      d.species_names = saved.species_names;
-      applyNames(saved.species_names);
-      namesSaid = "";
-    }
-  }
-  /** The order after a change, for screen readers. */
+  /** The order of the species names' languages after a change, for screen readers. */
   let namesSaid = $state("");
 
-  /** Write sidecars: applied and saved at once; a save that fails puts it back. */
-  async function sidecarsChange() {
-    if (!draft || !saved) return;
-    const d = draft;
-    const on = !d.write_sidecars;
-    d.write_sidecars = on;
-    if (!(await save("library", { write_sidecars: on })) && saved && d.write_sidecars === on) d.write_sidecars = saved.write_sidecars;
-  }
-
-  /** Clear the card after import: applied and saved at once; a save that fails puts it back. */
-  async function clearCardChange() {
-    if (!draft || !saved) return;
-    const d = draft;
-    const on = !d.clear_card_after_import;
-    d.clear_card_after_import = on;
-    if (!(await save("library", { clear_card_after_import: on })) && saved && d.clear_card_after_import === on)
-      d.clear_card_after_import = saved.clear_card_after_import;
-  }
-
-  /** Import videos: applied and saved at once; a save that fails puts it back. */
-  async function importVideosChange() {
-    if (!draft || !saved) return;
-    const d = draft;
-    const on = !d.import_videos;
-    d.import_videos = on;
-    if (!(await save("library", { import_videos: on })) && saved && d.import_videos === on) d.import_videos = saved.import_videos;
-  }
-
-  /** The ISO field's change: a whole number from 100 is saved (409,600 at most). Anything else
-   * (an empty field too), or a save that fails, puts the saved value back. */
   /** Local copies' size: saved at once; anything but a whole number in bounds puts it back. */
-  async function gbChange() {
-    if (!draft || !saved) return;
-    const d = draft;
-    const v: unknown = d.local_copies_gb;
-    if (v === saved.local_copies_gb) return;
-    const gb = gbOf(v);
-    if (gb === null) {
-      d.local_copies_gb = saved.local_copies_gb;
-      setNote("library", { ok: false, text: `Local copies take a whole number of GB from ${GB_MIN} to ${GB_MAX}.` });
-      return;
-    }
-    d.local_copies_gb = gb;
-    if (!(await save("library", { local_copies_gb: gb })) && saved && d.local_copies_gb === gb)
-      d.local_copies_gb = saved.local_copies_gb;
-    else readCopies();
+  function gbChange() {
+    if (!draft || !saved || (draft.local_copies_gb as unknown) === saved.local_copies_gb) return;
+    const gb = gbOf(draft.local_copies_gb);
+    if (gb !== null) return void run("settings.localCopies", { gb });
+    draft.local_copies_gb = saved.local_copies_gb;
+    setNote("library", { ok: false, text: `Local copies take a whole number of GB from ${GB_MIN} to ${GB_MAX}.` });
   }
 
-  /** The Keep cut-off and the stars' scores: Cull sorts its piles again at once. */
-  async function linesChange(suggest: SuggestLines) {
-    if (!draft || !saved) return;
-    const d = draft;
-    d.suggest = suggest;
-    if (!(await save("general", { suggest })) && saved && d.suggest === suggest) d.suggest = saved.suggest;
-  }
-
-  /** A percent as typed: `put` in the lines when it is one, else the field shows the last one again. */
-  function percentChange(e: Event & { currentTarget: HTMLInputElement }, now: number, put: (v: number) => SuggestLines) {
+  /** A percent as typed: `put` saves it when it is one, else the field shows the last one again. */
+  function percentChange(e: Event & { currentTarget: HTMLInputElement }, now: number, put: (v: number) => void) {
     const v = percentOf(e.currentTarget.value);
-    if (v !== null && v !== now) return void linesChange(put(v));
+    if (v !== null && v !== now) return put(v);
     e.currentTarget.value = String(now);
     if (v === null) setNote("general", { ok: false, text: "A whole number from 0 to 100." });
   }
 
-  async function isoChange() {
-    if (!draft || !saved) return;
-    const d = draft;
-    const v: unknown = d.iso_cutoff;
-    if (v === saved.iso_cutoff) return;
-    const iso = isoOf(v);
-    if (iso === null) {
-      d.iso_cutoff = saved.iso_cutoff;
-      setNote("general", { ok: false, text: "The ISO cut-off is a whole number from 100." });
-      return;
-    }
-    d.iso_cutoff = iso;
-    if (!(await save("general", { iso_cutoff: iso })) && saved && d.iso_cutoff === iso) d.iso_cutoff = saved.iso_cutoff;
+  /** The ISO field's change: a whole number from 100 is saved (409,600 at most). Anything else
+   * (an empty field too), or a save that fails, puts the saved value back. */
+  function isoChange() {
+    if (!draft || !saved || (draft.iso_cutoff as unknown) === saved.iso_cutoff) return;
+    const iso = isoOf(draft.iso_cutoff);
+    if (iso !== null) return void run("settings.isoCutoff", { iso });
+    draft.iso_cutoff = saved.iso_cutoff;
+    setNote("general", { ok: false, text: "The ISO cut-off is a whole number from 100." });
   }
 
   /** A field whose value isn't saved yet (`data-field` names its setting). */
@@ -347,9 +314,7 @@
     untrack(() => body?.scrollTo(0, 0));
   });
 
-  function close() {
-    router.closeSettings();
-  }
+  const close = () => run("settings.close");
 
   /** The card's Tab stops in document order: its controls, and the section's scroller when it
    * scrolls (so the keys can scroll it). */
@@ -468,12 +433,10 @@
 
   async function lookAgain() {
     if (nas) nas = { ...nas, looking: true, offline: false };
-    try {
-      await api.lookAgain();
-    } catch (e) {
-      if (nas) nas = { ...nas, looking: false };
-      setNote("library", { ok: false, text: `Pickadee couldn't look again: ${e}` });
-    }
+    const why = await run("events.lookAgain");
+    if (!why) return;
+    if (nas) nas = { ...nas, looking: false };
+    setNote("library", { ok: false, text: `Pickadee couldn't look again: ${why}` });
   }
 
   // ----- About: this build's version, and the engine's. --------------------------------------
@@ -511,7 +474,7 @@
   <span class="note" class:ok={notes[form]?.ok} role="status">{notes[form]?.text ?? ""}</span>
 {/snippet}
 
-{#snippet percent(id: string, now: number, label: string | undefined, put: (v: number) => SuggestLines)}
+{#snippet percent(id: string, now: number, label: string | undefined, put: (v: number) => void)}
   <input
     class="s-input pc"
     {id}
@@ -542,7 +505,7 @@
       <nav class="set-nav" aria-label="Settings sections">
         <h2 class="set-title" id="set-title" tabindex="-1" bind:this={heading}>Settings</h2>
         {#each SETTINGS_SECTIONS as k (k)}
-          <button class="set-tab" class:on={section === k} type="button" aria-current={section === k ? "page" : undefined} onclick={() => (router.settingsSection = k)}
+          <button class="set-tab" class:on={section === k} type="button" aria-current={section === k ? "page" : undefined} onclick={() => run("settings.open", { section: k })}
             >{LABELS[k]}</button
           >
         {/each}
@@ -572,18 +535,18 @@
               <div class="s-form">
                 <div class="s-row">
                   <div class="s-row-l"><b id="set-accent">Accent</b><span>Current step, buttons and highlights</span></div>
-                  <AccentSwatches value={d.accent} labelledby="set-accent" onpick={pick} />
+                  <AccentSwatches value={d.accent} labelledby="set-accent" onpick={(color) => run("settings.accent", { color })} />
                 </div>
                 <div class="s-row names-row">
                   <div class="s-row-l">
                     <b id="set-names">Species names</b><span>The first is the main name</span>
                     <span class="sr" role="status">{namesSaid}</span>
                   </div>
-                  <SettingsNames order={orderOf(d.species_names)} labelledby="set-names" onchange={namesChange} />
+                  <SettingsNames order={orderOf(d.species_names)} labelledby="set-names" onchange={(languages) => run("settings.names", { languages })} />
                 </div>
                 <div class="s-row">
                   <label class="s-row-l" for="set-keep"><b>Keep cut-off</b><span>Eye sharpness in the burst</span></label>
-                  <div class="s-line"><span class="gb-in">{@render percent("set-keep", d.suggest.keep_from, undefined, (v) => ({ ...d.suggest, keep_from: v }))} %</span></div>
+                  <div class="s-line"><span class="gb-in">{@render percent("set-keep", d.suggest.keep_from, undefined, (v) => run("settings.keepFrom", { percent: v }))} %</span></div>
                 </div>
                 <div class="s-row">
                   <div class="s-row-l"><b id="set-stars">Stars by sharpness</b></div>
@@ -595,16 +558,14 @@
                       role="switch"
                       aria-checked={d.suggest.stars_from !== null}
                       aria-labelledby="set-stars"
-                      onclick={() => linesChange({ ...d.suggest, stars_from: d.suggest.stars_from ? null : [...STARS_START] })}><span class="s-knob"></span></button
+                      onclick={() => run("settings.starsFrom", { percents: d.suggest.stars_from ? [] : [...STARS_START] })}><span class="s-knob"></span></button
                     >
                     {#if d.suggest.stars_from}
                       {@const from = d.suggest.stars_from}
                       {#each from as now, i (i)}
                         <span class="gb-in"
-                          ><span class="star" aria-hidden="true">{i + 2}★</span>{@render percent(`set-star-${i + 2}`, now, `${i + 2} stars from, in percent`, (v) => ({
-                            ...d.suggest,
-                            stars_from: starsWith(from, i, v),
-                          }))}{#if i === from.length - 1}%{/if}</span
+                          ><span class="star" aria-hidden="true">{i + 2}★</span>{@render percent(`set-star-${i + 2}`, now, `${i + 2} stars from, in percent`, (v) =>
+                            run("settings.starsFrom", { percents: starsWith(from, i, v) }))}{#if i === from.length - 1}%{/if}</span
                         >
                       {/each}
                     {/if}
@@ -633,7 +594,7 @@
             </div>
             {#if draft && saved}
               {@const d = draft}
-              <form class="s-fields" onsubmit={(e) => saveFolders(e, "library", ["library", "data"])}>
+              <form class="s-fields" onsubmit={(e) => (e.preventDefault(), run("settings.libraryFolders", { library: d.library, data: d.data }))}>
                 <div class="s-form">
                   <div class="s-row lib-row">
                     <label class="s-row-l" for="set-library"><b>Library folder</b><span>The folder your events are in</span></label>
@@ -733,7 +694,7 @@
                         role="switch"
                         aria-checked={d.write_sidecars}
                         aria-labelledby="set-sidecars"
-                        onclick={sidecarsChange}><span class="s-knob"></span></button
+                        onclick={() => run("settings.sidecars")}><span class="s-knob"></span></button
                       >
                     </div>
                   </div>
@@ -748,7 +709,7 @@
                         role="switch"
                         aria-checked={d.import_videos}
                         aria-labelledby="set-import-videos"
-                        onclick={importVideosChange}><span class="s-knob"></span></button
+                        onclick={() => run("settings.importVideos")}><span class="s-knob"></span></button
                       >
                     </div>
                   </div>
@@ -763,7 +724,7 @@
                         role="switch"
                         aria-checked={d.clear_card_after_import}
                         aria-labelledby="set-clear-card"
-                        onclick={clearCardChange}><span class="s-knob"></span></button
+                        onclick={() => run("settings.clearCard")}><span class="s-knob"></span></button
                       >
                     </div>
                   </div>
@@ -780,7 +741,8 @@
               <p class="s-p">Pickadee only reads the editor's library.</p>
             </div>
             {#if draft}
-              <form class="s-fields" onsubmit={(e) => saveFolders(e, "handoff", ["dxo_output", "lightroom_library"])}>
+              {@const d = draft}
+              <form class="s-fields" onsubmit={(e) => (e.preventDefault(), run("settings.editFolders", { dxo_output: d.dxo_output, lightroom_library: d.lightroom_library }))}>
                 {@render folder("set-dxo-out", "dxo_output", "Denoiser output folder", "Empty: the event folders")}
                 {@render folder("set-lrlib", "lightroom_library", "Editor library", "Empty: found by itself")}
                 <div class="s-actions"><button class="s-btn pri" type="submit">Save</button>{@render note("handoff")}</div>
@@ -821,9 +783,9 @@
                     {/if}
                   </div>
                   {#if upd.action === "restart"}
-                    <button class="s-btn pri" type="button" disabled={update.restarting} onclick={() => update.restart()}>Restart to update</button>
+                    <button class="s-btn pri" type="button" disabled={update.restarting} onclick={() => run("update.restart")}>Restart to update</button>
                   {:else if upd.action === "check"}
-                    <button class="s-btn sec" type="button" onclick={() => update.check()}>Check now</button>
+                    <button class="s-btn sec" type="button" onclick={() => run("update.check")}>Check now</button>
                   {/if}
                 </div>
               </div>

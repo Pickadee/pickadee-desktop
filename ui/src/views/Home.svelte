@@ -27,7 +27,7 @@
   // scanned and presses Import once; `?screen=import` only opens it. `?filter=<progress|unculled>` and `?search=<text>` start on a filter or a search (for screenshots).
   import { onMount, tick, untrack } from "svelte";
   import * as api from "../lib/api";
-  import type { EventCard as Card, HomeData, NasStatus } from "../lib/api";
+  import type { HomeData, NasStatus } from "../lib/api";
   import { card as reader } from "../lib/card.svelte";
   import { byYear, nasLine, nasState, search } from "../lib/events";
   import { count, media, plural } from "../lib/format";
@@ -39,7 +39,7 @@
   import { shell } from "../lib/shell.svelte";
   import { space } from "../lib/space.svelte";
   import { storage } from "../lib/storage.svelte";
-  import { tabs } from "../lib/tabs.svelte";
+  import { fill, run } from "../lib/app.svelte";
   import ContinueCard from "../components/ContinueCard.svelte";
   import EventCard from "../components/EventCard.svelte";
   import EventsHead from "../components/EventsHead.svelte";
@@ -196,6 +196,7 @@
     const from = reader.current?.path;
     reader.dismissed = true;
     panel = null;
+    shell.drawerOpen = false;
     focusAfterDrawer(from);
   }
 
@@ -246,11 +247,28 @@
     return () => (shell.folderOpen = false);
   });
 
-  /** A folder was made an event: it is listed and opens (read first, in the background). */
-  function folderAdded(id: number) {
-    folderDialog = false;
-    refresh().catch(() => {});
-    tabs.open(id);
+  let guide = $state<GettingStarted | undefined>();
+  // What the app's commands do here (appcommands.ts).
+  onMount(() =>
+    fill("events", {
+      filter: (f) => (filter = f),
+      find: (text) => (query = text),
+      addFolder: () => (folderDialog = true),
+      hideGuide: () => guide?.hide(),
+      card: (id) => events.find((e) => e.id === id),
+      refresh,
+      // It is listed and opens (read first, in the background).
+      added(id) {
+        closeFolders();
+        refresh().catch(() => {});
+        run("event.open", { event: id });
+      },
+    }),
+  );
+
+  /** The dialog's veil goes at once, not once the page is drawn: what runs next needs it gone. */
+  function closeFolders() {
+    folderDialog = shell.folderOpen = false;
   }
 
   // The title bar's buttons and the sidebar sit outside the drawer's veil: they are disabled while
@@ -275,18 +293,14 @@
   /** The drawer closes; an event opening from it takes the screen (and the focus) itself. */
   function endPanel() {
     panel = null;
+    // At once, as for the folder dialog.
+    shell.drawerOpen = false;
     reader.closed();
-  }
-
-  /** "Analyse" on a found event's card: analysed (and read first) without opening it. */
-  async function analyse(e: Card) {
-    await api.openEvent(e.id).catch(() => {});
-    await refresh();
   }
 
   async function lookAgain() {
     if (nas) nas = { ...nas, looking: true, offline: false };
-    await api.lookAgain().catch(() => {});
+    await run("events.lookAgain");
   }
 
   onMount(() => {
@@ -332,13 +346,13 @@
   <!-- Always there, so a change in what the NAS reading does is read out. -->
   <span class="sr" role="status">{nasStatus}</span>
   {#if events.length > 0}
-    <EventsHead {events} {nas} {now} bind:query bind:field={searchField} onlookagain={lookAgain} onaddfolder={() => (folderDialog = true)} />
+    <EventsHead {events} {nas} {now} bind:query bind:field={searchField} onlookagain={lookAgain} onaddfolder={() => run("events.addFolder")} />
 
     <MovedLine followed={data?.followed ?? []} />
 
     <div class="chips" role="group" aria-label="Filter events">
       {#each EVENT_FILTERS.filter(([f]) => f !== "missing" || view.counts.missing > 0) as [f, label] (f)}
-        <button class="chip" class:on={filter === f} type="button" aria-pressed={filter === f} onclick={() => (filter = f)}>
+        <button class="chip" class:on={filter === f} type="button" aria-pressed={filter === f} onclick={() => run("events.show", { show: f })}>
           {label} <span class="mono">{count(view.counts[f])}</span>
         </button>
       {/each}
@@ -346,14 +360,14 @@
     <!-- How many a search finds, or why nothing shows; empty on the whole library. -->
     <p class="found" aria-live="polite">{found}</p>
 
-    <GettingStarted {events} {nas} {nasRead} />
+    <GettingStarted bind:this={guide} {events} {nas} {nasRead} />
 
     {#if view.continuing.length > 0}
       <section aria-labelledby="h-continue">
         {@render head("Continue", "", "h-continue")}
         <div class="cont">
           {#each view.continuing as e (e.id)}
-            <ContinueCard event={e} onopen={(e) => tabs.open(e.id)} />
+            <ContinueCard event={e} onopen={(e) => run("event.open", { event: e.id })} />
           {/each}
         </div>
       </section>
@@ -364,7 +378,7 @@
         {@render head(y.year, plural(y.events.length, "event"))}
         <div class="grid">
           {#each y.events as e (e.id)}
-            <EventCard event={e} size={space.of(e.id)} asLastSeen={storage.offline} onopen={(e) => tabs.open(e.id)} onanalyse={analyse} onremove={(c) => removal.ask(c)} />
+            <EventCard event={e} size={space.of(e.id)} asLastSeen={storage.offline} onopen={(e) => run("event.open", { event: e.id })} onanalyse={(e) => run("event.analyse", { event: e.id })} onremove={(e) => run("event.remove", { event: e.id })} />
           {/each}
         </div>
       </section>
@@ -397,7 +411,7 @@
           {media(first.scan.newPhotos, first.scan.newVideos, { adj: "new" })}. Pickadee copies them to <span class="mono">{library || "your library"}</span> and checks every
           file.
         </p>
-        <button class="btn btn-primary" type="button" onclick={() => openPanel(first.path)}>Import</button>
+        <button class="btn btn-primary" type="button" onclick={() => run("card.open", { card: first.path })}>Import</button>
       {:else}
         <h1 class="first-title" id="first-title" tabindex="-1">Nothing new on the card in {drive}</h1>
         <p class="first-text">{first.scan.videos > 0 ? "Every photo and video on it is already in the library." : "Every photo on it is already in the library."}</p>
@@ -410,13 +424,12 @@
 {#if folderDialog}
   <FolderDialog
     onclose={() => {
-      folderDialog = false;
+      closeFolders();
       focusAfterDrawer();
     }}
-    onadded={folderAdded}
     onopen={(id) => {
-      folderDialog = false;
-      tabs.open(id);
+      closeFolders();
+      run("event.open", { event: id });
     }}
   />
 {/if}
@@ -430,7 +443,7 @@
     onhide={hidePanel}
     onopenevent={(id) => {
       endPanel();
-      tabs.open(id);
+      run("event.open", { event: id });
     }}
   />
 {/if}

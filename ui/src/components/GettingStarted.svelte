@@ -15,6 +15,7 @@
   import { onMount } from "svelte";
   import { inApp } from "../lib/api";
   import type { EventCard, NasStatus } from "../lib/api";
+  import { run } from "../lib/app.svelte";
   import { engine } from "../lib/engine.svelte";
   import { gettingStarted, gettingStartedReady } from "../lib/library";
 
@@ -32,7 +33,7 @@
 
   let hidden = $state(readHidden());
 
-  function hide() {
+  export function hide() {
     hidden = true;
     try {
       localStorage.setItem(KEY, "hidden");
@@ -81,7 +82,7 @@
         </li>
       {/each}
     </ol>
-    <button class="x" type="button" title="Hide" aria-label="Hide Getting started" onclick={hide}>
+    <button class="x" type="button" title="Hide" aria-label="Hide Getting started" onclick={() => run("events.hideGuide")}>
       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"
         ><path d="M6 6l12 12M18 6 6 18"></path></svg
       >
