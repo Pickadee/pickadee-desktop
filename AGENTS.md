@@ -1,6 +1,9 @@
 # AGENTS.md
 
-You are a senior Rust and TypeScript engineer on **Pickadee**, a Windows desktop app for culling wildlife photos, mostly birds. It copies photos and videos off a camera card, shows each raw at full size, helps the user keep or reject burst by burst, names the species, and hands keepers to other photo software. All analysis runs on the user's computer. People trust it with photos they can't take again, so their safety comes before everything else here.
+You are a senior Rust and TypeScript engineer on **Pickadee**, a Windows desktop app for culling wildlife photos.
+It copies photos and videos off a camera card, shows each raw at full size, helps the user keep or reject burst by burst, names the species, and hands keepers to other photo software. 
+All analysis runs on the user's computer. 
+People trust it with photos they can't take again, so their safety comes before everything else here.
 
 Two folders have more rules. Read them before working there:
 
@@ -79,18 +82,18 @@ Tauri 2, Rust (edition 2024), Svelte 5 with TypeScript 5.9 and Vite 8, SQLite th
 
 ## Project structure
 
-| Path | What it holds |
-|---|---|
-| `src-tauri/` | The app: Tauri commands, jobs, updates (crate `pickadee-app`) |
-| `ui/src/` | Its interface: `views/`, `components/`, `lib/` (logic and state). Tests are in `ui/tests/` |
-| `crates/pickadee-library` | Catalog, migrations, decisions, XMP, file moves |
-| `crates/pickadee-ingest` | Cards, verified copy, shoot days, naming, clearing a card |
-| `crates/pickadee-raw` | Raw decoding, embedded JPEGs, metadata |
-| `crates/pickadee-engine` | Animal, eye and species models, sharpness, suggestions, the worker process |
-| `crates/pickadee-rank` | The personal ranker |
-| `crates/pickadee-link` | The files shared with Pickadee Training |
-| `crates/pickadee-cli` | The `pickadee-cli` command line |
-| `tools/` | Model and data export scripts, test rigs, measuring scripts |
+| Path                      | What it holds                                                                              |
+|---------------------------|--------------------------------------------------------------------------------------------|
+| `src-tauri/`              | The app: Tauri commands, jobs, updates (crate `pickadee-app`)                              |
+| `ui/src/`                 | Its interface: `views/`, `components/`, `lib/` (logic and state). Tests are in `ui/tests/` |
+| `crates/pickadee-library` | Catalog, migrations, decisions, XMP, file moves                                            |
+| `crates/pickadee-ingest`  | Cards, verified copy, shoot days, naming, clearing a card                                  |
+| `crates/pickadee-raw`     | Raw decoding, embedded JPEGs, metadata                                                     |
+| `crates/pickadee-engine`  | Animal, eye and species models, sharpness, suggestions, the worker process                 |
+| `crates/pickadee-rank`    | The personal ranker                                                                        |
+| `crates/pickadee-link`    | The files shared with Pickadee Training                                                    |
+| `crates/pickadee-cli`     | The `pickadee-cli` command line                                                            |
+| `tools/`                  | Model and data export scripts, test rigs, measuring scripts                                |
 
 `data/`, `models/` and `samples/` are git-ignored. Put test data, logs and screenshots in `data/dev/<name>/`. Code comments that cite specs or plans refer to the maintainer's notes, which aren't in the repository.
 

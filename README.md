@@ -76,7 +76,7 @@ Put a camera card in and Pickadee copies the photos and videos into your library
 
 ### Send your keepers on
 
-**Export to** opens your keepers in any photo program found on your computer, or in one you pick. It can also save JPEGs cropped to the animal.
+**Export to** opens your keepers in any photo program.
 
 ### Keys
 
@@ -102,7 +102,7 @@ Press <kbd>?</kbd> on a photo to see them all.
 
 CR2, CR3, RAF, ORF and RW2 raws can't be imported from a card yet. Pickadee lists them when they are already in your library folder.
 
-Pickadee has mostly been used with Sony cameras. If your camera's raws don't open, please [open an issue](https://github.com/Pickadee/pickadee-desktop/issues) with its model.
+If your camera's raws don't open, please [open an issue](https://github.com/Pickadee/pickadee-desktop/issues) with its model.
 
 ## Your photos are safe
 
@@ -119,18 +119,13 @@ Download the latest installer from [Releases](https://github.com/Pickadee/pickad
 
 Windows may say it "protected your PC", because the installer isn't signed with a Windows certificate yet. Choose **More info**, then **Run anyway**.
 
-| | What you need |
-| --- | --- |
-| System | 64-bit Windows with WebView2 |
-| Graphics card | One with 4 GB of memory is enough for the models. Without a usable one they run on the processor, more slowly |
-
 ### Models
 
 Until the models come with the installer, the `export_*.py` scripts in [`tools/`](tools/) build the folder they go in. [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) lists every model with its source and licence.
 
 ## Help
 
-Pickadee is young, and bug reports are welcome as [issues](https://github.com/Pickadee/pickadee-desktop/issues). [CONTRIBUTING.md](CONTRIBUTING.md) says what to include. Pull requests from outside are not accepted for now.
+Bug reports are welcome as [issues](https://github.com/Pickadee/pickadee-desktop/issues). [CONTRIBUTING.md](CONTRIBUTING.md) says what to include. Pull requests from outside are not accepted for now.
 
 ## Build from source
 
