@@ -43,7 +43,8 @@ or agent that drives Pickadee, run the same commands, so none of them can do som
 4. **It works without the mouse or the eyes.** What it acts on is in its settings or is the photo, clip, event or selection
    on screen: never what is hovered, focused or open in a menu.
 5. **It never pretends.** `off` says in plain words why it can't run now. A `run` that did nothing, or that failed, returns
-   why; `null` means it is done. A button that shows its own error reads that answer. With nothing to
+   why; `null` means it is done. A button that shows its own error reads that answer. `run(id, params)` waits until
+   the catalog has what the command changed, and gives its refusal. With nothing to
    answer, write `void h.setView("grid")`: the type check refuses a `run` that would pass on what the host returned.
 6. **Settings are flat and described:** text, numbers, true or false, or a list of texts or numbers, each with `about` and its
    limits (`of`, `min`, `max`). The list refuses the wrong ones, so `run` doesn't check them again.

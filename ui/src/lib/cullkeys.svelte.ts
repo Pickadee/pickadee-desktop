@@ -146,12 +146,12 @@ export class PileKeys {
    * An Enter while one is being accepted and one just after it moved on are
    * ignored, so one press never skips a burst. It moves on only if the frame on screen is still in
    * the accepted burst; on the last burst it says so. A refusal (frames still measured, or the
-   * piles changed since) is said, and the piles are read again.
+   * piles changed since) is said, and the piles are read again. Returns null once accepted, else why not.
    */
-  async enter() {
-    if (this.busy || performance.now() < this.settle) return;
+  async enter(): Promise<string | null> {
+    if (this.busy || performance.now() < this.settle) return "The last burst was only just accepted.";
     const tiles = this.host.tiles();
-    if (tiles.length === 0) return;
+    if (tiles.length === 0) return "No burst is on screen.";
     const ids = tiles.map((t) => t.id);
     const piles = tiles.map(shownPile);
     const next = this.host.next();
@@ -160,7 +160,7 @@ export class PileKeys {
       const changed = await this.host.enqueue(() => api.acceptBurst(ids, piles));
       this.host.changed(changed);
       const current = this.host.current();
-      if (current === null || !ids.includes(current)) return;
+      if (current === null || !ids.includes(current)) return null;
       if (next === null) {
         this.clear();
         this.host.note("Last burst: press Cull done when ready.", false);
@@ -168,9 +168,12 @@ export class PileKeys {
         this.host.go(next);
         this.settle = performance.now() + SETTLE_MS;
       }
+      return null;
     } catch (e) {
-      this.host.note(e instanceof Error ? e.message : String(e), true);
+      const why = e instanceof Error ? e.message : String(e);
+      this.host.note(why, true);
       this.host.refreshAssessments();
+      return why;
     } finally {
       this.busy = false;
     }

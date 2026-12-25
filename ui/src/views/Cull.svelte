@@ -767,7 +767,7 @@
   // ----- Deciding ------------------------------------------------------------------------------
 
   /** Decisions go to the catalog one after another, in the order they were made. */
-  let queue: Promise<unknown> = Promise.resolve();
+  let queue: Promise<string | null> = Promise.resolve(null);
 
   /**
    * Runs `job` after the decisions already on their way, and returns its result. An eye nudged
@@ -776,7 +776,7 @@
   function enqueue<T>(job: () => Promise<T>): Promise<T> {
     eyes.flush();
     const run = queue.then(job);
-    queue = run.catch(() => {});
+    queue = run.then(() => null, String);
     return run;
   }
 
@@ -813,7 +813,7 @@
         if (currentId === null || !byId.has(currentId)) currentId = (order.find((p) => p.verdict === "undecided") ?? order[0])?.id ?? null;
         if (pinId !== null && !byId.has(pinId)) pinId = null;
       })
-      .catch((e) => (failure = String(e)));
+      .then(() => null, (e) => (failure = String(e)));
   }
 
   /** The card's counts and the photos, now (the import ended) or at most every 3 s (it copies). */
@@ -838,7 +838,7 @@
           if (p && p.species !== n.species) replace({ ...p, species: n.species });
         }
       })
-      .catch((e) => (failure = String(e)));
+      .then(() => null, (e) => (failure = String(e)));
   }
 
   /**
@@ -1176,6 +1176,9 @@
     whyNotAccept,
     accept() {
       if (accept()) advance();
+    },
+    get saving() {
+      return (view === "videos" ? cullVideos?.saving() : null) ?? queue;
     },
     acceptBurst: () => pileKeys.enter(),
     keepOnly: () => pileKeys.keepOnly(),

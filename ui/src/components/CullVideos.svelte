@@ -448,10 +448,11 @@
   // ----- Deciding ---------------------------------------------------------------------------------
 
   /** Decisions go to the catalog one after another, in the order they were made. */
-  let queue: Promise<unknown> = Promise.resolve();
+  let queue: Promise<string | null> = Promise.resolve(null);
+  export const saving = () => queue;
   function enqueue<T>(job: () => Promise<T>): Promise<T> {
     const run = queue.then(job);
-    queue = run.catch(() => {});
+    queue = run.then(() => null, String);
     return run;
   }
 

@@ -105,6 +105,8 @@ export interface CullHost {
   readonly grid: GridHost | undefined;
   readonly clips: VideoHost | undefined;
   readonly exports: ExportHost;
+  /** The last change on its way to the catalog: null once saved, else why not. A new promise for each. */
+  readonly saving: Said;
   has(photo: number): boolean;
   /** Not moved to _Rejects: an export can send it. */
   inEvent(photo: number): boolean;
@@ -133,7 +135,7 @@ export interface CullHost {
   /** Why the suggestion can't be taken now. */
   whyNotAccept(): string | null;
   accept(): void;
-  acceptBurst(): void;
+  acceptBurst(): Said;
   keepOnly(): void;
   rejectAll(): void;
   species(name: string | null): void;
@@ -448,7 +450,7 @@ export const CULL: readonly Command[] = [
   { id: "photo.analyseAgain", label: "Analyse again", views: ["photo"], off: photo, run: (h) => void h.analyseAgain() },
   { id: "burst.keepOnly", label: "Keep only this", views: ["photo"], keys: { photo: { "shift+k": {} } }, once: true, off: photo, run: (h) => void h.keepOnly() },
   { id: "burst.reject", label: "Reject burst", views: ["photo"], keys: { photo: { "shift+x": {} } }, once: true, off: photo, run: (h) => void h.rejectAll() },
-  { id: "burst.accept", label: "Accept burst", views: ["photo"], keys: { photo: { Enter: {} } }, once: true, off: photo, run: (h) => void h.acceptBurst() },
+  { id: "burst.accept", label: "Accept burst", views: ["photo"], keys: { photo: { Enter: {} } }, once: true, off: photo, run: (h) => h.acceptBurst() },
   {
     id: "edit.undo",
     label: "Undo",
@@ -669,5 +671,12 @@ export const command = (id: string): Command | undefined => LIST.get(id);
 export const whyNot = (h: CullHost, c: Command): string | null => LIST.whyNot(h, c);
 /** Runs a command by its id. Null once it ran, else why it didn't. */
 export const runCommand = (h: CullHost, id: string, p?: Params): Answer => LIST.run(h, id, p);
+/** The same, but what it changed is saved before it answers: null only if that worked too. */
+export async function runSaved(h: CullHost, id: string, p?: Params): Promise<string | null> {
+  const before = h.saving;
+  const said = runCommand(h, id, p);
+  const saving = h.saving;
+  return (await said) ?? (saving === before ? null : await saving);
+}
 /** What a key press runs in a view, or null. */
 export const commandOf = (view: CullView, e: Parameters<typeof press>[0]) => LIST.of(view, e);

@@ -1,7 +1,7 @@
 // Cull's command list (commands.ts): what a key runs, what stops a command, and its settings.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { command, commandOf, CULL, runCommand, whyNot, wrongParams, type CullHost } from "../src/lib/commands.ts";
+import { command, commandOf, CULL, runCommand, runSaved, whyNot, wrongParams, type CullHost } from "../src/lib/commands.ts";
 
 /** A Cull that notes what it is asked. */
 function cull(over: Record<string, unknown> = {}) {
@@ -141,6 +141,16 @@ assert.deepEqual(commandOf("photo", key("4"))?.params, { stars: 4 });
   assert.equal(runCommand(h, "rejects.move"), null);
   assert.equal(runCommand(h, "photo.showInFolder"), null);
   assert.deepEqual(did, ["grid.putBack keep", "grid.moveRejects", "showInFolder 4,5"]);
+}
+{
+  // Done means saved: it waits for its own change, and says why when the catalog refuses it.
+  const wait = (answer: string | null) => new Promise<string | null>((r) => setTimeout(() => r(answer), 5));
+  const { h } = cull({ saving: Promise.resolve("An older change failed.") });
+  assert.equal(await runSaved(h, "look.lens"), null, "one that changes nothing doesn't answer for the change before");
+  (h as any).move = () => void ((h as any).saving = wait("The catalog is read-only."));
+  assert.equal(await runSaved(h, "photo.keep"), "The catalog is read-only.");
+  (h as any).move = () => void ((h as any).saving = wait(null));
+  assert.equal(await runSaved(h, "photo.keep"), null);
 }
 
 console.log("commands: ok");

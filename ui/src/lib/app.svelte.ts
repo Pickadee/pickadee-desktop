@@ -4,7 +4,7 @@ import * as api from "./api";
 import type { EventCard } from "./api";
 import { APP_LIST, type AppHost, type DrawerHost, type EventsHost, type LifeListHost, type Place, type ReportHost, type SettingsHost, type SetupHost } from "./appcommands";
 import { card } from "./card.svelte";
-import { command, type CullHost, runCommand } from "./commands";
+import { command, type CullHost, runSaved } from "./commands";
 import { cullBar } from "./cullbar.svelte";
 import { drive } from "./importing";
 import { models } from "./models.svelte";
@@ -229,5 +229,5 @@ const app: AppHost = {
 /** Runs any command by its id, Cull's or the app's. Null once it ran, else why it didn't. */
 export async function run(id: string, params?: Params): Promise<string | null> {
   if (!command(id)) return APP_LIST.run(app, id, params);
-  return parts.cull ? runCommand(parts.cull, id, params) : "No event is on screen.";
+  return parts.cull ? runSaved(parts.cull, id, params) : "No event is on screen.";
 }
