@@ -290,6 +290,12 @@ fn with_index<T>(state: &AppState, path: &Path, f: impl FnOnce(&Index) -> T) -> 
     Ok(f(index.as_ref().expect("read")))
 }
 
+/// The photos the search has vectors of.
+#[cfg(test)]
+pub fn searchable(state: &AppState) -> usize {
+    with_index(state, &catalog_path(state), |ix| ix.photos.len()).unwrap()
+}
+
 /// The engine embedded `photo`'s burst: its vectors join the index, so the next search has them without
 /// reading the others again. Before the index is first read there is nothing to do: they will be in it.
 pub fn embedded(state: &AppState, photo: PhotoId) {

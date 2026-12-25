@@ -870,12 +870,14 @@ fn run_with<R: Runtime>(
                 set_status(&app, |s| s.device = Some(Device::cpu(reason.clone())));
                 cpu = Some(reason);
             }
+            // Its burst may have been embedded, whichever work it was: found from now on.
+            let (Work::Photo(EngineJob { photo, .. }) | Work::Name(photo) | Work::Embed(photo)) = &work;
+            crate::search::embedded(&state, *photo);
             if let Work::Embed(photo) = &work {
                 // Vectors change no card: nothing to tell the UI but the count (status). A burst
                 // cut short (the NAS away, the worker died) goes back in line.
                 // The worker dying on one twice gives it up for this run (a frame that crashes the
                 // GPU must not loop).
-                crate::search::embedded(&state, *photo);
                 let tries = embed_tries.entry(*photo).or_insert(0);
                 *tries += u32::from(died && !gpu_failed);
                 if named != Some(true) && *tries < 2 {
@@ -1372,6 +1374,8 @@ mod tests {
             Worker::connect(engine, data, stdin, stdout)
         });
 
+        // As at every start: the search has read a catalog without these photos.
+        assert_eq!(crate::search::searchable(&state), 0);
         // Finished once every photo has a result, and nothing is left to name or embed.
         let since = Instant::now();
         let result = |p: &PhotoId| state.library.lock().unwrap().engine_result(*p, ENGINE).unwrap();
@@ -1384,6 +1388,7 @@ mod tests {
             std::thread::sleep(Duration::from_millis(50));
         }
         assert_eq!(bursts_to_finish(&state.library).unwrap(), (vec![], vec![]), "named and embedded in this run");
+        assert!(crate::search::searchable(&state) > 0, "found without a restart");
         let status = state.engine.status.lock().unwrap().clone();
         stop(app.handle());
         let results = photos.iter().map(|p| result(p).unwrap()).collect();
