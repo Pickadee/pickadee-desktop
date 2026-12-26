@@ -31,6 +31,9 @@
     const top = document.elementFromPoint(x, y);
     if (!top || c.contains(top) || top.contains(c) || (popup(top) && !popup(c))) continue;
     if (layer(top) && !layer(c)) behind++;
+    // In a row that scrolls on, it comes out from under what lies over the row's end.
+    else if (box && !box.contains(top) && /(auto|scroll)/.test(getComputedStyle(box).overflowX) && box.scrollLeft + box.clientWidth < box.scrollWidth - 1)
+      notices.push(["scrolled under", `${name(c)} under ${name(top)}`]);
     else faults.push(["covered", `${name(c)} under ${name(top)}`]);
   }
   if (behind) faults.push(["not inert", `${behind} controls behind a drawer or dialog can still take focus`]);

@@ -1,6 +1,8 @@
 // One page over the DevTools protocol: the default browser showing the mock (sweep.mjs) or the app's own web view
 // (tools/scenarios). No packages: Node's own WebSocket.
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
+import { readFileSync, rmSync } from "node:fs";
+import { join } from "node:path";
 
 const KEYS = { ArrowRight: 39, ArrowLeft: 37, ArrowUp: 38, ArrowDown: 40, Enter: 13, Escape: 27, " ": 32, Tab: 9, Backspace: 8, F11: 122 };
 
@@ -13,6 +15,25 @@ export function defaultBrowser() {
   const exe = /^"([^"]+)"|^(\S+)/.exec(command ?? "");
   if (!exe) throw new Error("No default browser found in Windows' settings.");
   return exe[1] ?? exe[2];
+}
+
+/** The default browser, headless, on an empty profile in the folder given, and the address of its page. Windows gives
+ * the port: two programs that pick one themselves can meet on it, and drive each other's page. */
+export async function openBrowser(profile) {
+  rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+  const exe = defaultBrowser();
+  const proc = spawn(exe, ["--headless=new", "--no-first-run", "--remote-debugging-port=0", "--hide-scrollbars", "--mute-audio",
+    `--user-data-dir=${profile}`, "about:blank"], { stdio: "ignore" });
+  for (let i = 0; i < 150; i++) {
+    try {
+      const port = readFileSync(join(profile, "DevToolsActivePort"), "utf8").split("\n")[0].trim();
+      const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page");
+      if (page) return { proc, url: page.webSocketDebuggerUrl };
+    } catch { /* not up yet */ }
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  proc.kill();
+  throw new Error(`${exe} did not start, or is not built on Chromium.`);
 }
 
 export async function connect(url) {

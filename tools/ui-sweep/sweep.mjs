@@ -8,11 +8,10 @@
 //                                [--request data/dev/ui-sweep/request.json] [--approve]
 //
 // Exit code 1 when a new fault, a checklist item or a request part fails.
-import { spawn, execSync } from "node:child_process";
+import { execSync } from "node:child_process";
 import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, copyFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { tmpdir } from "node:os";
-import { connect, defaultBrowser } from "./cdp.mjs";
+import { connect, openBrowser } from "./cdp.mjs";
 
 const repo = resolve(import.meta.dirname, "..", "..");
 const arg = (n, d) => { const i = process.argv.indexOf(`--${n}`); return i < 0 ? d : process.argv[i + 1]; };
@@ -51,29 +50,26 @@ rmSync(latest, { recursive: true, force: true });
 mkdirSync(join(latest, "frames"), { recursive: true });
 
 // ---- The browser and the DevTools protocol ----
-const browser = defaultBrowser();
 try { await fetch(base); } catch { console.error(`Nothing at ${base}: start the mock (npm run dev, or preview pickadee-ui-mock).`); process.exit(2); }
-const port = 9333 + Math.floor(Math.random() * 500);
-const proc = spawn(browser, ["--headless=new", "--no-first-run", `--remote-debugging-port=${port}`, "--hide-scrollbars", "--mute-audio",
-  `--user-data-dir=${join(tmpdir(), "pickadee-sweep-" + port)}`, "about:blank"], { stdio: "ignore" });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-let page;
-for (let i = 0; i < 60 && !page; i++) {
-  try { page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page"); }
-  catch { await sleep(200); }
+const procs = [];
+const quit = () => procs.forEach((p) => p.kill());
+// Each has a profile of its own: the page remembers its panels there, so two screens can't share one.
+async function openPage(n) {
+  const { proc, url } = await openBrowser(join(root, `browser-${n}`)).catch((e) => { quit(); console.error(e.message); process.exit(2); });
+  procs.push(proc);
+  const b = { ...await connect(url), consoleErrors: [] };
+  b.on("Runtime.exceptionThrown", (p) => b.consoleErrors.push(p.exceptionDetails?.exception?.description?.split("\n")[0] ?? "exception"));
+  b.on("Log.entryAdded", (p) => {
+    if (p.entry.level !== "error" || /favicon/.test(p.entry.url ?? "")) return;
+    b.consoleErrors.push((p.entry.text.slice(0, 160) + (p.entry.url ? ` (${p.entry.url.replace(base, "")})` : "")).trim());
+  });
+  await b.send("Page.enable"); await b.send("Runtime.enable"); await b.send("Log.enable");
+  return b;
 }
-if (!page) { proc.kill(); console.error(`${browser} did not start, or is not built on Chromium.`); process.exit(2); }
-const { send, on, evaluate, click, key, diff, listeners, close } = await connect(page.webSocketDebuggerUrl);
-const consoleErrors = [];
-on("Runtime.exceptionThrown", (p) => consoleErrors.push(p.exceptionDetails?.exception?.description?.split("\n")[0] ?? "exception"));
-on("Log.entryAdded", (p) => {
-  if (p.entry.level !== "error" || /favicon/.test(p.entry.url ?? "")) return;
-  consoleErrors.push((p.entry.text.slice(0, 160) + (p.entry.url ? ` (${p.entry.url.replace(base, "")})` : "")).trim());
-});
-await send("Page.enable"); await send("Runtime.enable"); await send("Log.enable");
 
 // The page has loaded with its pictures, then a beat for the screen's own first work.
-async function settled(max = 4000) {
+async function settled({ evaluate }, max = 4000) {
   // A server just started takes longer than `max` to give its first page, which was then shot blank.
   for (let i = 0; i < 150; i++) {
     try { if (await evaluate("document.body.innerText.trim() !== ''")) break; } catch { /* navigating */ }
@@ -96,7 +92,7 @@ async function settled(max = 4000) {
 }
 
 // ---- Steps: real mouse clicks and key presses, as a person would (cdp.mjs) ----
-async function runSteps(steps = []) {
+async function runSteps({ click, key }, steps = []) {
   const problems = [];
   for (const s of steps) {
     const [kind, ...rest] = s.split(":"), v = rest.join(":");
@@ -111,33 +107,36 @@ async function runSteps(steps = []) {
 const CHECK = readFileSync(join(import.meta.dirname, "checks.js"), "utf8");
 
 // ---- Run every screen at every size ----
-const report = [];
-const recordings = [];
 // A panel one screen folds is remembered: each starts from the default layout.
-await send("Page.addScriptToEvaluateOnNewDocument", { source: 'try { for (const k of ["pickadee.cull.layout", "pickadee.sidebar.cull", "pickadee.sideEventsCollapsed", "pickadee.photoBoxes"]) localStorage.removeItem(k); } catch {}' });
-for (const [w, h] of config.sizes) {
-  await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: false });
-  for (const s of screens) {
+const FRESH = ["Page.addScriptToEvaluateOnNewDocument", { source: 'try { for (const k of ["pickadee.cull.layout", "pickadee.sidebar.cull", "pickadee.sideEventsCollapsed", "pickadee.photoBoxes"]) localStorage.removeItem(k); } catch {}' }];
+const views = config.sizes.flatMap(([w, h]) => screens.map((s) => ({ s, w, h })));
+const report = new Array(views.length), recorded = new Array(views.length);
+async function drawViews(b) {
+  const { send, evaluate, listeners, consoleErrors } = b;
+  await send(...FRESH);
+  for (let n; (n = next++) < views.length;) {
+    const { s, w, h } = views[n];
     const id = `${s.name}-${w}`;
     consoleErrors.length = 0;
+    await send("Emulation.setDeviceMetricsOverride", { width: w, height: h, deviceScaleFactor: 1, mobile: false });
     await send("Page.navigate", { url: base + "/" + withPhotos(s.query) });
-    await settled();
+    await settled(b);
     let frames = [];
     const record = s.record && w === config.sizes[0][0];
     const grab = (p) => { frames.push({ data: p.data, t: p.metadata.timestamp }); send("Page.screencastFrameAck", { sessionId: p.sessionId }); };
     if (record) { listeners.set("Page.screencastFrame", [grab]); await send("Page.startScreencast", { format: "jpeg", quality: 70, maxWidth: w, maxHeight: h, everyNthFrame: 2 }); }
-    const stepProblems = await runSteps(s.steps);
+    const stepProblems = await runSteps(b, s.steps);
     await sleep(record ? 1500 : 600); // a recording runs on until the next picture has loaded
     if (record) {
       await send("Page.stopScreencast"); listeners.delete("Page.screencastFrame");
       // Keep at most 10 frames a second, so a recording stays small.
       const kept = []; for (const f of frames) if (!kept.length || f.t - kept.at(-1).t >= 0.1) kept.push(f);
       const t0 = kept[0]?.t ?? 0;
-      recordings.push({ id, steps: s.steps, frames: kept.map((f, i) => {
+      recorded[n] = { id, steps: s.steps, frames: kept.map((f, i) => {
         const file = `frames/${id}-${String(i).padStart(3, "0")}.jpg`;
         writeFileSync(join(latest, file), Buffer.from(f.data, "base64"));
         return { file, ms: Math.round((f.t - t0) * 1000) };
-      }) });
+      }) };
     }
     // A headless browser draws a frame only for a screenshot, so a transition would be measured at its start.
     await evaluate("document.getAnimations().forEach((a) => a instanceof CSSTransition && a.finish())");
@@ -154,31 +153,39 @@ for (const [w, h] of config.sizes) {
     // A small copy for the page that travels on its own (proof-standalone.html).
     const small = await send("Page.captureScreenshot", { format: "jpeg", quality: 72 });
     writeFileSync(join(latest, `${id}.jpg`), Buffer.from(small.result.data, "base64"));
-    report.push({
+    report[n] = {
       id, screen: s.name, size: `${w}x${h}`, url: base + "/" + withPhotos(s.query), live: liveUrl(s), steps: s.steps ?? [],
       words: found.words, faults: [...found.faults, ...stepProblems.map((p) => ["step", p]), ...consoleErrors.map((c) => ["console", c])],
       notices: found.notices ?? [], expects,
-    });
+    };
     process.stdout.write(".");
   }
 }
+// Four at once: a view is mostly waiting for the page, not work for the processor.
+let next = 0;
+const browsers = await Promise.all([0, 1, 2, 3].map(openPage));
+await Promise.all(browsers.map(drawViews));
+const recordings = recorded.filter(Boolean);
 process.stdout.write("\n");
 
 // ---- Compare with the approved set, in the browser (canvas pixels, no packages) ----
+const first = browsers[0], { send, evaluate, diff } = first;
 await send("Emulation.clearDeviceMetricsOverride");
 await send("Page.navigate", { url: "about:blank" }); await sleep(300);
 const before = existsSync(join(approved, "report.json")) ? JSON.parse(readFileSync(join(approved, "report.json"), "utf8")) : [];
+// A fault the approved run already had is known; only new ones fail the run. A colour accepted on one screen
+// is known on all of them, or each new screen would report the old ones again.
+const rgb = (text) => text.match(/rgb\([^)]*\)/)?.[0];
+const colours = new Set(before.flatMap((x) => x.faults).filter(([k]) => k === "colour").map(([, t]) => rgb(t)));
 for (const r of report) {
+  const known = new Set((before.find((x) => x.id === r.id)?.faults ?? []).map((f) => `${f[0]}|${f[1]}`));
+  r.faults = r.faults.map(([k, t]) => [k, t, known.has(`${k}|${t}`) || (k === "colour" && colours.has(rgb(t)))]);
   const old = join(approved, `${r.id}.png`);
   if (!existsSync(old)) { r.change = null; continue; }
   const res = await diff(readFileSync(old), readFileSync(join(latest, `${r.id}.png`)));
   r.change = res.share;
   if (res.share > 0.005) writeFileSync(join(latest, `${r.id}.diff.png`), Buffer.from(res.png, "base64"));
-  // A fault the approved run already had is known; only new ones fail the run.
-  const known = new Set((before.find((x) => x.id === r.id)?.faults ?? []).map((f) => `${f[0]}|${f[1]}`));
-  r.faults = r.faults.map(([k, t]) => [k, t, known.has(`${k}|${t}`)]);
 }
-for (const r of report) r.faults = r.faults.map((f) => (f.length === 3 ? f : [...f, false]));
 
 // ---- The request's parts ----
 const parts = [];
@@ -189,14 +196,14 @@ if (request) {
     let ok = null;
     if (p.js && r) {
       await send("Emulation.setDeviceMetricsOverride", { width: Number(r.size.split("x")[0]), height: Number(r.size.split("x")[1]), deviceScaleFactor: 1, mobile: false });
-      await send("Page.navigate", { url: r.url }); await settled();
-      await runSteps(r.steps); await sleep(500);
+      await send("Page.navigate", { url: r.url }); await settled(first);
+      await runSteps(first, r.steps); await sleep(500);
       try { ok = !!(await evaluate(p.js)); } catch { ok = false; }
     }
     parts.push({ ...p, id: r?.id ?? null, url: r?.live ?? null, ok });
   }
 }
-close(); proc.kill();
+browsers.forEach((b) => b.close()); quit();
 
 writeFileSync(join(latest, "report.json"), JSON.stringify(report, null, 1));
 const git = (() => { try { return execSync("git rev-parse --abbrev-ref HEAD", { cwd: repo }).toString().trim(); } catch { return "?"; } })();

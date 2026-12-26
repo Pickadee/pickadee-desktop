@@ -9,7 +9,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, copyFileSync, rmSync, globSync, statSync, unlinkSync } from "node:fs";
 import { join, resolve, basename, relative } from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { connect, defaultBrowser } from "../ui-sweep/cdp.mjs";
+import { connect, openBrowser } from "../ui-sweep/cdp.mjs";
 
 const repo = resolve(import.meta.dirname, "..", "..");
 const out = join(repo, "data", "dev", "scenarios");
@@ -203,7 +203,10 @@ async function attach(port, proc, match) {
     if (!found) await sleep(200);
   }
   if (!found) throw new Error("no page to drive after 30 s");
-  const page = await connect(found.webSocketDebuggerUrl);
+  return ready(await connect(found.webSocketDebuggerUrl));
+}
+
+async function ready(page) {
   await page.send("Page.enable");
   await page.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-motion", value: "reduce" }] });
   await size(page, ...SIZES[0]);
@@ -274,11 +277,11 @@ async function startMock(scenario, run) {
       if (mock.exitCode !== null) throw new Error("the mock's server did not start: is port 1436 taken?");
       try { await fetch(MOCK); break; } catch { await sleep(200); }
     }
-    const port = 9950 + Math.floor(Math.random() * 40);
-    browser = spawn(defaultBrowser(), ["--headless=new", "--no-first-run", `--remote-debugging-port=${port}`, "--hide-scrollbars", `--user-data-dir=${join(out, "browser")}`, "about:blank"], { stdio: "ignore" });
-    browser.port = port;
+    const opened = await openBrowser(join(out, "browser"));
+    browser = opened.proc;
+    browser.url = opened.url;
   }
-  run.page = await attach(browser.port, browser, "");
+  run.page = await ready(await connect(browser.url));
   // Panels are remembered: each scenario starts without the last one's.
   await run.page.send("Storage.clearDataForOrigin", { origin: MOCK, storageTypes: "local_storage" });
   await run.page.send("Page.navigate", { url: `${MOCK}/${scenario.query}` });
