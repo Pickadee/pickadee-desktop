@@ -38,3 +38,6 @@ __pycache__/
 
 # The maintainer's own task board: it only works with backlog/ above
 /tools/backlog-board/
+
+# Worktrees of this repository, one folder per branch being worked on
+/worktrees/
