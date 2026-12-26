@@ -1,6 +1,7 @@
 file	make	model	year	facts	small jpeg	full jpeg	sensor
 Blackmagic - Micro Cinema Camera - 12bit (16_9) 4c65b8cd.dng				no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Lossy JPEG decompression failed: Decoding(DecodingError { format: Exact(Jpeg), underlying: Some(Error parsing SOF segment. Reason:The library can only parse 8-bit images, the image has 12 bits of precision) })
 Canon - EOS 40D - sRAW2 (sRAW) (3_2) ba644e7d.CR2	Canon	Canon EOS 40D	2017	ok	1936x1288	1936x1288	FAILED Canon EOS 40D: not a colour-filter-array image
+Canon - EOS 5D Mark IV - RAW (3_2) 02b23f9c.CR2	Canon	Canon EOS 5D Mark IV	2017	ok	6720x4480	6720x4480	6720x4480 RGGB
 Canon - EOS 90D - 3_2 c8c918b2.CR3	Canon	Canon EOS 90D	2021	ok	1620x1080	6960x4640	6960x4640 RGGB
 Canon - EOS R3 - 3_2 295d46a4.CR3	Canon	Canon EOS R3	2021	ok	1620x1080	6000x4000	6000x4000 RGGB
 Canon - EOS R5 - 3_2 a5f4935e.CR3	Canon	Canon EOS R5	2021	ok	1620x1080	5088x3392	5088x3392 RGGB
@@ -10,6 +11,7 @@ Canon - EOS R6 Mark II - 3_2 51ae1e67.cr3	Canon	Canon EOS R6m2	2023	ok	1620x1080
 Canon - EOS R7 - 3_2 10a18e3f.CR3	Canon	Canon EOS R7	2022	ok	1620x1080	6960x4640	6960x4640 RGGB
 Canon - EOS-1D X Mark III - 3_2 e5755d14.CR3	Canon	Canon EOS-1D X Mark III	2021	ok	1620x1080	5472x3648	5472x3648 RGGB
 Canon - PowerShot G1 - RAW (4_3) f39be5ac.crw				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	2144x1560 GMYC
+Fujifilm - GFX50S II - 14bit 14bit compressed (4_3) 59699d30.RAF	FUJIFILM	GFX50S II	2021	ok	4000x3000	4000x3000	8256x6192 RGGB
 Fujifilm - X-H2S - 14bit 14bit compressed (3_2) 15f918a2.raf	FUJIFILM	X-H2S	2022	ok	4416x2944	4416x2944	FAILED Fujifilm X-H2S: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
 Fujifilm - X-S10 - 14bit 14bit compressed (3_2) 9419d140.RAF	FUJIFILM	X-S10	2020	ok	4416x2944	4416x2944	FAILED Fujifilm X-S10: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
 Fujifilm - X-T3 - 14bit 14bit compressed (3_2) 95b33021.RAF	FUJIFILM	X-T3	2018	ok	4416x2944	4416x2944	FAILED Fujifilm X-T3: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
@@ -17,6 +19,7 @@ Fujifilm - X-T5 - 14bit 14bit compressed (16_9) b77b0352.RAF	FUJIFILM	X-T5	2024	
 GoPro - HERO10 Black - 16bit (4_3) f462ea1e.GPR	GoPro	HERO10 Black	2021	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	5568x4176 GBRG
 GoPro - HERO7 Black - 16bit (4_3) f7d8a5b6.GPR	GoPro	HERO7 Black	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4000x3000 RGGB
 Kodak - EOS DCS 3 - 8bit (4_3) dd05419f.TIF	KODAK	EOSDCS3C        FILE VERSION 3		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	1268x1016 GRBG
+Leica - M10 - 16bit 16bit uncompressed (3_2) 26be5e06.dng	Leica Camera AG	LEICA M10	2000	no aperture	1440x960	5952x3968	5976x3984 RGGB
 Minolta - DiMAGE 5 - 4_3 d60bfd80.MRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	2048x1536 RGGB
 Minolta - RD 175 b7dfc1e9.MDC				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
 Nikon - COOLPIX P1000 - 12bit 12bit uncompressed (4_3) 1d9470ee.NRW	NIKON CORPORATION	COOLPIX P1000	2019	ok	1440x1080	4608x3456	4608x3456 GBRG
@@ -35,6 +38,7 @@ Olympus - E-M1MarkII - 16bit (4_3) 0b433019.ORF	OLYMPUS CORPORATION	E-M1MarkII	2
 Olympus - TG-6 - 16bit (4_3) edd6f928.ORF	OLYMPUS CORPORATION	TG-6	2019	ok	3200x2400	3200x2400	4000x3000 GRBG
 Panasonic - DC-G9 - 3_2 83a4f4d7.RW2	Panasonic	DC-G9	2019	ok	1920x1440	1920x1440	5184x3888 RGGB
 Panasonic - DC-GH5S - 1_1 3fdf6ce5.RW2	Panasonic	DC-GH5S	2018	ok	1920x1920	1920x1920	2752x2752 RGGB
+Panasonic - DC-S5 - 3_2 350f4ad0.RW2	Panasonic	DC-S5	2020	ok	1920x1280	1920x1280	6000x4000 RGGB
 Panasonic - DMC-LX7 - 1_1 d142a23a.RW2	Panasonic	DMC-LX7	2023	ok	1920x1920	1920x1920	1368x1368 GRBG
 Pentax - K-1 Mark II - 14bit (3_2) fe233025.PEF	RICOH IMAGING COMPANY, LTD.	PENTAX K-1 Mark II	2023	ok	4800x3200	4800x3200	4800x3200 RGGB
 Pentax - K-3 - 14bit (3_2) abfb3907.PEF	RICOH IMAGING COMPANY, LTD.	PENTAX K-3	2017	ok	6016x4000	6016x4000	6016x4000 RGGB
@@ -43,7 +47,9 @@ Pentax - K-3 Mark III - 14bit (3_2) 29714bc4.PEF	RICOH IMAGING COMPANY, LTD.	PEN
 Pentax - K-30 - 12bit (3_2) 63eaa1ff.DNG	PENTAX	PENTAX K-30	2018	ok	4928x3264	4928x3264	4928x3264 RGGB
 Pentax - K-70 - 14bit (3_2) 1d64c6aa.PEF	RICOH IMAGING COMPANY, LTD.	PENTAX K-70	2017	ok	6000x4000	6000x4000	6000x4000 RGGB
 RaspberryPi - RP_ov5647 - 3_2 12b4ff3a.raw	RaspberryPi	RP_ov5647	2020	ok	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
+Ricoh - GR III - 14bit (3_2) 05513ee7.DNG	RICOH IMAGING COMPANY, LTD.	RICOH GR III	2019	ok	6000x4000	6000x4000	6000x4000 RGGB
 Ricoh - GR IIIx - 14bit (3_2) 1e318af3.DNG	RICOH IMAGING COMPANY, LTD.	RICOH GR IIIx	2022	ok	6000x4000	6000x4000	6000x4000 RGGB
+Samsung - NX1 - 14bit (3_2) ec57f83c.srw	SAMSUNG	NX1	2016	ok	320x216	6480x4320	6480x4320 GRBG
 Samsung - NX500 - 12bit 12bit normal compression (3_2) 156e4311.SRW	SAMSUNG	NX500	2015	ok	320x216	6480x4320	6480x4320 GRBG
 Sigma - fp - 8bit (16_9) 80ae0b8f.DNG	SIGMA	SIGMA fp	2024	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	1920x1080 GBRG
 Sony - ILCE-7M4 - 14bit (3_2) 639a6d4d.ARW	SONY	ILCE-7M4	2023	ok	1616x1080	4608x3072	4608x3072 RGGB
