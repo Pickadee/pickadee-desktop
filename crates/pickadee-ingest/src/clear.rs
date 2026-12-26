@@ -1266,6 +1266,21 @@ mod tests {
     }
 
     #[test]
+    fn a_clip_that_no_longer_matches_the_hash_its_import_recorded_stays() {
+        let t = imported_with_clips();
+        // Both files change alike, so only the recorded hash can tell.
+        for file in [t.card.join("PRIVATE/M4ROOT/CLIP/C0397.MP4"), video_named(&t, "C0397.MP4").path] {
+            let mut bytes = std::fs::read(&file).unwrap();
+            *bytes.last_mut().unwrap() ^= 0xFF;
+            std::fs::write(&file, &bytes).unwrap();
+        }
+        let (r, _) = clear_clips_now(&t);
+        assert_eq!(r.cleared, 3);
+        assert!(c0397_all_on_card(&t));
+        assert_eq!(kept_reason(&r, "C0397.MP4"), "differs from the copy the import checked");
+    }
+
+    #[test]
     fn a_proxy_that_differs_keeps_the_whole_clip() {
         let t = imported_with_clips();
         let v = video_named(&t, "C0397.MP4");
