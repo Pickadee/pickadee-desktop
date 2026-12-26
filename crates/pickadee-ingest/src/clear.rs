@@ -712,6 +712,25 @@ mod tests {
     }
 
     #[test]
+    fn photos_an_import_skips_as_already_there_are_cleared_too() {
+        let t = imported();
+        let scanned = scan_card(&t.card).unwrap();
+        let again = run_import(&t.lib, &t.root, &scanned, &[], &FsIo, &mut |_| {}, &AtomicBool::new(false)).unwrap();
+        assert_eq!((again.imported, again.skipped), (0, 7));
+        let r = clear_with(&t, &Fs).0.unwrap();
+        assert_eq!((r.cleared, r.kept.len()), (7, 0));
+    }
+
+    #[test]
+    fn a_photo_outside_the_cards_dcim_folder_stays() {
+        let t = imported();
+        let raw = std::fs::read(t.card.join("DCIM/100MSDCF/DSC03933.ARW")).unwrap();
+        testkit::write(&t.card, "BACKUP/DSC03933.ARW", &raw);
+        assert_eq!(clear_with(&t, &Fs).0.unwrap().cleared, 7);
+        assert!(on_card(&t, "BACKUP/DSC03933.ARW"));
+    }
+
+    #[test]
     fn a_library_copy_that_differs_keeps_the_photo() {
         let t = imported();
         let copy = library_copy(&t, "DSC03950.ARW");

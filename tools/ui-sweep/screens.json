@@ -16,7 +16,10 @@
       ]
     },
     { "name": "importing", "query": "?scenario=importing", "steps": ["wait:600", "click:Show the import"], "expect": [{ "name": "Its box opens the drawer", "js": "!!document.querySelector('.drawer')" }] },
-    { "name": "import-done", "query": "?scenario=done", "steps": ["wait:600", "click:See the result"], "expect": [{ "name": "Its box opens the drawer", "js": "!!document.querySelector('.drawer')" }] },
+    { "name": "import-done", "query": "?scenario=done", "steps": ["wait:600", "click:See the result"], "expect": [
+      { "name": "Its box opens the drawer", "js": "!!document.querySelector('.drawer')" },
+      { "name": "The result counts what was cleared, videos too, and lists what stayed on the card and why", "js": "(() => { const t = document.querySelector('.drawer').innerText; return /[\\d,]+ photos and \\d+ videos cleared from the card/.test(t) && t.includes('2 kept on the card') && t.includes('is protected in the camera'); })()" }
+    ] },
     {
       "name": "cull-grid",
       "query": "?screen=cull&event=1",

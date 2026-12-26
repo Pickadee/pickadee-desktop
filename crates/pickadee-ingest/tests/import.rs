@@ -1041,6 +1041,7 @@ fn a_new_dcim_clip_with_an_old_ones_name_and_size_is_imported() {
     let second = card(chrono::Local.with_ymd_and_hms(2026, 5, 24, 9, 0, 0).unwrap());
     let r = import_card(&s, second.path(), true, &[]);
     assert_eq!((r.videos_imported, r.videos_skipped), (1, 0), "a new clip, not one already there: {r:?}");
+    assert_eq!(s.lib().events_for_day(day(24)).unwrap().len(), 1, "a day with only a video gets an event");
     // The same card again: its clip is there.
     let r = import_card(&s, second.path(), true, &[]);
     assert_eq!((r.videos_imported, r.videos_skipped), (0, 1));
@@ -1188,6 +1189,7 @@ fn a_camera_card_joined_to_an_old_layout_event_follows_it() {
     assert!(r.failed.is_empty() && r.stopped.is_none(), "{r:?}");
     assert_eq!(r.videos_imported, 4);
     assert!(folder.join("DSC03933.ARW").exists(), "beside the photos already there");
+    assert_eq!(std::fs::read(folder.join("DSC00001.ARW")).unwrap(), b"old raw", "which stay where they are");
     assert!(!folder.join("camera").exists());
     assert!(folder.join("Video").join("C0397.MP4").exists(), "videos at the event's top");
     let vids = s.lib().videos(ev).unwrap();
