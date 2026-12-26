@@ -68,8 +68,9 @@ pub struct Tiff<'a> {
 impl<'a> Tiff<'a> {
     pub fn new(buf: &'a [u8]) -> Result<Self> {
         let endian = match buf.get(0..4) {
-            Some(b"II*\0") => Endian::Little,
-            Some(b"MM\0*") => Endian::Big,
+            // 42, or what Panasonic (RW2) and Olympus (ORF) write in its place.
+            Some(b"II*\0" | b"IIU\0" | b"IIRO" | b"IIRS") => Endian::Little,
+            Some(b"MM\0*" | b"MMOR") => Endian::Big,
             _ => bail!("not a TIFF file"),
         };
         Ok(Self { buf, endian })
@@ -77,6 +78,11 @@ impl<'a> Tiff<'a> {
 
     pub fn endian(&self) -> Endian {
         self.endian
+    }
+
+    /// The same file read as if it began at `start`: a maker note that counts its offsets from itself.
+    pub fn rebased(&self, start: usize) -> Option<Self> {
+        Some(Self { buf: self.buf.get(start..)?, endian: self.endian })
     }
 
     /// Offset of IFD0.
@@ -294,6 +300,15 @@ mod tests {
         put_ifd(&mut b, le, 8, &[(TAG_SUB_IFDS, LONG, 3, 90_000)], 0);
         let ifds = read_ifds(&b).unwrap();
         assert!(ifds[0].entries[0].values.is_empty());
+    }
+
+    #[test]
+    fn reads_the_tiff_files_panasonic_and_olympus_number_their_own_way() {
+        for (le, number) in [(true, b"U\0"), (true, b"RO"), (true, b"RS"), (false, b"OR")] {
+            let mut b = chain(le);
+            b[2..4].copy_from_slice(number);
+            assert_eq!(read_ifds(&b).unwrap().len(), read_ifds(&chain(le)).unwrap().len(), "{number:?}");
+        }
     }
 
     #[test]

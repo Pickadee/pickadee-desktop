@@ -21,7 +21,6 @@ use sha2::{Digest, Sha256};
 const MANIFEST: &str = "manifest.csv";
 const HEADER: &str = "file,sha256,bytes,tier,verdict,reasons,species_scientific,species_english,make,model,format,burst,source,licence";
 const CARD: &str = "README.md";
-const RAW_EXTENSIONS: &[&str] = &["arw", "nef", "cr2", "cr3", "raf", "orf", "rw2", "dng"];
 
 #[derive(Default)]
 pub struct Options<'a> {
@@ -341,7 +340,7 @@ fn raws(folder: &Path) -> Result<Vec<PathBuf>> {
     let mut out = Vec::new();
     for entry in fs::read_dir(folder).with_context(|| format!("reading {}", folder.display()))? {
         let path = entry?.path();
-        let raw = path.extension().is_some_and(|e| RAW_EXTENSIONS.iter().any(|r| e.eq_ignore_ascii_case(r)));
+        let raw = path.extension().is_some_and(|e| pickadee_raw::RAW_EXTENSIONS.iter().any(|r| e.eq_ignore_ascii_case(r)));
         if raw && path.is_file() {
             out.push(path);
         }

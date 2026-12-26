@@ -91,9 +91,9 @@ pub fn small_jpeg_in(raw: &[u8], min_width: u32) -> Result<Vec<u8>> {
     small_jpeg_from(&mut Cursor::new(raw), raw.len() as u64, min_width)
 }
 
-/// The same from `r`, `len` bytes, read from its start: the head; at most `SIZE_PROBE` bytes of
-/// each JPEG's start the head doesn't hold, for its width; then the chosen JPEG, unless the head
-/// holds it.
+/// The same from `r`, `len` bytes, read from its start: the head; `SIZE_PROBE` bytes of each
+/// JPEG's start the head doesn't hold, for its width (four times that when it isn't there); then
+/// the chosen JPEG, unless the head holds it.
 pub fn small_jpeg_from<R: Read + Seek>(r: &mut R, len: u64, min_width: u32) -> Result<Vec<u8>> {
     let mut head = head_of(r)?;
     if is_heif(&head) {
@@ -102,9 +102,13 @@ pub fn small_jpeg_from<R: Read + Seek>(r: &mut R, len: u64, min_width: u32) -> R
     }
     let mut sized = Vec::new();
     for range in embedded_jpegs(&head, len)? {
-        let probe = range_of(r, &head, ByteRange { offset: range.offset, len: range.len.min(SIZE_PROBE) })?;
-        if let Some((w, _)) = jpeg_size(&probe) {
-            sized.push((w, range));
+        // A second, longer look for a JPEG that starts with its EXIF and XMP, as a Fuji's does.
+        for probe in [SIZE_PROBE, 4 * SIZE_PROBE] {
+            let start = range_of(r, &head, ByteRange { offset: range.offset, len: range.len.min(probe) })?;
+            if let Some((w, _)) = jpeg_size(&start) {
+                sized.push((w, range));
+                break;
+            }
         }
     }
     let pick = sized
@@ -211,6 +215,24 @@ mod tests {
         assert_eq!(read_small_jpeg(file.path(), 1600).unwrap(), slice(preview), "a file reads the same");
         assert_eq!(read_embedded_jpeg(file.path()).unwrap(), slice(full));
         assert_eq!(full_jpeg_in(&b).unwrap(), slice(full), "and so do its bytes in memory");
+    }
+
+    /// A Fuji JPEG holds 64 KB of EXIF, then its XMP, before its size: 78 KB in on an X-S10.
+    #[test]
+    fn finds_the_size_of_a_jpeg_that_starts_with_its_exif_and_xmp() {
+        let mut jpeg = vec![0xFF, 0xD8];
+        for len in [65_448u16, 12_288] {
+            jpeg.extend([0xFF, 0xE1]);
+            jpeg.extend(len.to_be_bytes());
+            jpeg.resize(jpeg.len() + len as usize - 2, 0);
+        }
+        jpeg.extend([0xFF, 0xC0, 0x00, 0x11, 0x08, 0x0B, 0x80, 0x11, 0x40]); // 4416 px wide
+        jpeg.resize(100_000, 0);
+        let le = true;
+        let mut b = header(le, 8, 700_000);
+        put_ifd(&mut b, le, 8, &[(TAG_JPEG_OFFSET, 4, 1, 600_000), (TAG_JPEG_LENGTH, 4, 1, 100_000)], 0);
+        b[600_000..].copy_from_slice(&jpeg);
+        assert_eq!(small_jpeg_in(&b, 320).unwrap(), jpeg);
     }
 
     /// A folder and a file named in Chinese read like any other.

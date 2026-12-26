@@ -50,7 +50,6 @@ pub const TECHNICAL: &[&str] = &["soft", "missed-focus", "soft-eye"];
 /// The reject reasons a check stands for.
 pub const REASONS_SUGGESTED: &[&str] =
     &["soft", "missed-focus", "soft-eye", "eye-hidden", "cut-off", "no-subject", "overexposed", "underexposed"];
-const RAW_EXTENSIONS: &[&str] = &["ARW", "NEF", "DNG"];
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
 pub struct Sample {
@@ -373,7 +372,7 @@ pub fn load_samples(dir: &Path, threads: usize, models: Option<&Mutex<Models>>) 
         .filter(|p| {
             p.extension()
                 .and_then(|e| e.to_str())
-                .is_some_and(|e| RAW_EXTENSIONS.contains(&e.to_ascii_uppercase().as_str()))
+                .is_some_and(|e| pickadee_raw::RAW_EXTENSIONS.contains(&e.to_ascii_uppercase().as_str()))
         })
         .collect();
     paths.sort();

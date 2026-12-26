@@ -846,12 +846,12 @@ Related: [How do I get disk space back?](/docs/space/free-space)
 "##),
 ("start/files", r##"---
 title: Which photo and video files does Pickadee open?
-description: From a card, Pickadee imports ARW, NEF and DNG raw files, JPG and HEIF photos, and MP4 and MOV videos.
+description: Pickadee opens raw files from Sony, Nikon, Canon, Fujifilm, Olympus, OM System and Panasonic cameras, DNG, JPG and HEIF photos, and MP4 and MOV videos.
 ---
 
 # Which photo and video files does Pickadee open?
 
-From a camera card, Pickadee imports raw files (ARW, NEF, DNG), JPG and HEIF photos, and MP4 and MOV videos. A raw file holds the data from the camera's sensor before it is turned into a finished picture.
+From a camera card, Pickadee imports raw files, JPG and HEIF photos, and MP4 and MOV videos. A raw file holds the data from the camera's sensor before it is turned into a finished picture.
 
 ## Photos on a card
 
@@ -859,7 +859,7 @@ Pickadee looks in the card's `DCIM` folder.
 
 | Kind | File endings |
 | --- | --- |
-| Raw | `.ARW`, `.NEF`, `.DNG` |
+| Raw | `.ARW`, `.NEF`, `.CR2`, `.CR3`, `.RAF`, `.ORF`, `.RW2`, `.DNG` |
 | JPG | `.JPG`, `.JPEG` |
 | HEIF | `.HIF`, `.HEIC`, `.HEIF` |
 
@@ -867,15 +867,25 @@ A JPG or HEIF with the same name as a raw file, in the same folder, counts as on
 
 HEIF photos need an HEVC decoder in Windows. Pickadee does not include one, and without it those photos cannot be shown.
 
+## Raw files by camera
+
+| Camera | File ending |
+| --- | --- |
+| Sony | `.ARW` |
+| Nikon | `.NEF` |
+| Canon | `.CR2`, `.CR3` |
+| Fujifilm | `.RAF` |
+| Olympus, OM System | `.ORF` |
+| Panasonic | `.RW2` |
+| Cameras, drones and phones that write DNG | `.DNG` |
+
+When a raw comes from a camera Pickadee can't decode yet, it shows the picture the camera stored inside the file, with a note naming the camera. The 1:1 view is then that picture and not the sensor's data. This is the case for Fujifilm cameras with an X-Trans sensor, and for Canon's smaller raw sizes (mRAW, sRAW).
+
 ## Videos on a card
 
 Pickadee imports MP4 and MOV videos from `DCIM`. It also imports MP4 clips from the separate clip folder that some cameras use, along with their small preview copy and information file when the card has them.
 
 Video import is on by default. You can turn off **Import videos** in **Settings**, under **Library**.
-
-## Folders already in your library
-
-For event folders that were in your library before, Pickadee also lists CR2, CR3, RAF, ORF and RW2 files. Card import does not take these.
 
 ## Other files
 

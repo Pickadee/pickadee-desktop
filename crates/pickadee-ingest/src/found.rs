@@ -11,10 +11,7 @@ use anyhow::{Context, Result};
 use chrono::NaiveDate;
 
 use crate::found_clips;
-use crate::scan::{ScannedPhoto, pair_companions, scan_one};
-
-/// The raw formats found in an event folder (JPG, JPEG and HEIF are photos too).
-pub const FOUND_RAWS: &[&str] = &["ARW", "NEF", "DNG", "CR2", "CR3", "RAF", "ORF", "RW2"];
+use crate::scan::{RAW_EXTENSIONS, ScannedPhoto, pair_companions, scan_one};
 
 /// Subfolders holding videos, never photos to cull: a camera's video structure (Sony's) and the
 /// `Video` folder Pickadee imports clips into (video import design, §2.3).
@@ -129,7 +126,7 @@ pub fn walk_in(folder: &Path, enter: &dyn Fn(&Path) -> Result<bool>) -> Result<V
         .map(|(f, _)| f)
         .filter(|f| !f.file_name().and_then(|n| n.to_str()).is_some_and(is_dxo_output))
         .collect::<Vec<_>>();
-    Ok(pair_companions(photos, FOUND_RAWS)
+    Ok(pair_companions(photos, RAW_EXTENSIONS)
         .into_iter()
         .map(|(path, companion)| {
             let in_rejects = path.strip_prefix(folder).ok().and_then(Path::parent).is_some_and(|rel| {
@@ -192,7 +189,7 @@ fn others_in(dir: &Path, kind: &dyn Fn(&Path) -> Option<bool>) -> Result<bool> {
 /// A file `walk` takes for a photo, companions of a raw among them.
 fn is_photo(path: &Path) -> bool {
     let ext = path.extension().and_then(|e| e.to_str()).unwrap_or_default();
-    (FOUND_RAWS.iter().chain(&["JPG", "JPEG"]).chain(pickadee_raw::HEIF_EXTENSIONS)).any(|e| ext.eq_ignore_ascii_case(e))
+    (RAW_EXTENSIONS.iter().chain(&["JPG", "JPEG"]).chain(pickadee_raw::HEIF_EXTENSIONS)).any(|e| ext.eq_ignore_ascii_case(e))
         && !path.file_name().and_then(|n| n.to_str()).is_some_and(is_dxo_output)
 }
 

@@ -1,0 +1,27 @@
+file	make	model	year	facts	small jpeg	full jpeg	sensor
+Blackmagic - Micro Cinema Camera - 12bit (16_9) 4c65b8cd.dng				no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Lossy JPEG decompression failed: Decoding(DecodingError { format: Exact(Jpeg), underlying: Some(Error parsing SOF segment. Reason:The library can only parse 8-bit images, the image has 12 bits of precision) })
+Canon - EOS 40D - sRAW2 (sRAW) (3_2) ba644e7d.CR2	Canon	Canon EOS 40D	2017	ok	1936x1288	1936x1288	FAILED Canon EOS 40D: not a colour-filter-array image
+Canon - EOS R5 - 3_2 a5f4935e.CR3	Canon	Canon EOS R5	2021	ok	1620x1080	5088x3392	5088x3392 RGGB
+Canon - EOS R5 Mark II - CRAW (3_2) 6a597497.CR3	Canon	Canon EOS R5m2	2024	ok	1620x1080	5088x3392	5088x3392 RGGB
+Canon - EOS R6 - 3_2 74abb0a1.CR3	Canon	Canon EOS R6	2021	ok	1620x1080	3408x2272	3408x2272 RGGB
+Canon - EOS R6 Mark II - 3_2 51ae1e67.cr3	Canon	Canon EOS R6m2	2023	ok	1620x1080	3744x2496	3744x2496 RGGB
+Canon - EOS R7 - 3_2 10a18e3f.CR3	Canon	Canon EOS R7	2022	ok	1620x1080	6960x4640	6960x4640 RGGB
+Canon - EOS-1D X Mark III - 3_2 e5755d14.CR3	Canon	Canon EOS-1D X Mark III	2021	ok	1620x1080	5472x3648	5472x3648 RGGB
+Canon - PowerShot G1 - RAW (4_3) f39be5ac.crw				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	2144x1560 GMYC
+Fujifilm - X-S10 - 14bit 14bit compressed (3_2) 9419d140.RAF	FUJIFILM	X-S10	2020	ok	4416x2944	4416x2944	FAILED Fujifilm X-S10: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+GoPro - HERO10 Black - 16bit (4_3) f462ea1e.GPR	GoPro	HERO10 Black	2021	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	5568x4176 GBRG
+GoPro - HERO7 Black - 16bit (4_3) f7d8a5b6.GPR	GoPro	HERO7 Black	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4000x3000 RGGB
+Kodak - EOS DCS 3 - 8bit (4_3) dd05419f.TIF	KODAK	EOSDCS3C        FILE VERSION 3		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	1268x1016 GRBG
+Minolta - DiMAGE 5 - 4_3 d60bfd80.MRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	2048x1536 RGGB
+Minolta - RD 175 b7dfc1e9.MDC				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
+Nikon - D500 - 12bit 12bit compressed (Lossless) (3_2) 290ea97c.NEF	NIKON CORPORATION	NIKON D500	2018	ok	1620x1080	1620x1080	4176x2784 RGGB
+Nikon - Nikon COOLSCAN IV ED - uncompressed (4_3) 268d9a98.nef	Nikon	Nikon COOLSCAN IV ED		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Nikon Coolscan IV ED: not a colour-filter-array image
+Nikon - Z 6 - 12bit 12bit compressed (3_2) f0ab08da.NEF	NIKON CORPORATION	NIKON Z 6	2019	ok	1620x1080	1620x1080	4528x3018 RGGB
+OM System - TG-7 - 16bit (4_3) 4f7344c6.ORF	OM Digital Solutions	TG-7	2023	ok	3200x2400	3200x2400	4000x3000 GRBG
+Olympus - TG-6 - 16bit (4_3) edd6f928.ORF	OLYMPUS CORPORATION	TG-6	2019	ok	3200x2400	3200x2400	4000x3000 GRBG
+Panasonic - DMC-LX7 - 1_1 d142a23a.RW2	Panasonic	DMC-LX7	2023	ok	1920x1920	1920x1920	1368x1368 GRBG
+Pentax - K-30 - 12bit (3_2) 63eaa1ff.DNG	PENTAX	PENTAX K-30	2018	ok	4928x3264	4928x3264	4928x3264 RGGB
+RaspberryPi - RP_ov5647 - 3_2 12b4ff3a.raw	RaspberryPi	RP_ov5647	2020	ok	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
+Sigma - fp - 8bit (16_9) 80ae0b8f.DNG	SIGMA	SIGMA fp	2024	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	1920x1080 GBRG
+Sony - ILCE-7S - 14bit 14bit compressed (3_2) a35ebb2f.ARW	SONY	ILCE-7S	2017	ok	1616x1080	1616x1080	2768x1848 RGGB
+Sony - ILCE-9M3 - 14bit (3_2) 87a66c6b.ARW	SONY	ILCE-9M3	2024	ok	1616x1080	3936x2632	3936x2632 RGGB

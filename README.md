@@ -96,11 +96,11 @@ Press <kbd>?</kbd> on a photo to see them all.
 
 | | From a card |
 | --- | --- |
-| Raw | ARW, NEF, DNG |
+| Raw | ARW, NEF, CR2, CR3, RAF, ORF, RW2, DNG |
 | Photos | JPEG, HEIF (Windows needs an HEVC decoder to show HEIF) |
 | Videos | MP4, MOV |
 
-CR2, CR3, RAF, ORF and RW2 raws can't be imported from a card yet. Pickadee lists them when they are already in your library folder.
+What is read of each camera's raws is checked on the public samples of [raw.pixls.us](https://raw.pixls.us/): the results are in [cameras.tsv](crates/pickadee-raw/tests/cameras.tsv). Fujifilm raws from an X-Trans sensor show the camera's own JPEG for now.
 
 If your camera's raws don't open, please [open an issue](https://github.com/Pickadee/pickadee-desktop/issues) with its model.
 

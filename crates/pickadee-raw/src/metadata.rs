@@ -5,7 +5,9 @@
 use anyhow::{Context, Result};
 use chrono::{Duration, NaiveDateTime};
 
+use crate::cr3;
 use crate::heif::is_heif;
+use crate::preview::raf_jpeg;
 use crate::tiff::{Endian, Entry, Ifd, Tiff};
 
 const TAG_MAKE: u16 = 0x010F;
@@ -15,7 +17,7 @@ const TAG_ORIENTATION: u16 = 0x0112;
 const TAG_XMP: u16 = 0x02BC;
 /// Rating, as Windows and some cameras write it.
 const TAG_RATING: u16 = 0x4746;
-const TAG_EXIF_IFD: u16 = 0x8769;
+pub(crate) const TAG_EXIF_IFD: u16 = 0x8769;
 const TAG_GPS_IFD: u16 = 0x8825;
 const TAG_EXPOSURE_TIME: u16 = 0x829A;
 const TAG_F_NUMBER: u16 = 0x829D;
@@ -23,11 +25,13 @@ const TAG_ISO: u16 = 0x8827;
 const TAG_DATE_TIME_ORIGINAL: u16 = 0x9003;
 const TAG_OFFSET_TIME_ORIGINAL: u16 = 0x9011;
 const TAG_FOCAL_LENGTH: u16 = 0x920A;
-const TAG_MAKER_NOTE: u16 = 0x927C;
+pub(crate) const TAG_MAKER_NOTE: u16 = 0x927C;
 const TAG_SUBSEC_TIME_ORIGINAL: u16 = 0x9291;
 const TAG_BODY_SERIAL: u16 = 0xA431;
 const TAG_LENS_MODEL: u16 = 0xA434;
 const SONY_FOCUS_LOCATION: u16 = 0x2027;
+/// RW2 keeps the ISO in its first IFD, not in the EXIF.
+const TAG_PANASONIC_ISO: u16 = 0x0017;
 /// Sony maker notes may start with this before their IFD.
 const SONY_PREFIX: &[u8; 12] = b"SONY DSC \0\0\0";
 /// What a JPEG's EXIF and XMP APP1 segments start with.
@@ -93,36 +97,71 @@ impl AfPoint {
 
 /// Reads the metadata from the first part of a raw file (`HEAD_LEN` bytes is enough).
 pub fn read_metadata(head: &[u8]) -> Result<Metadata> {
-    let tiff = Tiff::new(head)?;
-    let ifd0 = tiff.ifd_at(tiff.first_ifd()?).context("IFD0 lies outside the bytes read")?;
-    let mut m = Metadata {
-        make: text(&tiff, &ifd0, TAG_MAKE),
-        model: text(&tiff, &ifd0, TAG_MODEL),
+    if cr3::is_cr3(head) {
+        // Canon keeps the camera and the exposure in two TIFF files of their own.
+        let (tiff, ifd0) = first_ifd(cr3::tiff(head, b"CMT1").context("the CR3 has no EXIF")?)?;
+        let mut m = camera(&tiff, &ifd0);
+        if let Some((tiff, exif)) = cr3::tiff(head, b"CMT2").and_then(|t| first_ifd(t).ok()) {
+            exposure(&mut m, &tiff, &exif);
+        }
+        m.rating = xmp_rating(head);
+        return Ok(m);
+    }
+    let (tiff, ifd0) = first_ifd(exif_tiff(head).context("the camera's JPEG has no EXIF")?)?;
+    let mut m = camera(&tiff, &ifd0);
+    if let Some(exif) = ifd0.value(TAG_EXIF_IFD).and_then(|o| tiff.ifd_at(o)) {
+        exposure(&mut m, &tiff, &exif);
+    }
+    m.iso = m.iso.or(ifd0.value(TAG_PANASONIC_ISO));
+    Ok(m)
+}
+
+/// The TIFF structure that holds a raw file's EXIF: the file itself, or the one in a Fuji RAF's JPEG.
+fn exif_tiff(head: &[u8]) -> Option<&[u8]> {
+    match raf_jpeg(head) {
+        Some(jpeg) => jpeg_app1(head.get(jpeg.offset as usize..)?, JPEG_EXIF),
+        None => Some(head),
+    }
+}
+
+fn first_ifd(tiff: &[u8]) -> Result<(Tiff<'_>, Ifd)> {
+    let tiff = Tiff::new(tiff)?;
+    let ifd = tiff.ifd_at(tiff.first_ifd()?).context("IFD0 lies outside the bytes read")?;
+    Ok((tiff, ifd))
+}
+
+/// What the first IFD says: the camera, how it was held, the stars given in it.
+fn camera(tiff: &Tiff, ifd0: &Ifd) -> Metadata {
+    Metadata {
+        make: text(tiff, ifd0, TAG_MAKE),
+        model: text(tiff, ifd0, TAG_MODEL),
         orientation: ifd0.value(TAG_ORIENTATION).map(|v| v as u16),
         rating: match ifd0.entry(TAG_XMP).and_then(|e| tiff.bytes(e)) {
             Some(xmp) => xmp_rating(xmp),
             None => ifd0.value(TAG_RATING).and_then(|v| stars(i64::from(v))),
         },
         ..Metadata::default()
-    };
-    let Some(exif) = ifd0.value(TAG_EXIF_IFD).and_then(|o| tiff.ifd_at(o)) else { return Ok(m) };
-    m.lens = text(&tiff, &exif, TAG_LENS_MODEL);
-    m.serial = text(&tiff, &exif, TAG_BODY_SERIAL);
+    }
+}
+
+/// What the EXIF IFD adds.
+fn exposure(m: &mut Metadata, tiff: &Tiff, exif: &Ifd) {
+    m.lens = text(tiff, exif, TAG_LENS_MODEL);
+    m.serial = text(tiff, exif, TAG_BODY_SERIAL);
     m.iso = exif.value(TAG_ISO);
     m.exposure = exif.entry(TAG_EXPOSURE_TIME).and_then(|e| tiff.rational_parts(e));
     m.f_number = exif.entry(TAG_F_NUMBER).and_then(|e| tiff.rational(e));
     m.focal_mm = exif.entry(TAG_FOCAL_LENGTH).and_then(|e| tiff.rational(e));
-    m.capture = text(&tiff, &exif, TAG_DATE_TIME_ORIGINAL).and_then(|dto| {
+    m.capture = text(tiff, exif, TAG_DATE_TIME_ORIGINAL).and_then(|dto| {
         parse_capture(
             &dto,
-            text(&tiff, &exif, TAG_SUBSEC_TIME_ORIGINAL).as_deref(),
-            text(&tiff, &exif, TAG_OFFSET_TIME_ORIGINAL).as_deref(),
+            text(tiff, exif, TAG_SUBSEC_TIME_ORIGINAL).as_deref(),
+            text(tiff, exif, TAG_OFFSET_TIME_ORIGINAL).as_deref(),
         )
     });
     if m.make.as_deref().is_some_and(|make| make.eq_ignore_ascii_case("SONY")) {
-        m.af_point = exif.entry(TAG_MAKER_NOTE).and_then(|e| sony_af_point(&tiff, e));
+        m.af_point = exif.entry(TAG_MAKER_NOTE).and_then(|e| sony_af_point(tiff, e));
     }
-    Ok(m)
 }
 
 /// Metadata from the first part of a raw file or of a JPEG (whose EXIF sits in an APP1 segment,
@@ -152,14 +191,20 @@ pub fn read_metadata_any(head: &[u8]) -> Result<Metadata> {
 /// Where the camera says the photo was taken, as (latitude, longitude) in degrees, from the first
 /// part of a raw file or of a JPEG. None without a GPS block, or without a position in it.
 pub fn read_gps(head: &[u8]) -> Option<(f64, f64)> {
-    let head = match head {
-        [0xFF, 0xD8, ..] => jpeg_app1(head, JPEG_EXIF)?,
-        _ if is_heif(head) => heif_exif(head)?,
-        _ => head,
+    // A CR3's GPS block is a TIFF file of its own; elsewhere the first IFD says where it is.
+    let (tiff, gps) = match cr3::tiff(head, b"CMT4") {
+        Some(own) => first_ifd(own).ok()?,
+        None => {
+            let (tiff, ifd0) = first_ifd(match head {
+                [0xFF, 0xD8, ..] => jpeg_app1(head, JPEG_EXIF)?,
+                _ if is_heif(head) => heif_exif(head)?,
+                _ => exif_tiff(head)?,
+            })
+            .ok()?;
+            let gps = tiff.ifd_at(ifd0.value(TAG_GPS_IFD)?)?;
+            (tiff, gps)
+        }
     };
-    let tiff = Tiff::new(head).ok()?;
-    let ifd0 = tiff.ifd_at(tiff.first_ifd().ok()?)?;
-    let gps = tiff.ifd_at(ifd0.value(TAG_GPS_IFD)?)?;
     // Latitude (tag 2) and longitude (4) are degrees, minutes, seconds; tags 1 and 3 the hemisphere.
     let coordinate = |tag: u16, south_or_west: &str, max: f64| {
         let bytes = tiff.bytes(gps.entry(tag + 1).filter(|e| e.count == 3)?)?;
@@ -340,6 +385,16 @@ mod tests {
         assert!((fx - 0.4764).abs() < 0.0001 && (fy - 0.7270).abs() < 0.0001);
     }
 
+    #[test]
+    fn reads_the_iso_a_panasonic_raw_keeps_in_its_first_ifd() {
+        let le = true;
+        let mut b = header(le, 8, 128);
+        b[2] = 0x55;
+        put_ifd(&mut b, le, 8, &[(TAG_PANASONIC_ISO, 3, 1, 400), (TAG_EXIF_IFD, 4, 1, 60)], 0);
+        put_ifd(&mut b, le, 60, &[], 0);
+        assert_eq!(read_metadata(&b).unwrap().iso, Some(400));
+    }
+
     /// A HEIF photo's EXIF, wherever it is in the file, its stars, and the AF point where it is on
     /// the picture once turned: the picture itself comes out upright.
     #[test]
@@ -457,9 +512,15 @@ mod tests {
 
     #[test]
     fn reads_the_gps_position() {
+        assert_eq!(read_gps(&sony_file()), None, "no GPS block");
+        let (lat, lon) = read_gps(&gps_file().0).unwrap();
+        assert!((lat + 1.51).abs() < 1e-9 && (lon - 103.75).abs() < 1e-9, "{lat} {lon}");
+    }
+
+    /// `sony_file` taken at 1.51° S, 103.75° E, and where its GPS block is.
+    fn gps_file() -> (Vec<u8>, u32) {
         let le = true;
         let mut b = sony_file();
-        assert_eq!(read_gps(&b), None, "no GPS block");
         let at = b.len();
         b.resize(at + 200, 0);
         put_ifd(&mut b, le, 8, &[(TAG_GPS_IFD, 4, 1, at as u32)], 0);
@@ -477,18 +538,47 @@ mod tests {
                 put32(&mut b, le, start + i * 8 + 4, 1);
             }
         }
-        let (lat, lon) = read_gps(&b).unwrap();
-        assert!((lat + 1.51).abs() < 1e-9 && (lon - 103.75).abs() < 1e-9, "{lat} {lon}");
+        (b, at as u32)
+    }
+
+    /// A Canon CR3 keeps the camera, the exposure and the position in three TIFF files of its own.
+    #[test]
+    fn reads_the_exif_and_the_position_of_a_canon_cr3() {
+        let (mut exposure, (mut position, gps_at)) = (sony_file(), gps_file());
+        put32(&mut exposure, true, 4, 300); // its first IFD is the EXIF one
+        put32(&mut position, true, 4, gps_at);
+        let (cr3, _) = crate::cr3::tests::cr3(&sony_file(), &exposure, &position);
+        assert_eq!(read_metadata_any(&cr3).unwrap(), read_metadata(&sony_file()).unwrap());
+        assert_eq!(read_gps(&cr3), read_gps(&gps_file().0));
+    }
+
+    /// A Fuji RAF's EXIF is in the camera's JPEG, which the RAF's own header points at.
+    #[test]
+    fn reads_the_exif_and_the_position_of_a_fuji_raf() {
+        let raf = |tiff: &[u8]| {
+            let mut raf = vec![0; 148];
+            raf[..16].copy_from_slice(b"FUJIFILMCCD-RAW ");
+            let jpeg = jpeg_with(tiff);
+            raf[84..92].copy_from_slice(&[&148u32.to_be_bytes()[..], &(jpeg.len() as u32).to_be_bytes()].concat());
+            [raf, jpeg].concat()
+        };
+        assert_eq!(read_metadata_any(&raf(&sony_file())).unwrap(), read_metadata(&sony_file()).unwrap());
+        assert_eq!(read_gps(&raf(&gps_file().0)), read_gps(&gps_file().0));
+    }
+
+    /// A JPEG whose EXIF is `tiff`.
+    fn jpeg_with(tiff: &[u8]) -> Vec<u8> {
+        let mut jpeg = vec![0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x04, 0x00, 0x00, 0xFF, 0xE1];
+        jpeg.extend_from_slice(&((tiff.len() + 8) as u16).to_be_bytes());
+        jpeg.extend_from_slice(b"Exif\0\0");
+        jpeg.extend_from_slice(tiff);
+        jpeg.extend_from_slice(&[0xFF, 0xD9]);
+        jpeg
     }
 
     #[test]
     fn reads_exif_from_a_jpeg() {
-        let tiff = sony_file();
-        let mut jpeg = vec![0xFF, 0xD8, 0xFF, 0xE0, 0x00, 0x04, 0x00, 0x00, 0xFF, 0xE1];
-        jpeg.extend_from_slice(&((tiff.len() + 8) as u16).to_be_bytes());
-        jpeg.extend_from_slice(b"Exif\0\0");
-        jpeg.extend_from_slice(&tiff);
-        jpeg.extend_from_slice(&[0xFF, 0xD9]);
+        let jpeg = jpeg_with(&sony_file());
         let m = read_metadata_any(&jpeg).unwrap();
         assert_eq!(m.model.as_deref(), Some("ILCE-6700"));
         assert_eq!(m.iso, Some(3200));

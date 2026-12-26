@@ -1,4 +1,4 @@
-//! The photos on a card (spec §6.2): ARW, NEF, DNG, JPG and HEIF under `DCIM`. A JPG or HEIF with the same
+//! The photos on a card (spec §6.2): raws, JPG and HEIF under `DCIM`. A JPG or HEIF with the same
 //! name as a raw in the same folder is that raw's companion: it is copied and moved with the raw, and
 //! is not a photo of its own. Videos are `clips`' part. Files are only read.
 
@@ -7,9 +7,8 @@ use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
 use chrono::{DateTime, Local, NaiveDateTime};
+pub use pickadee_raw::RAW_EXTENSIONS;
 use pickadee_raw::{HEIF_EXTENSIONS, Metadata, read_head, read_metadata_any};
-
-pub const RAW_EXTENSIONS: &[&str] = &["ARW", "NEF", "DNG"];
 
 #[derive(Clone, Debug, PartialEq)]
 pub struct ScannedPhoto {
@@ -200,6 +199,23 @@ mod tests {
         );
         assert_eq!(photos[4].metadata.rating, None, "no packet: the file doesn't say");
         assert_eq!(photos[0].metadata.rating, Some(0));
+    }
+
+    /// A raw whose EXIF can't be read is still taken, dated by its file.
+    #[test]
+    fn takes_every_raw_format_from_a_card_with_the_jpg_beside_it() {
+        let card = tempfile::tempdir().unwrap();
+        let dcim = card.path().join("DCIM").join("100MSDCF");
+        std::fs::create_dir_all(&dcim).unwrap();
+        for ext in RAW_EXTENSIONS {
+            std::fs::write(dcim.join(format!("A{ext}.{ext}")), b"a raw").unwrap();
+        }
+        std::fs::write(dcim.join("ARAF.JPG"), b"its jpeg").unwrap();
+        let photos = scan_card(card.path()).unwrap();
+        assert_eq!(photos.len(), RAW_EXTENSIONS.len());
+        assert!(photos.iter().all(|p| p.time_from_file));
+        let raf = photos.iter().find(|p| p.original_name == "ARAF.RAF").unwrap();
+        assert_eq!(raf.companion.as_ref().and_then(|c| c.file_name()).unwrap(), "ARAF.JPG");
     }
 
     #[test]
