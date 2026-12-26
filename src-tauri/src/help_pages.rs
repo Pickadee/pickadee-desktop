@@ -869,7 +869,7 @@ FinePix F550EXR, FinePix F770EXR, FinePix HS30EXR, FinePix HS33EXR, FinePix HS50
 
 ### Leica
 
-CL, M10, M10-R, M (Typ 240), Q2, Q (Typ 116), SL2, SL (Typ 601), X2
+C (Typ 112), C-Lux, CL, D-LUX 4, D-LUX 5, D-LUX 6, D-Lux 7, D-LUX (Typ 109), M10, M10-R, M (Typ 240), Q2, Q (Typ 116), SL2, SL (Typ 601), V-Lux 4, V-Lux 5, V-LUX (Typ 114), X2
 
 ### Nikon
 
@@ -925,7 +925,7 @@ See also [the file types Pickadee opens](/docs/start/files).
 "##),
 ("start/files", r##"---
 title: Which photo and video files does Pickadee open?
-description: Pickadee opens raw files from Sony, Nikon, Canon, Fujifilm, Olympus, OM System, Panasonic, Pentax and Samsung cameras, DNG, JPG and HEIF photos, and MP4 and MOV videos.
+description: Pickadee opens raw files from Sony, Nikon, Canon, Fujifilm, Olympus, OM System, Panasonic, Leica, Pentax and Samsung cameras, DNG, JPG and HEIF photos, and MP4 and MOV videos.
 ---
 
 # Which photo and video files does Pickadee open?
@@ -938,7 +938,7 @@ Pickadee looks in the card's `DCIM` folder.
 
 | Kind | File endings |
 | --- | --- |
-| Raw | `.ARW`, `.NEF`, `.NRW`, `.CR2`, `.CR3`, `.RAF`, `.ORF`, `.RW2`, `.PEF`, `.SRW`, `.DNG` |
+| Raw | `.ARW`, `.NEF`, `.NRW`, `.CR2`, `.CR3`, `.RAF`, `.ORF`, `.RW2`, `.RWL`, `.PEF`, `.SRW`, `.DNG` |
 | JPG | `.JPG`, `.JPEG` |
 | HEIF | `.HIF`, `.HEIC`, `.HEIF` |
 
@@ -956,6 +956,7 @@ HEIF photos need an HEVC decoder in Windows. Pickadee does not include one, and 
 | Fujifilm | `.RAF` |
 | Olympus, OM System | `.ORF` |
 | Panasonic | `.RW2` |
+| Leica | `.DNG`, `.RWL` |
 | Pentax | `.PEF` |
 | Samsung | `.SRW` |
 | Cameras, drones and phones that write DNG | `.DNG` |
