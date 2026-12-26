@@ -12,6 +12,7 @@ use anyhow::{Context, Result};
 
 use crate::heif::{heif_jpeg, is_heif};
 use crate::preview::{ByteRange, embedded_jpegs, jpeg_size, largest_jpeg};
+use crate::tiff::ifds_reach;
 
 /// How much of a raw file is read to find its structure. On an A6700 ARW the maker note
 /// ends within the first 43 KB and the IFD of the big JPEG sits about 138 KB in.
@@ -73,7 +74,7 @@ pub fn full_jpeg_in(raw: &[u8]) -> Result<Cow<'_, [u8]>> {
     if is_heif(raw) {
         return Ok(Cow::Owned(heif_jpeg(raw, None)?));
     }
-    let range = largest_jpeg(&raw[..raw.len().min(HEAD_LEN)], raw.len() as u64)?;
+    let range = largest_jpeg(&head_of(&mut Cursor::new(raw))?, raw.len() as u64)?;
     let jpeg = raw.get(range.offset as usize..(range.offset + range.len) as usize);
     Ok(Cow::Borrowed(jpeg.context("the JPEG reaches past the file")?))
 }
@@ -121,10 +122,21 @@ pub fn small_jpeg_from<R: Read + Seek>(r: &mut R, len: u64, min_width: u32) -> R
     Ok(range_of(r, &head, pick)?)
 }
 
-/// The first `HEAD_LEN` bytes of `r` (fewer in a smaller file), from where it is: its start.
+/// How far the head grows for an IFD that lies beyond `HEAD_LEN`.
+const HEAD_MAX: u64 = 4 * 1024 * 1024;
+
+/// The first `HEAD_LEN` bytes of `r` (fewer in a smaller file), from where it is: its start. More
+/// when they point at an IFD farther on, up to `HEAD_MAX`: the JPEG may be described there.
 fn head_of<R: Read>(r: &mut R) -> std::io::Result<Vec<u8>> {
     let mut head = Vec::with_capacity(HEAD_LEN);
     (&mut *r).take(HEAD_LEN as u64).read_to_end(&mut head)?;
+    // An IFD read this way may point at one farther still.
+    for _ in 0..3 {
+        let Some(reach) = ifds_reach(&head).filter(|&reach| reach <= HEAD_MAX) else { break };
+        if (&mut *r).take(reach - head.len() as u64).read_to_end(&mut head)? == 0 {
+            break;
+        }
+    }
     Ok(head)
 }
 
@@ -233,6 +245,30 @@ mod tests {
         put_ifd(&mut b, le, 8, &[(TAG_JPEG_OFFSET, 4, 1, 600_000), (TAG_JPEG_LENGTH, 4, 1, 100_000)], 0);
         b[600_000..].copy_from_slice(&jpeg);
         assert_eq!(small_jpeg_in(&b, 320).unwrap(), jpeg);
+    }
+
+    /// A Nikon 1 keeps the IFD of its JPEG after a maker note of a megabyte, past the head.
+    #[test]
+    fn reads_on_to_an_ifd_that_lies_beyond_the_head() {
+        let le = true;
+        let ifd_at = HEAD_LEN + 500_000;
+        let jpeg = ifd_at + 300..ifd_at + 40_300;
+        let mut b = header(le, 8, jpeg.end);
+        put_ifd(&mut b, le, 8, &[(crate::tiff::TAG_SUB_IFDS, 4, 1, ifd_at as u32)], 0);
+        put_ifd(&mut b, le, ifd_at, &[(TAG_JPEG_OFFSET, 4, 1, jpeg.start as u32), (TAG_JPEG_LENGTH, 4, 1, 40_000)], 0);
+        // Start of image, then a start-of-frame: 8 bits, 120 px high, 1616 wide.
+        let start = [0xFF, 0xD8, 0xFF, 0xC0, 0x00, 0x11, 0x08, 0x00, 0x78, 0x06, 0x50];
+        b[jpeg.start..jpeg.start + 11].copy_from_slice(&start);
+        assert_eq!(small_jpeg_in(&b, 320).unwrap(), b[jpeg.clone()]);
+        assert_eq!(&full_jpeg_in(&b).unwrap()[..], &b[jpeg.clone()], "its bytes in memory");
+        assert_eq!(read_embedded_jpeg(temp_file(&b).path()).unwrap(), b[jpeg], "a file");
+
+        // An IFD said to be farther than any head may grow is left unread, and nothing more is read.
+        let mut far = header(le, 8, HEAD_LEN + 1000);
+        put_ifd(&mut far, le, 8, &[(crate::tiff::TAG_SUB_IFDS, 4, 1, 3_000_000_000)], 0);
+        let mut f = Counting { inner: Cursor::new(&far[..]), read: 0, seeks: 0 };
+        assert!(small_jpeg_from(&mut f, far.len() as u64, 320).is_err());
+        assert_eq!(f.read, HEAD_LEN as u64);
     }
 
     /// A folder and a file named in Chinese read like any other.

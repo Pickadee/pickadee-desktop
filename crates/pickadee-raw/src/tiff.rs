@@ -220,22 +220,45 @@ pub fn read_ifds(buf: &[u8]) -> Result<Vec<Ifd>> {
     let tiff = Tiff::new(buf)?;
     let first = tiff.first_ifd()?;
     let mut out = Vec::new();
-    walk_chain(&tiff, first, 0, &mut HashSet::new(), &mut out);
+    walk_chain(&tiff, first, 0, &mut HashSet::new(), &mut out, &mut Vec::new());
     Ok(out)
 }
 
-fn walk_chain(t: &Tiff, mut offset: u32, depth: usize, seen: &mut HashSet<u32>, out: &mut Vec<Ifd>) {
+/// What is read for an IFD that lies beyond the bytes at hand: room for its entries and their values.
+const IFD_ROOM: u64 = 64 * 1024;
+
+/// How many bytes of the file hold every IFD `buf` points to, when that is more than `buf` has:
+/// a Nikon 1 keeps the IFD of its JPEG after a maker note of a megabyte. None when `buf` holds
+/// them all, or isn't a TIFF.
+pub fn ifds_reach(buf: &[u8]) -> Option<u64> {
+    let tiff = Tiff::new(buf).ok()?;
+    let mut missed = Vec::new();
+    walk_chain(&tiff, tiff.first_ifd().ok()?, 0, &mut HashSet::new(), &mut Vec::new(), &mut missed);
+    missed.into_iter().map(|at| u64::from(at) + IFD_ROOM).filter(|&end| end > buf.len() as u64).max()
+}
+
+fn walk_chain(
+    t: &Tiff,
+    mut offset: u32,
+    depth: usize,
+    seen: &mut HashSet<u32>,
+    out: &mut Vec<Ifd>,
+    missed: &mut Vec<u32>,
+) {
     for _ in 0..MAX_CHAIN {
         if offset == 0 || !seen.insert(offset) {
             return;
         }
-        let Some((ifd, next)) = t.read_ifd(offset) else { return };
+        let Some((ifd, next)) = t.read_ifd(offset) else {
+            missed.push(offset);
+            return;
+        };
         let subs: Vec<u32> =
             ifd.entries.iter().filter(|e| e.tag == TAG_SUB_IFDS).flat_map(|e| e.values.iter().copied()).collect();
         out.push(ifd);
         if depth < MAX_DEPTH {
             for sub in subs {
-                walk_chain(t, sub, depth + 1, seen, out);
+                walk_chain(t, sub, depth + 1, seen, out, missed);
             }
         }
         offset = next;
