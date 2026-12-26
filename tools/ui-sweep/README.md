@@ -12,7 +12,7 @@ node tools\ui-sweep\sweep.mjs --approve                     # after the maintain
 ```
 
 Output in `data\dev\ui-sweep\latest\`: `proof.html`, the screenshots, `report.json`. The approved screens are in
-`data\dev\ui-sweep\approved\`. A run fails on a new fault, a failing checklist item or a failing request part.
+`data\dev\ui-sweep\approved\` of the main checkout, and a worktree uses and updates them there. A run fails on a new fault, a failing checklist item or a failing request part.
 A visual change doesn't fail it: it is shown on the proof page for a person to judge.
 
 ## What it checks on each screen, at 1440x900 and 1024x700

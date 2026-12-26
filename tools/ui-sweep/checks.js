@@ -32,7 +32,9 @@
     if (!top || c.contains(top) || top.contains(c) || (popup(top) && !popup(c))) continue;
     if (layer(top) && !layer(c)) behind++;
     // In a row that scrolls on, it comes out from under what lies over the row's end.
-    else if (box && !box.contains(top) && /(auto|scroll)/.test(getComputedStyle(box).overflowX) && box.scrollLeft + box.clientWidth < box.scrollWidth - 1)
+    else if (box && !box.contains(top) && /(auto|scroll)/.test(getComputedStyle(box).overflowX)
+      && box.scrollWidth - box.clientWidth - box.scrollLeft >= r.right - top.getBoundingClientRect().left
+      && top.getBoundingClientRect().left - box.getBoundingClientRect().left >= r.width)
       notices.push(["scrolled under", `${name(c)} under ${name(top)}`]);
     else faults.push(["covered", `${name(c)} under ${name(top)}`]);
   }

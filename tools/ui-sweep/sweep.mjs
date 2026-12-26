@@ -9,7 +9,7 @@
 //
 // Exit code 1 when a new fault, a checklist item or a request part fails.
 import { execSync } from "node:child_process";
-import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, copyFileSync, rmSync } from "node:fs";
+import { mkdirSync, writeFileSync, readFileSync, existsSync, readdirSync, copyFileSync, cpSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { connect, openBrowser } from "./cdp.mjs";
 
@@ -21,16 +21,29 @@ const only = arg("only", "")?.split(",").filter(Boolean) ?? [];
 const root = join(repo, "data", "dev", "ui-sweep");
 const latest = join(root, "latest"), approved = join(root, "approved");
 
+// The approved screens and the photos are in no commit, so a worktree uses the main checkout's.
+const main = (() => { try { return resolve(repo, execSync("git rev-parse --git-common-dir", { cwd: repo }).toString().trim(), ".."); } catch { return repo; } })();
+const shared = join(main, "data", "dev", "ui-sweep", "approved");
+
 // --approve: the latest run becomes the set later runs are compared with.
 if (flag("approve")) {
   if (!existsSync(latest)) { console.error("No run to approve yet."); process.exit(2); }
-  rmSync(approved, { recursive: true, force: true });
-  mkdirSync(approved, { recursive: true });
-  for (const f of readdirSync(latest)) if (f.endsWith(".png") && !f.endsWith(".diff.png")) copyFileSync(join(latest, f), join(approved, f));
-  copyFileSync(join(latest, "report.json"), join(approved, "report.json"));
+  for (const set of new Set([approved, shared])) {
+    rmSync(set, { recursive: true, force: true });
+    mkdirSync(set, { recursive: true });
+    for (const f of readdirSync(latest)) if (f.endsWith(".png") && !f.endsWith(".diff.png")) copyFileSync(join(latest, f), join(set, f));
+    copyFileSync(join(latest, "report.json"), join(set, "report.json"));
+  }
   console.log(`Approved ${readdirSync(approved).length - 1} screenshots.`);
   process.exit(0);
 }
+
+if (main !== repo && existsSync(shared)) {
+  rmSync(approved, { recursive: true, force: true });
+  cpSync(shared, approved, { recursive: true });
+}
+const birds = (at) => join(at, "data", "dev", "ui-photos");
+if (!existsSync(birds(repo)) && existsSync(birds(main))) cpSync(birds(main), birds(repo), { recursive: true });
 
 const config = JSON.parse(readFileSync(join(import.meta.dirname, "screens.json"), "utf8"));
 const screens = config.screens.filter((s) => !only.length || only.includes(s.name));
