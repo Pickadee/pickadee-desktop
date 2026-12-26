@@ -86,7 +86,10 @@ pub fn decode(bytes: &[u8]) -> Result<CfaImage> {
 /// Whether `decode`'s error says the file's data is broken, rather than a camera or layout it
 /// doesn't support.
 pub fn damaged(e: &anyhow::Error) -> bool {
-    e.chain().any(|c| matches!(c.downcast_ref(), Some(rawler::RawlerError::DecoderFailed { .. })))
+    // rawler gives a compression it doesn't know the same error, and only its words tell.
+    e.chain().any(|c| {
+        matches!(c.downcast_ref(), Some(e @ rawler::RawlerError::DecoderFailed { .. }) if !e.to_string().contains("not supported"))
+    })
 }
 
 #[cfg(test)]
@@ -96,5 +99,13 @@ mod tests {
     #[test]
     fn rejects_bytes_that_are_not_a_raw_file() {
         assert!(decode(b"definitely not a raw file").is_err());
+    }
+
+    /// What rawler says of a Nikon Z 9's High efficiency raw, then of a file cut short.
+    #[test]
+    fn a_compression_rawler_doesnt_support_is_no_damage() {
+        let says = |why: &str| damaged(&anyhow::Error::new(rawler::RawlerError::decoder_failed(why)).context("in it"));
+        assert!(!says("NEF compression Some(HighEfficency) is not supported"));
+        assert!(says("decompress_16le(): buffer too short (148940762 < 210510336)"));
     }
 }
