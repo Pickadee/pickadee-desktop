@@ -17,7 +17,6 @@
     group,
     text,
     pack,
-    size,
     here,
     selected,
     onpack,
@@ -30,8 +29,7 @@
     text: string;
     /** The open pack's id. */
     pack: string | null;
-    /** As the species' cards take them (DexCard). */
-    size: number;
+    /** As the species' cards take it (DexCard). */
     here: string;
     selected: string | null;
     onpack: (id: string | null) => void;
@@ -108,7 +106,7 @@
           <h3 class="dps-family">{f.family}</h3>
           <div class="dps-cards">
             {#each f.rows as row (row.key)}
-              <DexCard {row} {size} {here} gold={row.seen && row.kept} selected={row.key === selected} onselect={() => onselect(row.key)} />
+              <DexCard {row} {here} gold={row.seen && row.kept} selected={row.key === selected} onselect={() => onselect(row.key)} />
             {/each}
           </div>
         </section>
@@ -118,7 +116,7 @@
           <h3 class="dps-family rare">Rare</h3>
           <div class="dps-cards">
             {#each cards.rare as row (row.key)}
-              <DexCard {row} {size} {here} rare gold={row.seen && row.kept} selected={row.key === selected} onselect={() => onselect(row.key)} />
+              <DexCard {row} {here} rare gold={row.seen && row.kept} selected={row.key === selected} onselect={() => onselect(row.key)} />
             {/each}
           </div>
         </section>

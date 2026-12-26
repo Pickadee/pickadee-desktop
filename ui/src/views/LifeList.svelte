@@ -137,8 +137,6 @@
   });
   /** The search or a toggle narrows the list below the tab's count. */
   const filtered = $derived(text.trim() !== "" || confirmedOnly || (show === "left" && newOnly));
-  /** The scope's list size, for the cards' number digits. */
-  const size = $derived(scope === "world" || scope === "none" ? (summary?.world.known ?? 0) : (tally?.known ?? 0));
   const here = $derived(scope === "world" || scope === "none" ? "" : "here");
   onMount(() => {
     api
@@ -547,7 +545,7 @@
 
       <div class="dex-scroll" bind:this={scroller}>
         {#if packs}
-          <DexPacks {scope} {scopeName} {group} {text} {pack} {size} {here} {selected} onpack={showPack} onselect={openSpecies} />
+          <DexPacks {scope} {scopeName} {group} {text} {pack} {here} {selected} onpack={showPack} onselect={openSpecies} />
         {:else}
           {#if pageError}
             <p class="dex-empty err" role="alert">{pageError}</p>
@@ -559,7 +557,7 @@
           {/if}
           <div class="dex-grid" bind:this={gridEl}>
             {#each rows as row (row.key)}
-              <DexCard {row} {size} {here} selected={row.key === selected} onselect={() => openSpecies(row.key)} />
+              <DexCard {row} {here} selected={row.key === selected} onselect={() => openSpecies(row.key)} />
             {/each}
           </div>
           <div class="dex-sentinel" bind:this={sentinel} aria-hidden="true">

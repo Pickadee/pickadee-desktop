@@ -1,10 +1,10 @@
 <script lang="ts">
-  // One species on the life list (plan life-list), like a field guide's plate: its number, its
+  // One species on the life list (plan life-list), like a field guide's plate: its
   // portrait (the best photo in the scope, cropped around the animal) or the group's silhouette,
   // its names in the languages and the order Settings sets (lib/names.ts), and what the
   // user has of it here or how often it is observed here.
   import { portraitUrl, type DexRow } from "../lib/api";
-  import { dexNumber, observations } from "../lib/dex";
+  import { observations } from "../lib/dex";
   import { cardNames, LANG_TAGS } from "../lib/names";
   import { speciesNames } from "../lib/names.svelte";
   import { dateOf, plural } from "../lib/format";
@@ -12,7 +12,6 @@
 
   let {
     row,
-    size,
     here,
     selected = false,
     gold = false,
@@ -20,8 +19,6 @@
     onselect,
   }: {
     row: DexRow;
-    /** The scope's list size, for the number's digits. */
-    size: number;
     /** "here" in a country, "" in the world. */
     here: string;
     selected?: boolean;
@@ -58,7 +55,6 @@
         <span class="dc-q">?</span>
       </span>
     {/if}
-    <span class="dc-num mono">{dexNumber(row.number, size)}</span>
     {#if rare}<span class="dc-rare">rare</span>{/if}
     {#if gold}<span class="sr">Gold</span>{/if}
   </span>
@@ -143,18 +139,6 @@
     font-size: 40px;
     line-height: 1;
     color: rgba(243, 238, 230, 0.07);
-  }
-  .dc-num {
-    position: absolute;
-    left: 8px;
-    top: 8px;
-    padding: 2px 7px;
-    border-radius: 6px;
-    background: rgba(14, 12, 11, 0.78);
-    font-size: 11px;
-    letter-spacing: 0.02em;
-    color: #d3ccc2;
-    backdrop-filter: blur(4px);
   }
   /* A gold card: framed, picture and all. */
   .dc.gold {
