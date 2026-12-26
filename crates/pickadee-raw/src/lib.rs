@@ -12,7 +12,7 @@ pub mod tiff;
 
 /// The raw formats Pickadee takes, by file extension in capitals. tests/cameras.tsv says what is
 /// read of each one's public samples.
-pub const RAW_EXTENSIONS: &[&str] = &["ARW", "NEF", "DNG", "CR2", "CR3", "RAF", "ORF", "RW2"];
+pub const RAW_EXTENSIONS: &[&str] = &["ARW", "NEF", "DNG", "CR2", "CR3", "RAF", "ORF", "RW2", "PEF", "SRW", "NRW"];
 
 pub use color::{IDENTITY, rgb_from_cam};
 pub use decode::{CfaImage, damaged, decode};

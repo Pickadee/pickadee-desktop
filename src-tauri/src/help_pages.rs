@@ -846,7 +846,7 @@ Related: [How do I get disk space back?](/docs/space/free-space)
 "##),
 ("start/files", r##"---
 title: Which photo and video files does Pickadee open?
-description: Pickadee opens raw files from Sony, Nikon, Canon, Fujifilm, Olympus, OM System and Panasonic cameras, DNG, JPG and HEIF photos, and MP4 and MOV videos.
+description: Pickadee opens raw files from Sony, Nikon, Canon, Fujifilm, Olympus, OM System, Panasonic, Pentax and Samsung cameras, DNG, JPG and HEIF photos, and MP4 and MOV videos.
 ---
 
 # Which photo and video files does Pickadee open?
@@ -859,7 +859,7 @@ Pickadee looks in the card's `DCIM` folder.
 
 | Kind | File endings |
 | --- | --- |
-| Raw | `.ARW`, `.NEF`, `.CR2`, `.CR3`, `.RAF`, `.ORF`, `.RW2`, `.DNG` |
+| Raw | `.ARW`, `.NEF`, `.NRW`, `.CR2`, `.CR3`, `.RAF`, `.ORF`, `.RW2`, `.PEF`, `.SRW`, `.DNG` |
 | JPG | `.JPG`, `.JPEG` |
 | HEIF | `.HIF`, `.HEIC`, `.HEIF` |
 
@@ -872,14 +872,16 @@ HEIF photos need an HEVC decoder in Windows. Pickadee does not include one, and 
 | Camera | File ending |
 | --- | --- |
 | Sony | `.ARW` |
-| Nikon | `.NEF` |
+| Nikon | `.NEF`, `.NRW` |
 | Canon | `.CR2`, `.CR3` |
 | Fujifilm | `.RAF` |
 | Olympus, OM System | `.ORF` |
 | Panasonic | `.RW2` |
+| Pentax | `.PEF` |
+| Samsung | `.SRW` |
 | Cameras, drones and phones that write DNG | `.DNG` |
 
-When a raw comes from a camera Pickadee can't decode yet, it shows the picture the camera stored inside the file, with a note naming the camera. The 1:1 view is then that picture and not the sensor's data. This is the case for Fujifilm cameras with an X-Trans sensor, and for Canon's smaller raw sizes (mRAW, sRAW).
+When Pickadee can't decode a raw's sensor data yet, it shows the picture the camera stored inside the file, with a note naming the camera. The 1:1 view is then that picture and not the sensor's data. This is the case for Fujifilm cameras with an X-Trans sensor, for Canon's smaller raw sizes (mRAW, sRAW), and for Nikon raws saved with High efficiency compression.
 
 ## Videos on a card
 
