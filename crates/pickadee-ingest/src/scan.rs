@@ -114,7 +114,7 @@ fn collect(dir: &Path, out: &mut Vec<PathBuf>) -> Result<()> {
 }
 
 /// One photo's size, and the metadata in its first 512 KB: the file is not read further, but for a HEIF
-/// that keeps it at its end (`read_head`).
+/// or a DNG that keeps it at its end (`read_head`).
 pub fn scan_one(path: PathBuf, companion: Option<PathBuf>) -> Result<ScannedPhoto> {
     let info = std::fs::metadata(&path).with_context(|| format!("reading {}", path.display()))?;
     let head = read_head(&path).with_context(|| format!("reading {}", path.display()))?;

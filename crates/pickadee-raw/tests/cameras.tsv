@@ -1,20 +1,25 @@
 file	make	model	year	facts	small jpeg	full jpeg	sensor
 Adobe DNG Converter - Canon EOS 5D Mark III - Lossy JPEG compression_ rgb (3_2) b22f1e36.DNG	Canon	Canon EOS 5D Mark III	2017	ok	1024x683	3960x2640	FAILED Canon EOS 5D Mark III: not a colour-filter-array image
+Apple - iPhone 12 Pro - 8bit (4_3) e91e77a4.DNG	Apple	iPhone 12 Pro	2020	ok	4032x3024	4032x3024	FAILED Apple iPhone 12 Pro: not a colour-filter-array image
 Apple - iPhone 6s Plus - 16bit (4_3) 845fee4f.DNG	Apple	iPhone 6s Plus	2016	ok	852x640	852x640	4032x3024 RGGB
 Apple - iPhone 7 Plus - 16bit (4_3) e8c7ebd8.DNG	Apple	iPhone 7 Plus	2017	ok	852x640	852x640	4032x3024 RGGB
 Apple - iPhone 8 - 16bit (4_3) 75cc053e.dng	Apple	iPhone 8	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4032x3024 RGGB
 Apple - iPhone SE - 16bit (4_3) 7a2a9747.dng	Apple	iPhone SE	2017	ok	852x640	852x640	4032x3024 BGGR
 Apple - iPhone XS - 16bit (4_3) 50bc64ee.dng	Apple	iPhone XS	2019	ok	852x640	852x640	4032x3024 RGGB
+Arashi Vision - Insta360 One X - 16bit 16bit (2) 54919f75.dng	Arashi Vision	Insta360 One2		no time,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	3040x6080 GRBG
 Arri - Alexa Mini 4d487a43.ari				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3424x2202 BGGR
+Autel - Model 323 - 16bit (4_3) fec086e0.DNG	Autel	Model 323		no time,iso,exposure,aperture,focal	320x240	320x240	4000x3000 RGGB
 Autel Robotics - XB015 - 16bit (16_9) 4e889a71.DNG	Autel Robotics	XB015	2019	ok	960x540	960x540	4000x2250 RGGB
 Blackmagic - Blackmagic Pocket Cinema Camera 4k - 12bit (16_9) adb7beb2.dng				no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Lossy JPEG decompression failed: Decoding(DecodingError { format: Exact(Jpeg), underlying: Some(Error parsing SOF segment. Reason:The library can only parse 8-bit images, the image has 12 bits of precision) })
 Blackmagic - Micro Cinema Camera - 12bit (16_9) 4c65b8cd.dng				no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Lossy JPEG decompression failed: Decoding(DecodingError { format: Exact(Jpeg), underlying: Some(Error parsing SOF segment. Reason:The library can only parse 8-bit images, the image has 12 bits of precision) })
 Blackmagic - Pocket Cinema Camera - 12bit (16_9) 0ce97c65.dng				no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	1920x1080 GBRG
 Blackmagic - URSA 4K - 12bit (16_9) 851f4d47.dng				no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	4000x2160 GRBG
+Blackmagic Design - Pocket Cinema Camera 6k Pro - 12bit (16_9) 28b6a266.dng				no time,exposure	FAILED no embedded JPEG	FAILED no embedded JPEG found	6144x3456 RGGB
 Canon - A570 IS 674c11f8.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3152x2340 RGGB
 Canon - Canon DIGITAL IXUS 60 - 10bit 10bit CHDK ver. 1.4.1 (4_3) cbfba320.DNG	Canon	Canon DIGITAL IXUS 60	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	2816x2112 RGGB
 Canon - Canon DIGITAL IXUS 95 IS - 12bit 12bit CHDK_DE ver. 1.5.0 (4_3) 7b32cc55.DNG	Canon	Canon DIGITAL IXUS 95 IS	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3684x2760 RGGB
-Canon - Canon PowerShot A3100 IS - 12bit 12bit CHDK ver. 1.4.1 (4_3) fbd4f60e.DNG	Canon	Canon PowerShot A3100 IS		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	4000x3000 GBRG
+Canon - Canon PowerShot A3100 IS - 12bit 12bit CHDK ver. 1.4.1 (4_3) fbd4f60e.DNG	Canon	Canon PowerShot A3100 IS	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4000x3000 GBRG
+Canon - Canon PowerShot A3300 IS - 12bit 12bit CHDK ver. 1.4.1 (4_3) a151bcd8.DNG	Canon	Canon PowerShot A3300 IS	2020	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4608x3456 RGGB
 Canon - Canon PowerShot A410 - 10bit 10bit CHDK ver. 1.5.0 (4_3) f0d2fe47.DNG	Canon	Canon PowerShot A410	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	2048x1536 RGGB
 Canon - Canon PowerShot A480 - 12bit 12bit CHDK ver. 1.4.1 (4_3) 9818d3ce.DNG	Canon	Canon PowerShot A480	1980	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3720x2772 RGGB
 Canon - Canon PowerShot A540 d6cc8606.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	2888x2136 RGGB
@@ -24,17 +29,26 @@ Canon - Canon PowerShot A570 IS - 10bit 10bit CHDK ver. 1.1.0-2488 (4_3) 68034ca
 Canon - Canon PowerShot A610 - 10bit 10bit CHDK ver. 1.5.1 (4_3) 4e758875.CRW	Canon	Canon PowerShot A610	2021	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	2672x1968 RGGB
 Canon - Canon PowerShot A620 5f290cd3.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3152x2340 RGGB
 Canon - Canon PowerShot A640 - 10bit 10bit CHDK DNG (4_3) 4908e8aa.DNG	Canon	Canon PowerShot A640	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3648x2736 RGGB
+Canon - Canon PowerShot ELPH 130 IS cfb72721.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	4704x3504 GBRG
+Canon - Canon PowerShot ELPH 160 - 12bit 12bit CHDK ver. 1.5.0 (4_3) 054d7b30.DNG	Canon	Canon PowerShot ELPH 160	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	5152x3864 RGGB
+Canon - Canon PowerShot ELPH 180 - CHDK ver. 1.5.0 1f770430.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	5152x3864 RGGB
 Canon - Canon PowerShot ELPH 310 HS - 12bit 12bit CHDK ver. 1.4.1 (4_3) 3e8e1704.DNG	Canon	Canon PowerShot ELPH 310 HS	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4000x3000 RGGB
 Canon - Canon PowerShot S3IS 27705136.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	2888x2136 RGGB
 Canon - EOS 1000D - RAW (3_2) 08b0843a.CR2	Canon	Canon EOS 1000D	2015	ok	1936x1288	1936x1288	3888x2592 GBRG
+Canon - EOS 100D - RAW (3_2) 85e62ea5.CR2	Canon	Canon EOS 100D	2016	ok	5184x3456	5184x3456	5184x3456 RGGB
 Canon - EOS 10D - RAW (3_2) b0730eb3.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3152x2068 RGGB
 Canon - EOS 1100D - RAW (3_2) 8f0ff895.CR2	Canon	Canon EOS 1100D	2016	ok	4272x2848	4272x2848	4272x2848 GBRG
+Canon - EOS 1200D - RAW (3_2) afb9ad19.CR2	Canon	Canon EOS 1200D	2021	ok	5184x3456	5184x3456	5184x3456 GBRG
 Canon - EOS 1300D - RAW (3_2) e0643274.CR2	Canon	Canon EOS 1300D	2017	ok	5184x3456	5184x3456	5184x3456 GBRG
+Canon - EOS 2000D - RAW (3_2) 84015493.CR2	Canon	Canon EOS 2000D	2018	ok	6000x4000	6000x4000	6000x4000 RGGB
+Canon - EOS 200D - RAW (3_2) ffed1191.CR2	Canon	Canon EOS 200D	2017	ok	6000x4000	6000x4000	6000x4000 RGGB
+Canon - EOS 200D Mark II - 3_2 4ea0cbd5.CR3	Canon	Canon EOS 200D II	2022	ok	1620x1080	6000x4000	6000x4000 RGGB
 Canon - EOS 20D - RAW (3_2) db78660d.CR2	Canon	Canon EOS 20D	2017	ok	1536x1024	1536x1024	3504x2336 GBRG
 Canon - EOS 250D - C-RAW (1_1) 7ece52df.CR3	Canon	Canon EOS 250D	2019	ok	1620x1080	6000x4000	6000x4000 RGGB
 Canon - EOS 300D - RAW (3_2) 9e7f6223.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3152x2068 RGGB
 Canon - EOS 30D - RAW (3_2) fb216f8d.CR2	Canon	Canon EOS 30D	2017	ok	1728x1152	1728x1152	3504x2336 GBRG
 Canon - EOS 350D - RAW (3_2) 8cbb84e0.CR2	Canon	Canon EOS 350D DIGITAL	2008	ok	3456x2304	3456x2304	3456x2304 GBRG
+Canon - EOS 4000D - RAW (3_2) 06daaf66.CR2	Canon	Canon EOS 4000D	2019	ok	5184x3456	5184x3456	5184x3456 GBRG
 Canon - EOS 400D - RAW (3_2) 0e752dda.CR2	Canon	Canon EOS 400D DIGITAL	2008	ok	1936x1288	1936x1288	3888x2592 GBRG
 Canon - EOS 40D - RAW (3_2) 775c8063.CR2	Canon	Canon EOS 40D	2017	ok	1936x1288	1936x1288	3888x2592 GBRG
 Canon - EOS 40D - sRAW2 (sRAW) (3_2) ba644e7d.CR2	Canon	Canon EOS 40D	2017	ok	1936x1288	1936x1288	FAILED Canon EOS 40D: not a colour-filter-array image
@@ -43,12 +57,26 @@ Canon - EOS 500D - RAW (3_2) 0b57eb8b.CR2	Canon	Canon EOS 500D	2016	ok	4752x3168
 Canon - EOS 50D - RAW (3_2) ce460cf2.CR2	Canon	Canon EOS 50D	2017	ok	4752x3168	4752x3168	4752x3168 GBRG
 Canon - EOS 550D - RAW (3_2) f390e0ba.CR2	Canon	Canon EOS 550D	2014	ok	5184x3456	5184x3456	5184x3456 GBRG
 Canon - EOS 5D - RAW (3_2) b3008917.CR2	Canon	Canon EOS 5D	2013	ok	2496x1664	2496x1664	4368x2912 GBRG
+Canon - EOS 5D Mark II - RAW (3_2) 12b3ad6a.cr2	Canon	Canon EOS 5D Mark II	2017	ok	5616x3744	5616x3744	5616x3744 GBRG
 Canon - EOS 5D Mark III - 14bit 14bit (2.3471882640587) 1d77dcc6.dng	Canon	Canon EOS 5D Mark III		no time	FAILED no embedded JPEG	FAILED no embedded JPEG found	1920x818 RGGB
 Canon - EOS 5D Mark IV - RAW (3_2) 02b23f9c.CR2	Canon	Canon EOS 5D Mark IV	2017	ok	6720x4480	6720x4480	6720x4480 RGGB
+Canon - EOS 5DS - RAW (3_2) 3fdb8b7a.CR2	Canon	Canon EOS 5DS	2017	ok	8688x5792	8688x5792	8688x5792 RGGB
+Canon - EOS 5DS R - RAW (3_2) 01b94b05.CR2	Canon	Canon EOS 5DS R	2019	ok	8688x5792	8688x5792	8688x5792 RGGB
+Canon - EOS 600D - RAW (3_2) 1b0892df.CR2	Canon	Canon EOS 600D	2017	ok	5184x3456	5184x3456	5184x3456 GBRG
+Canon - EOS 60D - RAW (3_2) 865236ec.CR2	Canon	Canon EOS 60D	2017	ok	5184x3456	5184x3456	5184x3456 GBRG
 Canon - EOS 650D - RAW (3_2) 8a0038f8.CR2	Canon	Canon EOS 650D	2014	ok	5184x3456	5184x3456	5184x3456 RGGB
 Canon - EOS 6D - RAW 36084277.CR2	Canon	Canon EOS 6D	2017	ok	5472x3648	5472x3648	5472x3648 RGGB
+Canon - EOS 6D Mark II - RAW (3_2) 712815b9.CR2	Canon	Canon EOS 6D Mark II	2017	ok	6240x4160	6240x4160	6240x4160 RGGB
 Canon - EOS 700D - RAW (3_2) aaedb31e.CR2	Canon	Canon EOS 700D	2016	ok	5184x3456	5184x3456	5184x3456 RGGB
+Canon - EOS 70D - RAW 00e42517.CR2	Canon	Canon EOS 70D	2017	ok	5472x3648	5472x3648	5472x3648 RGGB
+Canon - EOS 750D - RAW (3_2) 38cdb173.CR2	Canon	Canon EOS 750D	2017	ok	6000x4000	6000x4000	6000x4000 RGGB
+Canon - EOS 760D - RAW (3_2) f98108c5.cr2	Canon	Canon EOS 760D	2015	ok	6000x4000	6000x4000	6000x4000 RGGB
+Canon - EOS 77D - RAW (3_2) 811df582.CR2	Canon	Canon EOS 77D	2017	ok	6000x4000	6000x4000	6000x4000 RGGB
+Canon - EOS 7D - RAW (3_2) b5e47c5f.CR2	Canon	Canon EOS 7D	2016	ok	5184x3456	5184x3456	5184x3456 GBRG
 Canon - EOS 7D Mark II - RAW (3_2) b9f71c56.cr2	Canon	Canon EOS 7D Mark II	2017	ok	5472x3648	5472x3648	5472x3648 RGGB
+Canon - EOS 800D - RAW (3_2) b87a0d72.CR2	Canon	Canon EOS 800D	2017	ok	6000x4000	6000x4000	6000x4000 RGGB
+Canon - EOS 80D - RAW (3_2) 8f28465c.CR2	Canon	Canon EOS 80D	2017	ok	6000x4000	6000x4000	6000x4000 RGGB
+Canon - EOS 850D - 3_2 47f7747b.CR3	Canon	Canon EOS 850D	2021	ok	1620x1080	6000x4000	6000x4000 RGGB
 Canon - EOS 90D - 3_2 c8c918b2.CR3	Canon	Canon EOS 90D	2021	ok	1620x1080	6960x4640	6960x4640 RGGB
 Canon - EOS D30 - RAW (3_2) 4ee482f2.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	2224x1456 RGGB
 Canon - EOS D60 - RAW (3_2) 2b98659e.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3152x2068 RGGB
@@ -58,36 +86,62 @@ Canon - EOS Digital Rebel XT - RAW (3_2) 4b47ba27.CR2	Canon	Canon EOS DIGITAL RE
 Canon - EOS Digital Rebel XTi - RAW (3_2) abddc073.cr2	Canon	Canon EOS DIGITAL REBEL XTi	2013	ok	3888x2592	3888x2592	3888x2592 GBRG
 Canon - EOS Kiss Digital N - RAW (3_2) 49c78e5c.CR2	Canon	Canon EOS Kiss Digital N	2017	ok	1536x1024	1536x1024	3456x2304 GBRG
 Canon - EOS Kiss F - RAW (3_2) 12402b46.CR2	Canon	Canon EOS Kiss F	2023	ok	1936x1288	1936x1288	3888x2592 GBRG
+Canon - EOS Kiss M - 3_2 49a4bcd1.CR3	Canon	Canon EOS KISS M	2019	ok	1620x1080	6000x4000	6000x4000 RGGB
 Canon - EOS Kiss X3 - RAW (3_2) bf089ee8.CR2	Canon	Canon EOS Kiss X3	2010	ok	4752x3168	4752x3168	4752x3168 GBRG
+Canon - EOS Kiss X4 - RAW (3_2) 0634ed69.CR2	Canon	Canon EOS Kiss X4	2012	ok	5184x3456	5184x3456	5184x3456 GBRG
+Canon - EOS Kiss X80 - RAW (3_2) 15587829.CR2	Canon	Canon EOS Kiss X80	2019	ok	5184x3456	5184x3456	5184x3456 GBRG
+Canon - EOS Kiss X9 - RAW (3_2) f50cea46.CR2	Canon	Canon EOS Kiss X9	2017	ok	6000x4000	6000x4000	6000x4000 RGGB
+Canon - EOS M - RAW (3_2) 27d151ef.CR2	Canon	Canon EOS M	2016	ok	5184x3456	5184x3456	5184x3456 RGGB
 Canon - EOS M10 - RAW (3_2) 71e27b9e.CR2	Canon	Canon EOS M10	2017	ok	5184x3456	5184x3456	5184x3456 RGGB
+Canon - EOS M100 - RAW (3_2) 941d9e69.CR2	Canon	Canon EOS M100	2019	ok	6000x4000	6000x4000	6000x4000 RGGB
 Canon - EOS M2 - RAW (3_2) 6d26eeb1.cr2	Canon	Canon EOS M2	2021	ok	5184x3456	5184x3456	5184x3456 RGGB
 Canon - EOS M200 - CRAW (3_2) 0585a468.CR3	Canon	Canon EOS M200	2025	ok	1620x1080	6000x4000	6000x4000 RGGB
+Canon - EOS M3 - RAW (3_2) 6f12a02a.CR2	Canon	Canon EOS M3	2017	ok	6000x4000	6000x4000	6000x4000 RGGB
+Canon - EOS M5 - RAW (3_2) 5af02dba.CR2	Canon	Canon EOS M5	2018	ok	6000x4000	6000x4000	6000x4000 RGGB
 Canon - EOS M50 - 3_2 27a88fda.CR3	Canon	Canon EOS M50	2021	ok	1620x1080	6000x4000	6000x4000 RGGB
+Canon - EOS M50 Mark II - 3_2 1a3c11d8.CR3	Canon	Canon EOS M50m2	2021	ok	1620x1080	6000x4000	6000x4000 RGGB
+Canon - EOS M6 - RAW (3_2) b3a7a003.CR2	Canon	Canon EOS M6	2017	ok	6000x4000	6000x4000	6000x4000 RGGB
+Canon - EOS M6 Mark II - C-RAW (3_2) 94635c6f.CR3	Canon	Canon EOS M6 Mark II	2020	ok	1620x1080	6960x4640	6960x4640 RGGB
 Canon - EOS R - 3_2 90bbf397.CR3	Canon	Canon EOS R	2021	ok	1620x1080	4176x2784	4176x2784 RGGB
+Canon - EOS R10 - 3_2 15d017f0.CR3	Canon	Canon EOS R10	2022	ok	1620x1080	6000x4000	6000x4000 RGGB
 Canon - EOS R100 - CRAW (3_2) 0b66842b.CR3	Canon	Canon EOS R100	2024	ok	1620x1080	6000x4000	6000x4000 RGGB
 Canon - EOS R3 - 3_2 295d46a4.CR3	Canon	Canon EOS R3	2021	ok	1620x1080	6000x4000	6000x4000 RGGB
 Canon - EOS R5 - 3_2 a5f4935e.CR3	Canon	Canon EOS R5	2021	ok	1620x1080	5088x3392	5088x3392 RGGB
 Canon - EOS R5 Mark II - CRAW (3_2) 6a597497.CR3	Canon	Canon EOS R5m2	2024	ok	1620x1080	5088x3392	5088x3392 RGGB
 Canon - EOS R50 - CRAW (3_2) b79af9ff.CR3	Canon	Canon EOS R50	2023	ok	1620x1080	6000x4000	6000x4000 RGGB
+Canon - EOS R50 V - RAW (3_2) 955ff987.CR3	Canon	Canon EOS R50 V	2025	ok	1620x1080	6000x4000	6000x4000 RGGB
 Canon - EOS R6 - 3_2 74abb0a1.CR3	Canon	Canon EOS R6	2021	ok	1620x1080	3408x2272	3408x2272 RGGB
 Canon - EOS R6 Mark II - 3_2 51ae1e67.cr3	Canon	Canon EOS R6m2	2023	ok	1620x1080	3744x2496	3744x2496 RGGB
 Canon - EOS R6 Mark III - CRAW (3_2) 7e1a5d84.CR3	Canon	Canon EOS R6 Mark III	2026	ok	1620x1080	4320x2880	4320x2880 RGGB
 Canon - EOS R7 - 3_2 10a18e3f.CR3	Canon	Canon EOS R7	2022	ok	1620x1080	6960x4640	6960x4640 RGGB
 Canon - EOS R8 - 3_2 df33cf39.CR3	Canon	Canon EOS R8	2023	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	6000x4000 RGGB
+Canon - EOS REBEL T7i - RAW (3_2) ae5155e5.CR2	Canon	Canon EOS REBEL T7i	2020	ok	6000x4000	6000x4000	6000x4000 RGGB
 Canon - EOS RP - 3_2 4a859ab1.CR3	Canon	Canon EOS RP	2021	ok	1620x1080	3888x2592	3888x2592 RGGB
 Canon - EOS Rebel SL1 - RAW (3_2) 56faa7db.CR2	Canon	Canon EOS REBEL SL1	2017	ok	5184x3456	5184x3456	5184x3456 RGGB
+Canon - EOS Rebel SL2 - RAW (3_2) f9a5533c.CR2	Canon	Canon EOS Rebel SL2	2020	ok	6000x4000	6000x4000	6000x4000 RGGB
 Canon - EOS Rebel SL3 - 3_2 6f26a2e4.CR3	Canon	Canon EOS Rebel SL3	2020	ok	1620x1080	6000x4000	6000x4000 RGGB
 Canon - EOS Rebel T100 - RAW (3_2) b9fab78e.CR2	Canon	Canon EOS Rebel T100	2021	ok	5184x3456	5184x3456	5184x3456 GBRG
 Canon - EOS Rebel T1i - RAW (3_2) 19690738.CR2	Canon	Canon EOS REBEL T1i	2016	ok	4752x3168	4752x3168	4752x3168 GBRG
+Canon - EOS Rebel T2i - RAW (3_2) 1abc70b3.CR2	Canon	Canon EOS REBEL T2i	2013	ok	5184x3456	5184x3456	5184x3456 GBRG
 Canon - EOS Rebel T3 - RAW (3_2) 8106f288.CR2	Canon	Canon EOS REBEL T3	2019	ok	4272x2848	4272x2848	4272x2848 GBRG
 Canon - EOS Rebel T3i - RAW (3_2) 65fd14a0.CR2	Canon	Canon EOS REBEL T3i	2015	ok	5184x3456	5184x3456	5184x3456 GBRG
+Canon - EOS Rebel T4i - RAW (3_2) 65257f38.CR2	Canon	Canon EOS REBEL T4i	2017	ok	5184x3456	5184x3456	5184x3456 RGGB
+Canon - EOS Rebel T5 - RAW (3_2) 4f71c141.CR2	Canon	Canon EOS REBEL T5	2017	ok	5184x3456	5184x3456	5184x3456 GBRG
 Canon - EOS Rebel T5i - RAW (3_2) 7c3c9c3b.CR2	Canon	Canon EOS REBEL T5i	2017	ok	5184x3456	5184x3456	5184x3456 RGGB
+Canon - EOS Rebel T6 - RAW (3_2) 432e968a.CR2	Canon	Canon EOS Rebel T6	2016	ok	5184x3456	5184x3456	5184x3456 GBRG
+Canon - EOS Rebel T6i - RAW (3_2) 4aae68a2.CR2	Canon	Canon EOS Rebel T6i	2018	ok	6000x4000	6000x4000	6000x4000 RGGB
+Canon - EOS Rebel T6s - RAW (3_2) fa1c9e0a.CR2	Canon	Canon EOS Rebel T6s	2017	ok	6000x4000	6000x4000	6000x4000 RGGB
+Canon - EOS Rebel T7 - RAW (3_2) f32fe3e6.CR2	Canon	Canon EOS Rebel T7	2019	ok	6000x4000	6000x4000	6000x4000 RGGB
+Canon - EOS Rebel T7i - RAW (3_2) 03fb55af.cr2	Canon	Canon EOS Rebel T7i	2019	ok	6000x4000	6000x4000	6000x4000 RGGB
 Canon - EOS-1D - RAW (3_2) e9856cb6.TIF	Canon	Canon EOS-1D	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	2496x1662 GRBG
 Canon - EOS-1D Mark II N - RAW (3_2) 8bf6591f.CR2	Canon	Canon EOS-1D Mark II N	2017	ok	1728x1152	1728x1152	3504x2336 GBRG
 Canon - EOS-1D Mark III - RAW (3_2) 860b5c97.CR2	Canon	Canon EOS-1D Mark III	2017	ok	1936x1288	1936x1288	3888x2592 GBRG
+Canon - EOS-1D Mark IV - RAW (3_2) 597bb01f.CR2	Canon	Canon EOS-1D Mark IV	2020	ok	4896x3264	4896x3264	4896x3264 GBRG
 Canon - EOS-1D X - 1_1 0c07c60c.dng	Canon	Canon EOS-1D X	2015	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Canon EOS-1D X: not a colour-filter-array image
+Canon - EOS-1D X Mark II - RAW (3_2) 2e372710.CR2	Canon	Canon EOS-1D X Mark II	2017	ok	5472x3648	5472x3648	5472x3648 RGGB
 Canon - EOS-1D X Mark III - 3_2 e5755d14.CR3	Canon	Canon EOS-1D X Mark III	2021	ok	1620x1080	5472x3648	5472x3648 RGGB
 Canon - EOS-1Ds - RAW (3_2) cf8ddb56.TIF	Canon	Canon EOS-1DS	2005	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4082x2718 GRBG
+Canon - IXY 220F ce4e2ded.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	4784x3516 RGGB
 Canon - PowerShot A480 e428ca08.CR2				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3720x2772 RGGB
 Canon - PowerShot A550 1036d879.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3152x2340 RGGB
 Canon - PowerShot A720 IS - 10bit 10bit CHDK ver. 1.1.0-2020 (4_3) 0da2c4f5.DNG	Canon	Canon PowerShot A720 IS	2012	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3264x2448 RGGB
@@ -95,17 +149,22 @@ Canon - PowerShot D10 94d5cf5c.CRW				FAILED not a TIFF file	FAILED not a TIFF f
 Canon - PowerShot G1 - RAW (4_3) f39be5ac.crw				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	2144x1560 GMYC
 Canon - PowerShot G1 X - RAW (4_3) 1e486bbb.CR2	Canon	Canon PowerShot G1 X	2017	ok	1600x1200	1600x1200	4352x3264 RGGB
 Canon - PowerShot G1 X Mark II - RAW (3_2) 08d861ca.CR2	Canon	Canon PowerShot G1 X Mark II	2017	ok	2048x1368	2048x1368	4352x2904 RGGB
+Canon - PowerShot G1 X Mark III - RAW (3_2) ca052ed0.CR2	Canon	Canon PowerShot G1 X Mark III	2018	ok	6000x4000	6000x4000	6000x4000 RGGB
 Canon - PowerShot G11 - RAW (4_3) 50ef4d67.CR2	Canon	Canon PowerShot G11	2018	ok	1600x1200	1600x1200	3648x2736 RGGB
 Canon - PowerShot G12 - RAW (4_3) 6f2750c7.cr2	Canon	Canon PowerShot G12	2017	ok	1600x1200	1600x1200	3648x2736 RGGB
 Canon - PowerShot G15 - RAW (4_3) 5756d1a6.CR2	Canon	Canon PowerShot G15	2016	ok	1600x1200	1600x1200	4000x3000 RGGB
 Canon - PowerShot G16 - RAW (4_3) 2307e3cf.CR2	Canon	Canon PowerShot G16	2016	ok	1600x1200	1600x1200	4000x3000 RGGB
 Canon - PowerShot G3 X - RAW (3_2) 26764191.CR2	Canon	Canon PowerShot G3 X	2017	ok	2304x1536	2304x1536	5472x3648 RGGB
 Canon - PowerShot G5 - RAW (4_3) bb084223.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	2672x1968 RGGB
+Canon - PowerShot G5 X - RAW (3_2) a7d0ac7f.CR2	Canon	Canon PowerShot G5 X	2020	ok	2304x1536	2304x1536	5472x3648 RGGB
 Canon - PowerShot G5 X Mark II - C-RAW (16_9) 71b2f703.CR3	Canon	Canon PowerShot G5 X Mark II	2019	ok	1620x1080	5472x3648	5472x3648 RGGB
 Canon - PowerShot G6 - RAW (4_3) 244378e1.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3160x2344 RGGB
 Canon - PowerShot G7 X - RAW (3_2) e4b0a64d.CR2	Canon	Canon PowerShot G7 X	2017	ok	2304x1536	2304x1536	5472x3648 RGGB
+Canon - PowerShot G7 X Mark II - RAW (3_2) b81acebf.CR2	Canon	Canon PowerShot G7 X Mark II	2017	ok	5472x3648	5472x3648	5472x3648 RGGB
 Canon - PowerShot G7 X Mark III - 3_2 29fa2671.CR3	Canon	Canon PowerShot G7 X Mark III	2022	ok	1620x1080	5472x3648	5472x3648 RGGB
 Canon - PowerShot G9 - RAW (4_3) ad27a4d7.CR2	Canon	Canon PowerShot G9	2009	ok	1600x1200	1600x1200	4000x3000 RGGB
+Canon - PowerShot G9 X - RAW (3_2) 05c04112.CR2	Canon	Canon PowerShot G9 X	2017	ok	2304x1536	2304x1536	5472x3648 RGGB
+Canon - PowerShot G9 X Mark II - RAW (3_2) f91f1a3b.CR2	Canon	Canon PowerShot G9 X Mark II	2017	ok	5472x3648	5472x3648	5472x3648 RGGB
 Canon - PowerShot S100 - RAW (4_3) 5d1bb059.CR2	Canon	Canon PowerShot S100	2017	ok	1600x1200	1600x1200	4000x3000 RGGB
 Canon - PowerShot S100V - RAW (4_3) 4775f347.CR2	Canon	Canon PowerShot S100V	2018	ok	1600x1200	1600x1200	4000x3000 RGGB
 Canon - PowerShot S110 - RAW (4_3) 14e44031.CR2	Canon	Canon PowerShot S110	2016	ok	1600x1200	1600x1200	4000x3000 RGGB
@@ -116,6 +175,7 @@ Canon - PowerShot SX10 IS - 12bit 12bit CHDK ver. 0.9.8-760 (4_3) 43c42b5c.DNG	C
 Canon - PowerShot SX100 IS - 10bit 10bit CHDK ver. 1.4.1 (4_3) 5c5e2d15.DNG	Canon	Canon PowerShot SX100 IS	1980	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3264x2448 RGGB
 Canon - PowerShot SX110 IS 7e3aae5b.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3720x2772 RGGB
 Canon - PowerShot SX130 IS - 12bit 12bit CHDK ver. 1.5.1 (4_3) 213eb921.DNG	Canon	Canon PowerShot SX130 IS	2021	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4000x3000 RGGB
+Canon - PowerShot SX160 IS 99e4c54a.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	4704x3504 GBRG
 Canon - PowerShot SX20 IS 8d558066.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	4000x3000 RGGB
 Canon - PowerShot SX220 HS - CRW e33100a4.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	4168x3060 RGGB
 Canon - PowerShot SX230 HS - 12bit 12bit CHDK ver. 1.4.1 (4_3) dd19277a.DNG	Canon	Canon PowerShot SX230 HS	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4000x3000 RGGB
@@ -124,49 +184,110 @@ Canon - PowerShot SX260 HS - 12bit (4_3) b8e5727d.CRW				FAILED not a TIFF file	
 Canon - PowerShot SX30 IS - 12bit 12bit CHDK ver. 1.3.0 (4_3) b81ee66a.DNG	Canon	Canon PowerShot SX30 IS	2016	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4320x3240 RGGB
 Canon - PowerShot SX40 HS dceb1c20.CR2				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	4176x3060 RGGB
 Canon - PowerShot SX50 HS - RAW (4_3) 6c2ddd23.CR2	Canon	Canon PowerShot SX50 HS	2019	ok	1600x1200	1600x1200	4000x3000 RGGB
+Canon - PowerShot SX530 HS - 12bit 12bit CHDK ver. 1.5.0 (4_3) f9f3dad2.DNG	Canon	Canon PowerShot SX530 HS	2020	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4608x3456 RGGB
+Canon - PowerShot SX60 HS - RAW (4_3) f005e82f.CR2	Canon	Canon PowerShot SX60 HS	2021	ok	2048x1536	2048x1536	4608x3456 RGGB
 Canon - PowerShot SX70 HS - C-RAW_ 1_1 (1_1) fef71beb.CR3	Canon	Canon PowerShot SX70 HS	2019	ok	1440x1080	5184x3888	5184x3888 RGGB
+Canon - PowerShot SX710 HS - CHDK ver. 1.5.0 23da9dec.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	5184x3888 RGGB
 Canon - PowerShot V1 - CRAW (3_2) 0a0abfd8.CR3	Canon	Canon PowerShot V1	2025	ok	1620x1080	5760x3840	5760x3840 RGGB
 Canon - Powershot A620 47759cb5.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
 Canon - Powershot A640 - 10bit 10bit CHDK raw dump (4_3) dca73457.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3736x2772 RGGB
 Canon - Powershot A720IS d7328e5a.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3336x2480 GBRG
 Canon - SX150IS d1d7516b.CR2				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	4464x3276 GBRG
 Canon - ixus 75 04d44870.CRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3152x2340 RGGB
+DJI - DJI Osmo Action - 16bit (4_3) c05a4b11.DNG	DJI	DJI Osmo Action	2019	ok	960x720	960x720	4000x3000 RGGB
+DJI - FC220 - 16bit (4_3) 85a4fc27.DNG	DJI	FC220	2017	ok	960x720	960x720	3992x2992 RGGB
 DJI - FC350 - 16bit (16_9) 33573ffd.DNG	DJI	FC350	2021	ok	960x540	960x540	3992x2242 RGGB
 DJI - FC4382 - 16bit (4_3) f33ddaf2.DNG	DJI	FC4382	2025	ok	960x720	960x720	4024x3016 GRBG
+DJI - FC6310 - 16bit (3_2) 6d10b594.DNG	DJI	FC6310	2017	ok	960x640	960x640	5464x3640 RGGB
 DJI - FC7303 - 16bit (16_9) fb4f294e.DNG	DJI	FC7303	2021	ok	960x540	960x540	4000x2250 RGGB
+DJI - FC9287 - 16bit (16_9) 901b7970.DNG	DJI	FC9287	2025	ok	960x540	960x540	8184x4600 BGGR
 Epson - R-D1 - 12bit (3_2) 09d8e533.ERF	SEIKO EPSON CORP.	R-D1	2010	no aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	3040x2024 RGGB
 Epson - R-D1s - 12bit (3_2) 45bb0081.ERF	SEIKO EPSON CORP.	R-D1s	2018	no aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	3040x2024 RGGB
 Epson - R-D1x - 12bit (3_2) fa1bff3e.ERF	SEIKO EPSON CORP.	R-D1x	2019	no aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	3040x2024 RGGB
+Eyedeas - E1 - 16bit (4_3) 203b51bc.DNG	Eyedeas	E1	2018	ok	160x120	160x120	4640x3480 GRBG
 FIMI - X8SE - 16bit (16_9) 8f82cfc6.DNG	FIMI	X8SE		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	3832x2152 RGGB
+Fujifilm - DBP for GX680 - 4_3 36e5e144.RAF	FUJIFILM	DBP for GX680	2018	no aperture,focal	1344x960	1344x960	FAILED Fujifilm DBP for GX680: unsupported sensor layout RGBGBGRG with 1 values per pixel
+Fujifilm - FinePix F550EXR - 12bit 12bit uncompressed (4_3) 95b6c8a9.RAF	FUJIFILM	FinePix F550EXR	2020	ok	2048x1536	2048x1536	3248x2436 RGGB
+Fujifilm - FinePix F770EXR - 12bit 12bit uncompressed (4_3) ffc905e3.RAF	FUJIFILM	FinePix F770EXR	2012	ok	2048x1536	2048x1536	3248x2436 RGGB
+Fujifilm - FinePix HS30EXR - 12bit 12bit uncompressed (4_3) 6b95bb51.RAF	FUJIFILM	FinePix HS30EXR	2018	ok	2048x1536	2048x1536	3248x2436 RGGB
+Fujifilm - FinePix HS33EXR - 12bit 12bit uncompressed (4_3) d72d5b67.RAF	FUJIFILM	FinePix HS33EXR	2017	ok	2048x1536	2048x1536	3248x2436 RGGB
+Fujifilm - FinePix HS50EXR - 12bit 12bit uncompressed (4_3) b5c4f365.RAF	FUJIFILM	FinePix HS50EXR	2022	ok	2048x1536	2048x1536	3248x2436 BGGR
+Fujifilm - FinePix S1 - 12bit 12bit uncompressed (4_3) d77f104a.RAF	FUJIFILM	FinePix S1	2017	ok	2048x1536	2048x1536	4624x3470 RGGB
+Fujifilm - FinePix S100FS - 4_3 efa518d7.RAF	FUJIFILM	FinePix S100FS	2020	ok	1600x1200	1600x1200	FAILED Fujifilm FinePix S100FS: unsupported sensor layout RGBGBGRG with 1 values per pixel
+Fujifilm - FinePix S200EXR - 4_3 2d454906.RAF	FUJIFILM	FinePix S200EXR	2019	ok	2048x1536	2048x1536	2808x2108 RGGB
 Fujifilm - FinePix S2Pro - 3_2 9fe1bf13.RAF	FUJIFILM	FinePixS2Pro	2004	ok	1440x960	1440x960	FAILED Fujifilm FinePix S2Pro: unsupported sensor layout RGBGBGRG with 1 values per pixel
+Fujifilm - FinePix S3Pro - 3_2 038e5a13.RAF	FUJIFILM	FinePix S3Pro	2011	no aperture,focal	1440x960	1440x960	FAILED Fujifilm FinePix S3Pro: unsupported sensor layout RGBGBGRG with 1 values per pixel
 Fujifilm - FinePix S5000 - 4_3 dabd5e74.RAF	FUJIFILM	FinePix S5000	2007	ok	1280x960	1280x960	FAILED Fujifilm FinePix S5000: unsupported sensor layout RBGGBRGG with 1 values per pixel
 Fujifilm - FinePix S5200 - 4_3 93eada72.RAF	FUJIFILM	FinePix S5200	2010	ok	1600x1200	1600x1200	FAILED Fujifilm FinePix S5200: unsupported sensor layout RBGGBRGG with 1 values per pixel
 Fujifilm - FinePix S5500 - 4_3 92a94775.RAF	FUJIFILM	FinePix S5500	2017	ok	1280x960	1280x960	2272x1704 RGGB
+Fujifilm - FinePix S5Pro - 3_2 aca2b2eb.RAF	FUJIFILM	FinePix S5Pro	2018	ok	1440x960	1440x960	FAILED Fujifilm FinePix S5Pro: unsupported sensor layout RGBGBGRG with 1 values per pixel
 Fujifilm - FinePix S6000fd - 4_3 2c602e5a.RAF	FUJIFILM	FinePix S6000fd	2022	ok	1600x1200	1600x1200	FAILED Fujifilm FinePix S6000fd: unsupported sensor layout RGBGBGRG with 1 values per pixel
 Fujifilm - FinePix S6500fd - 4_3 ee2a7afc.RAF	FUJIFILM	FinePix S6500fd	2019	ok	1600x1200	1600x1200	FAILED Fujifilm FinePix S6500fd: unsupported sensor layout RGBGBGRG with 1 values per pixel
 Fujifilm - FinePix S7000 - 4_3 098aa2c6.raf	FUJIFILM	FinePix S7000	2005	ok	1280x960	1280x960	FAILED Fujifilm FinePix S7000: unsupported sensor layout RBGGBRGG with 1 values per pixel
 Fujifilm - FinePix S9500 - 4_3 b7a7bb3b.RAF	FUJIFILM	FinePix S9500	2017	ok	1600x1200	1600x1200	FAILED Fujifilm FinePix S9500: unsupported sensor layout RBGGBRGG with 1 values per pixel
 Fujifilm - FinePix S9600 - 4_3 d4888ec2.raf	FUJIFILM	FinePix S9600	2007	ok	1600x1200	1600x1200	FAILED Fujifilm FinePix S9600: unsupported sensor layout RBGGBRGG with 1 values per pixel
+Fujifilm - FinePix SL1000 - 12bit 12bit uncompressed (4_3) 8bc9903c.RAF	FUJIFILM	FinePix SL1000	2022	ok	2048x1536	2048x1536	4624x3470 RGGB
 Fujifilm - FinePix X10 - 12bit 12bit uncompressed (4_3) 20644868.RAF	FUJIFILM	X10	2012	ok	2048x1536	2048x1536	2816x2116 BGGR
 Fujifilm - FinePix X100 - 12bit 12bit uncompressed (3_2) 1f4aea4f.RAF	FUJIFILM	FinePix X100	2014	ok	2176x1448	2176x1448	4288x2848 BGGR
+Fujifilm - GFX 100 - 14bit 14bit compressed (4_3) 0e7dad98.RAF	FUJIFILM	GFX 100	2020	ok	4000x3000	4000x3000	11648x8736 GBRG
+Fujifilm - GFX 50R - 14bit 14bit compressed (3_2) 35109fc2.raf	FUJIFILM	GFX 50R	2019	ok	4000x3000	4000x3000	8256x6192 RGGB
+Fujifilm - GFX 50S - 14bit 14bit compressed (3_2) a7124d13.RAF	FUJIFILM	GFX 50S	2017	ok	4000x3000	4000x3000	8256x6192 RGGB
+Fujifilm - GFX100 II - 14bit 14bit compressed (4_3) 03cf2a46.RAF	FUJIFILM	GFX100 II	2024	ok	4000x3000	4000x3000	11648x8736 GBRG
+Fujifilm - GFX100RF - 14bit compressed (4_3) 00eca3fd.RAF	FUJIFILM	GFX100RF	2025	ok	4000x3000	4000x3000	11648x8736 GBRG
+Fujifilm - GFX100S - 14bit 14bit compressed (4_3) 1be3e443.RAF	FUJIFILM	GFX100S	2021	ok	4000x3000	4000x3000	11648x8736 GBRG
+Fujifilm - GFX100S II - 14bit compressed (4_3) acfbba3f.RAF	FUJIFILM	GFX100S II	2024	ok	4000x3000	4000x3000	11648x8736 GBRG
 Fujifilm - GFX50S II - 14bit 14bit compressed (4_3) 59699d30.RAF	FUJIFILM	GFX50S II	2021	ok	4000x3000	4000x3000	8256x6192 RGGB
+Fujifilm - X-A1 - 12bit 12bit uncompressed (3_2) b2ddb5fe.RAF	FUJIFILM	X-A1	2016	ok	1920x1280	1920x1280	4896x3264 RGGB
+Fujifilm - X-A10 - 12bit 12bit uncompressed (3_2) 05309c54.RAF	FUJIFILM	X-A10	2019	ok	1920x1280	1920x1280	4896x3264 GBRG
+Fujifilm - X-A2 - 12bit 12bit uncompressed (3_2) 58ad687b.RAF	FUJIFILM	X-A2	2016	ok	1920x1280	1920x1280	4896x3264 RGGB
+Fujifilm - X-A3 - 14bit 14bit uncompressed (3_2) 4187cb5c.RAF	FUJIFILM	X-A3	2017	ok	1920x1280	1920x1280	6000x4000 GBRG
+Fujifilm - X-A5 - 14bit 14bit uncompressed (3_2) 46daaf8c.RAF	FUJIFILM	X-A5	2018	ok	1920x1280	1920x1280	6000x4000 GBRG
+Fujifilm - X-A7 - 14bit 14bit uncompressed (3_2) 97db251d.RAF	FUJIFILM	X-A7	2020	ok	1920x1280	1920x1280	6000x4000 GBRG
+Fujifilm - X-E1 - 12bit 12bit uncompressed (3_2) 0fa01fa1.RAF	FUJIFILM	X-E1	2019	ok	1920x1280	1920x1280	FAILED Fujifilm X-E1: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X-E2 - 14bit 14bit uncompressed (3_2) 7588c70a.RAF	FUJIFILM	X-E2	2016	ok	1920x1280	1920x1280	FAILED Fujifilm X-E2: unsupported sensor layout RBGBRGGGRGGBGGBGGRBRGRBGGGBGGRGGRGGB with 1 values per pixel
+Fujifilm - X-E2S - 14bit 14bit uncompressed (3_2) 330fc84b.RAF	FUJIFILM	X-E2S	2016	ok	1920x1280	1920x1280	FAILED Fujifilm X-E2S: unsupported sensor layout RBGBRGGGRGGBGGBGGRBRGRBGGGBGGRGGRGGB with 1 values per pixel
+Fujifilm - X-E3 - 14bit 14bit compressed (3_2) 03d6e79a.RAF	FUJIFILM	X-E3	2017	ok	1920x1280	1920x1280	FAILED Fujifilm X-E3: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
 Fujifilm - X-E4 - 14bit 14bit compressed (3_2) abf49096.RAF	FUJIFILM	X-E4	2021	ok	4416x2944	4416x2944	FAILED Fujifilm X-E4: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X-E5 - 14bit lossy compressed (3_2) 28f56cc9.RAF	FUJIFILM	X-E5	2025	ok	4416x2944	4416x2944	FAILED Fujifilm X-E5: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X-H1 - 14bit 14bit compressed (3_2) 5210bf89.RAF	FUJIFILM	X-H1	2018	ok	1920x1280	1920x1280	FAILED Fujifilm X-H1: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X-H2 - 14bit 14bit compressed (3_2) caeadb26.RAF	FUJIFILM	X-H2	2022	ok	4416x2944	4416x2944	FAILED Fujifilm X-H2: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
 Fujifilm - X-H2S - 14bit 14bit compressed (3_2) 15f918a2.raf	FUJIFILM	X-H2S	2022	ok	4416x2944	4416x2944	FAILED Fujifilm X-H2S: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X-M1 - 12bit 12bit uncompressed (3_2) eef4e9ae.RAF	FUJIFILM	X-M1	2016	ok	1920x1280	1920x1280	FAILED Fujifilm X-M1: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
 Fujifilm - X-M5 - 14bit compressed (3_2) 8445f45b.RAF	FUJIFILM	X-M5	2024	ok	4416x2944	4416x2944	FAILED Fujifilm X-M5: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X-Pro1 - 12bit 12bit uncompressed (3_2) 0b1046c2.RAF	FUJIFILM	X-Pro1	2016	ok	1920x1280	1920x1280	FAILED Fujifilm X-Pro1: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X-Pro2 - 14bit 14bit compressed (3_2) 9502fddc.RAF	FUJIFILM	X-Pro2	2017	ok	1920x1280	1920x1280	FAILED Fujifilm X-Pro2: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X-Pro3 - 14bit 14bit compressed (3_2) 151353de.RAF	FUJIFILM	X-Pro3	2020	ok	4416x2944	4416x2944	FAILED Fujifilm X-Pro3: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
 Fujifilm - X-S1 - 12bit 12bit uncompressed (4_3) e4652f37.RAF	FUJIFILM	X-S1	2017	ok	2048x1536	2048x1536	2816x2116 BGGR
 Fujifilm - X-S10 - 14bit 14bit compressed (3_2) 9419d140.RAF	FUJIFILM	X-S10	2020	ok	4416x2944	4416x2944	FAILED Fujifilm X-S10: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
 Fujifilm - X-S20 - 14bit 14bit compressed (3_2) 4ee64930.RAF	FUJIFILM	X-S20	2023	ok	4416x2944	4416x2944	FAILED Fujifilm X-S20: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X-T1 - 14bit 14bit uncompressed (3_2) e994a1fd.RAF	FUJIFILM	X-T1	2017	ok	1920x1280	1920x1280	FAILED Fujifilm X-T1: unsupported sensor layout RBGBRGGGRGGBGGBGGRBRGRBGGGBGGRGGRGGB with 1 values per pixel
+Fujifilm - X-T10 - 14bit 14bit uncompressed (3_2) 4c094019.RAF	FUJIFILM	X-T10	2017	ok	1920x1280	1920x1280	FAILED Fujifilm X-T10: unsupported sensor layout RBGBRGGGRGGBGGBGGRBRGRBGGGBGGRGGRGGB with 1 values per pixel
+Fujifilm - X-T100 - 14bit 14bit uncompressed (3_2) 0af086b9.RAF	FUJIFILM	X-T100	2018	ok	1920x1280	1920x1280	6000x4000 GBRG
 Fujifilm - X-T2 - 14bit 14bit compressed (3_2) f756ad5b.RAF	FUJIFILM	X-T2	2017	ok	1920x1280	1920x1280	FAILED Fujifilm X-T2: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X-T20 - 14bit 14bit compressed (3_2) a2304510.RAF	FUJIFILM	X-T20	2017	ok	1920x1280	1920x1280	FAILED Fujifilm X-T20: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X-T200 - 14bit 14bit uncompressed (3_2) 8fc8dfa5.RAF	FUJIFILM	X-T200	2020	ok	1920x1280	1920x1280	6000x4000 GBRG
 Fujifilm - X-T3 - 14bit 14bit compressed (3_2) 95b33021.RAF	FUJIFILM	X-T3	2018	ok	4416x2944	4416x2944	FAILED Fujifilm X-T3: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X-T30 - 14bit 14bit compressed (3_2) 929d4ab9.RAF	FUJIFILM	X-T30	2019	ok	4416x2944	4416x2944	FAILED Fujifilm X-T30: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
 Fujifilm - X-T30 II - 14bit 14bit compressed (3_2) 5e267803.RAF	FUJIFILM	X-T30 II	2021	ok	4416x2944	4416x2944	FAILED Fujifilm X-T30 II: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
 Fujifilm - X-T30 III - 14bit compressed (3_2) 1910b954.RAF	FUJIFILM	X-T30 III	2025	ok	4416x2944	4416x2944	FAILED Fujifilm X-T30 III: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X-T4 - 14bit 14bit compressed (3_2) 87183693.RAF	FUJIFILM	X-T4	2020	ok	4416x2944	4416x2944	FAILED Fujifilm X-T4: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
 Fujifilm - X-T5 - 14bit 14bit compressed (16_9) b77b0352.RAF	FUJIFILM	X-T5	2024	ok	4416x2944	4416x2944	FAILED Fujifilm X-T5: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X-T50 - 14bit compressed (3_2) 3a8a9ac6.RAF	FUJIFILM	X-T50	2024	ok	4416x2944	4416x2944	FAILED Fujifilm X-T50: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X100F - 14bit 14bit compressed (3_2) bca8ad02.RAF	FUJIFILM	X100F	2017	ok	1920x1280	1920x1280	FAILED Fujifilm X100F: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
 Fujifilm - X100S - NAN 7adec564.dng	FUJIFILM	X100S	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Fujifilm X100S: unsupported sensor layout RGRBGBGBGGRGGRGGBGBGBRGRGRGGBGGBGGRG with 1 values per pixel
+Fujifilm - X100T - 14bit 14bit uncompressed (3_2) a12bb7fa.RAF	FUJIFILM	X100T	2017	ok	1920x1280	1920x1280	FAILED Fujifilm X100T: unsupported sensor layout RBGBRGGGRGGBGGBGGRBRGRBGGGBGGRGGRGGB with 1 values per pixel
+Fujifilm - X100V - 14bit 14bit compressed (3_2) 48f2055a.RAF	FUJIFILM	X100V	2020	ok	4416x2944	4416x2944	FAILED Fujifilm X100V: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
+Fujifilm - X100VI - 14bit 14bit compressed (3_2) 7f19c7c5.RAF	FUJIFILM	X100VI	2024	ok	4416x2944	4416x2944	FAILED Fujifilm X100VI: unsupported sensor layout GGRGGBGGBGGRBRGRBGGGBGGRGGRGGBRBGBRG with 1 values per pixel
 Fujifilm - X20 - 12bit 12bit uncompressed (4_3) ccb4fad8.RAF	FUJIFILM	X20	2017	ok	2048x1536	2048x1536	FAILED Fujifilm X20: unsupported sensor layout GBGGRGRGRBGBGBGGRGGRGGBGBGBRGRGRGGBG with 1 values per pixel
 Fujifilm - X30 - 12bit 12bit uncompressed (4_3) 1f65f680.RAF	FUJIFILM	X30	2016	ok	2048x1536	2048x1536	FAILED Fujifilm X30: unsupported sensor layout GBGGRGRGRBGBGBGGRGGRGGBGBGBRGRGRGGBG with 1 values per pixel
+Fujifilm - X70 - 14bit 14bit uncompressed (3_2) 4f9c33fd.RAF	FUJIFILM	X70	2017	ok	1920x1280	1920x1280	FAILED Fujifilm X70: unsupported sensor layout RBGBRGGGRGGBGGBGGRBRGRBGGGBGGRGGRGGB with 1 values per pixel
 Fujifilm - XF1 - 12bit 12bit uncompressed (4_3) b17c389a.RAF	FUJIFILM	XF1	2012	ok	2048x1536	2048x1536	2816x2116 BGGR
+Fujifilm - XF10 - 14bit 14bit uncompressed (3_2) 0486676f.RAF	FUJIFILM	XF10	2019	ok	1920x1280	1920x1280	6000x4000 GBRG
 Fujifilm - XQ1 - 12bit 12bit uncompressed (4_3) 663c0bfc.RAF	FUJIFILM	XQ1	2016	ok	2048x1536	2048x1536	FAILED Fujifilm XQ1: unsupported sensor layout GBGGRGRGRBGBGBGGRGGRGGBGBGBRGRGRGGBG with 1 values per pixel
 Fujifilm - XQ2 - 12bit 12bit uncompressed (4_3) 4bce8859.RAF	FUJIFILM	XQ2	2017	ok	2048x1536	2048x1536	FAILED Fujifilm XQ2: unsupported sensor layout GBGGRGRGRBGBGBGGRGGRGGBGBGBRGRGRGGBG with 1 values per pixel
+GITUP - GIT2 - 16_9 3bb78a24.RAW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
+GITUP - GIT2P - 16_9 0dc332a3.raw				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
+Gitup - G3 Duo 170_ 6eaab056.RAW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
 GoPro - FUSION - 16bit (1_1) f3eb9413.GPR	GoPro	FUSION	2023	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3104x3000 RGGB
 GoPro - HERO10 Black - 16bit (4_3) f462ea1e.GPR	GoPro	HERO10 Black	2021	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	5568x4176 GBRG
 GoPro - HERO11 Black - 16bit (5_4) d7a6be16.GPR	GoPro	HERO11 Black	2024	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	5568x4872 GBRG
@@ -175,47 +296,102 @@ GoPro - HERO6 Black - 16bit (4_3) c2ed9c01.GPR	GoPro	HERO6 Black	2018	ok	FAILED 
 GoPro - HERO7 Black - 16bit (4_3) f7d8a5b6.GPR	GoPro	HERO7 Black	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4000x3000 RGGB
 GoPro - HERO8 Black - 16bit (4_3) bfd99259.GPR	GoPro	HERO8 Black	2020	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4000x3000 RGGB
 GoPro - HERO9 Black - 16bit (4_3) bf6f67d0.GPR	GoPro	HERO9 Black	2021	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	5568x4176 RGGB
+Google - Pixel 2 XL - 16bit (4_3) 5541093a.dng	Google	Pixel 2 XL	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4016x3008 BGGR
 Google - Pixel 3a - 16bit (4_3) 78c7bec8.dng	Google	Pixel 3a	2019	ok	672x504	672x504	4016x3008 BGGR
 Google - Pixel 4 XL - 16bit (4_3) 0c03a6c9.dng	Google	Pixel 4 XL	2019	ok	672x502	672x502	3684x2758 RGGB
 Google - Pixel 4a - 16bit (4_3) 11b38186.dng	Google	Pixel 4a	2020	ok	672x504	672x504	4016x3008 RGGB
 Google - Pixel 6 Pro - 16bit (4_3) 3a859e91.dng	Google	Pixel 6 Pro	2022	ok	680x512	680x512	4064x3056 GBRG
 Google - Pixel 7 Pro - 16bit (4_3) 6b921558.dng	Google	Pixel 7 Pro	2022	ok	1280x964	1280x964	3866x2908 BGGR
-HUAWEI - BLA-L29 - 16bit (4_3) eaf1db7d.dng	HUAWEI	BLA-L29		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	3952x2960 BGGR
-HUAWEI - VOG-L29 - 16bit (4_3) 6dea2735.dng	HUAWEI	VOG-L29		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	3248x2432 GRBG
+Google - Pixel 8 Pro - 16bit (4_3) 45420c59.dng	Google	Pixel 8 Pro	2024	ok	2560x1928	2560x1928	8144x6128 RGGB
+HMD Global - Nokia 7 plus - 16bit (4_3) 82e060c5.dng	HMD Global	Nokia 7 plus	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4016x3008 GBRG
+HTC - HTC 10 - 16bit (4_3) 3aac646a.dng	HTC	HTC 10	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3984x2984 RGGB
+HUAWEI - ANE-LX1 - 16bit (4_3) 0efb67ad.dng	HUAWEI	ANE-LX1	2020	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4592x3440 RGGB
+HUAWEI - AUM-L29 - 16bit (4_3) cdb7ac8f.dng	HUAWEI	AUM-L29	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4192x3104 GBRG
+HUAWEI - BLA-L29 - 16bit (4_3) eaf1db7d.dng	HUAWEI	BLA-L29	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3952x2960 BGGR
+HUAWEI - CLT-L09 - 16bit (4_3) c5bef544.dng	HUAWEI	CLT-L09	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	7280x5456 RGGB
+HUAWEI - DLI-L22 - 16bit (4_3) 85b790b0.dng	HUAWEI	DLI-L22	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4192x3104 GRBG
+HUAWEI - EML-L09 - 16bit (4_3) 1ea6509c.dng	HUAWEI	EML-L09	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3952x2960 BGGR
+HUAWEI - EML-L29 - 16bit (4_3) 77385bde.dng	HUAWEI	EML-L29	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3952x2960 BGGR
+HUAWEI - EVA-AL00 - 16bit (4_3) 032c8b73.dng	HUAWEI	EVA-AL00	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3952x2960 RGGB
+HUAWEI - EVA-L09 - 16bit (4_3) 1f90c784.dng	HUAWEI	EVA-L09	2016	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3952x2960 RGGB
+HUAWEI - FRD-L09 - 16bit (4_3) 905960bb.dng	HUAWEI	FRD-L09	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3952x2960 RGGB
+HUAWEI - HRY-LX1 - 16bit (4_3) a21850ed.dng	HUAWEI	HRY-LX1	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4144x3104 GBRG
+HUAWEI - HUAWEI NXT-L29 - 16bit (4_3) 32df1e30.dng	HUAWEI	HUAWEI NXT-L29	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4592x3440 BGGR
+HUAWEI - PRA-LX1 - 16bit (4_3) 2fca99eb.dng	HUAWEI	PRA-LX1	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3952x2960 BGGR
+HUAWEI - SNE-LX1 - 16bit (4_3) 1b2aa545.dng	HUAWEI	SNE-LX1	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	5104x3824 BGGR
+HUAWEI - VKY-L09 - 16bit (4_3) 24303754.dng	HUAWEI	VKY-L09	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3952x2960 BGGR
+HUAWEI - VOG-L29 - 16bit (4_3) 6dea2735.dng	HUAWEI	VOG-L29	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3248x2432 GRBG
+HUAWEI - VTR-L09 - 16bit (4_3) 95f7b90f.dng	HUAWEI	VTR-L09	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3952x2960 BGGR
+HUAWEI - WAS-LX1A - 16bit (4_3) f77f2cb5.dng	HUAWEI	WAS-LX1A	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3952x2960 BGGR
+Hasselblad - CFV-50 - 16bit (4_3) 3b68a04f.fff	Hasselblad	Hasselblad CFV-50		no time,aperture	FAILED no embedded JPEG	FAILED no embedded JPEG found	8176x6132 RGGB
+Hasselblad - CFV-50c - 16bit (4_3) e27ff177.3FR	Hasselblad	CFV-50c/Flash Sync	2000	no exposure,aperture	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Error: Unknown camera, model ' CFV-50c/Flash Sync', make: 'Hasselblad', mode: ''
+Hasselblad - H3D - 16bit (4_3) 34fdb93c.3FR	Hasselblad	Hasselblad H3D	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	7216x5412 RGGB
+Hasselblad - H4D-40 - 16bit (4_3) 1bfe64fa.fff	Hasselblad	Hasselblad H4D-40		no time	FAILED no embedded JPEG	FAILED no embedded JPEG found	7304x5478 RGGB
+Hasselblad - H4D-50 - 16bit (4_3) 44433062.fff	Hasselblad	Hasselblad H4D-50		no time	FAILED no embedded JPEG	FAILED no embedded JPEG found	8176x6132 RGGB
+Hasselblad - H5D-40 - 16bit (4_3) 209d464e.fff	Hasselblad	Hasselblad H5D-40		no time	FAILED no embedded JPEG	FAILED no embedded JPEG found	7304x5478 RGGB
+Hasselblad - H5D-50c - 16bit (4_3) 1aad9319.fff	Hasselblad	Hasselblad H5D-50c		no time	FAILED no embedded JPEG	FAILED no embedded JPEG found	8272x6200 RGGB
+Hasselblad - H6D-100c - 16bit (4_3) 53ba694a.fff	Hasselblad	Hasselblad H6D-100cMS		no time	FAILED no embedded JPEG	FAILED no embedded JPEG found	11600x8700 RGGB
+Hasselblad - Hasselblad H4D - 16bit (4_3) 5c0b033e.3FR	Hasselblad	Hasselblad H3D	2016	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	8956x6708 RGGB
+Hasselblad - L1D-20c - 16bit (3_2) 7afecae0.DNG	Hasselblad	L1D-20c	2019	ok	960x640	960x640	5464x3640 RGGB
+Hasselblad - L2D-20c - 16bit (4_3) dbe98cb2.DNG	Hasselblad	L2D-20c	2022	ok	960x720	960x720	5272x3948 RGGB
+Hasselblad - Lunar - 12bit (3_2) 029b1283.ARW	HASSELBLAD	Lunar	2016	ok	1616x1080	1616x1080	6000x4000 RGGB
+Hasselblad - X1D - 16bit (4_3) 395acb2c.3FR	Hasselblad	Hasselblad X1D	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	8272x6200 RGGB
+Hasselblad - X1D II 50C - 16bit (4_3) 8c2451b3.fff	Hasselblad	Hasselblad X1DM2-50c		no time	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Error: Unknown camera, model 'Hasselblad X1DM2-50c', make: 'Hasselblad', mode: ''
+Hasselblad - X2D 100C - 16bit (4_3) 44977fda.fff	Hasselblad	Hasselblad X2D 100C		no time	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED decompress_16le(): buffer too short (148940762 < 210510336)
+Hasselblad - cfv 50C II - 16bit (4_3) b216aa39.3FR	Hasselblad	X1D II 50C	2021	ok	2048x1536	4136x3100	8272x6200 RGGB
 ImBack - ImB35mm 848289ed.raw				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
 KanDao - QooCam - 16bit 16bit (2) f6aab065.dng	KanDao	QooCam	2019	no focal	1024x512	1024x512	4320x2160 RGGB
-Kodak - DCS Pro 14n - 12bit (3_2) a2fa7abe.DCR	Kodak	DCS Pro 14N		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	4500x3000 GRBG
-Kodak - DCS Pro 14nx - 12bit (3_2) 0850ca73.DCR	Kodak	DCS Pro 14nx		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	4500x3000 GRBG
-Kodak - DCS520C - 12bit (3_2) d95e983b.TIF	Kodak	DCS520C		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	1736x1160 GRBG
-Kodak - DCS760C - 12bit (3_2) d0e6bd0a.DCR	Kodak	DCS760C		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	3032x2008 GRBG
+Kandao - QooCam 8K - 16bit 16bit (2) db45e91c.DNG	Kandao	QooCam 8K		no time,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	3840x7680 GBRG
+Kodak - DCS Pro 14n - 12bit (3_2) a2fa7abe.DCR	Kodak	DCS Pro 14N	2015	no iso	FAILED no embedded JPEG	FAILED no embedded JPEG found	4500x3000 GRBG
+Kodak - DCS Pro 14nx - 12bit (3_2) 0850ca73.DCR	Kodak	DCS Pro 14nx	2009	no iso	FAILED no embedded JPEG	FAILED no embedded JPEG found	4500x3000 GRBG
+Kodak - DCS520C - 12bit (3_2) d95e983b.TIF	Kodak	DCS520C	2018	no iso	FAILED no embedded JPEG	FAILED no embedded JPEG found	1736x1160 GRBG
+Kodak - DCS760C - 12bit (3_2) d0e6bd0a.DCR	Kodak	DCS760C	2017	no iso	FAILED no embedded JPEG	FAILED no embedded JPEG found	3032x2008 GRBG
 Kodak - EOS DCS 3 - 8bit (4_3) dd05419f.TIF	KODAK	EOSDCS3C        FILE VERSION 3		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	1268x1016 GRBG
+Kodak - EasyShare Z981 b2642a8f.KDC	EASTMAN KODAK COMPANY	KODAK EasyShare Z981 Digital Camera	2019	ok	4288x3216	4288x3216	4288x3217 GRBG
 Kodak - EasyShare Z990 - NAN 378607df.KDC	EASTMAN KODAK COMPANY	KODAK EasyShare Z990 Digital Camera	2018	ok	4000x3000	4000x3000	4000x2999 GRBG
 Kodak - KODAK P712 ZOOM DIGITAL CAMERA - NAN b1c3870c.KDC	EASTMAN KODAK COMPANY	KODAK P712 ZOOM DIGITAL CAMERA	2018	ok	3072x2304	3072x2304	3072x2304 GRBG
 Kodak - P880 - NAN 8138d068.KDC	EASTMAN KODAK COMPANY	KODAK P880 ZOOM DIGITAL CAMERA	2018	ok	3264x2448	3264x2448	3264x2448 GRBG
+LG - D855 - 16bit (4_3) 107d6db0.dng	LGE	LG-D855		no time	FAILED no embedded JPEG	FAILED no embedded JPEG found	4164x3120 BGGR
 LG - H815 - 10bit (16_9) 6719693c.dng	LG Mobile	LG-H815	2016	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	5312x2988 BGGR
 LG - LG-F800K - 10bit (4_3) 9b68e4e3.dng	LG Mobile	LG-F800K	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4656x3492 RGGB
-LG - LG-H850 - 16bit (4_3) be58e948.dng	LGE	LG-H850		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	3248x2432 GRBG
+LG - LG-H850 - 16bit (4_3) be58e948.dng	LGE	LG-H850	2020	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3248x2432 GRBG
 LG - LG-H870 - 10bit (4_3) 6dcd2d12.dng	LG Mobile	LG-H870	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4160x3120 RGGB
+LG - LG-H910 - 16bit (4_3) 60dc3c58.dng	LGE	LG-H910	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4640x3476 RGGB
+LG - Nexus 5X - 16bit (4_3) 006bb472.dng	LGE	Nexus 5X	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4016x3008 RGGB
+LG - US996 - 16bit (4_3) 19ef8a88.dng	LGE	LG-US996	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4640x3476 RGGB
 LG - VS995 - 10bit (4_3) f896d348.dng	LG Mobile	VS995	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4656x3492 RGGB
+Leaf - AFi-II 12 - 16bit (4_3) 5442fb53.mos				no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Error: Unknown camera, model 'Leaf AFi-II 12', make: 'Leaf', mode: ''
 Leaf - Aptus 22 - 16bit (4_3) 8a1a101c.mos				no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	4000x5336 RGGB
-Leaf - Credo 40 - IIQ Sv2 (4_3) 16a34772.IIQ				FAILED IFD0 lies outside the bytes read	FAILED no embedded JPEG	FAILED no embedded JPEG found	7372x5536 RGGB
+Leaf - Credo 40 - IIQ Sv2 (4_3) 16a34772.IIQ	Leaf	Credo 40	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	7372x5536 RGGB
 Leica - C (Typ 112) - 3_2 95ff5be4.RWL	LEICA	C (Typ 112)	2021	ok	1920x1280	1920x1280	4000x2672 RGGB
 Leica - C-Lux - 4_3 286106ec.RWL	LEICA CAMERA AG	C-Lux	2019	ok	1920x1280	1920x1280	5472x3648 GBRG
+Leica - CL - 14bit 14bit uncompressed (3_2) 1f4cfa56.DNG	LEICA CAMERA AG	LEICA CL	2018	ok	720x480	6000x4000	6000x4000 GBRG
 Leica - D-LUX (Typ 109) - 1_1 835bd9ca.RWL	LEICA	D-LUX (Typ 109)	2016	ok	1920x1920	1920x1920	3088x3088 BGGR
 Leica - D-LUX 4 - 3_2 71e55de6.RWL	LEICA	D-LUX 4	2009	ok	1920x1280	1920x1280	3776x2520 BGGR
 Leica - D-LUX 5 - 1_1 ceeb5e5b.RWL	LEICA	D-LUX 5	2018	ok	1920x1920	1920x1920	2736x2736 GRBG
 Leica - D-LUX 6 - 16_9 785127e9.RWL	LEICA	D-LUX 6	2022	ok	1920x1080	1920x1080	3968x2232 GRBG
 Leica - D-Lux 7 - 4_3 4f6db649.RWL	LEICA CAMERA AG	D-Lux 7	2020	ok	1920x1440	1920x1440	4736x3552 BGGR
 Leica - Digilux 3 - 4_3 d2a4c556.RAW	LEICA	DIGILUX 3	2021	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3136x2352 RGGB
+Leica - M (Typ 240) - 16bit 16bit compressed (3_2) bf35a4da.DNG	Leica Camera AG	LEICA M (Typ 240)	2018	no aperture	160x120	160x120	5976x3992 BGGR
 Leica - M Monochrom (Typ 246) - 12bit (3_2) 3fb74d1f.DNG	Leica Camera AG	LEICA M MONOCHROM (Typ 246)	2017	no aperture	160x120	160x120	FAILED Leica M Monochrom (Typ 246): not a colour-filter-array image
+Leica - M Monochrom - 16bit (3_2) 149d5b3f.DNG	Leica Camera AG	M Monochrom	2016	no aperture	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Leica M Monochrom: not a colour-filter-array image
 Leica - M10 - 16bit 16bit uncompressed (3_2) 26be5e06.dng	Leica Camera AG	LEICA M10	2000	no aperture	1440x960	5952x3968	5976x3984 RGGB
-Leica - M8 - 8bit 8bit uncompressed (3_2) 7fdcca23.DNG	Leica Camera AG	M8 Digital Camera		no time,aperture	FAILED no embedded JPEG	FAILED no embedded JPEG found	3916x2634 RGGB
-Leica - M9 - 8bit 8bit compressed (3_2) d1d162fc.DNG	Leica Camera AG	M9 Digital Camera		no time,aperture	FAILED no embedded JPEG	FAILED no embedded JPEG found	5212x3468 RGGB
+Leica - M10-R - 16bit compressed (3_2) ba35d25d.DNG	Leica Camera AG	LEICA M10-R	2025	no aperture	1440x960	7840x5184	7864x5200 GBRG
+Leica - M8 - 8bit 8bit uncompressed (3_2) 7fdcca23.DNG	Leica Camera AG	M8 Digital Camera	2018	no aperture	FAILED no embedded JPEG	FAILED no embedded JPEG found	3916x2634 RGGB
+Leica - M9 - 8bit 8bit compressed (3_2) d1d162fc.DNG	Leica Camera AG	M9 Digital Camera	2017	no aperture	FAILED no embedded JPEG	FAILED no embedded JPEG found	5212x3468 RGGB
+Leica - M9 Digital Camera - 16bit 914f27df.DNG	Leica Camera AG	M9 Digital Camera	2017	no aperture	FAILED no embedded JPEG	FAILED no embedded JPEG found	5212x3468 RGGB
+Leica - Q (Typ 116) - 14bit (3_2) f7b2a6b6.DNG	LEICA CAMERA AG	LEICA Q (Typ 116)	2017	ok	720x480	6000x4000	6000x4000 BGGR
 Leica - Q2 - 14bit 14bit uncompressed (3_2) a71f9840.DNG	LEICA CAMERA AG	LEICA Q2	2019	ok	720x480	8368x5584	8368x5584 GBRG
+Leica - SL (Typ 601) - 14bit (3_2) aa9fd9ef.DNG	LEICA CAMERA AG	LEICA SL (Typ 601)	2016	ok	720x480	6000x4000	6000x4000 BGGR
+Leica - SL2 - 14bit uncompressed (3_2) d00f0546.DNG	LEICA CAMERA AG	LEICA SL2	2019	ok	720x480	8368x5584	8368x5584 GBRG
 Leica - V-LUX (Typ 114) - 1_1 7a5fd52f.RWL	LEICA	V-LUX (Typ 114)	2019	ok	1920x1920	1920x1920	3648x3648 GBRG
 Leica - V-Lux 4 - RWL (4_3) 8cddb95c.RWL	LEICA	V-LUX 4	2016	ok	1920x1440	1920x1440	4000x3000 GBRG
 Leica - V-Lux 5 - 3_2 6540d067.RWL	LEICA CAMERA AG	V-Lux 5	2019	ok	1920x1280	1920x1280	5472x3648 GBRG
+Leica - X2 - 12bit (3_2) a67eca62.DNG	LEICA CAMERA AG	LEICA X2	2016	ok	720x480	720x480	4928x3264 RGGB
+Light - L16 7f31e8a3.lri				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
+MADV - QJXJ01FJ - 16bit 16bit (2) 4b2db2be.DNG	MADV	QJXJ01FJ		no time,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	6912x3456 RGGB
 MINOLTA - DYNAX 5D - 3_2 45eee786.MRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3008x2000 RGGB
+Microsoft - Lumia 950 XL Dual SIM - 10bit (4_3) b941427c.dng	Microsoft	Lumia 950 XL Dual SIM	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4992x3744 GRBG
 Minolta - ALPHA-7 DIGITAL - 3_2 f655f60d.MRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3016x2008 RGGB
 Minolta - Alpha Sweet Digital - 3_2 cad52fa1.MRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3008x2000 RGGB
 Minolta - Alpha-7 Digital - 3_2 5c71920d.MRW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	3016x2008 RGGB
@@ -229,13 +405,21 @@ Nikon - 1 J1 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 1d3b7c26.NEF	NIKON 
 Nikon - 1 J2 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 81051ee3.NEF	NIKON CORPORATION	NIKON 1 J2	2017	ok	3872x2592	3872x2592	3872x2592 RGGB
 Nikon - 1 J3 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 996d6570.NEF	NIKON CORPORATION	NIKON 1 J3	2014	ok	4608x3072	4608x3072	4608x3072 RGGB
 Nikon - 1 J4 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 0e288789.NEF	NIKON CORPORATION	NIKON 1 J4	2016	ok	5232x3488	5232x3488	5232x3488 RGGB
+Nikon - 1 J5 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 92b7e0a7.nef	NIKON CORPORATION	NIKON 1 J5	2015	ok	5568x3712	5568x3712	5568x3712 GBRG
 Nikon - 1 S1 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 8e540d40.NEF	NIKON CORPORATION	NIKON 1 S1	2022	ok	3872x2592	3872x2592	3872x2592 RGGB
 Nikon - 1 V1 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 0dc76bc2.NEF	NIKON CORPORATION	NIKON 1 V1	2017	ok	3872x2592	3872x2592	3872x2592 RGGB
 Nikon - 1 V2 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 3d29dfa6.NEF	NIKON CORPORATION	NIKON 1 V2	2016	ok	4608x3072	4608x3072	4608x3072 RGGB
 Nikon - 1 V3 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 3f537648.NEF	NIKON CORPORATION	NIKON 1 V3	2018	ok	5232x3488	5232x3488	5232x3488 RGGB
+Nikon - COOLPIX B700 - 12bit 12bit uncompressed (4_3) a175d589.NRW	NIKON	COOLPIX B700	2017	ok	5184x3888	5184x3888	5184x3888 GBRG
 Nikon - COOLPIX P1000 - 12bit 12bit uncompressed (4_3) 1d9470ee.NRW	NIKON CORPORATION	COOLPIX P1000	2019	ok	1440x1080	4608x3456	4608x3456 GBRG
+Nikon - COOLPIX P950 - 12bit 12bit uncompressed (4_3) fc6136b9.NRW	NIKON CORPORATION	COOLPIX P950	2020	ok	1440x1080	4608x3456	4608x3456 GBRG
 Nikon - Coolpix A - 14bit 14bit compressed (Lossy (type 2)) (3_2) c5ca0333.NEF	NIKON CORPORATION	COOLPIX A	2015	ok	4928x3264	4928x3264	4928x3264 RGGB
+Nikon - Coolpix A1000 - 12bit 12bit uncompressed (4_3) 9b4edd03.NRW	NIKON CORPORATION	COOLPIX A1000	2021	ok	1440x1080	4608x3456	4608x3456 RGGB
 Nikon - Coolpix E8800 - 12bit 12bit uncompressed (4_3) 4a9bc721.NEF	NIKON	E8800	2015	no iso	1600x1200	1600x1200	3264x2448 RGGB
+Nikon - Coolpix P1100 - 12bit uncompressed (4_3) 706840f7.NRW	NIKON CORPORATION	COOLPIX P1100	2025	ok	1440x1080	4608x3456	4608x3456 GBRG
+Nikon - Coolpix P330 - 12bit 12bit compressed ((7)) (4_3) bff89a1a.NRW	NIKON	COOLPIX P330	2017	ok	4000x3000	4000x3000	4000x3000 RGGB
+Nikon - Coolpix P7700 - 12bit 12bit compressed ((7)) (4_3) 559aaf66.NRW	NIKON	COOLPIX P7700	2021	ok	4000x3000	4000x3000	4000x3000 RGGB
+Nikon - Coolpix P7800 - 12bit 12bit compressed ((7)) (4_3) 27ac0953.NRW	NIKON	COOLPIX P7800	2017	ok	4000x3000	4000x3000	4000x3000 RGGB
 Nikon - D100 - 12bit 12bit compressed (Uncompressed) (3_2) 1889abfd.NEF	NIKON CORPORATION	NIKON D100	2013	no iso	FAILED no embedded JPEG	FAILED no embedded JPEG found	3008x2000 RGGB
 Nikon - D1H - 12bit 12bit uncompressed (3_2) d110b80a.NEF	NIKON CORPORATION	NIKON D1H	2022	no iso	FAILED no embedded JPEG	FAILED no embedded JPEG found	2000x1312 BGGR
 Nikon - D1X - 12bit 12bit compressed (3.0422960725076) ff80b835.NEF	NIKON CORPORATION	NIKON D1X	2004	no iso	FAILED no embedded JPEG	FAILED no embedded JPEG found	4012x1308 GBRG
@@ -252,16 +436,22 @@ Nikon - D3100 - 12bit 12bit compressed (Lossy (type 2)) (3_2) e8113b6e.NEF	NIKON
 Nikon - D3200 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 91657dd8.NEF	NIKON CORPORATION	NIKON D3200	2016	ok	1632x1080	6016x4000	6016x4000 RGGB
 Nikon - D3300 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 97dfc95a.NEF	NIKON CORPORATION	NIKON D3300	2015	ok	1620x1080	6000x4000	6000x4000 RGGB
 Nikon - D3400 - 12bit 12bit compressed (Lossy (type 2)) (3_2) eced1907.NEF	NIKON CORPORATION	NIKON D3400	2017	ok	1620x1080	6000x4000	6000x4000 RGGB
+Nikon - D3500 - 12bit 12bit compressed (Lossy (type 2)) (3_2) b53395f7.NEF	NIKON CORPORATION	NIKON D3500	2018	ok	1620x1080	6000x4000	6000x4000 RGGB
 Nikon - D3S - 12bit 12bit compressed (Lossy (type 2)) (3_2) 322ec3ce.NEF	NIKON CORPORATION	NIKON D3S	2022	ok	4256x2832	4256x2832	4256x2832 GRBG
+Nikon - D3X - 14bit 14bit uncompressed (3_2) 48dc0339.NEF	NIKON CORPORATION	NIKON D3X	2017	ok	6048x4032	6048x4032	6048x4032 GRBG
 Nikon - D4 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 1148bcbf.NEF	NIKON CORPORATION	NIKON D4	2017	ok	1632x1080	4928x3280	4928x3280 RGGB
 Nikon - D40 - 12bit 12bit compressed (Lossy (type 1)) (3_2) 44e88bc7.NEF	NIKON CORPORATION	NIKON D40	2019	ok	3008x2000	3008x2000	3008x2000 RGGB
 Nikon - D40X - 12bit 12bit compressed (Lossy (type 1)) (3_2) c3e4956f.NEF	NIKON CORPORATION	NIKON D40X	2016	ok	3872x2592	3872x2592	3872x2595 RGGB
 Nikon - D4S - 12bit 12bit compressed (Lossy (type 2)) (3_2) 3120d2b3.NEF	NIKON CORPORATION	NIKON D4S	2018	ok	1620x1080	4928x3280	4928x3280 RGGB
+Nikon - D5 - 14bit 14bit compressed (Lossy (type 2)) (3_2) febde1ab.NEF	NIKON CORPORATION	NIKON D5	2018	ok	1620x1080	5568x3712	5568x3712 RGGB
 Nikon - D50 - 12bit 12bit compressed (Lossy (type 1)) (3_2) 9f94c276.NEF	NIKON CORPORATION	NIKON D50	2017	no iso	3008x2000	3008x2000	3008x2000 RGGB
 Nikon - D500 - 12bit 12bit compressed (Lossless) (3_2) 290ea97c.NEF	NIKON CORPORATION	NIKON D500	2018	ok	1620x1080	1620x1080	4176x2784 RGGB
 Nikon - D5000 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 5f8e8005.NEF	NIKON CORPORATION	NIKON D5000	2013	ok	4288x2848	4288x2848	4288x2848 BGGR
 Nikon - D5100 - 14bit 14bit compressed (Lossy (type 2)) (3_2) 3686f606.nef	NIKON CORPORATION	NIKON D5100	2017	ok	4928x3264	4928x3264	4928x3264 RGGB
+Nikon - D5200 - 14bit 14bit compressed (Lossy (type 2)) (3_2) 6c49ca47.NEF	NIKON CORPORATION	NIKON D5200	2017	ok	1620x1080	6000x4000	6000x4000 RGGB
+Nikon - D5300 - 12bit compressed (Lossy (type 2)) (3_2) 0ae88fc8.NEF	NIKON CORPORATION	NIKON D5300	2025	ok	1620x1080	6000x4000	6000x4000 RGGB
 Nikon - D5500 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 6e0681b5.NEF	NIKON CORPORATION	NIKON D5500	2017	ok	1620x1080	6000x4000	6000x4000 RGGB
+Nikon - D5600 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 82e15f02.NEF	NIKON CORPORATION	NIKON D5600	2017	ok	1620x1080	6000x4000	6000x4000 RGGB
 Nikon - D6 - 12bit 12bit compressed (Lossless) (3_2) 979a712d.NEF	NIKON CORPORATION	NIKON D6	2021	ok	1620x1080	1620x1080	4176x2784 RGGB
 Nikon - D60 - 12bit 12bit compressed (Lossy (type 1)) (3_2) 780ce486.NEF	NIKON CORPORATION	NIKON D60	2016	ok	3872x2592	3872x2592	3872x2592 RGGB
 Nikon - D600 - 12bit 12bit compressed (Lossy (type 2)) (3_2) d96ff1bf.NEF	NIKON CORPORATION	NIKON D600	2017	ok	1632x1080	6016x4016	6016x4016 RGGB
@@ -274,17 +464,26 @@ Nikon - D7100 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 48b86be6.NEF	NIKON
 Nikon - D7200 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 8dc6c5c7.NEF	NIKON CORPORATION	NIKON D7200	2017	ok	1620x1080	6000x4000	6000x4000 RGGB
 Nikon - D750 - 12bit 12bit compressed (Lossy (type 2)) (3_2) e4a3f85e.NEF	NIKON CORPORATION	NIKON D750	2017	ok	1620x1080	6016x4016	6016x4016 RGGB
 Nikon - D7500 - 12bit 12bit compressed (Lossy (type 2)) (3_2) ad53ee23.NEF	NIKON CORPORATION	NIKON D7500	2017	ok	1620x1080	5568x3712	5568x3712 RGGB
+Nikon - D780 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 98648894.NEF	NIKON CORPORATION	NIKON D780	2020	ok	1620x1080	6048x4024	6048x4024 RGGB
 Nikon - D80 - 16bit (3_2) 5095ca26.dng	NIKON CORPORATION	NIKON D80	2009	ok	1024x683	1024x683	3872x2592 RGGB
+Nikon - D800 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 31776652.NEF	NIKON CORPORATION	NIKON D800	2016	no iso	1632x1080	7360x4912	7360x4912 RGGB
+Nikon - D800E - 14bit 14bit compressed (Lossless) (3_2) ec31bc85.NEF	NIKON CORPORATION	NIKON D800E	2018	ok	1632x1080	7360x4912	7360x4912 RGGB
+Nikon - D810 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 6aa49c8c.NEF	NIKON CORPORATION	NIKON D810	2017	ok	1620x1080	7360x4912	7360x4912 RGGB
 Nikon - D850 - 12bit 12bit compressed (Lossless) (3_2) 31b7fe29.NEF	NIKON CORPORATION	NIKON D850	2017	ok	1620x1080	4128x2752	6192x4128 RGGB
 Nikon - D90 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 9eb3daa4.NEF	NIKON CORPORATION	NIKON D90	2017	ok	4288x2848	4288x2848	4288x2848 BGGR
 Nikon - Df - 12bit 12bit compressed (Lossy (type 2)) (3_2) 90248343.NEF	NIKON CORPORATION	NIKON Df	2017	ok	1620x1080	4928x3280	4928x3280 RGGB
 Nikon - E5700 - 12bit 12bit uncompressed (4_3) 6efeb504.NEF	NIKON	E5700	2008	no iso	FAILED no embedded JPEG	FAILED no embedded JPEG found	2560x1920 GMYC
 Nikon - E8400 - 12bit 12bit uncompressed (4_3) 84ca3fd7.NEF	NIKON	E8400	2017	no iso	1600x1200	1600x1200	3264x2448 RGGB
+Nikon - LS-5000 - uncompressed (3_2) be615ecf.dng	Nikon	LS-5000	2009	no iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Nikon LS-5000: not a colour-filter-array image
 Nikon - Nikon COOLSCAN IV ED - uncompressed (4_3) 268d9a98.nef	Nikon	Nikon COOLSCAN IV ED		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Nikon Coolscan IV ED: not a colour-filter-array image
 Nikon - Nikon COOLSCAN V ED - uncompressed (3_2) ed8978b7.nef	Nikon	Nikon COOLSCAN V ED		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Nikon Coolscan V ED: not a colour-filter-array image
 Nikon - Z 30 - 12bit 12bit compressed (Lossless) (3_2) 75249c11.NEF	NIKON CORPORATION	NIKON Z 30	2022	ok	1620x1080	5568x3712	5568x3712 RGGB
 Nikon - Z 5 - 12bit 12bit compressed (Lossy (type 2)) (3_2) d893b6f7.NEF	NIKON CORPORATION	NIKON Z 5	2020	ok	1620x1080	6016x4016	6016x4016 RGGB
+Nikon - Z 50 - 12bit 12bit compressed (3_2) b25081cf.NEF	NIKON CORPORATION	NIKON Z 50	2019	ok	1620x1080	5568x3712	5568x3712 RGGB
 Nikon - Z 6 - 12bit 12bit compressed (3_2) f0ab08da.NEF	NIKON CORPORATION	NIKON Z 6	2019	ok	1620x1080	1620x1080	4528x3018 RGGB
+Nikon - Z 6_2 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 85e9ed4b.NEF	NIKON CORPORATION	NIKON Z 6_2	2020	ok	1620x1080	6048x4024	6048x4024 RGGB
+Nikon - Z 7 - 12bit 12bit compressed (3_2) 85e08750.NEF	NIKON CORPORATION	NIKON Z 7	2018	ok	1620x1080	4128x2752	6192x4128 RGGB
+Nikon - Z 7_2 - 12bit 12bit compressed (Lossy (type 2)) (3_2) 5b8322b8.NEF	NIKON CORPORATION	NIKON Z 7_2	2020	ok	1620x1080	8256x5504	8256x5504 RGGB
 Nikon - Z 8 - 8bit 8bit compressed (3_2) 82df0415.NEF	NIKON CORPORATION	NIKON Z 8	2023	ok	1620x1080	8256x5504	FAILED NEF compression Some(HighEfficency) is not supported
 Nikon - Z 8 - 8bit 8bit compressed (3_2) c13a8675.NEF	NIKON CORPORATION	NIKON Z 8	2023	ok	1620x1080	8256x5504	8256x5504 RGGB
 Nikon - Z 8 - 8bit 8bit compressed (3_2) ea8b093c.NEF	NIKON CORPORATION	NIKON Z 8	2023	ok	1620x1080	8256x5504	FAILED NEF compression Some(HighEfficencyStar) is not supported
@@ -294,7 +493,7 @@ Nikon - Z fc - 12bit 12bit compressed (Lossless) (3_2) e4cabbea.nef	NIKON CORPOR
 Nikon - Z50_2 - 8bit compressed (1_1) 99b2a569.NEF	NIKON CORPORATION	NIKON Z50_2	2024	ok	1080x1080	3712x3712	FAILED NEF compression Some(HighEfficency) is not supported
 Nikon - Z5_2 - 8bit compressed (3_2) 196971ea.NEF	NIKON CORPORATION	NIKON Z5_2	2025	ok	1620x1080	3984x2656	FAILED NEF compression Some(HighEfficency) is not supported
 Nikon - Z6_3 - 8bit compressed (3_2) a8fa2cac.NEF	NIKON CORPORATION	NIKON Z6_3	2024	ok	1620x1080	3984x2656	FAILED NEF compression Some(HighEfficency) is not supported
-Nokia - Lumia 930 - 10bit (16_9) d0ec6d07.dng	Make	Lumia 930		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	5376x3024 GRBG
+Nokia - Lumia 930 - 10bit (16_9) d0ec6d07.dng	Make	Lumia 930	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	5376x3024 GRBG
 OLYMPUS - E-M5 Mark III - 16bit (4_3) 24de6ac3.ORF	OLYMPUS CORPORATION	E-M5MarkIII	2019	ok	3200x2400	3200x2400	5184x3888 RGGB
 OLYMPUS - STYLUS1_1s - 16bit (4_3) 09ffeb7d.ORF	OLYMPUS IMAGING CORP.	STYLUS1,1s	2018	ok	3200x2400	3200x2400	3968x2976 RGGB
 OM System - OM-1 - 16bit (4_3) dcbc06ba.ORI	OM Digital Solutions	OM-1	2022	ok	3200x2400	3200x2400	5184x3888 RGGB
@@ -329,6 +528,7 @@ Olympus - E-M1MarkIII - 16bit (4_3) 83932e61.ORI	OLYMPUS CORPORATION	E-M1MarkIII
 Olympus - E-M1X - 16bit (4_3) ab171ced.ORF	OLYMPUS CORPORATION	E-M1X	2019	ok	3200x2400	3200x2400	5184x3888 RGGB
 Olympus - E-M5 - 16bit (4_3) b2221977.ORF	OLYMPUS IMAGING CORP.	E-M5	2017	ok	3200x2400	3200x2400	4608x3456 RGGB
 Olympus - E-M5 Mark II - 16bit 16bit _normal_ (4_3) f2c7a1df.ORI	OLYMPUS IMAGING CORP.	E-M5MarkII	2018	ok	3200x2400	3200x2400	4608x3456 RGGB
+Olympus - E-M5 Mark III - 16bit (4_3) 391f2f6b.ORF	OLYMPUS CORPORATION	E-M5MarkIII	2019	ok	3200x2400	3200x2400	10368x7776 RGGB
 Olympus - E-P1 - 16bit (4_3) 862b9d40.ORF	OLYMPUS IMAGING CORP.	E-P1	2022	ok	3200x2400	3200x2400	4032x3024 RGGB
 Olympus - E-P2 - 16bit (4_3) 2666a6ed.ORF	OLYMPUS IMAGING CORP.	E-P2	2014	ok	3200x2400	3200x2400	4032x3024 RGGB
 Olympus - E-P5 - 16bit (4_3) a1345ebe.ORF	OLYMPUS IMAGING CORP.	E-P5	2017	ok	3200x2400	3200x2400	4608x3456 RGGB
@@ -345,6 +545,7 @@ Olympus - E-PL9 - 16bit (4_3) 22525e54.ORF	OLYMPUS CORPORATION	E-PL9	2018	ok	320
 Olympus - E-PM1 - 16bit (4_3) db8a564d.ORF	OLYMPUS IMAGING CORP.	E-PM1	2017	ok	3200x2400	3200x2400	4032x3024 RGGB
 Olympus - E-PM2 - 16bit (4_3) 84f9442e.ORF	OLYMPUS IMAGING CORP.	E-PM2		no time	3200x2400	3200x2400	4608x3456 RGGB
 Olympus - PEN-F - 16bit (4_3) 156bf120.orf	OLYMPUS CORPORATION	PEN-F	2019	ok	3200x2400	3200x2400	5184x3888 RGGB
+Olympus - SH-2 - 12bit (4_3) 6e6b9b7d.ORF	OLYMPUS IMAGING CORP.	SH-2	2016	ok	3200x2400	3200x2400	4608x3456 RGGB
 Olympus - SP510UZ - 12bit (4_3) f0737d78.ORF	OLYMPUS IMAGING CORP.	SP510UZ	2007	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3072x2304 GBRG
 Olympus - SP550UZ - 12bit (4_3) 05f49918.ORF	OLYMPUS IMAGING CORP.	SP550UZ	2025	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3072x2304 BGGR
 Olympus - SP565UZ - 12bit (4_3) 5088771f.ORF	OLYMPUS IMAGING CORP.	SP565UZ	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3648x2736 BGGR
@@ -356,21 +557,57 @@ Olympus - TG-6 - 16bit (4_3) edd6f928.ORF	OLYMPUS CORPORATION	TG-6	2019	ok	3200x
 Olympus - XZ-1 - 16bit (4_3) 3f5fb6f3.orf	OLYMPUS IMAGING CORP.	XZ-1	2015	ok	3200x2400	3200x2400	3648x2736 RGGB
 Olympus - XZ-10 - 12bit (4_3) a25383ac.ORF	OLYMPUS IMAGING CORP.	XZ-10	2016	ok	3200x2400	3200x2400	3968x2976 RGGB
 Olympus - XZ-2 - 12bit (4_3) 675fefe7.orf	OLYMPUS IMAGING CORP.	XZ-2	2016	ok	3200x2400	3200x2400	3968x2976 RGGB
-OnePlus - One - 10bit (4_3) ff5385e5.dng	OnePlus	One A0001		no time,aperture	FAILED no embedded JPEG	FAILED no embedded JPEG found	4212x3120 RGGB
+OnePlus - ONEPLUS A3003 - 16bit (4_3) 15c93724.dng	OnePlus	ONEPLUS A3003	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4640x3480 RGGB
+OnePlus - ONEPLUS A5000 - 16bit (4_3) b0fb9050.dng	OnePlus	ONEPLUS A5000	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4640x3480 RGGB
+OnePlus - ONEPLUS A6003 - 16bit (4_3) 14dc4552.dng	OnePlus	ONEPLUS A6003	2020	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4640x3480 RGGB
+OnePlus - One - 10bit (4_3) ff5385e5.dng	OnePlus	One A0001	2015	no aperture	FAILED no embedded JPEG	FAILED no embedded JPEG found	4212x3120 RGGB
+PARROT - Bebop 2 - 16bit (4_3) b46caab3.dng	PARROT	Bebop 2	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4096x3320 GRBG
+PARROT - Bebop Drone - 16bit (4_3) aeee3ad6.dng	PARROT	Bebop Drone	2015	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4096x3320 GRBG
 Panasonic - DC-FZ10002 - 4_3 ab309227.RW2	Panasonic	DC-FZ10002	2021	ok	1920x1280	1920x1280	5472x3648 GBRG
 Panasonic - DC-FZ45 - 4_3 30c02f39.RW2	Panasonic	DC-FZ45	2017	ok	1920x1440	1920x1440	4896x3672 GBRG
 Panasonic - DC-FZ80 - 4_3 34b1777a.RW2	Panasonic	DC-FZ80	2018	ok	1920x1440	1920x1440	4896x3672 GBRG
 Panasonic - DC-FZ82 - 4_3 affa754f.RW2	Panasonic	DC-FZ82	2017	ok	1920x1440	1920x1440	4896x3672 GBRG
 Panasonic - DC-FZ83 - 4_3 9f20a166.RW2	Panasonic	DC-FZ83	2026	ok	1920x1440	1920x1440	4896x3672 GBRG
+Panasonic - DC-G100 - 4_3 045fbeed.RW2	Panasonic	DC-G100	2021	ok	1920x1440	1920x1440	5184x3888 BGGR
+Panasonic - DC-G100D - 4_3 bc0a304c.RW2	Panasonic	DC-G100D	2025	ok	1920x1440	1920x1440	5184x3888 BGGR
+Panasonic - DC-G110 - 4_3 4439a761.RW2	Panasonic	DC-G110	2021	ok	1920x1440	1920x1440	5184x3888 BGGR
 Panasonic - DC-G9 - 3_2 83a4f4d7.RW2	Panasonic	DC-G9	2019	ok	1920x1440	1920x1440	5184x3888 RGGB
+Panasonic - DC-G90 - 4_3 41de7707.RW2	Panasonic	DC-G90	2020	ok	1920x1440	1920x1440	5184x3888 BGGR
+Panasonic - DC-G91 - 4_3 f1893ec9.RW2	Panasonic	DC-G91	2019	ok	1920x1440	1920x1440	5184x3888 BGGR
+Panasonic - DC-G95 - 4_3 40ecc5df.RW2	Panasonic	DC-G95	2018	ok	1920x1440	1920x1440	5184x3888 BGGR
+Panasonic - DC-G95D - 4_3 773fb77c.RW2	Panasonic	DC-G95D	2023	ok	1920x1440	1920x1440	5184x3888 BGGR
+Panasonic - DC-G97 - 4_3 f3a04fb0.RW2	Panasonic	DC-G97	2025	ok	1920x1440	1920x1440	5184x3888 BGGR
+Panasonic - DC-G9M2 - 16_9 883c1837.RW2	Panasonic	DC-G9M2	2023	ok	1920x1440	1920x1440	5776x4336 RGGB
 Panasonic - DC-GF10 - 16_9 cb1710b4.RW2	Panasonic	DC-GF10	2019	ok	1920x1440	1920x1440	4592x3448 BGGR
+Panasonic - DC-GH5 - 3_2 56d0e3ad.RW2	Panasonic	DC-GH5	2017	ok	1920x1440	1920x1440	5184x3888 RGGB
+Panasonic - DC-GH5M2 - 4_3 0ea0efd2.RW2	Panasonic	DC-GH5M2	2022	ok	1920x1440	1920x1440	5184x3888 RGGB
 Panasonic - DC-GH5S - 1_1 3fdf6ce5.RW2	Panasonic	DC-GH5S	2018	ok	1920x1920	1920x1920	2752x2752 RGGB
+Panasonic - DC-GH6 - 1_1 69da3d4a.RW2	Panasonic	DC-GH6	2022	ok	1920x1440	1920x1440	5776x4336 RGGB
+Panasonic - DC-GH7 - 16_9 273e7f28.RW2	Panasonic	DC-GH7	2025	ok	1920x1440	1920x1440	5776x4336 RGGB
+Panasonic - DC-GX7MK3 - 1_1 fa851151.RW2	Panasonic	DC-GX7MK3	2022	ok	1920x1440	1920x1440	5184x3888 BGGR
 Panasonic - DC-GX800 - 3_2 48d30b9b.RW2	Panasonic	DC-GX800	2019	ok	1920x1440	1920x1440	4592x3448 BGGR
 Panasonic - DC-GX850 - 4_3 2f42fbd9.RW2	Panasonic	DC-GX850	2018	ok	1920x1440	1920x1440	4592x3448 BGGR
 Panasonic - DC-GX880 - 4_3 22a51b95.RW2	Panasonic	DC-GX880	2020	ok	1920x1440	1920x1440	4592x3448 BGGR
+Panasonic - DC-GX9 - 16_9 315b01c3.RW2	Panasonic	DC-GX9	2018	ok	1920x1440	1920x1440	5184x3888 BGGR
 Panasonic - DC-LX100M2 - 1_1 2defd25d.RW2	Panasonic	DC-LX100M2	2018	ok	1920x1920	1920x1920	3552x3552 BGGR
+Panasonic - DC-S1 - 3_2 45309a09.RW2	Panasonic	DC-S1	2019	ok	1920x1280	1920x1280	6000x4000 RGGB
+Panasonic - DC-S1H - 4_3 a366e2cd.RW2	Panasonic	DC-S1H	2020	ok	1920x1280	1920x1280	6000x4000 RGGB
+Panasonic - DC-S1M2 - 3_2 e50ae28a.RW2	Panasonic	DC-S1M2	2025	ok	1920x1280	1920x1280	6000x4000 RGGB
+Panasonic - DC-S1M2ES - 3_2 4a10d20c.RW2	Panasonic	DC-S1M2ES	2025	ok	1920x1280	1920x1280	6000x4000 RGGB
+Panasonic - DC-S1R - 3_2 8b8a9696.RW2	Panasonic	DC-S1R	2019	ok	1920x1280	1920x1280	8368x5584 GBRG
+Panasonic - DC-S1RM2 - 3_2 0175ac93.RW2	Panasonic	DC-S1RM2	2025	ok	1920x1280	1920x1280	8144x5424 RGGB
 Panasonic - DC-S5 - 3_2 350f4ad0.RW2	Panasonic	DC-S5	2020	ok	1920x1280	1920x1280	6000x4000 RGGB
+Panasonic - DC-S5M2 - 12bit (3_2) 7480e44e.RW2	Panasonic	DC-S5M2	2025	ok	1920x1280	1920x1280	6000x4000 RGGB
+Panasonic - DC-S5M2X - 3_2 9a29aa5a.RW2	Panasonic	DC-S5M2X	2023	ok	1920x1280	1920x1280	6000x4000 RGGB
+Panasonic - DC-S9 - 3_2 290ad5b4.RW2	Panasonic	DC-S9	2025	ok	1920x1280	1920x1280	6000x4000 RGGB
+Panasonic - DC-TZ200 - 16_9 bfd3c5f4.RW2	Panasonic	DC-TZ202	2018	ok	1920x1280	1920x1280	5472x3648 GBRG
+Panasonic - DC-TZ200D - 16_9 a7275f65.RW2	Panasonic	DC-TZ200D	2023	ok	1920x1280	1920x1280	5472x3648 GBRG
 Panasonic - DC-TZ202 - 4_3 d4526143.RW2	Panasonic	DC-TZ202	2018	ok	1920x1280	1920x1280	5472x3648 GBRG
+Panasonic - DC-TZ90 - 4_3 c84cd39e.RW2	Panasonic	DC-TZ90	2017	ok	1920x1440	1920x1440	5184x3888 GBRG
+Panasonic - DC-TZ91 - 4_3 07f25a4d.RW2	Panasonic	DC-TZ91	2017	ok	1920x1440	1920x1440	5184x3888 GBRG
+Panasonic - DC-TZ95 - 4_3 d6db20ae.RW2	Panasonic	DC-TZ95	2021	ok	1920x1440	1920x1440	5184x3888 GBRG
+Panasonic - DC-TZ95D - 4_3 c7cb71d8.RW2	Panasonic	DC-TZ95D	2024	ok	1920x1440	1920x1440	5184x3888 GBRG
+Panasonic - DC-TZ96 - 3_2 78e5acf6.RW2	Panasonic	DC-TZ96	2019	ok	1920x1440	1920x1440	5184x3888 GBRG
 Panasonic - DC-ZS200D - 3_2 5aef8a3f.RW2	Panasonic	DC-ZS200D	2023	ok	1920x1280	1920x1280	5472x3648 GBRG
 Panasonic - DMC-CM1 - 1_1 3297f1a3.RW2	Panasonic	DMC-CM1	2017	ok	1920x1920	1920x1920	3648x3648 RGGB
 Panasonic - DMC-FX150 - 16_9 6d58a506.RW2	Panasonic	DMC-FX150	2024	ok	1920x1080	1920x1080	4416x2480 BGGR
@@ -413,6 +650,7 @@ Panasonic - DMC-GM1S - 1_1 c9ec448c.RW2	Panasonic	DMC-GM1S	2023	ok	1920x1920	192
 Panasonic - DMC-GM5 - 1_1 446bcfb6.RW2	Panasonic	DMC-GM5	2017	ok	1920x1920	1920x1920	3424x3424 BGGR
 Panasonic - DMC-GX1 - 3_2 c7355ced.RW2	Panasonic	DMC-GX1	2014	ok	1920x1280	1920x1280	4576x3056 GRBG
 Panasonic - DMC-GX7MK2 - 3_2 bcbdcf8f.RW2	Panasonic	DMC-GX7MK2	2018	ok	1920x1440	1920x1440	4592x3448 BGGR
+Panasonic - DMC-GX8 - 1_1 4a48b4c0.RW2	Panasonic	DMC-GX8	2017	ok	1920x1440	1920x1440	5184x3888 GBRG
 Panasonic - DMC-GX80 - 1_1 d51d8c6b.RW2	Panasonic	DMC-GX80	2017	ok	1920x1440	1920x1440	4592x3448 BGGR
 Panasonic - DMC-GX85 - 4_3 e7ba6472.RW2	Panasonic	DMC-GX85	2018	ok	1920x1440	1920x1440	4592x3448 BGGR
 Panasonic - DMC-LF1 - 3_2 de85f220.rw2	Panasonic	DMC-LF1	2017	ok	1920x1280	1920x1280	4000x2672 RGGB
@@ -436,6 +674,9 @@ Panasonic - DMC-ZS40 - 4_3 042be79e.RW2	Panasonic	DMC-ZS40	2017	ok	1920x1440	192
 Panasonic - DMC-ZS60 - 4_3 64b2a2e2.RW2	Panasonic	DMC-ZS60	2020	ok	1920x1440	1920x1440	4896x3672 GBRG
 Paralenz - + a2e468e5.RAW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
 Paralenz - Dive Camera f2ecb08a.RAW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
+Parrot - Anafi - 16bit (4_3) a257a296.DNG			2018	no aperture,focal	320x240	320x240	5344x4016 BGGR
+Pentax - 645D - 14bit 14bit compressed (4_3) a3ce0bfb.PEF	PENTAX	PENTAX 645D	2018	ok	7264x5440	7264x5440	7264x5440 GRBG
+Pentax - 645Z - 14bit 14bit compressed (4_3) 7d4e7abd.PEF	RICOH IMAGING COMPANY, LTD.	PENTAX 645Z	2018	ok	8256x6192	8256x6192	8256x6192 RGGB
 Pentax - K-01 - 12bit (3_2) 4c9aac2c.DNG	PENTAX	PENTAX K-01	2016	ok	4928x3264	4928x3264	4928x3264 RGGB
 Pentax - K-1 - 14bit (3_2) 068c902e.PEF	RICOH IMAGING COMPANY, LTD.	PENTAX K-1	2018	ok	7360x4912	7360x4912	7360x4912 RGGB
 Pentax - K-1 Mark II - 14bit (3_2) fe233025.PEF	RICOH IMAGING COMPANY, LTD.	PENTAX K-1 Mark II	2023	ok	4800x3200	4800x3200	4800x3200 RGGB
@@ -462,57 +703,109 @@ Pentax - K110D - 12bit (3_2) 4f7c5574.pef	PENTAX Corporation	PENTAX K110D	2009	o
 Pentax - K2000 - 12bit 12bit compressed (3_2) 98500374.PEF	PENTAX	PENTAX K2000	2009	ok	3872x2592	3872x2592	3872x2592 RGGB
 Pentax - K200D - 12bit 12bit compressed (3_2) 7bdecffa.PEF	PENTAX	PENTAX K200D	2022	ok	3872x2592	3872x2592	3872x2592 RGGB
 Pentax - K20D - 12bit 12bit compressed (3_2) 379f9bbe.PEF	PENTAX	PENTAX K20D	2011	ok	4672x3104	4672x3104	4672x3104 BGGR
+Pentax - KF - 14bit (3_2) ddc9cdf3.PEF	RICOH IMAGING COMPANY, LTD.	PENTAX KF	2023	ok	6000x4000	6000x4000	6000x4000 RGGB
+Pentax - KP - 14bit (3_2) 19169ca8.PEF	RICOH IMAGING COMPANY, LTD.	PENTAX KP	2017	ok	6016x4000	6016x4000	6016x4000 RGGB
 Pentax - MX-1 - 12bit (4_3) b00f3fd4.dng	PENTAX RICOH IMAGING	PENTAX MX-1	2013	ok	4000x3000	4000x3000	4000x3000 GBRG
 Pentax - Q - 12bit (4_3) ad79b4ce.DNG	PENTAX	PENTAX Q	2017	ok	2688x2016	2688x2016	4000x3000 GRBG
 Pentax - Q7 - 12bit (4_3) 577eac8d.DNG	PENTAX	PENTAX Q7	2017	ok	4000x2664	4000x2664	4000x2664 RGGB
 Pentax - _ist D - 12bit (3_2) 61904b59.PEF	PENTAX Corporation	PENTAX *ist D	2011	ok	160x120	160x120	3008x2008 BGGR
 Pentax - _ist DL - 12bit (3_2) 0e6cd3c9.PEF	PENTAX Corporation	PENTAX *ist DL	2009	ok	160x120	160x120	3008x2008 RGGB
 Pentax - _ist DS - 12bit 12bit uncompressed (3_2) 27809a7d.pef	PENTAX Corporation	PENTAX *ist DS	2021	ok	160x120	160x120	3008x2008 RGGB
-Phase One - H 25 - IIQ S (4_3) 672a1bf9.IIQ				FAILED IFD0 lies outside the bytes read	FAILED no embedded JPEG	FAILED no embedded JPEG found	4090x5450 GBRG
-Phase One - IQ140 - IIQ Sv2_ Sensor+ (4_3) 8e94e854.TIF				FAILED IFD0 lies outside the bytes read	FAILED no embedded JPEG	FAILED no embedded JPEG found	3712x2792 RGGB
-Phase One - IQ180 - IIQ Sv2 (4_3) ee0222ae.IIQ				FAILED IFD0 lies outside the bytes read	FAILED no embedded JPEG	FAILED no embedded JPEG found	5216x3932 RGGB
-Phase One - P20+ - IIQ S (1_1) 912401b2.IIQ				FAILED IFD0 lies outside the bytes read	FAILED no embedded JPEG	FAILED no embedded JPEG found	4134x4128 GBRG
-Phase One - P25 - IIQ S (4_3) 1d737754.TIF				FAILED IFD0 lies outside the bytes read	FAILED no embedded JPEG	FAILED no embedded JPEG found	4080x5436 RGGB
-Phase One - P25+ - IIQ S (4_3) b0391cb2.IIQ				FAILED IFD0 lies outside the bytes read	FAILED no embedded JPEG	FAILED no embedded JPEG found	4080x5436 RGGB
-Phase One - P40+ - IIQ S (4_3) 61aa32c5.IIQ				FAILED IFD0 lies outside the bytes read	FAILED no embedded JPEG	FAILED no embedded JPEG found	3712x2792 RGGB
-Phase One - P65+ - IIQ S (4_3) 69fc81e9.IIQ				FAILED IFD0 lies outside the bytes read	FAILED no embedded JPEG	FAILED no embedded JPEG found	4544x3416 RGGB
+Phase One - H 25 - IIQ S (4_3) 672a1bf9.IIQ	Phase One A/S	H 25		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	4090x5450 GBRG
+Phase One - IQ140 - IIQ Sv2_ Sensor+ (4_3) 8e94e854.TIF	Phase One A/S	IQ140	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3712x2792 RGGB
+Phase One - IQ150 - IIQ L (4_3) 6422a8d8.IIQ	Phase One A/S	IQ150	2021	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	8372x6316 RGGB
+Phase One - IQ180 - IIQ Sv2 (4_3) ee0222ae.IIQ	Phase One A/S	IQ180	2023	no aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	5216x3932 RGGB
+Phase One - IQ3 100MP - IIQ Sv2 (4_3) 2dd56f2a.IIQ	Phase One A/S	IQ3 100MP	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	11976x8852 RGGB
+Phase One - IQ3 100MP Trichr - Unknown (8) (4_3) c7fa60d2.IIQ	Phase One A/S	IQ3 100MP Trichr	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	11976x8852 RGGB
+Phase One - IQ4 150MP - IIQ L (4_3) c8c94e41.iiq	Phase One	IQ4 150MP	2020	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	14308x10760 RGGB
+Phase One - P20+ - IIQ S (1_1) 912401b2.IIQ	Phase One A/S	P20+	2021	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4134x4128 GBRG
+Phase One - P25 - IIQ S (4_3) 1d737754.TIF	Phase One A/S	P25	2024	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4080x5436 RGGB
+Phase One - P25+ - IIQ S (4_3) b0391cb2.IIQ	Phase One A/S	P25+	2010	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4080x5436 RGGB
+Phase One - P30 - IIQ L (4_3) 03b82c75.TIF	Phase One A/S	P30	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	6588x4954 GRBG
+Phase One - P40+ - IIQ S (4_3) 61aa32c5.IIQ	Phase One A/S	P40+	2025	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3712x2792 RGGB
+Phase One - P45 - IIQ S (4_3) f8cf1c91.TIF	Phase One A/S	P45	2023	no exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	7216x5412 GRBG
+Phase One - P45+ - IIQ S (4_3) cd2e6d90.IIQ	Phase One A/S	P45+	2024	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	7216x5412 GRBG
+Phase One - P65+ - IIQ S (4_3) 69fc81e9.IIQ	Phase One A/S	P65+	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4544x3416 RGGB
+Phase One - iXM-100 - IIQ Sv2 (4_3) ed6db7ba.IIQ	Phase One	iXM-100	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	11764x8854 RGGB
+Phase One - iXM-RS150F - IIQ Sv2 (4_3) 087daca7.IIQ	Phase One	iXM-RS150F	2021	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	14204x10652 RGGB
+Phase One - iXU-RS1000 NIR - IIQ L (4_3) e1b67939.IIQ	Phase One A/S	iXU-RS1000 NIR	2025	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	11976x8852 RGGB
+Phase One - iXU180 - IIQ Sv2 (4_3) bddb10cb.IIQ	Phase One A/S	iXU180	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	10380x7816 RGGB
 Plustek - OpticFilm 8100 - 16bit (4_3) 3e61f54f.dng	Plustek	OpticFilm 8100		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Plustek OpticFilm 8100: not a colour-filter-array image
+Plustek - OpticFilm 8200i SE - 16bit (3_2) 2190b2d3.dng	Plustek	OpticFilm 8200i		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	FAILED Plustek OpticFilm 8200i: not a colour-filter-array image
 RaspberryPi - RP_imx219 - 3_2 37589418.raw	RaspberryPi	RP_imx219	2020	ok	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
-RaspberryPi - RP_imx477 - 12bit (4_3) 57be25b3.dng	RaspberryPi	RP_imx477		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	4056x3040 BGGR
+RaspberryPi - RP_imx477 - 12bit (4_3) 57be25b3.dng	RaspberryPi	RP_imx477		no time,aperture	FAILED no embedded JPEG	FAILED no embedded JPEG found	4056x3040 BGGR
 RaspberryPi - RP_ov5647 - 3_2 12b4ff3a.raw	RaspberryPi	RP_ov5647	2020	ok	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
+Realme - RMX1851 - 16bit (4_3) ddb5698d.dng	Realme	RMX1851	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4640x3480 BGGR
 Ricoh - GR - 12bit (4_3) 7ceec1ea.DNG	RICOH IMAGING COMPANY, LTD.	GR	2017	ok	640x424	640x424	4928x3264 RGGB
 Ricoh - GR II - 12bit (3_2) bc8e00cc.DNG	RICOH IMAGING COMPANY, LTD.	GR II	2017	ok	640x424	3936x2608	3936x2608 RGGB
 Ricoh - GR III - 14bit (3_2) 05513ee7.DNG	RICOH IMAGING COMPANY, LTD.	RICOH GR III	2019	ok	6000x4000	6000x4000	6000x4000 RGGB
 Ricoh - GR IIIx - 14bit (3_2) 1e318af3.DNG	RICOH IMAGING COMPANY, LTD.	RICOH GR IIIx	2022	ok	6000x4000	6000x4000	6000x4000 RGGB
 Ricoh - GX200 - 12bit (4_3) 0f328905.DNG	RICOH	RICOH GX200	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4000x3000 GBRG
 Ricoh - GXR - 12bit (4_3) 219a062f.DNG	RICOH	GXR	2018	ok	640x480	640x480	3648x2736 RGGB
+SJCAM - M20 c7940d59.RAW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
 SJCAM - SJ6 LEGEND 86e6a360.RAW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
 SJCam - 5000X Elite 9072b7ee.RAW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
 Samsung - EK-GN120 - 12bit (3_2) 21f9dc02.srw	SAMSUNG	EK-GN120	2023	ok	5472x3648	5472x3648	5472x3648 GRBG
 Samsung - EX1 - 14bit (4_3) a084890f.SRW	SAMSUNG	EX1	2010	no focal	3648x2736	3648x2736	3648x2736 RGGB
+Samsung - G920F - 16bit (16_9) b59c7433.dng	samsung	SM-G920F	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	5312x2984 GRBG
 Samsung - G935F - 16bit (16_9) 843617c8.dng	samsung	SM-G935F	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4032x2268 GRBG
 Samsung - GX-1L - 12bit (3_2) 57546693.PEF	SAMSUNG TECHWIN	GX-1L	2025	ok	160x120	160x120	3008x2008 RGGB
 Samsung - GX10 - 12bit (3_2) 44cbb798.DNG	SAMSUNG TECHWIN Co.	SAMSUNG GX10	2014	ok	3872x2592	3872x2592	3872x2592 RGGB
+Samsung - GX20 - 12bit (3_2) 5557016b.DNG	SAMSUNG TECHWIN Co.	SAMSUNG GX20	2010	ok	4672x3104	4672x3104	4672x3104 BGGR
+Samsung - Galaxy S21 Ultra - 4_3 5baeb5f0.dng	samsung	SM-G998B	2023	ok	4000x3000	4000x3000	FAILED samsung SM-G998B: not a colour-filter-array image
+Samsung - Galaxy S22 Ulra - 4_3 53e7f83a.dng	samsung	SM-S908U1	2022	ok	4000x3000	4000x3000	FAILED samsung SM-S908U1: not a colour-filter-array image
+Samsung - Galaxy S22 Ultra - 4_3 13ddd4b1.dng	samsung	SM-S901U	2023	ok	3648x2736	3648x2736	FAILED samsung SM-S901U: not a colour-filter-array image
+Samsung - Galaxy S23 - 16_9 87318411.dng	samsung	Galaxy S23	2023	ok	4000x2252	4000x2252	FAILED samsung Galaxy S23: not a colour-filter-array image
+Samsung - Galaxy S23 Ultra - 4_3 4f9d1b08.dng	samsung	Galaxy S23 Ultra	2023	ok	3648x2736	3648x2736	FAILED samsung Galaxy S23 Ultra: not a colour-filter-array image
+Samsung - Galaxy S23+ - 4_3 3c0436a2.dng	samsung	Galaxy S23+	2023	ok	8160x6120	8160x6120	FAILED samsung Galaxy S23+: not a colour-filter-array image
 Samsung - NX mini - 12bit (3_2) 8e1bd19f.SRW	SAMSUNG	NX mini	2020	ok	5472x3648	5472x3648	5472x3648 RGGB
 Samsung - NX1 - 14bit (3_2) ec57f83c.srw	SAMSUNG	NX1	2016	ok	320x216	6480x4320	6480x4320 GRBG
+Samsung - NX10 - 12bit (3_2) dead7b4a.SRW	SAMSUNG	NX10	2016	ok	4592x3056	4592x3056	4592x3056 BGGR
+Samsung - NX1000 - 12bit (3_2) beef4d1e.SRW	SAMSUNG	NX1000	2018	ok	5472x3648	5472x3648	5472x3648 GBRG
+Samsung - NX11 - 12bit (3_2) bdce6179.SRW	SAMSUNG	NX11	2011	ok	4592x3056	4592x3056	4592x3056 BGGR
+Samsung - NX1100 - 12bit (3_2) 1c85f21c.srw	SAMSUNG	NX1100	2014	ok	5472x3648	5472x3648	5472x3648 GBRG
+Samsung - NX20 - 12bit (3_2) 8a367db5.SRW	SAMSUNG	NX20	2022	ok	5472x3648	5472x3648	5472x3648 GBRG
+Samsung - NX200 - 12bit (3_2) 03563ead.srw	SAMSUNG	NX200	2013	ok	5472x3648	5472x3648	5472x3648 GBRG
+Samsung - NX2000 - 12bit (3_2) 79ec05b2.SRW	SAMSUNG	NX2000	2022	ok	5472x3648	5472x3648	5472x3648 GRBG
+Samsung - NX210 - 12bit (3_2) d613503d.SRW	SAMSUNG	NX210	2012	ok	5472x3648	5472x3648	5472x3648 GBRG
+Samsung - NX30 - 12bit (3_2) 691438ac.srw	SAMSUNG	NX30	2015	ok	5472x3648	5472x3648	5472x3648 GRBG
 Samsung - NX300 - 12bit (3_2) 2087d4b3.SRW	SAMSUNG	NX300	2017	ok	5472x3648	5472x3648	5472x3648 GRBG
 Samsung - NX3000 - 12bit (3_2) b517dbe1.SRW	SAMSUNG	NX3000	2017	ok	5472x3648	5472x3648	5472x3648 GRBG
 Samsung - NX3300 - 12bit (3_2) c56a6f57.SRW	SAMSUNG	NX3300	2023	ok	5472x3648	5472x3648	5472x3648 GRBG
+Samsung - NX5 - 12bit (3_2) 908fc61d.SRW	SAMSUNG	NX5	2022	ok	4592x3056	4592x3056	4592x3056 BGGR
 Samsung - NX500 - 12bit 12bit normal compression (3_2) 156e4311.SRW	SAMSUNG	NX500	2015	ok	320x216	6480x4320	6480x4320 GRBG
 Samsung - SAMSUNG-SM-G930A - 16bit (16_9) d3eee035.dng	samsung	SAMSUNG-SM-G930A	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4032x2268 GRBG
+Samsung - SM-G930F - 16bit (4_3) 9811ddfb.dng	samsung	SM-G930F	2020	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4032x3024 GRBG
+Samsung - SM-G930T - 16bit (4_3) 4e0fc62b.dng	samsung	SM-G930T	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4032x3024 GRBG
+Samsung - SM-G950F - 16bit (4_3) 6abdd353.dng	samsung	SM-G950F	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4032x3024 GRBG
 Samsung - SM-G950U - 16bit (16_9) 7b0327cf.dng	samsung	SM-G950U	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4032x2268 GRBG
+Samsung - SM-G955F - 16bit (4_3) 3cf5da43.dng	samsung	SM-G955F	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4032x3024 GRBG
+Samsung - SM-G960F - 12bit (4_3) b87f9097.dng	samsung	SM-G960F	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4016x3008 GRBG
+Samsung - SM-G965F - 16bit (4_3) 9ef0ec12.dng	samsung	SM-G965F	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4032x3024 GRBG
+Samsung - SM-G973F - 12bit (4_3) 0f9cea81.dng	samsung	SM-G973F	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4016x3008 GRBG
 Samsung - SM-G973U - 16bit 16bit (2.1132075471698) 6492b7e0.dng	samsung	SM-G973U	2020	ok	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
+Samsung - SM-S901E - 4_3 8f0ddc0a.dng	samsung	SM-S901E	2025	ok	4000x3000	4000x3000	FAILED samsung SM-S901E: not a colour-filter-array image
+Samsung - WB2000 - 14bit (4_3) b9a1149f.SRW	SAMSUNG	WB2000	2012	no focal	3648x2048	3648x2048	3648x2736 RGGB
+Sigma - DP0 Quattro 9e3095dd.X3F				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Couldn't find tag TiffCommonTag::Make
 Sigma - DP1 - 3_2 44508f7d.X3F				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Couldn't find tag TiffCommonTag::Make
+Sigma - DP1 Merrill - 3_2 1392ea81.X3F				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Couldn't find tag TiffCommonTag::Make
+Sigma - DP3 Merrill - 3_2 95b6f40a.X3F				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Couldn't find tag TiffCommonTag::Make
+Sigma - SIGMA DP2 Merrill - 3_2 6236912c.X3F				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Couldn't find tag TiffCommonTag::Make
+Sigma - SIGMA SD1 Merrill - 3_2 74c0421f.X3F				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Couldn't find tag TiffCommonTag::Make
 Sigma - SIGMA SD14 - 3_2 c32f247e.X3F				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Couldn't find tag TiffCommonTag::Make
 Sigma - SIGMA SD15 - 3_2 e9bf8ca2.X3F				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Couldn't find tag TiffCommonTag::Make
+Sigma - SIGMA dp2 Quattro - 3_2 e89f40df.X3F				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Couldn't find tag TiffCommonTag::Make
 Sigma - fp - 8bit (16_9) 80ae0b8f.DNG	SIGMA	SIGMA fp	2024	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	1920x1080 GBRG
+Sigma - fp L - 14bit (3_2) 8e7229f2.DNG	SIGMA	SIGMA fp L	2023	ok	640x480	9520x6328	9520x6328 RGGB
 Sigma - sd Quattro - 3_2 bf264697.X3F				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Couldn't find tag TiffCommonTag::Make
+Sigma - sd Quattro H - 3_2 c6823f88.X3F				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Couldn't find tag TiffCommonTag::Make
 Sony - DSC-F828 - 4_3 07739f94.SRF	SONY	DSC-F828	2017	ok	640x480	640x480	3264x2448 ERBG
 Sony - DSC-HX95 - 12bit 12bit compressed (4_3) bdb8a643.ARW	SONY	DSC-HX95	2021	ok	1920x1080	1920x1080	4896x3672 RGGB
 Sony - DSC-HX99 - 12bit 12bit compressed (4_3) 0223d56b.ARW	SONY	DSC-HX99	2018	ok	1920x1080	1920x1080	4896x3672 RGGB
 Sony - DSC-R1 - 14bit 14bit uncompressed (3_2) 921c5f25.SR2	SONY	DSC-R1	2019	ok	640x424	640x424	3888x2592 GRBG
 Sony - DSC-RX0 - 12bit 12bit compressed (3_2) f602f8dd.ARW	SONY	DSC-RX0	2018	ok	1616x1080	1616x1080	4800x3200 RGGB
 Sony - DSC-RX0M2 - 12bit 12bit compressed (3_2) cff09af3.ARW	SONY	DSC-RX0M2	2019	ok	1920x1080	1920x1080	4800x3200 RGGB
+Sony - DSC-RX1 - 14bit 14bit compressed (3_2) e17c13bd.ARW	SONY	DSC-RX1	2015	ok	1616x1080	1616x1080	6000x4000 RGGB
 Sony - DSC-RX10 - 12bit 12bit compressed (3_2) 1f6c41a1.ARW	SONY	DSC-RX10	2017	ok	1616x1080	1616x1080	5472x3648 RGGB
 Sony - DSC-RX100 - 12bit 12bit compressed (3_2) 579a485b.ARW	SONY	DSC-RX100	2012	ok	1616x1080	1616x1080	5472x3648 RGGB
 Sony - DSC-RX100M2 - 12bit 12bit compressed (3_2) c2991b1f.ARW	SONY	DSC-RX100M2	2021	ok	1616x1080	1616x1080	5472x3648 RGGB
@@ -525,6 +818,9 @@ Sony - DSC-RX100M7 - 12bit 12bit compressed (3_2) 815532f0.ARW	SONY	DSC-RX100M7	
 Sony - DSC-RX100M7A - 12bit (3_2) 80adbc5b.ARW	SONY	DSC-RX100M7A	2025	ok	1920x1080	1920x1080	5472x3648 RGGB
 Sony - DSC-RX10M3 - 12bit 12bit compressed (3_2) 26ccd896.ARW	SONY	DSC-RX10M3	2017	ok	1616x1080	1616x1080	5472x3648 RGGB
 Sony - DSC-RX10M4 - 12bit 12bit compressed (3_2) 1825b615.ARW	SONY	DSC-RX10M4	2018	ok	1616x1080	1616x1080	5472x3648 RGGB
+Sony - DSC-RX1R - 14bit 14bit compressed (3_2) 17784980.ARW	SONY	DSC-RX1R	2013	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - DSC-RX1RM2 - 14bit 14bit compressed (3_2) 986419a2.ARW	SONY	DSC-RX1RM2	2018	ok	1616x1080	1616x1080	7952x5304 RGGB
+Sony - DSC-RX1RM3 - 4_3 0fbbc32e.ARW	SONY	DSC-RX1RM3	2025	ok	1616x1080	4752x3168	FAILED Sony DSC-RX1RM3: not a colour-filter-array image
 Sony - DSLR-A100 - compressed (3_2) 4df7981a.ARW	SONY	DSLR-A100	2018	ok	640x480	640x480	3880x2600 RGGB
 Sony - DSLR-A200 - 12bit 12bit compressed (3_2) 04eacd40.ARW	SONY	DSLR-A200	2017	ok	1616x1080	1616x1080	3872x2592 RGGB
 Sony - DSLR-A230 - 12bit 12bit compressed (3_2) 09b1e3d9.ARW	SONY	DSLR-A230	2015	ok	1616x1080	1616x1080	3872x2592 RGGB
@@ -536,22 +832,50 @@ Sony - DSLR-A450 - 12bit 12bit compressed (3_2) 7c2205a1.ARW	SONY	DSLR-A450	2017
 Sony - DSLR-A500 - 12bit 12bit compressed (3_2) 1407fb59.ARW	SONY	DSLR-A500	2017	ok	1616x1080	1616x1080	4272x2848 GBRG
 Sony - DSLR-A560 - 12bit 12bit compressed (3_2) 78a48d7d.ARW	SONY	DSLR-A560	2021	ok	1616x1080	1616x1080	4592x3056 RGGB
 Sony - DSLR-A700 - 8bit 8bit compressed (3_2) 3159e288.ARW	SONY	DSLR-A700	2014	ok	1616x1080	1616x1080	4272x2848 RGGB
+Sony - DSLR-A900 - 12bit 12bit compressed (3_2) ac7c1532.ARW	SONY	DSLR-A900	2022	ok	1616x1080	1616x1080	6048x4032 RGGB
+Sony - ILCA-68 - 12bit 12bit compressed (3_2) 8f421041.ARW	SONY	ILCA-68	2017	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - ILCA-77M2 - 12bit 12bit compressed (3_2) f41ceff6.ARW	SONY	ILCA-77M2	2015	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - ILCA-99M2 - 12bit 12bit compressed (3_2) be898847.ARW	SONY	ILCA-99M2	2017	ok	1616x1080	1616x1080	7952x5304 RGGB
 Sony - ILCE-1 - 14bit 14bit compressed (3_2) ddb72880.ARW	SONY	ILCE-1	2021	ok	1616x1080	8640x5760	8640x5760 RGGB
 Sony - ILCE-1M2 - 14bit Lossy (3_2) 050c924e.ARW	SONY	ILCE-1M2	2025	ok	1616x1080	5616x3744	5616x3744 RGGB
 Sony - ILCE-3000 - 12bit 12bit compressed (3_2) 616960e0.ARW	SONY	ILCE-3000	2017	ok	1616x1080	1616x1080	5456x3632 RGGB
 Sony - ILCE-3500 - 12bit 12bit compressed (3_2) 04c4fe04.ARW	SONY	ILCE-3500	2017	ok	1616x1080	1616x1080	5456x3632 RGGB
 Sony - ILCE-5000 - 12bit 12bit compressed (3_2) a919c853.ARW	SONY	ILCE-5000	2017	ok	1616x1080	1616x1080	5456x3632 RGGB
+Sony - ILCE-5100 - 12bit 12bit compressed (3_2) 69cb156c.ARW	SONY	ILCE-5100	2017	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - ILCE-6000 - 12bit 12bit compressed (3_2) ce8b4957.ARW	SONY	ILCE-6000	2017	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - ILCE-6001 - 12bit 12bit compressed (3_2) 65b2efeb.ARW	SONY	ILCE-6001	2022	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - ILCE-6100 - 14bit 14bit compressed (3_2) 0205f508.ARW	SONY	ILCE-6100	2020	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - ILCE-6300 - 12bit 12bit compressed (3_2) cb4d97c2.ARW	SONY	ILCE-6300	2016	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - ILCE-6400 - 12bit 12bit compressed (3_2) 8a37c80f.ARW	SONY	ILCE-6400	2019	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - ILCE-6400A - 14bit (3_2) a8a45e9b.ARW	SONY	ILCE-6400A	2025	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - ILCE-6500 - 14bit 14bit compressed (3_2) d8cbfd1d.ARW	SONY	ILCE-6500	2017	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - ILCE-6600 - 14bit 14bit compressed (3_2) 041d71d7.ARW	SONY	ILCE-6600	2019	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - ILCE-6700 - 14bit (3_2) 501666fd.ARW	SONY	ILCE-6700	2023	ok	1616x1080	6192x4128	6192x4128 RGGB
+Sony - ILCE-7 - 14bit 14bit compressed (3_2) c242df04.arw	SONY	ILCE-7	2015	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - ILCE-7C - 14bit 14bit compressed (3_2) 6bfac328.ARW	SONY	ILCE-7C	2020	ok	1440x1080	1440x1080	6000x4000 RGGB
 Sony - ILCE-7CM2 - 14bit (3_2) 002c86d3.ARW	SONY	ILCE-7CM2	2023	ok	1616x1080	4608x3072	4608x3072 RGGB
+Sony - ILCE-7CR - 14bit 14bit Compressed (3_2) a902b662.ARW	SONY	ILCE-7CR	2023	ok	1616x1080	6240x4160	6240x4160 RGGB
+Sony - ILCE-7M2 - 12bit 12bit compressed (3_2) c9a827ad.arw	SONY	ILCE-7M2	2016	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - ILCE-7M3 - 12bit 12bit compressed (3_2) 3ae2ff75.ARW	SONY	ILCE-7M3	2018	ok	1616x1080	1616x1080	6000x4000 RGGB
 Sony - ILCE-7M4 - 14bit (3_2) 639a6d4d.ARW	SONY	ILCE-7M4	2023	ok	1616x1080	4608x3072	4608x3072 RGGB
 Sony - ILCE-7M5 - 14bit (3_2) c16cae99.ARW	SONY	ILCE-7M5	2025	ok	1616x1080	4608x3072	4608x3072 RGGB
+Sony - ILCE-7R - 14bit 14bit compressed (3_2) 12240fdb.ARW	SONY	ILCE-7R	2016	ok	1616x1080	1616x1080	7360x4912 RGGB
+Sony - ILCE-7RM2 - 12bit 12bit compressed (3_2) a606ebf1.ARW	SONY	ILCE-7RM2	2017	ok	1616x1080	1616x1080	7952x5304 RGGB
+Sony - ILCE-7RM3 - 14bit 14bit compressed (3_2) a7b0279a.ARW	SONY	ILCE-7RM3	2017	ok	1616x1080	1616x1080	7952x5304 RGGB
+Sony - ILCE-7RM3A - 14bit 14bit compressed (3_2) ed3fb6da.ARW	SONY	ILCE-7RM3A	2022	ok	1920x1080	1920x1080	7952x5304 RGGB
+Sony - ILCE-7RM4 - 12bit 12bit compressed (3_2) 3421b919.ARW	SONY	ILCE-7RM4	2019	ok	1616x1080	1616x1080	9504x6336 RGGB
+Sony - ILCE-7RM4A - 14bit 14bit compressed (3_2) 690c774f.ARW	SONY	ILCE-7RM4A	2021	ok	1616x1080	1616x1080	9504x6336 RGGB
 Sony - ILCE-7RM5 - 14bit 14bit compressed (3_2) aacaf9ad.ARW	SONY	ILCE-7RM5	2022	ok	1616x1080	6240x4160	6240x4160 RGGB
 Sony - ILCE-7S - 14bit 14bit compressed (3_2) a35ebb2f.ARW	SONY	ILCE-7S	2017	ok	1616x1080	1616x1080	2768x1848 RGGB
 Sony - ILCE-7SM2 - 12bit 12bit compressed (3_2) 46044fb6.ARW	SONY	ILCE-7SM2	2016	ok	1920x1080	1920x1080	4240x2832 RGGB
 Sony - ILCE-7SM3 - 14bit 14bit compressed (3_2) 17e35d98.ARW	SONY	ILCE-7SM3	2022	ok	1616x1080	4240x2832	4240x2832 RGGB
+Sony - ILCE-9 - 14bit 14bit compressed (3_2) 598bbc82.ARW	SONY	ILCE-9	2017	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - ILCE-9M2 - 12bit 12bit compressed (3_2) a4d81172.ARW	SONY	ILCE-9M2	2020	ok	1616x1080	1616x1080	6000x4000 RGGB
 Sony - ILCE-9M3 - 14bit (3_2) 87a66c6b.ARW	SONY	ILCE-9M3	2024	ok	1616x1080	3936x2632	3936x2632 RGGB
 Sony - ILCE-QX1 - 12bit 12bit compressed (3_2) 47908fe9.ARW	SONY	ILCE-QX1	2021	ok	1616x1080	1616x1080	5456x3632 RGGB
 Sony - ILME-FX2 - 4_3 58273536.ARW	SONY	ILME-FX2	2025	ok	1616x1080	3504x2336	FAILED Sony ILME-FX2: not a colour-filter-array image
 Sony - ILME-FX3 - 14bit (3_2) 394ceb1a.ARW	SONY	ILME-FX3	2023	ok	1616x1080	4240x2832	4240x2832 RGGB
+Sony - ILME-FX30 - 12bit 12bit compressed (3_2) 87a187dd.ARW	SONY	ILME-FX30	2023	ok	1616x1080	6192x4128	6192x4128 RGGB
 Sony - NEX-3N - 12bit 12bit compressed (3_2) 00d55767.ARW	SONY	NEX-3N	2019	ok	1616x1080	1616x1080	4912x3264 RGGB
 Sony - NEX-5 - 12bit 12bit compressed (3_2) 3b085569.ARW	SONY	NEX-5	2015	ok	1616x1080	1616x1080	4592x3056 RGGB
 Sony - NEX-5N - 12bit 12bit compressed (3_2) 5074d2a2.ARW	SONY	NEX-5N	2012	ok	1616x1080	1616x1080	4912x3264 RGGB
@@ -565,18 +889,36 @@ Sony - SLT-A37 - 12bit 12bit compressed (3_2) ba828bf8.ARW	SONY	SLT-A37	2017	ok	
 Sony - SLT-A55 - 12bit 12bit compressed (3_2) f861454a.ARW	SONY	SLT-A55V	2015	ok	1616x1080	1616x1080	4912x3264 RGGB
 Sony - SLT-A57 - 12bit 12bit compressed (3_2) 0e9064f3.arw	SONY	SLT-A57	2013	ok	1616x1080	1616x1080	4912x3264 RGGB
 Sony - SLT-A58 - 12bit 12bit compressed (3_2) debc7085.ARW	SONY	SLT-A58	2021	ok	1616x1080	1616x1080	5456x3632 RGGB
+Sony - SLT-A65 - 12bit 12bit compressed (3_2) 1e849f96.ARW	SONY	SLT-A65V	2018	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - SLT-A77 - 12bit 12bit compressed (3_2) 161f574b.ARW	SONY	SLT-A77V	2020	ok	1616x1080	1616x1080	6000x4000 RGGB
+Sony - SLT-A99 - 12bit 12bit compressed (3_2) bc033b8b.ARW	SONY	SLT-A99V	2019	ok	1616x1080	1616x1080	6000x4000 RGGB
 Sony - UMC-R10C - 12bit (3_2) b67055a6.arw	SONY	UMC-R10C	2024	ok	1616x1080	1616x1080	5504x3656 RGGB
 Sony - ZV-1 - 12bit 12bit compressed (3_2) 14c9d291.ARW	SONY	ZV-1	2020	ok	1616x1080	1616x1080	5472x3648 RGGB
 Sony - ZV-1M2 - 12bit (3_2) 2a45845a.ARW	SONY	ZV-1M2	2025	ok	1920x1080	1920x1080	5472x3648 RGGB
 Sony - ZV-E1 - 14bit (3_2) d1e37dcd.ARW	SONY	ZV-E1	2023	ok	1616x1080	4240x2832	4240x2832 RGGB
+Sony - ZV-E10 - 14bit 14bit compressed (3_2) a8633fae.ARW	SONY	ZV-E10	2021	ok	1920x1080	1920x1080	6000x4000 RGGB
+Sony - ZV-E10M2 - 12bit (3_2) 3d61e7f6.ARW	SONY	ZV-E10M2	2025	ok	1616x1080	6192x4128	6192x4128 RGGB
 XIAOYI - YDXJ 2 - 16bit (4_3) 7ad205d3.dng	XIAOYI	YDXJ 2	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4000x3000 RGGB
 XIAOYI - YI 4K - 16bit (16_9) b588a612.DNG	XIAOYI	YDXJ 2	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3840x2160 RGGB
 XIAOYI - YIAC 3 - 16bit (4_3) 8161a97a.DNG	XIAOYI	YIAC 3	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4000x3000 RGGB
 Xiaomi - HM NOTE 1LTE - 10bit (4_3) 44e0aa0d.dng	Xiaomi	HM NOTE 1LTE		no time	FAILED no embedded JPEG	FAILED no embedded JPEG found	4208x3120 RGGB
+Xiaomi - M2010J19CG - 16bit (4_3) e1cb4929.dng	Xiaomi	M2010J19CG	2020	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3984x2984 GBRG
 Xiaomi - MI 8 - 16bit (16_9) f1793dd9.dng	google	MI 8	2020	ok	672x378	672x378	4016x2252 RGGB
-Xiaomi - MI MAX - 10bit (4_3) f1982777.dng				FAILED IFD0 lies outside the bytes read	FAILED no embedded JPEG	FAILED no embedded JPEG found	4656x3488 BGGR
+Xiaomi - MI MAX - 10bit (4_3) f1982777.dng	Xiaomi	MI MAX		no time	FAILED no embedded JPEG	FAILED no embedded JPEG found	4656x3488 BGGR
+Xiaomi - Mi 9 Lite - 16bit (4_3) 5d443fe7.dng	Xiaomi	Mi 9 Lite	2020	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3984x2984 RGGB
+Xiaomi - Redmi Note 7 - 16bit (4_3) 0fb715f9.dng	Xiaomi	Redmi Note 7	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3984x2984 GRBG
+Xiaomi - Redmi Note 8T - 16bit (4_3) b9284b49.dng	Xiaomi	Redmi Note 8T	2020	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3984x2984 GRBG
+Xiaomi - Yi 04aad34d.RAW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
 Xiro - Xplorer V ffd8dee2.RAW				FAILED not a TIFF file	FAILED not a TIFF file	FAILED not a TIFF file	FAILED Error: No decoder found, model '', make: '', mode: ''
+YI TECHNOLOGY - M1 - 12bit (4_3) 3f22a4ba.DNG	YI TECHNOLOGY	M1	2017	ok	160x120	160x120	5200x3902 RGGB
 Yuneec - CGO3 - 16bit (4_3) ad04545f.dng	Yuneec	CGO3		no time,iso,exposure,aperture,focal	1024x767	1024x767	3992x2992 BGGR
-asus - ASUS_Z01KD - 16bit (4_3) 36708df6.dng	asus	ASUS_Z01KD		no time	FAILED no embedded JPEG	FAILED no embedded JPEG found	3916x2936 BGGR
-c - 12bit (3_2) dca493a8.DCR	Kodak	DCS Pro SLR/c		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	4500x3000 GRBG
-n - 12bit (3_2) c32e54a1.DCR	Kodak	DCS Pro SLR/n		no time,iso,exposure,aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	4500x3000 GRBG
+Yuneec - CGO3P - 16bit (4_3) 9ad52c1c.dng	Yuneec	CGO3P	2017	no focal	FAILED no embedded JPEG	FAILED not a JPEG	3992x2992 BGGR
+asus - ASUS_I01WD - 16bit (4_3) 4ecfa740.dng	asus	ASUS_I01WD	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4208x3120 BGGR
+asus - ASUS_Z01KD - 16bit (4_3) 36708df6.dng	asus	ASUS_Z01KD	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	3916x2936 BGGR
+bq - Aquaris U Plus - 16bit (4_3) 3ee9fe25.dng	bq	Aquaris U Plus	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4624x3464 GRBG
+c - 12bit (3_2) dca493a8.DCR	Kodak	DCS Pro SLR/c	2012	no iso	FAILED no embedded JPEG	FAILED no embedded JPEG found	4500x3000 GRBG
+f3 - 16bit (4_3) b249f3f2.sti	Sinar AG	Sinarback eVolution 75, Sinar p3 / f3	2009	no aperture,focal	FAILED no embedded JPEG	FAILED no embedded JPEG found	4992x6668 GRBG
+motorola - Moto G (5S) Plus - 16bit (4_3) dc54074b.dng	motorola	Moto G (5S) Plus	2018	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4192x3104 GRBG
+motorola - Nexus 6 - 16bit (4_3) c92496d3.DNG	motorola	Nexus 6	2017	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4192x3104 BGGR
+motorola - moto g(7) play - 16bit (4_3) d46953b1.dng	motorola	moto g(7) play	2019	ok	FAILED no embedded JPEG	FAILED no embedded JPEG found	4192x3104 GRBG
+n - 12bit (3_2) c32e54a1.DCR	Kodak	DCS Pro SLR/n	2018	no iso	FAILED no embedded JPEG	FAILED no embedded JPEG found	4500x3000 GRBG

@@ -11,6 +11,7 @@ use std::path::Path;
 use anyhow::{Context, Result};
 
 use crate::heif::{heif_jpeg, is_heif};
+use crate::metadata::{facts_beyond, heif_exif};
 use crate::preview::{ByteRange, embedded_jpegs, jpeg_size, largest_jpeg};
 use crate::tiff::ifds_reach;
 
@@ -38,10 +39,11 @@ pub fn read_prefix(path: &Path, max: usize) -> std::io::Result<Vec<u8>> {
 }
 
 /// The part of the photo at `path` its metadata is in: the first `HEAD_LEN` bytes, or all of a HEIF photo
-/// that keeps its EXIF further on, as phones do.
+/// or a DNG that keeps it further on, as phones do.
 pub fn read_head(path: &Path) -> std::io::Result<Vec<u8>> {
     let head = read_prefix(path, HEAD_LEN)?;
-    if head.len() == HEAD_LEN && is_heif(&head) && crate::metadata::heif_exif(&head).is_none() {
+    let beyond = if is_heif(&head) { heif_exif(&head).is_none() } else { facts_beyond(&head) };
+    if head.len() == HEAD_LEN && beyond {
         return std::fs::read(path);
     }
     Ok(head)

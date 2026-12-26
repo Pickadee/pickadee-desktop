@@ -112,8 +112,18 @@ pub fn read_metadata(head: &[u8]) -> Result<Metadata> {
     if let Some(exif) = ifd0.value(TAG_EXIF_IFD).and_then(|o| tiff.ifd_at(o)) {
         exposure(&mut m, &tiff, &exif);
     }
+    // An Android phone's DNG has no EXIF IFD, and an old Leica's lacks the date: they are in the first one.
+    exposure(&mut m, &tiff, &ifd0);
     m.iso = m.iso.or(ifd0.value(TAG_PANASONIC_ISO));
     Ok(m)
+}
+
+/// Whether the facts of the TIFF file that starts with `head` lie beyond it: some phones and drones
+/// write them after the picture.
+pub(crate) fn facts_beyond(head: &[u8]) -> bool {
+    let Ok(tiff) = Tiff::new(head) else { return false };
+    let Some(ifd0) = tiff.first_ifd().ok().and_then(|o| tiff.ifd_at(o)) else { return true };
+    ifd0.value(TAG_EXIF_IFD).is_some_and(|o| tiff.ifd_at(o).is_none())
 }
 
 /// The TIFF structure that holds a raw file's EXIF: the file itself, or the one in a Fuji RAF's JPEG.
@@ -144,23 +154,23 @@ fn camera(tiff: &Tiff, ifd0: &Ifd) -> Metadata {
     }
 }
 
-/// What the EXIF IFD adds.
+/// What the EXIF IFD, or another that holds the same tags, adds to what `m` has.
 fn exposure(m: &mut Metadata, tiff: &Tiff, exif: &Ifd) {
-    m.lens = text(tiff, exif, TAG_LENS_MODEL);
-    m.serial = text(tiff, exif, TAG_BODY_SERIAL);
-    m.iso = exif.value(TAG_ISO);
-    m.exposure = exif.entry(TAG_EXPOSURE_TIME).and_then(|e| tiff.rational_parts(e));
-    m.f_number = exif.entry(TAG_F_NUMBER).and_then(|e| tiff.rational(e));
-    m.focal_mm = exif.entry(TAG_FOCAL_LENGTH).and_then(|e| tiff.rational(e));
-    m.capture = text(tiff, exif, TAG_DATE_TIME_ORIGINAL).and_then(|dto| {
+    m.lens = m.lens.take().or_else(|| text(tiff, exif, TAG_LENS_MODEL));
+    m.serial = m.serial.take().or_else(|| text(tiff, exif, TAG_BODY_SERIAL));
+    m.iso = m.iso.or_else(|| exif.value(TAG_ISO));
+    m.exposure = m.exposure.or_else(|| tiff.rational_parts(exif.entry(TAG_EXPOSURE_TIME)?));
+    m.f_number = m.f_number.or_else(|| tiff.rational(exif.entry(TAG_F_NUMBER)?));
+    m.focal_mm = m.focal_mm.or_else(|| tiff.rational(exif.entry(TAG_FOCAL_LENGTH)?));
+    m.capture = m.capture.or_else(|| {
         parse_capture(
-            &dto,
+            &text(tiff, exif, TAG_DATE_TIME_ORIGINAL)?,
             text(tiff, exif, TAG_SUBSEC_TIME_ORIGINAL).as_deref(),
             text(tiff, exif, TAG_OFFSET_TIME_ORIGINAL).as_deref(),
         )
     });
     if m.make.as_deref().is_some_and(|make| make.eq_ignore_ascii_case("SONY")) {
-        m.af_point = exif.entry(TAG_MAKER_NOTE).and_then(|e| sony_af_point(tiff, e));
+        m.af_point = m.af_point.or_else(|| sony_af_point(tiff, exif.entry(TAG_MAKER_NOTE)?));
     }
 }
 
@@ -393,6 +403,47 @@ mod tests {
         put_ifd(&mut b, le, 8, &[(TAG_PANASONIC_ISO, 3, 1, 400), (TAG_EXIF_IFD, 4, 1, 60)], 0);
         put_ifd(&mut b, le, 60, &[], 0);
         assert_eq!(read_metadata(&b).unwrap().iso, Some(400));
+    }
+
+    /// An Android phone's DNG has no EXIF IFD, a Leica M9's lacks the date: the first IFD holds what is missing.
+    #[test]
+    fn reads_the_date_and_exposure_a_dng_keeps_in_its_first_ifd() {
+        let le = true;
+        let mut b = header(le, 8, 256);
+        let own = [(TAG_ISO, 3, 1, 100), (TAG_DATE_TIME_ORIGINAL, 2, 20, 200)];
+        put_ifd(&mut b, le, 8, &own, 0);
+        b[200..220].copy_from_slice(b"2020:09:20 11:25:15\0");
+        let m = read_metadata(&b).unwrap();
+        assert_eq!((m.iso, m.capture.unwrap().local.to_string()), (Some(100), "2020-09-20 11:25:15".into()));
+
+        put_ifd(&mut b, le, 8, &[own[0], own[1], (TAG_EXIF_IFD, 4, 1, 100)], 0);
+        put_ifd(&mut b, le, 100, &[(TAG_ISO, 3, 1, 400)], 0);
+        let m = read_metadata(&b).unwrap();
+        assert_eq!((m.iso, m.capture.is_some()), (Some(400), true), "the EXIF IFD comes first");
+    }
+
+    /// Some phones and drones write the IFDs after the picture, past the head.
+    #[test]
+    fn reads_the_facts_of_a_dng_that_keeps_them_past_its_picture() {
+        let le = true;
+        let at = crate::HEAD_LEN + 500_000;
+        let file = |first: usize| {
+            let mut b = header(le, first as u32, at + 100);
+            put_ifd(&mut b, le, first, &[(TAG_ISO, 3, 1, 100)], 0);
+            b
+        };
+        let mut exif_last = file(at);
+        exif_last[4..8].copy_from_slice(&8u32.to_le_bytes());
+        put_ifd(&mut exif_last, le, 8, &[(TAG_EXIF_IFD, 4, 1, at as u32)], 0);
+        let read = |b: &[u8]| {
+            let f = tempfile::NamedTempFile::new().unwrap();
+            std::fs::write(f.path(), b).unwrap();
+            crate::read_head(f.path()).unwrap()
+        };
+        for b in [file(at), exif_last] {
+            assert_eq!(read_metadata_any(&read(&b)).ok().and_then(|m| m.iso), Some(100));
+        }
+        assert_eq!(read(&file(8)).len(), crate::HEAD_LEN, "any other raw is read no further");
     }
 
     /// A HEIF photo's EXIF, wherever it is in the file, its stars, and the AF point where it is on

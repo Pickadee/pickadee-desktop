@@ -27,11 +27,13 @@ fn samples(dir: &Path, found: &mut Vec<PathBuf>) {
     }
 }
 
-/// The report's row of each file, four files at a time: all the samples are 20 GB.
+/// The report's row of each file, on half the processor's threads: all the samples are 20 GB.
 fn rows(files: &[&PathBuf]) -> Vec<String> {
+    let threads = std::thread::available_parallelism().map_or(1, |n| n.get().div_ceil(2));
     std::thread::scope(|s| {
-        let part = |n| s.spawn(move || files.iter().skip(n).step_by(4).map(|f| report::row(f)).collect::<Vec<_>>());
-        let parts: Vec<_> = (0..4).map(part).collect();
+        let part =
+            |n| s.spawn(move || files.iter().skip(n).step_by(threads).map(|f| report::row(f)).collect::<Vec<_>>());
+        let parts: Vec<_> = (0..threads).map(part).collect();
         parts.into_iter().flat_map(|p| p.join().unwrap()).collect()
     })
 }
