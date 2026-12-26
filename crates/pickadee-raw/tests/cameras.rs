@@ -27,6 +27,15 @@ fn samples(dir: &Path, found: &mut Vec<PathBuf>) {
     }
 }
 
+/// The report's row of each file, four files at a time: all the samples are 20 GB.
+fn rows(files: &[&PathBuf]) -> Vec<String> {
+    std::thread::scope(|s| {
+        let part = |n| s.spawn(move || files.iter().skip(n).step_by(4).map(|f| report::row(f)).collect::<Vec<_>>());
+        let parts: Vec<_> = (0..4).map(part).collect();
+        parts.into_iter().flat_map(|p| p.join().unwrap()).collect()
+    })
+}
+
 #[test]
 fn every_downloaded_sample_reads_what_the_table_says() {
     let mut files = Vec::new();
@@ -36,23 +45,24 @@ fn every_downloaded_sample_reads_what_the_table_says() {
     let mut lines: BTreeMap<String, String> = table.lines().skip(1).map(|l| (name(l), l.to_string())).collect();
 
     if std::env::var("PICKADEE_CAMERAS").is_ok_and(|v| v == "write") {
-        lines.extend(files.iter().map(|f| report::row(f)).map(|row| (name(&row), row)));
+        lines.extend(rows(&files.iter().collect::<Vec<_>>()).into_iter().map(|row| (name(&row), row)));
         let rows: Vec<&str> = lines.values().map(String::as_str).collect();
         std::fs::write(TABLE, format!("{}\n{}\n", report::COLUMNS, rows.join("\n"))).unwrap();
         return;
     }
     // A sample downloaded since the table was written is no failure: it waits for the next writing.
-    let (mut wrong, mut new) = (Vec::new(), 0);
-    for file in &files {
-        let Some(line) = lines.get(&file.file_name().unwrap_or_default().to_string_lossy().into_owned()) else {
-            new += 1;
-            continue;
-        };
-        let row = report::row(file);
-        if *line != row {
-            wrong.push(format!("  table: {line}\n  now:   {row}"));
-        }
-    }
-    eprintln!("{} samples here, {new} of them not in the table yet, which has {} lines", files.len(), lines.len());
+    let (known, new): (Vec<&PathBuf>, Vec<_>) =
+        files.iter().partition(|f| lines.contains_key(&*f.file_name().unwrap_or_default().to_string_lossy()));
+    let wrong: Vec<String> = rows(&known)
+        .into_iter()
+        .filter(|row| lines.get(&name(row)) != Some(row))
+        .map(|row| format!("  table: {}\n  now:   {row}", lines.get(&name(&row)).map_or("", String::as_str)))
+        .collect();
+    eprintln!(
+        "{} samples here, {} of them not in the table yet, which has {} lines",
+        files.len(),
+        new.len(),
+        lines.len()
+    );
     assert!(wrong.is_empty(), "{} samples read differently:\n{}", wrong.len(), wrong.join("\n"));
 }
