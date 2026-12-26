@@ -547,7 +547,10 @@
         t.rawError = String(e);
         rawWhy = failureText(e);
         // Outside the app there is no raw: the picture alone stands for it.
-        if (inApp) firstError ??= e;
+        if (!inApp) return;
+        firstError ??= e;
+        // Not decoded: at 1:1 the camera's full-size JPEG stands in, not its small preview.
+        if (rawWhy.startsWith("unreadable:")) return picture();
       });
     await Promise.allSettled([jpeg, raw]);
     if (loaded !== p.id) return;
