@@ -2,23 +2,30 @@
 # Code is committed once scripts\verify.ps1 has passed on it. This runs no test: it compares the dates of the
 # staged code with the last pass. Switched on once per clone: git config core.hooksPath tools/hooks
 pass=data/dev/verify/last-pass.txt
+passed=$(stat -c %Y "$pass" 2>/dev/null || echo 0)
+
+# Written since the last pass, or copied in since then with its old date.
+is_new() { [ "$1" -nt "$pass" ] || [ "$(stat -c %W "$1")" -gt "$passed" ]; }
 
 # A version bump comes after the checks of a release.
 only_version() {
+  case $1 in package.json | package-lock.json | Cargo.lock | src-tauri/Cargo.toml | src-tauri/tauri.conf.json) ;; *) return 1 ;; esac
   [ -z "$(git diff --cached -U0 -- "$1" | grep -E '^[-+]' | grep -vE '^(---|\+\+\+) |^[-+] *"?version"? *[:=]')" ]
 }
 
 # Left out: the help pages, written from the site's texts, and the eye model, which Pickadee Training checks.
 late=$(git -c core.quotePath=false diff --cached --name-only --no-renames -- \
-  ui/src ui/tests src-tauri/src src-tauri/tests src-tauri/Cargo.toml src-tauri/tauri.conf.json crates \
-  tools/ui-sweep tools/scenarios Cargo.toml Cargo.lock package.json package-lock.json rust-toolchain.toml \
+  ui/src ui/tests src-tauri/src src-tauri/tests crates tools/ui-sweep tools/scenarios \
+  Cargo.toml Cargo.lock package.json package-lock.json rust-toolchain.toml vite.config.ts svelte.config.js tsconfig.json \
+  ui/index.html src-tauri/Cargo.toml src-tauri/build.rs src-tauri/tauri.conf.json src-tauri/models.json src-tauri/capabilities \
   ':!src-tauri/src/help_pages.rs' ':!crates/pickadee-engine/learned_eye.json' |
-  grep -E '\.(rs|ts|svelte|css|toml|lock|json|js|mjs|txt|py)$' |
+  grep -E '\.(rs|ts|svelte|css|toml|lock|json|js|mjs|txt|py|html)$' |
   while IFS= read -r file; do
     at=$file
     # A deleted file has no date: its folder's changed when it went.
     while [ ! -e "$at" ]; do at=$(dirname "$at"); done
-    [ "$at" -nt "$pass" ] && ! only_version "$file" && echo "  $file"
+    if ! git diff --quiet -- "$file"; then echo "  $file (what is staged is not what is on disk)"
+    elif is_new "$at" && ! only_version "$file"; then echo "  $file"; fi
   done)
 [ -z "$late" ] && exit 0
 echo "Not committed: scripts\\verify.ps1 has not passed since these changed:" >&2

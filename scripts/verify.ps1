@@ -25,19 +25,24 @@ if (Test-Path (Join-Path $repo 'toolchains')) { . (Join-Path $repo 'scripts\env.
 # untracked, and other sessions' edits in this checkout need checking too.
 $since = if ($Full -or -not (Test-Path $stamp)) { [datetime]::MinValue } else { [datetime](Get-Content $stamp) }
 $roots = 'ui\src', 'ui\tests', 'src-tauri\src', 'src-tauri\tests', 'crates', 'tools\ui-sweep', 'tools\scenarios'
-$build = 'Cargo.toml', 'Cargo.lock', 'package.json', 'package-lock.json', 'rust-toolchain.toml', 'src-tauri\Cargo.toml', 'src-tauri\tauri.conf.json'
-if (@($build | Where-Object { (Test-Path $_) -and (Get-Item $_).LastWriteTime -gt $since }).Count -gt 0) { $Full = $true }
+# Any of these changes everything. tools\hooks\pre-commit has the same list.
+$build = 'Cargo.toml', 'Cargo.lock', 'package.json', 'package-lock.json', 'rust-toolchain.toml', 'vite.config.ts', 'svelte.config.js', 'tsconfig.json', 'ui\index.html',
+    'src-tauri\Cargo.toml', 'src-tauri\build.rs', 'src-tauri\tauri.conf.json', 'src-tauri\models.json', 'src-tauri\capabilities\default.json'
+# A file copied in keeps its old date, but not the day it was made here.
+function Test-New($file) { $file.LastWriteTime -gt $since -or $file.CreationTime -gt $since }
+if (@($build | Where-Object { (Test-Path $_) -and (Test-New (Get-Item $_)) }).Count -gt 0) { $Full = $true }
 $changed = foreach ($r in $roots) {
     if (Test-Path $r) {
         Get-ChildItem $r -Recurse -File -Include *.rs, *.ts, *.svelte, *.css, *.toml, *.json, *.js, *.mjs, *.txt, *.py |
-            Where-Object { $_.LastWriteTime -gt $since -and $_.FullName -notmatch '\\(target|node_modules)\\' } |
+            Where-Object { (Test-New $_) -and $_.FullName -notmatch '\\(target|node_modules)\\' } |
             ForEach-Object { $_.FullName.Substring($repo.Length + 1) }
     }
 }
 # A deleted file has no date, and a renamed one keeps its old one.
 $gone = git status --porcelain --untracked-files=no | Where-Object { $_ -match '^(D|R|.D)' } |
     ForEach-Object { $_.Substring(3) -split ' -> ' } | ForEach-Object { $_.Trim('"') -replace '/', '\' } |
-    Where-Object { $f = $_; @($roots | Where-Object { $f.StartsWith("$_\") }).Count -gt 0 }
+    Where-Object { $f = $_; $build -contains $f -or @($roots | Where-Object { $f.StartsWith("$_\") }).Count -gt 0 }
+if (@($gone | Where-Object { $build -contains $_ }).Count -gt 0) { $Full = $true }
 $changed = @(@($changed) + @($gone) | Where-Object { $_ } | Sort-Object -Unique)
 $ui = @($changed | Where-Object { $_ -match '^(ui|tools\\(ui-sweep|scenarios))\\' }).Count -gt 0
 $crates = @($changed | Where-Object { $_ -match '^crates\\([^\\]+)\\' } | ForEach-Object { $Matches[1] } | Sort-Object -Unique)
@@ -106,7 +111,7 @@ if ($Full -or $ui) {
 $guard = 'crates/pickadee-library/tests/no_delete_calls.rs'
 $risky = @([regex]::Matches((Get-Content $guard -Raw), '\("([^"]+\.rs)",') | ForEach-Object { $_.Groups[1].Value }) + $guard, 'crates/pickadee-library/src/schema.rs', 'src-tauri/src/cards.rs'
 $from = git merge-base main HEAD
-$review = @(git diff --name-only $from | Where-Object { $risky -contains $_ })
+$review = if ($from) { @(git diff --name-only $from | Where-Object { $risky -contains $_ }) } else { @('there is no branch main to compare with') }
 Pop-Location
 
 if ($results.Count -eq 0) { Write-Host 'Nothing to check.'; exit 0 }
