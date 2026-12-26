@@ -271,13 +271,20 @@ fn video_frame(state: &AppState, id: i64, request: &Request<Vec<u8>>) -> Result<
     Ok(text(StatusCode::OK, "kept".into()))
 }
 
+/// The photo to keep as unreadable when the picture at `path` is one Pickadee can't read. Not for its
+/// sensor data (`shared`): the camera's JPEG still shows.
+fn without_picture(path: &str) -> Option<i64> {
+    match parse(path)? {
+        Route::Thumb(id) | Route::Preview(id) | Route::Jpeg(id) => Some(id),
+        _ => None,
+    }
+}
+
 pub fn handle<R: Runtime>(app: &AppHandle<R>, label: &str, request: &Request<Vec<u8>>) -> Response<Vec<u8>> {
     route(app, label, request).unwrap_or_else(|e| {
         // A .jpg that isn't a JPEG: nothing to do with the NAS, and the same every time.
         if let Some(why) = crate::unreadable::in_chain(&e) {
-            if let Some(Route::Thumb(id) | Route::Preview(id) | Route::Jpeg(id) | Route::Shared(id)) =
-                parse(request.uri().path())
-            {
+            if let Some(id) = without_picture(request.uri().path()) {
                 crate::unreadable::remember(&app.state::<AppState>().library, id, &why);
             }
             return text(StatusCode::UNSUPPORTED_MEDIA_TYPE, why);
@@ -623,6 +630,15 @@ mod tests {
     fn only_a_crop_at_a_given_point_is_kept_for_a_day() {
         assert_eq!(eye_cache_control(true), "max-age=86400");
         assert_eq!(eye_cache_control(false), "no-cache", "the mark or the measured eye can move");
+    }
+
+    /// A raw whose sensor data can't be decoded still shows the camera's JPEG: looking at it hides nothing.
+    #[test]
+    fn a_raw_not_decoded_is_no_photo_without_a_picture() {
+        for path in ["/thumb/7", "/preview/7", "/jpeg/7"] {
+            assert_eq!(without_picture(path), Some(7), "{path}");
+        }
+        assert_eq!(without_picture("/shared/7"), None);
     }
 
     #[test]
