@@ -1,0 +1,10 @@
+# Enter accepts the burst on screen, whose frames show sharpest eye first, and the next burst shows.
+runs: mock
+query: ?screen=cull&event=1
+
+expect Group by
+click Photo
+expect-not Measuring
+expect-js !!(window.before = document.querySelector("[aria-current=true][aria-label*=DSC]")?.getAttribute("aria-label"))
+key Enter
+expect-js (document.querySelector("[aria-current=true][aria-label*=DSC]")?.getAttribute("aria-label") ?? window.before) !== window.before

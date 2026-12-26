@@ -1020,9 +1020,10 @@ pub fn accept_with(
 }
 
 /// Enter on Cull: every undecided photo of one catalog burst takes its pile, as one action
-/// (`accepted-burst`). `photos` must be exactly the burst of its first photo, in catalog order, and
-/// `piles` the piles the screen showed for them (a frame decided by hand shows in its decided pile,
-/// so only the undecided frames are checked): if either differs now, nothing is decided. Refused
+/// (`accepted-burst`). `photos` must be exactly the burst of its first photo, in any order (the
+/// screen shows the sharpest eye first), and `piles` the pile the screen showed for each (a frame
+/// decided by hand shows in its decided pile, so only the undecided frames are checked): if either
+/// differs now, nothing is decided. Refused
 /// while any photo of the burst is still waiting for the engine (the pick would be chosen among
 /// part of it).
 pub fn accept_burst_with(
@@ -1038,19 +1039,22 @@ pub fn accept_burst_with(
     let event = lib.photo(first)?.event;
     let burst =
         lib.bursts(event)?.into_iter().find(|b| b.photos.contains(&first)).map_or_else(|| vec![first], |b| b.photos);
-    if photos != burst || piles.len() != photos.len() {
+    let shown: HashMap<PhotoId, suggest::Pile> = photos.iter().copied().zip(piles.iter().copied()).collect();
+    if photos.len() != burst.len() || piles.len() != photos.len() || !burst.iter().all(|p| shown.contains_key(p)) {
         bail!(CHANGED);
     }
     let prior = geo.prior(lib, event)?;
-    let assessed = assess_photos(lib, photos, t, prior.as_ref(), geo.names.as_ref(), ranker)?;
+    // In catalog order, as the screen's own assessment: the order settles ties.
+    let assessed = assess_photos(lib, &burst, t, prior.as_ref(), geo.names.as_ref(), ranker)?;
     if assessed.iter().any(|pa| pa.status == "waiting") {
         bail!(MEASURING);
     }
     // A tile shows a frame decided by hand in its decided pile, so only the undecided frames, the
     // ones Enter writes, are held to the pile the screen showed.
-    for (pa, shown) in assessed.iter().zip(piles) {
-        let stale = pa.assessment.as_ref().is_some_and(|a| a.pile != *shown);
-        if stale && lib.decision(PhotoId(pa.photo))?.verdict == Verdict::Undecided {
+    for pa in &assessed {
+        let photo = PhotoId(pa.photo);
+        let stale = pa.assessment.as_ref().is_some_and(|a| a.pile != shown[&photo]);
+        if stale && lib.decision(photo)?.verdict == Verdict::Undecided {
             bail!(CHANGED);
         }
     }
@@ -2387,13 +2391,26 @@ mod tests {
             assert_eq!(e.to_string(), "This burst changed; look again before pressing Enter.");
         };
         refused(&[a, b], &right[..2]); // part of the burst
-        refused(&[a, c, b], &[right[0], right[2], right[1]]); // not in catalog order
+        refused(&[a, c, b], &right); // the piles are not those photos'
+        refused(&[a, b, b], &right); // one photo twice, another left out
         refused(&[a, b, c], &right[..2]); // a pile missing
         let mut stale = right.clone();
         stale[1] = suggest::Pile::Reject; // the screen showed the pick in the Reject pile
         refused(&[a, b, c], &stale);
         assert!([a, b, c].iter().all(|p| lib.decision(*p).unwrap().verdict == Verdict::Undecided), "nothing decided");
         assert!(accept_burst_with(&lib, &[a, b, c], &right, &Thresholds::builtin(), &Geo::none(), None).unwrap().is_some());
+    }
+
+    #[test]
+    fn enter_accepts_a_burst_in_the_order_its_frames_are_shown() {
+        let (lib, event, [a, b, c]) = burst_of_three(3);
+        // Sharpest eye first, as Cull shows them; the catalog has a, b, c.
+        let action = enter(&lib, event, &[b, c, a]).unwrap().unwrap();
+        assert_eq!(lib.action_photos(action).unwrap().len(), 3);
+        let of = |p| lib.decision(p).unwrap();
+        assert_eq!((of(a).verdict, of(a).stars), (Verdict::Keep, 3));
+        assert_eq!((of(b).verdict, of(b).stars), (Verdict::Keep, 4));
+        assert_eq!((of(c).verdict, of(c).reasons), (Verdict::Reject, vec![Reason::Soft]));
     }
 
     #[test]

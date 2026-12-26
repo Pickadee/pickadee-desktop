@@ -1927,7 +1927,7 @@ export async function call<T>(cmd: string, args?: Record<string, unknown>): Prom
       now.forEach((p, i) => p.eye !== before[i].eye && remeasureSoon(p.id));
       return before.map(replace);
     },
-    // Enter on a burst, as the app: refused when `photos` isn't the whole burst in order, while a
+    // Enter on a burst, as the app: refused when `photos` isn't the whole burst, while a
     // frame of it is still being measured, or when an undecided frame's shown pile isn't the
     // engine's now; else each undecided photo goes to the pile it shows in (Keep: the suggestion's
     // stars; Reject: its reasons).
@@ -1937,7 +1937,7 @@ export async function call<T>(cmd: string, args?: Record<string, unknown>): Prom
       const piles = args?.piles as ("keep" | "reject")[];
       const burst = egretList.find((p) => p.id === ids[0])?.burst;
       const whole = egretList.filter((p) => p.burst === burst).map((p) => p.id);
-      if (piles.length !== ids.length || whole.length !== ids.length || whole.some((id, i) => id !== ids[i])) throw new Error(changedBurst);
+      if (piles.length !== ids.length || whole.length !== ids.length || whole.some((id) => !ids.includes(id))) throw new Error(changedBurst);
       const waiting = assessmentList.some((a) => a.status === "waiting" && whole.includes(a.photo));
       if (waiting) throw new Error("Some frames of this burst are still being measured. Try again in a moment.");
       const stale = ids.some((id, i) => {

@@ -1015,7 +1015,7 @@ export const redo = (event: number) => call<PhotoSummary[]>("redo", { event });
 export const cullDone = (event: number, looked: number) => call<void>("cull_done", { event, looked });
 /**
  * Enter on a burst: its undecided photos take their piles, as one action. `photos` is the whole
- * catalog burst in order and `piles` the pile each tile showed ("keep" or "reject"; a frame decided by
+ * burst, in any order, and `piles` the pile each one's tile showed ("keep" or "reject"; a frame decided by
  * hand shows in its decided pile). Only undecided frames are checked against the engine's piles;
  * refused when the burst changed since, and while frames are still being measured.
  */
