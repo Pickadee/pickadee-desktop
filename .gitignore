@@ -27,7 +27,8 @@ node_modules/
 /backlog/
 
 # Each person's own editor and agent settings
-/.claude/
+/.claude/*
+!/.claude/skills/
 /.idea/
 /.impeccable/
 

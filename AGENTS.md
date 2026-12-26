@@ -25,6 +25,7 @@ cargo test -p pickadee-library --lib --tests   # one crate
 cargo test -p pickadee-app           # the app itself
 cargo test --workspace --no-fail-fast          # everything
 .\scripts\verify.ps1                 # whatever the changed files need, with a table of results
+git config core.hooksPath tools/hooks   # once per clone: a commit of code waits for verify.ps1 to pass
 ```
 
 The whole app runs from the source beside the installed one, on its own catalog, settings and photos:
@@ -50,7 +51,7 @@ A developer run ignores real camera cards. `PICKADEE_DEV_CARD=<folder with a DCI
 - Clear a file from a card before its library copy has been read back and is the same.
 - Move photos unless the user acts. The engine suggests; the user decides.
 - Add telemetry, analytics or a crash service, even opt-in. Logs stay on the computer, without photo, event, folder or place names.
-- Weaken, skip or delete a failing test to make a change pass.
+- Weaken, skip or delete a failing test to make a change pass, or commit with `--no-verify`.
 - Change an existing catalog migration. Add a new one in `crates/pickadee-library/src/schema.rs`.
 - Load pickled model files (`.pt`, `.pkl`) from the internet. Use ONNX with a checked hash.
 - Open a real catalog or write to a real photo library from a developer run.
@@ -137,7 +138,7 @@ fn reads_frame_numbers_from_original_names() {
 }
 ```
 
-- While working, run the narrowest test. Before finishing, run `.\scripts\verify.ps1`. After changing something several crates share, run the whole workspace.
+- While working, run the narrowest test. Before finishing, follow [the verify skill](.claude/skills/verify/SKILL.md): it runs `.\scripts\verify.ps1` and says what to do with its answers. After changing something several crates share, run the whole workspace.
 - Tests that need `models/` or `samples/` skip when those are absent, so a pass in a fresh clone hasn't tested the engine. Say so.
 - GitHub runs the types, the interface tests and every crate's tests on each push to `main` ([checks.yml](.github/workflows/checks.yml)).
 

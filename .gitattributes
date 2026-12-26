@@ -5,6 +5,9 @@
 *.cmd text eol=crlf
 *.bat text eol=crlf
 
+# sh needs LF
+tools/hooks/* text eol=lf
+
 # Never touch binary files
 *.jpg binary
 *.jpeg binary

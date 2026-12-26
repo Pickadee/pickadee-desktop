@@ -1,0 +1,26 @@
+#!/bin/sh
+# Code is committed once scripts\verify.ps1 has passed on it. This runs no test: it compares the dates of the
+# staged code with the last pass. Switched on once per clone: git config core.hooksPath tools/hooks
+pass=data/dev/verify/last-pass.txt
+
+# A version bump comes after the checks of a release.
+only_version() {
+  [ -z "$(git diff --cached -U0 -- "$1" | grep -E '^[-+]' | grep -vE '^(---|\+\+\+) |^[-+] *"?version"? *[:=]')" ]
+}
+
+# Left out: the help pages, written from the site's texts, and the eye model, which Pickadee Training checks.
+late=$(git -c core.quotePath=false diff --cached --name-only --no-renames -- \
+  ui/src ui/tests src-tauri/src src-tauri/tests src-tauri/Cargo.toml src-tauri/tauri.conf.json crates \
+  tools/ui-sweep tools/scenarios Cargo.toml Cargo.lock package.json package-lock.json rust-toolchain.toml \
+  ':!src-tauri/src/help_pages.rs' ':!crates/pickadee-engine/learned_eye.json' |
+  grep -E '\.(rs|ts|svelte|css|toml|lock|json|js|mjs|txt|py)$' |
+  while IFS= read -r file; do
+    at=$file
+    # A deleted file has no date: its folder's changed when it went.
+    while [ ! -e "$at" ]; do at=$(dirname "$at"); done
+    [ "$at" -nt "$pass" ] && ! only_version "$file" && echo "  $file"
+  done)
+[ -z "$late" ] && exit 0
+echo "Not committed: scripts\\verify.ps1 has not passed since these changed:" >&2
+echo "$late" >&2
+exit 1
