@@ -1,7 +1,7 @@
 """Makes the app's icons from the two drawings in src-tauri/icons: python tools/make_icons.py
 
-bulbul.svg is the whole logo. bulbul-small.svg is its close-up, for 16 to 32 pixels, where the
-lens and its corners would be a blur. Needs `npm install` (the Tauri command) and Pillow.
+bulbul.svg is the whole logo. bulbul-small.svg has no corners and a stronger circle, for 16 to 32
+pixels, where thin lines would be a blur. Needs `npm install` (the Tauri command) and Pillow.
 """
 import shutil
 import subprocess
