@@ -1075,6 +1075,9 @@ const denoisedOf = (ids: number[]) => {
   return ids.filter((id) => back.has(id));
 };
 
+/** As the app (commands.rs, `keep_with`): a suggestion without stars keeps the photo and leaves its stars alone. */
+const keepWith = (stars: number): Change => (stars ? { kind: "stars", stars } : { kind: "verdict", verdict: "keep" });
+
 function applyChange(p: PhotoSummary, c: Change): PhotoSummary {
   const n = { ...p, reasons: [...p.reasons] };
   if (c.kind === "verdict" && c.verdict === "keep") Object.assign(n, { verdict: "keep", reasons: [] });
@@ -1252,25 +1255,25 @@ function egretAssessments(): PhotoAssessment[] {
       const pickAway = frames.length > 2 && remeasuring.has(frames[1].id);
       const order = mockOrder(frames.length, fourMeasured, failed);
       const rank = order.indexOf(k) + 1;
-      // A frame after the pick that no check rejects stays a keeper, 3★.
+      // A frame after the pick that no check rejects stays a keeper.
       const alsoKept = (why: string[], a: Partial<Assessment>) =>
-        done({ verdict: "keep", reasons: [], stars: 3, why }, { rank, ...a });
+        done({ verdict: "keep", reasons: [], stars: 0, why }, { rank, ...a });
       if (frames.length === 1 && b === 5) {
-        done({ verdict: "unsure", reasons: ["cut-off"], stars: 3, why: ["Subject touches the frame edge"] }, {}, facts(["top"]));
+        done({ verdict: "unsure", reasons: ["cut-off"], stars: 0, why: ["Subject touches the frame edge"] }, {}, facts(["top"]));
       } else if (frames.length === 1 && b === NO_EYE_BURST) {
         // The head turned away: the eye model saw no eye, so there is no eye window nor crop.
         const hidden: FactsView = { ...facts(), eyesSeen: 0, eye: null, eyeWindowPx: null };
-        done({ verdict: "keep", reasons: [], stars: 3, why: ["Passes every check"] }, { eyeVsSubject: null }, hidden);
+        done({ verdict: "keep", reasons: [], stars: 0, why: ["Passes every check"] }, { eyeVsSubject: null }, hidden);
       } else if (frames.length === 1) {
-        done({ verdict: "keep", reasons: [], stars: 3, why: ["Passes every check"] }, {});
+        done({ verdict: "keep", reasons: [], stars: 0, why: ["Passes every check"] }, {});
       } else if (k === 1 && b === 7) {
         const why = ["Sharpest eye in the burst", "12% of the subject clipped"];
-        done({ verdict: "unsure", reasons: ["overexposed"], stars: 4, why }, { subjectVsBest: 1, eyeVsBest: 1, rank: 1, pick: true });
+        done({ verdict: "unsure", reasons: ["overexposed"], stars: 0, why }, { subjectVsBest: 1, eyeVsBest: 1, rank: 1, pick: true });
       } else if (k === 1 || (pickAway && k === 2)) {
-        done({ verdict: "keep", reasons: [], stars: 4, why: ["Sharpest subject in the burst"] }, { subjectVsBest: 1, eyeVsBest: 1, rank: 1, pick: true });
+        done({ verdict: "keep", reasons: [], stars: 0, why: ["Sharpest subject in the burst"] }, { subjectVsBest: 1, eyeVsBest: 1, rank: 1, pick: true });
       } else if (k === 2) {
         const why = ["Eye at 81% of the pick's", "Subject touches the frame edge"];
-        done({ verdict: "unsure", reasons: ["cut-off"], stars: 3, why }, { subjectVsBest: 0.84, eyeVsBest: 0.81, rank }, facts(["top"]));
+        done({ verdict: "unsure", reasons: ["cut-off"], stars: 0, why }, { subjectVsBest: 0.84, eyeVsBest: 0.81, rank }, facts(["top"]));
       } else if (k === 3) {
         const why = ["Eye 0.02× as sharp as the body"];
         done({ verdict: "reject", reasons: ["soft-eye"], stars: 0, why }, { subjectVsBest: 0.78, eyeVsBest: 0.07, eyeVsSubject: 0.02, eyeSoft: true, rank });
@@ -1423,6 +1426,9 @@ function withLines(a: PhotoAssessment): PhotoAssessment {
   const stars = stars_from ? 1 + stars_from.filter((s) => percent >= s).length : x.suggestion.stars;
   return { ...a, assessment: { ...x, suggestion: { ...x.suggestion, stars } } };
 }
+
+/** The photo's assessment as the screen shows it, which Space and Enter take. */
+const assessedOf = (id: number): Assessment | null | undefined => assessmentList.filter((a) => a.photo === id).map(withLines)[0]?.assessment;
 
 /** As the app (config::check_folders): the library and data folders are full paths. */
 function fullPaths(s: Settings) {
@@ -1943,17 +1949,17 @@ export async function call<T>(cmd: string, args?: Record<string, unknown>): Prom
       const waiting = assessmentList.some((a) => a.status === "waiting" && whole.includes(a.photo));
       if (waiting) throw new Error("Some frames of this burst are still being measured. Try again in a moment.");
       const stale = ids.some((id, i) => {
-        const pile = assessmentList.find((a) => a.photo === id)?.assessment?.pile;
+        const pile = assessedOf(id)?.pile;
         return egretList.find((p) => p.id === id)!.verdict === "undecided" && pile !== undefined && pile !== piles[i];
       });
       if (stale) throw new Error(changedBurst);
       const changed: PhotoSummary[] = [];
       const out = ids.map((id, i) => {
         const before = egretList.find((p) => p.id === id)!;
-        const s = assessmentList.find((a) => a.photo === id)?.assessment?.suggestion;
+        const s = assessedOf(id)?.suggestion;
         if (before.verdict !== "undecided" || !s) return before;
         changed.push(before);
-        const change: Change = piles[i] === "reject" ? { kind: "reasons", reasons: s.reasons } : { kind: "stars", stars: Math.max(s.stars, 1) };
+        const change: Change = piles[i] === "reject" ? { kind: "reasons", reasons: s.reasons } : keepWith(s.stars);
         return replace(applyChange(before, change));
       });
       if (changed.length) {
@@ -1988,13 +1994,13 @@ export async function call<T>(cmd: string, args?: Record<string, unknown>): Prom
     },
     accept: () => {
       const before = egretList.find((p) => p.id === args?.photo)!;
-      const s = assessmentList.find((a) => a.photo === before.id)?.assessment?.suggestion;
+      const s = assessedOf(before.id)?.suggestion;
       if (!s) throw new Error("no suggestion for this photo");
       history.undo.push([before]);
       history.redo = [];
-      // As the app: an Unsure suggestion in the Keep pile applies its stars.
-      const pile = assessmentList.find((a) => a.photo === before.id)?.assessment?.pile;
-      const change: Change = (s.verdict === "unsure" ? pile === "reject" : s.verdict === "reject") ? { kind: "reasons", reasons: s.reasons } : { kind: "stars", stars: Math.max(s.stars, 1) };
+      // As the app: an Unsure suggestion in the Keep pile keeps the photo.
+      const pile = assessedOf(before.id)?.pile;
+      const change: Change = (s.verdict === "unsure" ? pile === "reject" : s.verdict === "reject") ? { kind: "reasons", reasons: s.reasons } : keepWith(s.stars);
       return replace(applyChange(before, change));
     },
     set_species: () => {

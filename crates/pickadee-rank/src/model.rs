@@ -63,7 +63,7 @@ pub struct Learned {
 }
 
 impl Model {
-    /// It gives the bursts their order (and so their picks and stars): its gate is passed.
+    /// It gives the bursts their order (and so their picks): its gate is passed.
     pub fn active(&self) -> bool {
         self.eval.gate.passed
     }
@@ -103,9 +103,9 @@ impl Model {
     }
 }
 
-/// The line the suggestion box shows on the ranker's top frame, the burst's pick with 4★.
+/// The line the suggestion box shows on the ranker's top frame, the burst's pick.
 pub const TOP_FRAME: &str = "Your ranker's top frame of this burst";
-/// The same when it proposes 5★.
+/// The same when it leads by the proven margin.
 pub const TOP_FRAME_AHEAD: &str = "Your ranker's top frame, well ahead of the rest of this burst";
 /// The line on the pick when checks reject the frames the ranker put above it.
 pub const TOP_FRAME_AFTER_REJECTS: &str = "Your ranker's top frame of those that pass the checks";
@@ -114,8 +114,8 @@ pub const TOP_FRAME_AFTER_REJECTS: &str = "Your ranker's top frame of those that
 /// applies it). Only the frames the fixed rule orders count (`suggest::rule_order`: measured by eye
 /// or subject); a frame measured by neither, which the app ranks after them, is never the top frame
 /// nor the runner-up. None while learning or with fewer than two of those frames scored. Its top
-/// frame, when no check rejects or doubts it, gets 5★ if it leads the runner-up by the proven
-/// margin (`five`).
+/// frame, when no check rejects or doubts it, is said to be well ahead if it leads the runner-up
+/// by the proven margin (`five`).
 pub fn ranking(model: &Model, burst: &[Option<&Facts>]) -> Option<suggest::Ranking> {
     if !model.active() {
         return None;
@@ -201,10 +201,6 @@ mod tests {
         assert_eq!(learned[2].says, "No clear preference");
     }
 
-    fn stars(a: &[Option<Assessment>]) -> Vec<Option<u8>> {
-        a.iter().map(|a| a.as_ref().map(|a| a.suggestion.stars)).collect()
-    }
-
     fn picks(a: &[Option<Assessment>]) -> Vec<Option<bool>> {
         a.iter().map(|a| a.as_ref().map(|a| a.pick)).collect()
     }
@@ -216,8 +212,7 @@ mod tests {
         let burst = [Some(&a), None, Some(&b), Some(&c)];
         let none = Thresholds { source: "test".into(), checks: vec![], species_min: None, choice: Default::default() };
         let fixed = assess_burst(&burst, &none);
-        assert_eq!(stars(&fixed), vec![Some(4), None, Some(3), Some(3)], "the fixed rule: the sharpest eye, the others kept too");
-        assert_eq!(picks(&fixed), vec![Some(true), None, Some(false), Some(false)]);
+        assert_eq!(picks(&fixed), vec![Some(true), None, Some(false), Some(false)], "the fixed rule: the sharpest eye");
 
         assert_eq!(ranking(&by_size(false, None), &burst), None, "the gate is closed: no order of its own");
 
@@ -228,7 +223,6 @@ mod tests {
             (TOP_FRAME, TOP_FRAME_AHEAD, TOP_FRAME_AFTER_REJECTS)
         );
         let open = assess_burst_ranked(&burst, &none, None, Some(&r));
-        assert_eq!(stars(&open), vec![Some(3), None, Some(3), Some(4)]);
         assert_eq!(picks(&open), vec![Some(false), None, Some(false), Some(true)]);
         let ranks: Vec<Option<u32>> = open.iter().map(|a| a.as_ref().and_then(|a| a.rank)).collect();
         assert_eq!(ranks, vec![Some(3), None, Some(2), Some(1)], "by size, largest first");
@@ -239,14 +233,12 @@ mod tests {
         let five = ranking(&by_size(true, Some(0.7)), &burst).unwrap();
         assert!(five.five);
         let five = assess_burst_ranked(&burst, &none, None, Some(&five));
-        assert_eq!(stars(&five), vec![Some(3), None, Some(3), Some(5)]);
+        assert!(five.iter().flatten().all(|a| a.suggestion.stars == 0), "a sure pick has no stars either");
         assert_eq!(five[3].as_ref().unwrap().suggestion.why[0], TOP_FRAME_AHEAD);
         let four = ranking(&by_size(true, Some(0.8)), &burst).unwrap();
         assert!(!four.five);
-        assert_eq!(
-            stars(&assess_burst_ranked(&burst, &none, None, Some(&four))),
-            vec![Some(3), None, Some(3), Some(4)]
-        );
+        let four = assess_burst_ranked(&burst, &none, None, Some(&four));
+        assert_eq!(four[3].as_ref().unwrap().suggestion.why[0], TOP_FRAME);
     }
 
     #[test]
@@ -266,8 +258,7 @@ mod tests {
         assert_eq!(top.suggestion.verdict, Verdict::Unsure, "the ranker never clears a doubt");
         assert!(top.pick, "a doubted top frame is still the pick");
         assert!(r.five, "it leads by σ(ln(0.2 / 0.05)) = 0.8");
-        assert_eq!(stars(&out), vec![Some(3), Some(4)], "a doubted pick: 4★, never 5★");
-        assert_eq!(top.suggestion.why[0], TOP_FRAME);
+        assert_eq!(top.suggestion.why[0], TOP_FRAME, "a doubted pick is never well ahead");
         // A dark frame below the reject line is never the pick, whatever its score.
         let mut black = b.clone();
         black.level_subject = Some(0.0001);
@@ -275,11 +266,7 @@ mod tests {
         let r = ranking(&by_size(true, Some(0.5)), &burst).unwrap();
         let out = assess_burst_ranked(&burst, &t, None, Some(&r));
         assert_eq!(out[1].as_ref().unwrap().suggestion.reasons, vec!["underexposed".to_string()]);
-        assert_eq!(
-            (picks(&out), stars(&out)),
-            (vec![Some(true), Some(false)], vec![Some(4), Some(0)]),
-            "4★: not its top frame"
-        );
+        assert_eq!(picks(&out), vec![Some(true), Some(false)]);
         assert_eq!(out[0].as_ref().unwrap().suggestion.why[0], TOP_FRAME_AFTER_REJECTS);
         // A single has no burst to be ranked in.
         assert_eq!(ranking(&by_size(true, Some(0.5)), &[Some(&a)]), None);
@@ -304,16 +291,15 @@ mod tests {
         assert_eq!(r.scores.len(), 3, "one score per frame");
         assert!(!r.five, "0.57 is short of 0.7: x isn't in the ranker's order");
         let out = assess_burst_ranked(&burst, &none, None, Some(&r));
-        assert_eq!(
-            (picks(&out), stars(&out)),
-            (vec![Some(false), Some(true), Some(false)], vec![Some(3), Some(4), Some(3)])
-        );
+        assert_eq!(picks(&out), vec![Some(false), Some(true), Some(false)]);
+        assert_eq!(out[1].as_ref().unwrap().suggestion.why[0], TOP_FRAME);
         let last = out[2].as_ref().unwrap();
         assert_eq!((last.rank, last.suggestion.reasons.is_empty()), (Some(3), true));
         // The ordered frames' own lead passes a lower margin.
         let r = ranking(&by_size(true, Some(0.5)), &burst).unwrap();
         assert!(r.five);
-        assert_eq!(stars(&assess_burst_ranked(&burst, &none, None, Some(&r))), vec![Some(3), Some(5), Some(3)]);
+        let out = assess_burst_ranked(&burst, &none, None, Some(&r));
+        assert_eq!(out[1].as_ref().unwrap().suggestion.why[0], TOP_FRAME_AHEAD);
         // Fewer than two ordered frames: no order of its own.
         assert_eq!(ranking(&by_size(true, Some(0.5)), &[Some(&a), Some(&x)]), None);
     }

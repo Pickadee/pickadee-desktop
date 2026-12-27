@@ -165,7 +165,7 @@ export interface Settings {
 
 /** The Keep cut-off and the stars' scores (Settings, General), in percent of the burst's
  * sharpest eye. `keep_from` 0: none is rejected for it. `stars_from`: the lowest for 2, 3, 4 and 5
- * stars; null: the engine's own way. */
+ * stars; null: no stars are suggested. */
 export interface SuggestLines {
   keep_from: number;
   stars_from: number[] | null;

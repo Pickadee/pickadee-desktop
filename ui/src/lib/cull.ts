@@ -122,10 +122,10 @@ export function failureText(error: string | null | undefined): string {
   return `Pickadee couldn't analyse this photo: ${error}`;
 }
 
-/** The suggestion box's label (mockup: "Keep ★★★★", "Reject · Soft eye", "Unsure · Cut off"). */
+/** The suggestion box's label ("Keep", "Keep ★★★★" with Stars by sharpness on, "Reject · Soft eye", "Unsure · Cut off"). */
 export function suggestionLabel(s: Suggestion, labels: readonly (readonly [string, string])[]): string {
   const name = (r: string) => labels.find(([k]) => k === r)?.[1] ?? r;
-  if (s.verdict === "keep") return `Keep ${"★".repeat(s.stars)}`;
+  if (s.verdict === "keep") return s.stars ? `Keep ${"★".repeat(s.stars)}` : "Keep";
   const reasons = s.reasons.map(name).join(", ");
   return s.verdict === "reject" ? `Reject · ${reasons}` : `Unsure · ${reasons}`;
 }
@@ -311,21 +311,22 @@ export const eyeState = (at: [number, number] | null, measured: [number, number]
 /**
  * The picks grid's photos (hand-off spec 2026-11-18 §5): of each burst its pick, of each single the
  * photo itself, when the engine suggests keeping it and the user hasn't decided it. Ordered by the
- * suggested stars (a burst's 4★ pick before a single's 3★), then capture order.
+ * suggested stars when there are some (Stars by sharpness), then the bursts' picks before the singles,
+ * then capture order.
  */
 export function picks(
   groups: Pick<PhotoSummary, "id" | "verdict">[][],
   assess: Map<number, { assessment: { pick: boolean; suggestion: Pick<Suggestion, "verdict" | "stars"> } | null }>,
 ): number[] {
-  const out: { id: number; stars: number; at: number }[] = [];
+  const out: { id: number; stars: number; single: number; at: number }[] = [];
   groups.forEach((g, at) => {
     const best = g.length > 1 ? g.find((p) => assess.get(p.id)?.assessment?.pick) : g[0];
     const a = best && assess.get(best.id)?.assessment;
     if (best && a && best.verdict === "undecided" && a.suggestion.verdict === "keep") {
-      out.push({ id: best.id, stars: a.suggestion.stars, at });
+      out.push({ id: best.id, stars: a.suggestion.stars, single: g.length > 1 ? 0 : 1, at });
     }
   });
-  return out.sort((x, y) => y.stars - x.stars || x.at - y.at).map((x) => x.id);
+  return out.sort((x, y) => y.stars - x.stars || x.single - y.single || x.at - y.at).map((x) => x.id);
 }
 
 type Assessed = Pick<PhotoAssessment, "status"> & {

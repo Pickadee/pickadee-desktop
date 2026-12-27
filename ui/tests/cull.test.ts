@@ -100,6 +100,7 @@ assert.deepEqual(nextBurst(bursts, 2, -1, "stars5"), [0, 0]);
 const labels = [["soft-eye", "Soft eye"], ["cut-off", "Cut off"], ["no-subject", "No subject"]] as const;
 const sug = (verdict: "keep" | "reject" | "unsure", reasons: string[], stars = 0) => ({ verdict, reasons, stars, why: [] });
 assert.equal(suggestionLabel(sug("keep", [], 4), labels), "Keep ★★★★");
+assert.equal(suggestionLabel(sug("keep", []), labels), "Keep", "no stars unless Stars by sharpness is on");
 assert.equal(suggestionLabel(sug("reject", ["soft-eye", "cut-off"]), labels), "Reject · Soft eye, Cut off");
 assert.equal(suggestionLabel(sug("unsure", ["no-subject"]), labels), "Unsure · No subject");
 assert.equal(suggestionLabel(sug("reject", ["eye-hidden"]), labels), "Reject · eye-hidden", "an unknown reason shows its key");
@@ -359,8 +360,8 @@ assert.equal(eyeState([0.7, 0.36], null, null), null, "marked, never measured");
 console.log("cull ok");
 
 // The picks grid (hand-off spec 2026-11-18 §5): per burst, the engine's pick if it suggests keeping
-// it; each single the engine suggests keeping; undecided only; 4★ picks before 3★ singles, then
-// capture order.
+// it; each single the engine suggests keeping; undecided only; the most suggested stars, then
+// the bursts' picks before the singles, then capture order.
 {
   const s = (verdict: "keep" | "reject" | "unsure", stars: number) => ({ verdict, stars, reasons: [], why: [] });
   const a = (verdict: "keep" | "reject" | "unsure", stars: number, pick = false) =>
@@ -375,17 +376,20 @@ console.log("cull ok");
     [ph(10), ph(11)], // burst: no assessment yet
   ];
   const assess = new Map<number, any>([
-    [1, a("keep", 3)], [2, a("keep", 4, true)], [3, a("reject", 0)],
-    [4, a("keep", 3)],
-    [5, a("unsure", 4, true)], [6, a("reject", 0)],
-    [7, a("keep", 4, true)], [8, a("keep", 3)],
+    [1, a("keep", 0)], [2, a("keep", 0, true)], [3, a("reject", 0)],
+    [4, a("keep", 0)],
+    [5, a("unsure", 0, true)], [6, a("reject", 0)],
+    [7, a("keep", 0, true)], [8, a("keep", 0)],
     [9, a("reject", 0)],
   ]);
   assert.deepEqual(picks(groups, assess), [2, 4]);
-  // A 3★ single shot before a 4★ burst pick: the 4★ still comes first.
-  const early = [[ph(20)], [ph(21), ph(22)]];
-  const earlyAssess = new Map<number, any>([[20, a("keep", 3)], [21, a("reject", 0)], [22, a("keep", 4, true)]]);
-  assert.deepEqual(picks(early, earlyAssess), [22, 20]);
+  // A single shot before two bursts: their picks still come first, in capture order without stars,
+  // the one with more stars first with Stars by sharpness on.
+  const early = [[ph(20)], [ph(21), ph(22)], [ph(23), ph(24)]];
+  const order = (first: number, second: number) =>
+    picks(early, new Map<number, any>([[20, a("keep", 0)], [21, a("reject", 0)], [22, a("keep", first, true)], [23, a("keep", second, true)], [24, a("keep", 0)]]));
+  assert.deepEqual(order(0, 0), [22, 23, 20]);
+  assert.deepEqual(order(3, 5), [23, 22, 20]);
 }
 
 // The title bar's marks and the photo view's filters: All, Kept and Rejected there and back, a

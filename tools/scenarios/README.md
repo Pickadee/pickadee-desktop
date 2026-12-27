@@ -28,7 +28,7 @@ query: ?screen=...   # mock only
 
 click <aria-label, text or title of a button>
 hover <css selector>
-key <x | shift+X | ctrl+z | ArrowRight | Enter>
+key <x | shift+X | ctrl+z | ArrowRight | Enter | Space>
 fill <field's label or placeholder> = <text>
 expect <text on screen>
 expect-not <text>

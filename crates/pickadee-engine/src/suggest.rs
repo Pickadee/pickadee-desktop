@@ -210,8 +210,7 @@ pub struct Thresholds {
 pub struct Choice {
     /// A frame below this is suggested as a reject; 0: none is.
     pub keep_from: u8,
-    /// The lowest percent for 2, 3, 4 and 5 stars. None: 3★, 4★ for a burst's pick, and 5★ when the
-    /// personal ranker is sure of it.
+    /// Stars by sharpness: the lowest percent for 2, 3, 4 and 5 stars. None: no stars are suggested.
     pub stars_from: Option<[u8; 4]>,
 }
 
@@ -321,11 +320,11 @@ pub enum Pile {
 pub struct Ranking {
     /// One per frame, None for a frame it couldn't score.
     pub scores: Vec<Option<f64>>,
-    /// Its top frame leads by the 5★ margin.
+    /// Its top frame leads by the proven margin (`eval.five_star`).
     pub five: bool,
-    /// The pick's first line when it is the top frame, with 4★,
+    /// The pick's first line when it is the top frame,
     pub why: String,
-    /// … with 5★ (`five`, and no check doubts it),
+    /// … when it is well ahead (`five`, and no check doubts it),
     pub why_five: String,
     /// … and when checks reject the frames above it.
     pub why_after_rejects: String,
@@ -342,9 +341,8 @@ pub struct Suggestion {
     pub verdict: Verdict,
     /// Reject: the reasons. Unsure: the reasons it came close to. Keep: none.
     pub reasons: Vec<String>,
-    /// The stars if it is kept (Keep, and Unsure too): 3, or 4 for a burst's pick (5 for the
-    /// personal ranker's top frame when it leads by its margin and no check doubts it). 0 for a
-    /// Reject.
+    /// The stars if it is kept (Keep, and Unsure too), from the user's Stars by sharpness. 0: none,
+    /// as for a Reject, a frame with nothing to be compared with, and every frame while it is off.
     pub stars: u8,
     /// One plain line per fact behind it.
     pub why: Vec<String>,
@@ -487,7 +485,7 @@ fn unmeasured(burst: &[Option<&Facts>], measured: &[usize]) -> Vec<usize> {
 
 /// Puts a burst's frames with facts in order (spec: Cull two piles §3) and sets each one's rank
 /// and the pick. The other frames keep their own verdict: a burst can hold several keepers, so a
-/// frame no check rejects stays in the Keep pile with its 3★ (or Unsure), whatever its rank. It
+/// frame no check rejects stays in the Keep pile (Unsure too), whatever its rank. It
 /// runs once, on the fresh assessments `assess` made of `burst`, in the same order.
 ///
 /// The order is the fixed rule's (`rule_order`), or with `ranking` its scores, highest first (a
@@ -495,7 +493,7 @@ fn unmeasured(burst: &[Option<&Facts>], measured: &[usize]) -> Vec<usize> {
 /// neither measures follow (`unmeasured`), whatever their score. No measured frame, or fewer than
 /// two ordered: no order, and every frame keeps its own verdict. A check's reject keeps its
 /// reasons whatever its rank, and is never the pick. The pick keeps an Unsure
-/// verdict (with 4★ should the user keep it, never 5★).
+/// verdict.
 fn sort_burst(burst: &[Option<&Facts>], assessed: &mut [Option<Assessment>], ranking: Option<&Ranking>) {
     debug_assert_eq!(burst.len(), assessed.len());
     let mut order = rule_order(burst);
@@ -511,7 +509,7 @@ fn sort_burst(burst: &[Option<&Facts>], assessed: &mut [Option<Assessment>], ran
     let verdict = |i: usize| assessed[i].as_ref().map(|a| a.suggestion.verdict);
     let open: Vec<usize> = order.iter().copied().filter(|&i| verdict(i) != Some(Verdict::Reject)).collect();
     let pick = open.first().copied();
-    // 5★ only for the ranker's own top frame, past its margin, that no check doubts.
+    // Well ahead: only the ranker's own top frame, past its margin, that no check doubts.
     let five =
         pick.is_some_and(|p| p == order[0] && verdict(p) == Some(Verdict::Keep)) && ranking.is_some_and(|r| r.five);
     // A pick measured by neither eye nor subject comes after every measured frame, which checks
@@ -543,7 +541,6 @@ fn sort_burst(burst: &[Option<&Facts>], assessed: &mut [Option<Assessment>], ran
         if Some(i) == pick {
             a.pick = true;
             a.pile = Pile::Keep;
-            a.suggestion.stars = if five { 5 } else { 4 };
             let line = pick_line.take().unwrap_or_default();
             // A Keep's one line compared it with the burst's sharpest, which the pick's line
             // says better; an Unsure pick's doubts stay under it.
@@ -552,7 +549,7 @@ fn sort_burst(burst: &[Option<&Facts>], assessed: &mut [Option<Assessment>], ran
                 _ => a.suggestion.why.insert(0, line),
             }
         } else if a.suggestion.verdict != Verdict::Reject {
-            // It stays as it is (Keep 3★, or Unsure), measured against the pick: that line
+            // It stays as it is (Keep, or Unsure), measured against the pick: that line
             // replaces a Keep's line against the burst's sharpest, and goes above an Unsure's
             // doubts.
             let f = burst[i].expect("ordered frames have facts");
@@ -602,17 +599,17 @@ fn assess(f: &Frame, t: &Thresholds) -> Assessment {
     }
     let subject_vs_best = f.facts.lap_subject.zip(f.best_subject).and_then(|(a, b)| ratio(a, b));
     let eye_soft = fails.iter().chain(&doubts).any(|r| r == "soft" || r == "soft-eye");
-    // An Unsure frame carries the stars it gets if the user keeps it, like a Keep.
+    // No stars here: only the user's Stars by sharpness gives them (`assess_burst_ranked`).
     let suggestion = if !fails.is_empty() {
         Suggestion { verdict: Verdict::Reject, reasons: fails, stars: 0, why }
     } else if !doubts.is_empty() {
-        Suggestion { verdict: Verdict::Unsure, reasons: doubts, stars: 3, why }
+        Suggestion { verdict: Verdict::Unsure, reasons: doubts, stars: 0, why }
     } else {
         let line = match subject_vs_best {
             Some(v) => format!("Subject at {:.0}% of the burst's sharpest", v * 100.0),
             None => "Passes every check".to_string(),
         };
-        Suggestion { verdict: Verdict::Keep, reasons: vec![], stars: 3, why: vec![line] }
+        Suggestion { verdict: Verdict::Keep, reasons: vec![], stars: 0, why: vec![line] }
     };
     let pile = if suggestion.verdict == Verdict::Reject { Pile::Reject } else { Pile::Keep };
     Assessment {
@@ -682,23 +679,28 @@ mod tests {
         };
         let seen = |a: &[Assessment]| a.iter().map(|a| (a.pile == Pile::Keep, a.suggestion.stars)).collect::<Vec<_>>();
         // Their sharpness: 100, 80 and 40% by the eye, 60% by the subject; the last one a check rejects.
-        assert_eq!(seen(&with(0, None)), [(true, 4), (true, 3), (true, 3), (true, 3), (false, 0)], "as ever");
+        assert_eq!(seen(&with(0, None)), [(true, 0), (true, 0), (true, 0), (true, 0), (false, 0)], "no stars");
         let cut = with(61, None);
-        assert_eq!(seen(&cut), [(true, 4), (true, 3), (false, 0), (false, 0), (false, 0)]);
+        assert_eq!(seen(&cut), [(true, 0), (true, 0), (false, 0), (false, 0), (false, 0)]);
         assert_eq!(cut[2].suggestion.reasons, ["soft-eye"]);
         assert_eq!(cut[2].suggestion.why, ["Eye at 40% of the burst's sharpest"]);
         assert_eq!(cut[3].suggestion.reasons, ["soft"]);
         assert_eq!(cut[4].suggestion.reasons, ["missed-focus"], "the checks still reject what they did");
-        assert_eq!(seen(&with(60, None))[3], (true, 3), "at the line it is kept");
+        assert_eq!(seen(&with(60, None))[3], (true, 0), "at the line it is kept");
         let stars = with(0, Some([50, 70, 90, 100]));
         assert_eq!(seen(&stars), [(true, 5), (true, 3), (true, 1), (true, 2), (false, 0)]);
         assert!(stars[0].pick, "the pick stays the sharpest frame no check rejects");
         // A line of 100 keeps the sharpest frame: a cut-off never empties a burst by itself.
-        assert_eq!(seen(&with(100, None))[0], (true, 4));
-        // A single has nothing to be measured against: as ever, whatever the lines.
+        assert_eq!(seen(&with(100, None))[0], (true, 0));
+        // A single has nothing to be measured against: kept without stars, whatever the lines.
         let t = Thresholds { choice: Choice { keep_from: 100, stars_from: Some([100; 4]) }, ..thresholds(&[]) };
         let single = assess_burst(&[Some(&frames[2])], &t);
-        assert_eq!((single[0].as_ref().unwrap().pile, single[0].as_ref().unwrap().suggestion.stars), (Pile::Keep, 3));
+        assert_eq!((single[0].as_ref().unwrap().pile, single[0].as_ref().unwrap().suggestion.stars), (Pile::Keep, 0));
+        // Nor has a frame of a burst with no animal found, beside one that is measured.
+        let none = no_animal();
+        let out = assess_burst(&[Some(&frames[0]), Some(&none), Some(&frames[1])], &t);
+        let stars: Vec<u8> = out.iter().map(|a| a.as_ref().unwrap().suggestion.stars).collect();
+        assert_eq!((out[1].as_ref().unwrap().pile, stars), (Pile::Keep, vec![5, 0, 0]), "the 80% one is under the cut-off");
     }
 
     /// The defaults change nothing, and are in no thresholds file: a file without them reads, one
@@ -800,7 +802,7 @@ mod tests {
     }
 
     #[test]
-    fn the_sharpest_eye_of_a_burst_is_the_pick_with_four_stars() {
+    fn the_sharpest_eye_of_a_burst_is_the_pick() {
         let (a, b, c) = (facts(10.0, Some(5.0)), facts(4.0, Some(2.0)), facts(8.0, Some(4.0)));
         let out = assess_burst(&[Some(&a), Some(&b), None, Some(&c)], &thresholds(&[]));
         let s: Vec<Option<(Verdict, u8, Option<u32>)>> =
@@ -808,10 +810,10 @@ mod tests {
         assert_eq!(
             s,
             vec![
-                Some((Verdict::Keep, 4, Some(1))),
-                Some((Verdict::Keep, 3, Some(3))),
+                Some((Verdict::Keep, 0, Some(1))),
+                Some((Verdict::Keep, 0, Some(3))),
                 None,
-                Some((Verdict::Keep, 3, Some(2)))
+                Some((Verdict::Keep, 0, Some(2)))
             ],
             "the frames after the pick stay keepers"
         );
@@ -825,7 +827,7 @@ mod tests {
         assert_eq!(b.suggestion.why, vec!["Eye at 40% of the pick's".to_string()], "a Keep had no doubt to carry");
         let single = assess_burst(&[Some(&a)], &thresholds(&[]));
         let one = single[0].as_ref().unwrap();
-        assert_eq!((one.suggestion.stars, one.subject_vs_best), (3, None), "a single has no burst to beat");
+        assert_eq!((one.suggestion.stars, one.subject_vs_best), (0, None), "a single has no burst to beat");
         assert_eq!((one.suggestion.verdict, one.pile, one.rank, one.pick), (Verdict::Keep, Pile::Keep, None, false));
     }
 
@@ -842,11 +844,11 @@ mod tests {
         let out = assess_burst(&burst, &thresholds(&[]));
         let a = |i: usize| out[i].as_ref().unwrap();
         assert_eq!((a(1).rank, a(1).pick, a(1).pile), (Some(1), true, Pile::Keep), "sharpest eye");
-        assert_eq!((a(1).suggestion.verdict, a(1).suggestion.stars), (Verdict::Keep, 4));
+        assert_eq!((a(1).suggestion.verdict, a(1).suggestion.stars), (Verdict::Keep, 0));
         assert_eq!((a(2).rank, a(3).rank, a(0).rank), (Some(2), Some(3), Some(4)));
         assert_eq!(a(4).rank, Some(5), "no eye: after every frame with one");
         for i in [0, 2, 3, 4] {
-            assert_eq!((a(i).pile, a(i).suggestion.verdict, a(i).suggestion.stars), (Pile::Keep, Verdict::Keep, 3));
+            assert_eq!((a(i).pile, a(i).suggestion.verdict, a(i).suggestion.stars), (Pile::Keep, Verdict::Keep, 0));
             assert!(a(i).suggestion.reasons.is_empty() && !a(i).pick);
         }
         assert_eq!(a(2).suggestion.why[0], "Eye at 80% of the pick's");
@@ -880,14 +882,14 @@ mod tests {
         // unclipped doubts every frame (clipped 0 → measure 1.0 < unsure line 1.5).
         let out = assess_burst(&burst, &thresholds(&[("unclipped", 0.5, 1.5)]));
         let pick = out[0].as_ref().unwrap();
-        assert_eq!((pick.suggestion.verdict, pick.suggestion.stars, pick.pile), (Verdict::Unsure, 4, Pile::Keep));
+        assert_eq!((pick.suggestion.verdict, pick.suggestion.stars, pick.pile), (Verdict::Unsure, 0, Pile::Keep));
         let next = out[1].as_ref().unwrap();
-        assert_eq!((next.suggestion.verdict, next.suggestion.stars, next.pile), (Verdict::Unsure, 3, Pile::Keep));
+        assert_eq!((next.suggestion.verdict, next.suggestion.stars, next.pile), (Verdict::Unsure, 0, Pile::Keep));
         assert_eq!(next.suggestion.reasons, vec!["overexposed".to_string()], "its doubt, not a ranking");
         let single = facts(10.0, Some(5.0));
         let one = assess_burst(&[Some(&single)], &thresholds(&[("unclipped", 0.5, 1.5)]));
         let one = one[0].as_ref().unwrap();
-        assert_eq!((one.rank, one.pick, one.pile, one.suggestion.stars), (None, false, Pile::Keep, 3));
+        assert_eq!((one.rank, one.pick, one.pile, one.suggestion.stars), (None, false, Pile::Keep, 0));
     }
 
     fn ranking(scores: &[Option<f64>], five: bool) -> Ranking {
@@ -901,7 +903,7 @@ mod tests {
     }
 
     #[test]
-    fn a_ranking_orders_the_burst_and_may_give_five_stars() {
+    fn a_ranking_orders_the_burst_and_gives_no_stars() {
         let f = [facts(10.0, Some(5.0)), facts(9.0, Some(4.0))];
         let burst: Vec<Option<&Facts>> = f.iter().map(Some).collect();
         let r = ranking(&[Some(0.1), Some(0.9)], true);
@@ -909,14 +911,14 @@ mod tests {
         let b = out[1].as_ref().unwrap();
         assert_eq!(
             (b.pick, b.suggestion.stars, b.suggestion.why.clone()),
-            (true, 5, vec!["top, well ahead".to_string()])
+            (true, 0, vec!["top, well ahead".to_string()])
         );
         let other = out[0].as_ref().unwrap();
-        assert_eq!((other.suggestion.verdict, other.suggestion.stars, other.pick), (Verdict::Keep, 3, false));
+        assert_eq!((other.suggestion.verdict, other.suggestion.stars, other.pick), (Verdict::Keep, 0, false));
         let r = ranking(&[Some(0.1), Some(0.9)], false);
         let b = assess_burst_ranked(&burst, &thresholds(&[]), None, Some(&r))[1].clone().unwrap();
-        assert_eq!((b.suggestion.stars, b.suggestion.why[0].as_str()), (4, "top"), "no lead: 4★");
-        // Its top frame rejected by a check: the next one is the pick, with 4★ only.
+        assert_eq!((b.suggestion.stars, b.suggestion.why[0].as_str()), (0, "top"), "no lead");
+        // Its top frame rejected by a check: the next one is the pick, and not as well ahead.
         let t = thresholds(&[("subject_level", 0.15, 0.15)]);
         let mut dark = facts(9.0, Some(4.0));
         dark.level_subject = Some(0.1);
@@ -926,13 +928,13 @@ mod tests {
         let out = assess_burst_ranked(&burst, &t, None, Some(&r));
         let a = |i: usize| out[i].as_ref().unwrap();
         assert_eq!((a(1).rank, a(1).suggestion.reasons.clone()), (Some(1), vec!["underexposed".to_string()]));
-        assert_eq!((a(2).pick, a(2).suggestion.stars, a(2).rank), (true, 4, Some(2)));
+        assert_eq!((a(2).pick, a(2).suggestion.stars, a(2).rank), (true, 0, Some(2)));
         assert_eq!(a(2).suggestion.why[0], "top of those that pass");
         assert_eq!((a(0).rank, a(0).pile), (Some(3), Pile::Keep));
     }
 
     #[test]
-    fn a_doubted_top_frame_is_the_pick_with_four_stars_never_five() {
+    fn a_doubted_top_frame_is_the_pick_but_never_well_ahead() {
         let f = [facts(10.0, Some(5.0)), facts(9.0, Some(4.0))];
         let burst: Vec<Option<&Facts>> = f.iter().map(Some).collect();
         // unclipped doubts every frame.
@@ -943,8 +945,8 @@ mod tests {
             Some(&ranking(&[Some(0.1), Some(0.9)], true)),
         );
         let b = out[1].as_ref().unwrap();
-        assert_eq!((b.pick, b.pile, b.suggestion.verdict, b.suggestion.stars), (true, Pile::Keep, Verdict::Unsure, 4));
-        assert_eq!(b.suggestion.why[0], "top", "the 4★ line, its doubt under it");
+        assert_eq!((b.pick, b.pile, b.suggestion.verdict, b.suggestion.stars), (true, Pile::Keep, Verdict::Unsure, 0));
+        assert_eq!(b.suggestion.why[0], "top", "the plain line, its doubt under it");
         assert_eq!(b.suggestion.why.len(), 2);
     }
 
@@ -996,13 +998,13 @@ mod tests {
         let burst: Vec<Option<&Facts>> = f.iter().map(Some).collect();
         for a in assess_burst(&burst, &t).iter().flatten() {
             assert_eq!((a.rank, a.pick, a.pile), (None, false, Pile::Keep));
-            assert_eq!((a.suggestion.verdict, a.suggestion.stars), (Verdict::Unsure, 3));
+            assert_eq!((a.suggestion.verdict, a.suggestion.stars), (Verdict::Unsure, 0));
             assert_eq!(a.suggestion.reasons, vec!["no-subject".to_string()]);
         }
         let keep = assess_burst(&burst, &thresholds(&[]));
         assert!(keep.iter().flatten().all(|a| {
             (a.suggestion.verdict, a.suggestion.stars, a.rank, a.pick, a.pile)
-                == (Verdict::Keep, 3, None, false, Pile::Keep)
+                == (Verdict::Keep, 0, None, false, Pile::Keep)
         }));
         // A mixed burst: the frame with no animal comes after the measured ones, still doubted, its
         // doubt kept under its line.
@@ -1010,12 +1012,12 @@ mod tests {
         let burst: Vec<Option<&Facts>> = f.iter().map(Some).collect();
         let out = assess_burst(&burst, &t);
         let a = |i: usize| out[i].as_ref().unwrap();
-        assert_eq!((a(0).rank, a(0).pick, a(0).suggestion.stars), (Some(1), true, 4));
+        assert_eq!((a(0).rank, a(0).pick, a(0).suggestion.stars), (Some(1), true, 0));
         assert_eq!((a(2).rank, a(2).suggestion.verdict, a(2).pile), (Some(2), Verdict::Keep, Pile::Keep));
         assert_eq!((a(1).rank, a(1).pick, a(1).pile), (Some(3), false, Pile::Keep));
         assert_eq!(
             (a(1).suggestion.verdict, a(1).suggestion.reasons.clone(), a(1).suggestion.stars),
-            (Verdict::Unsure, vec!["no-subject".to_string()], 3)
+            (Verdict::Unsure, vec!["no-subject".to_string()], 0)
         );
         assert_eq!(a(1).suggestion.why, vec!["Weaker than the pick".to_string(), "No animal found".to_string()]);
         // The ranker can't bring it forward, whatever its score, and doesn't score it in its pool.
@@ -1039,12 +1041,12 @@ mod tests {
         let out = assess_burst(&burst, &t);
         let a = |i: usize| out[i].as_ref().unwrap();
         assert_eq!((a(1).rank, a(1).pick, a(1).pile), (Some(1), true, Pile::Keep));
-        assert_eq!((a(1).suggestion.verdict, a(1).suggestion.stars), (Verdict::Keep, 4));
+        assert_eq!((a(1).suggestion.verdict, a(1).suggestion.stars), (Verdict::Keep, 0));
         assert_eq!(a(1).suggestion.why, vec!["Sharpest subject in the burst".to_string()]);
         assert_eq!((a(0).rank, a(2).rank, a(3).rank), (Some(2), Some(3), Some(4)), "in capture order");
         for i in [0, 2, 3] {
             assert_eq!((a(i).pick, a(i).pile, a(i).suggestion.verdict), (false, Pile::Keep, Verdict::Unsure));
-            assert_eq!((a(i).suggestion.reasons.clone(), a(i).suggestion.stars), (vec!["no-subject".to_string()], 3));
+            assert_eq!((a(i).suggestion.reasons.clone(), a(i).suggestion.stars), (vec!["no-subject".to_string()], 0));
             assert_eq!(a(i).suggestion.why, vec!["Weaker than the pick".to_string(), "No animal found".to_string()]);
         }
     }
@@ -1067,7 +1069,7 @@ mod tests {
         assert_eq!((a(1).rank, a(1).pick, a(1).pile), (Some(2), true, Pile::Keep));
         assert_eq!(
             (a(1).suggestion.verdict, a(1).suggestion.stars),
-            (Verdict::Unsure, 4),
+            (Verdict::Unsure, 0),
             "a doubted pick stays the pick"
         );
         assert_eq!(
@@ -1083,13 +1085,13 @@ mod tests {
         let burst: Vec<Option<&Facts>> = f.iter().map(Some).collect();
         let out = assess_burst(&burst, &thresholds(&[("subject_level", 0.15, 0.15)]));
         let pick = out[2].as_ref().unwrap();
-        assert_eq!((pick.rank, pick.pick, pick.suggestion.stars), (Some(2), true, 4));
+        assert_eq!((pick.rank, pick.pick, pick.suggestion.stars), (Some(2), true, 0));
         assert_eq!(pick.suggestion.why, vec!["Largest subject of the frames that pass the checks".to_string()]);
         // A ranker's line isn't given to a frame it didn't order.
         let r = ranking(&[Some(0.9), Some(0.1), Some(0.5)], true);
         let out = assess_burst_ranked(&burst, &thresholds(&[("subject_level", 0.15, 0.15)]), None, Some(&r));
         let pick = out[2].as_ref().unwrap();
-        assert_eq!((pick.pick, pick.suggestion.stars), (true, 4));
+        assert_eq!((pick.pick, pick.suggestion.stars), (true, 0));
         assert_eq!(pick.suggestion.why[0], "Largest subject of the frames that pass the checks");
     }
 
@@ -1104,7 +1106,7 @@ mod tests {
         // Only one frame with facts beside one waiting: no burst to measure against, no order.
         let out = assess_burst(&[Some(&a), None], &t);
         let one = out[0].as_ref().unwrap();
-        assert_eq!((one.rank, one.pick, one.pile, one.suggestion.stars), (None, false, Pile::Keep, 3));
+        assert_eq!((one.rank, one.pick, one.pile, one.suggestion.stars), (None, false, Pile::Keep, 0));
     }
 
     #[test]

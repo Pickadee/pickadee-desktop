@@ -1,0 +1,29 @@
+# No stars are suggested, nor given by Space, until Stars by sharpness is on.
+runs: mock
+query: ?screen=cull&event=1
+
+expect Group by
+click Photo
+expect-not Measuring
+# The burst's pick is its first tile, the sharpest eye.
+expect-js !!(window.pick = document.querySelector(".mtile.keep[aria-label$='Keep, suggested']")?.dataset.id) && document.querySelector(".mtile").dataset.id === pick
+expect-js !!(window.tile = () => document.querySelector(`.mtile[data-id="${pick}"]`))
+expect-js !document.querySelector(".tstars.s") && !!document.querySelector(".tstars")
+shot suggested-without-stars
+expect-js (tile().click(), true)
+key Space
+expect-js tile().getAttribute("aria-label").includes("Keep, decided") && !tile().querySelector(".tstars")
+key ctrl+z
+expect-js tile().getAttribute("aria-label").includes("Keep, suggested")
+# On: the sharpest frame of the burst is suggested with five, and Space gives them.
+click Settings
+expect Accent
+expect-js (document.querySelector("[aria-labelledby=set-stars]").click(), true)
+expect-js !!document.querySelector("#set-star-2")
+key Escape
+expect-not Accent
+expect-js tile().querySelector(".tstars.s")?.textContent === "★★★★★"
+shot suggested-by-sharpness
+expect-js (tile().click(), document.activeElement.blur(), true)
+key Space
+expect-js tile().getAttribute("aria-label").includes("Keep, decided") && tile().querySelector(".tstars:not(.s)")?.textContent === "★★★★★"

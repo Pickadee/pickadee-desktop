@@ -66,12 +66,12 @@ export async function connect(url) {
     for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: at[0], y: at[1], button: "left", clickCount: 1 });
   }
 
-  // "x", "shift+X", "ctrl+z", "ArrowRight".
+  // "x", "shift+X", "ctrl+z", "ArrowRight", "Space".
   async function key(spec) {
-    const parts = spec.split("+"), k = parts.pop();
+    const parts = spec.split("+"), k = parts.pop().replace("Space", " ");
     const mods = (parts.includes("alt") ? 1 : 0) | (parts.includes("ctrl") ? 2 : 0) | (parts.includes("shift") ? 8 : 0);
     const char = k.length === 1;
-    const code = char ? (/[a-z]/i.test(k) ? `Key${k.toUpperCase()}` : /\d/.test(k) ? `Digit${k}` : "") : k;
+    const code = char ? (/[a-z]/i.test(k) ? `Key${k.toUpperCase()}` : /\d/.test(k) ? `Digit${k}` : k === " " ? "Space" : "") : k;
     const vk = char ? k.toUpperCase().charCodeAt(0) : KEYS[k] ?? 0;
     const text = char && !(mods & 2) ? (mods & 8 ? k.toUpperCase() : k) : undefined;
     await send("Input.dispatchKeyEvent", { type: text ? "keyDown" : "rawKeyDown", key: text ?? k, code, windowsVirtualKeyCode: vk, modifiers: mods, text });

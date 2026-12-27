@@ -986,7 +986,13 @@ pub fn assess_rows(
 /// chosen among part of it.
 const MEASURING: &str = "Some frames of this burst are still being measured. Try again in a moment.";
 
-/// Applies the photo's suggestion (Keep with its stars, or Reject with its reasons) as one
+/// Keeping a frame the engine suggested: with the suggestion's stars, or, when it has none, with
+/// whatever stars the photo already has.
+fn keep_with(stars: u8) -> Change {
+    if stars == 0 { Change::Verdict(Verdict::Keep) } else { Change::Stars(stars) }
+}
+
+/// Applies the photo's suggestion (Keep with its stars if any, or Reject with its reasons) as one
 /// decision from `accepted-suggestion`. Its burst is assessed again first, with `ranker` as the
 /// screen showed it. Refused while any photo of the burst is still waiting for the engine.
 pub fn accept_with(
@@ -1010,15 +1016,15 @@ pub fn accept_with(
         .context("no suggestion for this photo")?;
     let s = a.suggestion;
     let change = match s.verdict {
-        suggest::Verdict::Keep => Change::Stars(s.stars),
+        suggest::Verdict::Keep => keep_with(s.stars),
         suggest::Verdict::Reject => Change::Reasons(
             s.reasons
                 .iter()
                 .map(|r| Reason::parse(r).with_context(|| format!("unknown reason {r}")))
                 .collect::<anyhow::Result<_>>()?,
         ),
-        // A doubted frame in the Keep pile: Space keeps it with the stars it carries.
-        suggest::Verdict::Unsure if a.pile == suggest::Pile::Keep => Change::Stars(s.stars.max(1)),
+        // A doubted frame in the Keep pile: Space keeps it like the others.
+        suggest::Verdict::Unsure if a.pile == suggest::Pile::Keep => keep_with(s.stars),
         suggest::Verdict::Unsure => bail!("no suggestion for this photo"),
     };
     lib.decide(photo, change, Source::AcceptedSuggestion)
@@ -1070,7 +1076,7 @@ pub fn accept_burst_with(
         changes.push((
             photo,
             match a.pile {
-                suggest::Pile::Keep => Change::Stars(a.suggestion.stars.max(1)),
+                suggest::Pile::Keep => keep_with(a.suggestion.stars),
                 suggest::Pile::Reject => Change::Reasons(
                     a.suggestion
                         .reasons
@@ -1735,7 +1741,7 @@ mod tests {
         let d = lib.decision(bird).unwrap();
         assert_eq!(
             (d.verdict, d.stars, lib.action_source(keep).unwrap()),
-            (Verdict::Keep, 3, Some(Source::AcceptedSuggestion))
+            (Verdict::Keep, 0, Some(Source::AcceptedSuggestion))
         );
         assert!(accept_with(&lib, waiting, &t, &Geo::none(), None).is_err(), "no suggestion while waiting");
     }
@@ -1801,11 +1807,11 @@ mod tests {
         save(Choice::default());
         let before = kept();
         assert_eq!(before.2, 0);
-        let today = [(Pile::Keep, 4), (Pile::Keep, 3), (Pile::Keep, 3)];
+        let today = [(Pile::Keep, 0), (Pile::Keep, 0), (Pile::Keep, 0)];
         assert_eq!(shown(), today);
 
         save(Choice { keep_from: 50, stars_from: None });
-        assert_eq!(shown(), [(Pile::Keep, 4), (Pile::Keep, 3), (Pile::Reject, 0)]);
+        assert_eq!(shown(), [(Pile::Keep, 0), (Pile::Keep, 0), (Pile::Reject, 0)]);
         save(Choice { keep_from: 0, stars_from: Some([30, 60, 80, 100]) });
         assert_eq!(shown(), [(Pile::Keep, 5), (Pile::Keep, 4), (Pile::Keep, 2)]);
         // New lines from Training keep the user's.
@@ -2342,7 +2348,7 @@ mod tests {
         let of = |p: PhotoId| all.iter().find(|x| x.photo == p.0).unwrap().assessment.clone().unwrap();
         assert!(of(b).pick && of(b).pile == suggest::Pile::Keep);
         let x = of(a);
-        assert_eq!((x.pick, x.pile, x.suggestion.stars), (false, suggest::Pile::Keep, 3), "not the pick, still kept");
+        assert_eq!((x.pick, x.pile, x.suggestion.stars), (false, suggest::Pile::Keep, 0), "not the pick, still kept");
         let x = of(c);
         assert_eq!((x.pile, x.suggestion.reasons), (suggest::Pile::Reject, vec!["soft".to_string()]));
     }
@@ -2372,9 +2378,9 @@ mod tests {
         assert_eq!(lib.action_photos(action).unwrap().len(), 3);
         assert_eq!(lib.action_source(action).unwrap(), Some(Source::AcceptedBurst));
         let d = lib.decision(b).unwrap();
-        assert_eq!((d.verdict, d.stars), (Verdict::Keep, 4));
+        assert_eq!((d.verdict, d.stars), (Verdict::Keep, 0), "kept without stars");
         let d = lib.decision(a).unwrap();
-        assert_eq!((d.verdict, d.stars), (Verdict::Keep, 3));
+        assert_eq!((d.verdict, d.stars), (Verdict::Keep, 0));
         let d = lib.decision(c).unwrap();
         assert_eq!((d.verdict, d.reasons), (Verdict::Reject, vec![Reason::Soft]));
         lib.undo(action).unwrap();
@@ -2385,6 +2391,35 @@ mod tests {
         let action = enter(&lib, event, &[a, b, c]).unwrap().unwrap();
         assert_eq!(lib.action_photos(action).unwrap(), vec![a, c]);
         assert_eq!(lib.decision(b).unwrap().stars, 2);
+    }
+
+    /// Space and Enter with Stars by sharpness on, then off, down to what the sidecar gets.
+    #[test]
+    fn accepting_gives_stars_only_with_stars_by_sharpness() {
+        let (lib, event, [a, b, c]) = burst_of_three(3);
+        let choice = suggest::Choice { keep_from: 0, stars_from: Some([50, 70, 90, 100]) };
+        let on = Thresholds { choice, ..Thresholds::builtin() };
+        let off = Thresholds::builtin();
+        let piles = shown(&lib, event, &[a, b, c]);
+        let burst = |t: &Thresholds| accept_burst_with(&lib, &[a, b, c], &piles, t, &Geo::none(), None).unwrap().unwrap();
+        let space = |p: PhotoId, t: &Thresholds| accept_with(&lib, p, t, &Geo::none(), None).unwrap();
+        let of = |p: PhotoId| lib.decision(p).map(|d| (d.verdict, d.stars)).unwrap();
+        let rating = |p: PhotoId| pickadee_library::Fields::of(&lib.decision(p).unwrap()).rating;
+
+        let action = burst(&on);
+        assert_eq!([of(a), of(b), of(c)], [(Verdict::Keep, 3), (Verdict::Keep, 5), (Verdict::Reject, 0)]);
+        lib.undo(action).unwrap();
+        let action = burst(&off);
+        assert_eq!([of(a), of(b), of(c)], [(Verdict::Keep, 0), (Verdict::Keep, 0), (Verdict::Reject, 0)]);
+        assert_eq!([rating(a), rating(b), rating(c)], [0, 0, -1]);
+        lib.undo(action).unwrap();
+
+        space(b, &on).unwrap();
+        assert_eq!(of(b), (Verdict::Keep, 5));
+        assert!(space(b, &off).is_none(), "already kept: its stars stay");
+        assert_eq!(of(b), (Verdict::Keep, 5));
+        space(a, &off).unwrap();
+        assert_eq!((of(a), rating(a)), ((Verdict::Keep, 0), 0));
     }
 
     #[test]
@@ -2413,8 +2448,8 @@ mod tests {
         let action = enter(&lib, event, &[b, c, a]).unwrap().unwrap();
         assert_eq!(lib.action_photos(action).unwrap().len(), 3);
         let of = |p| lib.decision(p).unwrap();
-        assert_eq!((of(a).verdict, of(a).stars), (Verdict::Keep, 3));
-        assert_eq!((of(b).verdict, of(b).stars), (Verdict::Keep, 4));
+        assert_eq!((of(a).verdict, of(a).stars), (Verdict::Keep, 0));
+        assert_eq!((of(b).verdict, of(b).stars), (Verdict::Keep, 0));
         assert_eq!((of(c).verdict, of(c).reasons), (Verdict::Reject, vec![Reason::Soft]));
     }
 
@@ -2497,7 +2532,7 @@ mod tests {
         let redone = undo_summary(redo_in(&history, &library, event).unwrap());
         assert_eq!(
             redone,
-            vec![(a.0, "keep".into(), 3), (b.0, "keep".into(), 4), (c.0, "reject".into(), 0)],
+            vec![(a.0, "keep".into(), 0), (b.0, "keep".into(), 0), (c.0, "reject".into(), 0)],
             "every photo of the action is back"
         );
     }
@@ -2630,7 +2665,7 @@ mod tests {
     }
 
     #[test]
-    fn space_on_a_doubted_pick_keeps_it_with_four_stars() {
+    fn space_on_a_doubted_pick_keeps_it_without_stars() {
         use pickadee_engine::suggest::Threshold;
         let (lib, event, [_, b, _]) = burst_of_three(3);
         // Every frame is found (1.0); the line doubts anything under 1.5.
@@ -2645,7 +2680,7 @@ mod tests {
         assert_eq!((pick.pick, pick.suggestion.verdict), (true, suggest::Verdict::Unsure));
         accept_with(&lib, b, &t, &Geo::none(), None).unwrap().unwrap();
         let d = lib.decision(b).unwrap();
-        assert_eq!((d.verdict, d.stars), (Verdict::Keep, 4));
+        assert_eq!((d.verdict, d.stars), (Verdict::Keep, 0));
     }
 
     #[test]
@@ -2676,7 +2711,7 @@ mod tests {
         assert_eq!((a.suggestion.verdict, a.pile), (suggest::Verdict::Unsure, suggest::Pile::Keep));
         accept_with(&lib, p, &t, &Geo::none(), None).unwrap().unwrap();
         let d = lib.decision(p).unwrap();
-        assert_eq!((d.verdict, d.stars), (Verdict::Keep, 3));
+        assert_eq!((d.verdict, d.stars), (Verdict::Keep, 0));
     }
 
     #[test]
@@ -2733,41 +2768,43 @@ mod tests {
         let (events, bursts) = crate::ranker::tests::culled(&lib, 4, 6);
         let model = crate::ranker::tests::trained();
         let t = Thresholds { source: "test".into(), checks: vec![], species_min: None, choice: Default::default() };
-        let suggested = |ranker: Option<&pickadee_rank::Model>| -> Vec<(bool, u8, String)> {
+        let suggested = |ranker: Option<&pickadee_rank::Model>| -> Vec<(bool, String)> {
             let all = assess_event_with(&lib, events[0], &t, &Geo::none(), ranker).unwrap();
             bursts[0]
                 .iter()
                 .map(|p| {
                     let a = all.iter().find(|a| a.photo == p.0).unwrap().assessment.as_ref().unwrap();
-                    (a.pick, a.suggestion.stars, a.suggestion.why[0].clone())
+                    (a.pick, a.suggestion.why[0].clone())
                 })
                 .collect()
         };
-        let stars = |ranker| suggested(ranker).into_iter().map(|s| s.1).collect::<Vec<_>>();
+        let pick = |ranker| {
+            let at = suggested(ranker).into_iter().enumerate().filter(|(_, s)| s.0).map(|(i, s)| (i, s.1));
+            at.collect::<Vec<_>>()
+        };
+        let by_rule = vec![(2, "Sharpest subject in the burst".to_string())];
         // No eye in these frames: the fixed rule picks the sharpest subject.
-        assert_eq!(stars(None), vec![3, 3, 4], "the fixed rule: the sharpest subject, the others kept too");
-        assert!(suggested(None)[2].0);
-        assert_eq!(stars(Some(&model)), vec![3, 4, 3], "the ranker: the frame like those the user kept");
-        assert!(suggested(Some(&model))[1].0);
-        assert_eq!(suggested(Some(&model))[1].2, pickadee_rank::model::TOP_FRAME);
+        assert_eq!(pick(None), by_rule);
+        let top_frame = vec![(1, pickadee_rank::model::TOP_FRAME.to_string())];
+        assert_eq!(pick(Some(&model)), top_frame, "the ranker: the frame like those the user kept");
         let mut closed = model.clone();
         closed.eval.gate.passed = false;
-        assert_eq!(stars(Some(&closed)), vec![3, 3, 4], "its gate closed: the fixed rule stays");
+        assert_eq!(pick(Some(&closed)), by_rule, "its gate closed: the fixed rule stays");
 
-        // Accept takes what the screen showed: the ranker's 4★, or its 5★ past the proven lead.
+        // Accepting keeps it without stars, past the proven lead too.
         let top = bursts[0][1];
+        lib.decide(top, Change::Clear, Source::User).unwrap();
         let action = accept_with(&lib, top, &t, &Geo::none(), Some(&model)).unwrap().unwrap();
         assert_eq!(lib.action_source(action).unwrap(), Some(Source::AcceptedSuggestion));
-        assert_eq!(lib.decision(top).unwrap().stars, 4);
+        assert_eq!((lib.decision(top).unwrap().verdict, lib.decision(top).unwrap().stars), (Verdict::Keep, 0));
         let mut ahead = model.clone();
         ahead.eval.five_star = Some(pickadee_rank::FiveStar { margin: 0.6, picks: 10, right: 9 });
-        assert_eq!(stars(Some(&ahead)), vec![3, 5, 3]);
-        accept_with(&lib, top, &t, &Geo::none(), Some(&ahead)).unwrap().unwrap();
-        assert_eq!(lib.decision(top).unwrap().stars, 5);
-        // The sharpest frame isn't the ranker's pick: accepting it still keeps it, with 3★.
+        assert_eq!(pick(Some(&ahead)), vec![(1, pickadee_rank::model::TOP_FRAME_AHEAD.to_string())]);
+        assert!(accept_with(&lib, top, &t, &Geo::none(), Some(&ahead)).unwrap().is_none(), "nothing more to give it");
+        // The sharpest frame isn't the ranker's pick: accepting it still keeps it.
         accept_with(&lib, bursts[0][2], &t, &Geo::none(), Some(&model)).unwrap().unwrap();
         let d = lib.decision(bursts[0][2]).unwrap();
-        assert_eq!((d.verdict, d.stars, d.reasons), (Verdict::Keep, 3, vec![]));
+        assert_eq!((d.verdict, d.stars, d.reasons), (Verdict::Keep, 0, vec![]));
     }
 
     #[cfg(windows)]

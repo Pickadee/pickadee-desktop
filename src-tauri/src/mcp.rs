@@ -419,7 +419,7 @@ fn tools() -> Value {
         },
         {
             "name": "list_photos",
-            "description": "One event's photos in capture order, a page at a time (default 50, about 300 tokens each). Each has the user's verdict and stars, and the engine's suggestion: keep, reject or unsure, with its stars, reject reasons and the plain lines behind it; the burst it belongs to; the species keyword and the burst's three most likely species; and the eye position as fractions of the frame. `next` is the offset of the next page, null on the last.",
+            "description": "One event's photos in capture order, a page at a time (default 50, about 300 tokens each). Each has the user's verdict and stars, and the engine's suggestion: keep, reject or unsure, with its stars (0 unless the user turned on Stars by sharpness), reject reasons and the plain lines behind it; the burst it belongs to; the species keyword and the burst's three most likely species; and the eye position as fractions of the frame. `next` is the offset of the next page, null on the last.",
             "inputSchema": {
                 "type": "object",
                 "properties": {

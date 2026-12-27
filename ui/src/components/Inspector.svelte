@@ -121,7 +121,7 @@
   /** A pile to show: once decided, or once the engine has put the frame in one. */
   const hasPile = $derived(photo.verdict !== "undecided" || a !== null);
   const pileHow = $derived(photo.verdict === "undecided" ? (s?.verdict === "unsure" ? "Suggested, unsure" : "Suggested") : tile.byHand ? "Moved by you" : "Decided");
-  /** Space takes the suggestion of an undecided frame; an Unsure one only in Keep, where it takes its stars. */
+  /** Space takes the suggestion of an undecided frame; an Unsure one only in Keep. */
   const canAccept = $derived(
     photo.verdict === "undecided" &&
       s !== null &&
