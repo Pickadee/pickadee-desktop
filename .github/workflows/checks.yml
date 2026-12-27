@@ -1,5 +1,6 @@
-# The checks that need neither models nor photos: neither is in the repository, so the tests that use
-# them skip here. scripts\verify.ps1 runs the rest on the maintainer's computer.
+# The checks that need no models, photos or NVIDIA card: the first two aren't in the repository and
+# GitHub's machine has no such card, so the tests that use them skip here. scripts\verify.ps1 runs the
+# rest on the maintainer's computer.
 name: Checks
 on:
   push:

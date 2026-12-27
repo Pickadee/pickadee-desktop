@@ -139,7 +139,7 @@ fn reads_frame_numbers_from_original_names() {
 ```
 
 - While working, run the narrowest test. Before finishing, follow [the verify skill](.claude/skills/verify/SKILL.md): it runs `.\scripts\verify.ps1` and says what to do with its answers. After changing something several crates share, run the whole workspace.
-- Tests that need `models/` or `samples/` skip when those are absent, so a pass in a fresh clone hasn't tested the engine. Say so.
+- Tests that need `models/`, `samples/` or an NVIDIA card skip when those are absent, so a pass in a fresh clone hasn't tested the engine. Say so.
 - GitHub runs the types, the interface tests and every crate's tests on each push to `main` ([checks.yml](.github/workflows/checks.yml)).
 
 ## Product rules

@@ -1,6 +1,10 @@
-//! The engine's start-up check on this computer (spec §8.6, §16.1). The first test needs the GTX
-//! 1050 Ti: if DirectML can't run here, it fails with the reason, which is the point.
+//! The engine's start-up check on this computer (spec §8.6, §16.1). With an NVIDIA card here, the
+//! first test fails with the reason if DirectML can't run on it, which is the point. Without one, as
+//! on GitHub's machines, it checks that the engine still runs and says why it isn't on such a card.
 
+use std::io::Write;
+
+use pickadee_engine::gpu::{Adapter, adapters};
 use pickadee_engine::runtime::{Provider, Runtime};
 
 #[test]
@@ -9,6 +13,12 @@ fn the_check_model_runs_on_the_nvidia_card() {
     let ms = rt.check().unwrap();
     let device = rt.device();
     println!("{device:?}: {ms:.2} ms per run");
+    if !adapters().iter().any(Adapter::is_nvidia) {
+        assert!(device.reason.is_some(), "{device:?}");
+        // Not eprintln!: the test runner hides what a passing test prints with it.
+        writeln!(std::io::stderr(), "NOT TESTED: DirectML on an NVIDIA card, there is none here").unwrap();
+        return;
+    }
     assert_eq!(device.provider, Provider::DirectMl, "{:?}", device.reason);
     assert!(device.nvidia, "running on {}", device.name);
 }
