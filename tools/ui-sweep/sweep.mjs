@@ -83,8 +83,9 @@ async function openPage(n) {
 
 // The page has loaded with its pictures, then a beat for the screen's own first work.
 async function settled({ evaluate }, max = 4000) {
-  // A server just started takes longer than `max` to give its first page, which was then shot blank.
-  for (let i = 0; i < 150; i++) {
+  // A server just started takes longer than `max` to give its first page, which was then shot blank: up to
+  // 39 s while another checkout was compiling.
+  for (let i = 0; i < 300; i++) {
     try { if (await evaluate("document.body.innerText.trim() !== ''")) break; } catch { /* navigating */ }
     await sleep(200);
   }

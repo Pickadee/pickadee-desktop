@@ -91,16 +91,19 @@ if ($Full -or $ui) {
     $mockRun = Start-Process cmd -PassThru -WindowStyle Hidden -ArgumentList "/c `"node tools\scenarios\run.mjs $(@($scenarios | Where-Object { $_ -like 'mock-*' }) -join ' ') > `"$(Get-Log $mock)`" 2>&1`""
     $null = $mockRun.Handle   # without it, PowerShell 5.1 loses the exit code
     if (-not $NoSweep) {
-        # The sweep needs the mock on a port of its own; it is started here and stopped after. Without
+        # The sweep needs the mock on a port of its own; it is started here and stopped after. Vite takes a free
+        # one (0) and its log says which: on a fixed one, another checkout's server could answer. Without
         # --bypass-lock, Vite refuses to start beside another dev server of this project.
-        $port = 1437
-        $vite = Start-Process -FilePath 'node' -ArgumentList 'node_modules\vite\bin\vite.js', '--host', '127.0.0.1', '--port', $port, '--strictPort', '--bypass-lock' -PassThru -WindowStyle Hidden -RedirectStandardOutput (Join-Path $out 'vite.log') -RedirectStandardError (Join-Path $out 'vite-err.log')
+        $viteLog = Join-Path $out 'vite.log'; $viteErr = Join-Path $out 'vite-err.log'
+        $vite = Start-Process -FilePath 'node' -ArgumentList 'node_modules\vite\bin\vite.js', '--host', '127.0.0.1', '--port', '0', '--bypass-lock' -PassThru -WindowStyle Hidden -RedirectStandardOutput $viteLog -RedirectStandardError $viteErr
         try {
-            $up = $false
-            for ($i = 0; $i -lt 60 -and -not $up; $i++) {
-                try { Invoke-WebRequest "http://127.0.0.1:$port/" -UseBasicParsing -TimeoutSec 2 | Out-Null; $up = $true } catch { Start-Sleep -Milliseconds 500 }
+            $base = $null
+            for ($i = 0; $i -lt 60 -and -not $base -and -not $vite.HasExited; $i++) {
+                Start-Sleep -Milliseconds 500
+                if (((Get-Content $viteLog -Raw) -replace '\x1b\[\d+m') -match '(http://127\.0\.0\.1:\d+)/') { $base = $Matches[1] }
             }
-            Invoke-Check 'screen sweep' "node tools\ui-sweep\sweep.mjs --base http://127.0.0.1:$port"
+            if ($base) { Invoke-Check 'screen sweep' "node tools\ui-sweep\sweep.mjs --base $base" }
+            else { Copy-Item $viteErr (Get-Log 'screen sweep'); Add-Result 'screen sweep' 1 ($i / 2) }
         } finally { Stop-Process -Id $vite.Id -Force -ErrorAction SilentlyContinue }
     }
     $mockRun.WaitForExit()

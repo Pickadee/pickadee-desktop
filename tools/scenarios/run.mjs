@@ -268,23 +268,31 @@ async function startApp(scenario, run) {
   });
 }
 
-let mock, browser;
-const MOCK = "http://127.0.0.1:1436";
+let mock, browser, address;
 async function startMock(scenario, run) {
   if (!browser) {
-    mock = spawn(process.execPath, [vite, "--host", "127.0.0.1", "--port", "1436", "--strictPort", "--bypass-lock"], { cwd: repo, stdio: "ignore" });
-    for (let i = 0; i < 150; i++) {
-      if (mock.exitCode !== null) throw new Error("the mock's server did not start: is port 1436 taken?");
-      try { await fetch(MOCK); break; } catch { await sleep(200); }
+    // Vite takes a free port (0) and says which: on a fixed one, another checkout's server could answer.
+    mock = spawn(process.execPath, [vite, "--host", "127.0.0.1", "--port", "0", "--bypass-lock"], { cwd: repo, stdio: ["ignore", "pipe", "inherit"] });
+    let said = "";
+    mock.stdout.on("data", (d) => (said += d));
+    for (let i = 0; i < 150 && !address && mock.exitCode === null; i++) {
+      await sleep(200);
+      address = /(http:\/\/127\.0\.0\.1:\d+)\//.exec(said.replace(/\x1b\[\d+m/g, ""))?.[1];
     }
+    if (!address) { stop(mock); throw new Error("the mock's server did not start"); }
     const opened = await openBrowser(join(out, "browser"));
     browser = opened.proc;
     browser.url = opened.url;
   }
   run.page = await ready(await connect(browser.url));
   // Panels are remembered: each scenario starts without the last one's.
-  await run.page.send("Storage.clearDataForOrigin", { origin: MOCK, storageTypes: "local_storage" });
-  await run.page.send("Page.navigate", { url: `${MOCK}/${scenario.query}` });
+  await run.page.send("Storage.clearDataForOrigin", { origin: address, storageTypes: "local_storage" });
+  await run.page.send("Page.navigate", { url: `${address}/${scenario.query}` });
+  // A server just started took up to 39 s to give its first page while another checkout was compiling.
+  for (let i = 0; i < 300; i++) {
+    try { if (await run.page.evaluate("document.body.innerText.trim() !== ''")) break; } catch { /* navigating */ }
+    await sleep(200);
+  }
   await settled(run.page);
 }
 
