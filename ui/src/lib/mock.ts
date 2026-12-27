@@ -949,7 +949,7 @@ function egretPhotos(): PhotoSummary[] {
         camera: "ILCE-6700",
         lens: "FE 200-600mm F5.6-6.3 G OSS",
         iso: b === 4 ? (k < 4 ? 4000 : 5000) : 3200,
-        exposure: "1/2500",
+        exposure: b === 4 ? "0.0004" : "1/2500", // one time, in the two forms the catalog holds
         fNumber: 8,
         focalMm: 600,
         orientation: 1,

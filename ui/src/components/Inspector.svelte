@@ -17,7 +17,7 @@
   import { threatOf } from "../lib/threatened";
   import { threatened } from "../lib/threatened.svelte";
   import ThreatMark from "./ThreatMark.svelte";
-  import { jpegTag, shotAt } from "../lib/format";
+  import { jpegTag, shotAt, shutter } from "../lib/format";
   import Icon from "./Icon.svelte";
   import { failureText, pileTile, shownPile, suggestionLabel } from "../lib/cull";
 
@@ -155,7 +155,7 @@
   const sharp = $derived(burstSize > 1 ? (a?.eyeVsBest ?? null) : null);
 
   const exposure = $derived([
-    ["Shutter", photo.exposure ? `${photo.exposure} s` : null],
+    ["Shutter", shutter(photo.exposure)],
     ["Aperture", photo.fNumber ? `f/${Number(photo.fNumber.toFixed(1))}` : null],
     ["ISO", photo.iso ? `ISO ${photo.iso}` : null],
   ].filter((x): x is [string, string] => x[1] !== null));

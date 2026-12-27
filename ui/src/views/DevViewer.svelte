@@ -6,6 +6,7 @@
 
   import { onMount } from "svelte";
   import * as api from "../lib/api";
+  import { shutter } from "../lib/format";
   import type { SensorFrame } from "../lib/viewer/pipeline";
   import { log, thumbUrl } from "../lib/viewer/source";
   import RawView from "../components/RawView.svelte";
@@ -115,7 +116,7 @@
   <aside>
     {#if current}
       <p class="name">{current.name}</p>
-      <p class="exif">ISO {current.iso ?? "?"} · {current.exposure ?? "?"} s · f/{current.fNumber ?? "?"} · {current.focalMm ?? "?"} mm</p>
+      <p class="exif">ISO {current.iso ?? "?"} · {shutter(current.exposure) ?? "? s"} · f/{current.fNumber ?? "?"} · {current.focalMm ?? "?"} mm</p>
     {/if}
     {#if frame && frame.id === current?.id}
       <Histogram bins={frame.histogram.bins} highlights={frame.histogram.highlights} shadows={frame.histogram.shadows} />

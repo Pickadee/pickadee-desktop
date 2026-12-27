@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { ago, alreadyThere, cantRead, hours, jpegTag, media, unsupported } from "../src/lib/format.ts";
+import { ago, alreadyThere, cantRead, hours, jpegTag, media, shutter, unsupported } from "../src/lib/format.ts";
 
 // A card's or a day's photos and videos in one phrase (video import): the videos only when there
 // are some, so a card without videos reads as before. The qualifier ("new") goes on the first noun
@@ -57,3 +57,19 @@ assert.equal(jpegTag("a.RAF", judged(true, true))?.text, "Small JPEG");
 assert.equal(jpegTag("a.ARW", judged(false)), null);
 assert.equal(jpegTag("a.RAF", null), null, "not analysed yet");
 assert.equal(jpegTag("a.HIF", judged(true)), null);
+
+// The shutter: the catalog holds "1/250" from some cameras and seconds from others, and both read the same.
+assert.equal(shutter("1/2000"), "1/2000 s");
+assert.equal(shutter("0.0005"), "1/2000 s");
+assert.equal(shutter("0.004"), "1/250 s");
+assert.equal(shutter("0.016666666666666666"), "1/60 s");
+assert.equal(shutter("1/3"), "1/3 s");
+assert.equal(shutter("0.3333333333333333"), "1/3 s");
+// Longer than a third of a second, 1/n would be wrong (0.4 s is 1/2.5).
+assert.equal(shutter("0.397"), "0.4 s");
+assert.equal(shutter("1/2"), "0.5 s");
+assert.equal(shutter("1/1"), "1 s");
+assert.equal(shutter("1.3"), "1.3 s");
+assert.equal(shutter("30"), "30 s");
+// The file doesn't say, or says nothing usable.
+for (const none of [null, "", "0", "0/0", "1/0"]) assert.equal(shutter(none), null);

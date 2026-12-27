@@ -402,6 +402,7 @@ export interface PhotoSummary {
   camera: string | null;
   lens: string | null;
   iso: number | null;
+  /** Seconds, "1/2500" or "0.004": shown through `shutter` (format.ts). */
   exposure: string | null;
   fNumber: number | null;
   focalMm: number | null;

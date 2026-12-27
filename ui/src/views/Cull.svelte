@@ -71,7 +71,7 @@
   import { PileKeys } from "../lib/cullkeys.svelte";
   import { runDevKeys } from "../lib/devkeys";
   import { EyeMarks } from "../lib/eyemark.svelte";
-  import { shotAt } from "../lib/format";
+  import { shotAt, shutter } from "../lib/format";
   import * as perf from "../lib/perf";
   import { thumbFailed, unreadable } from "../lib/unreadable.svelte";
   import { copyJpeg } from "../lib/share";
@@ -1507,7 +1507,7 @@
               {/if}
               {#if full && current && !comparing}
                 <!-- Full screen, where the details are out of sight: the photo's settings on it, as a viewfinder line. -->
-                {@const settings = [current.exposure ? `${current.exposure} s` : null, current.fNumber ? fnum(current.fNumber) : null, current.iso ? `ISO ${current.iso}` : null, current.focalMm ? `${Math.round(current.focalMm)} mm` : null].filter((v) => v !== null)}
+                {@const settings = [shutter(current.exposure), current.fNumber ? fnum(current.fNumber) : null, current.iso ? `ISO ${current.iso}` : null, current.focalMm ? `${Math.round(current.focalMm)} mm` : null].filter((v) => v !== null)}
                 {@const about = [current.lens, current.captured ? shotAt(current.captured) : null].filter(Boolean).join(" · ")}
                 {#if settings.length || about}
                   <span class="hud" aria-label="Shot at {settings.join(', ')}">

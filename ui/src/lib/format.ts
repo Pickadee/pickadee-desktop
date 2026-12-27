@@ -58,6 +58,16 @@ export function mbps(n: number): string {
   return tenths < 10 ? tenths.toFixed(1) : count(Math.round(n));
 }
 
+/** "1/250 s" or "1.3 s" from the catalog's exposure: "1/250" from some cameras, seconds ("0.004")
+ * from others; null when the file doesn't say. */
+export function shutter(exposure: string | null): string | null {
+  const [num, den = 1] = (exposure ?? "").split("/").map(Number);
+  const s = num / den;
+  if (!(s > 0 && s < Infinity)) return null;
+  // Between 1/3 s and 0.4 s, the first step that no 1/n can say.
+  return s < 0.35 ? `1/${Math.round(1 / s)} s` : `${Number(s.toFixed(1))} s`;
+}
+
 /** "1 photo", "1,184 photos". */
 export const plural = (n: number, one: string, many = `${one}s`) => `${count(n)} ${n === 1 ? one : many}`;
 

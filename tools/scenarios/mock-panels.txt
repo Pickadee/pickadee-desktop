@@ -9,6 +9,8 @@ click Show the column
 click Show the details
 key ctrl+b
 expect-js !!document.querySelector("aside.col") && !!document.querySelector("aside.insp") && document.querySelector("aside.side").getBoundingClientRect().width > 64
+# The catalog holds this photo's shutter as a decimal, "0.0004".
+expect-js document.querySelector("aside.insp [title=Shutter]")?.textContent === "1/2500 s"
 shot opened
 # Another event, and back: each opens anew.
 key ctrl+3

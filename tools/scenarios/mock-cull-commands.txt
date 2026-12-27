@@ -43,6 +43,8 @@ key ctrl+0
 expect-not 100% at
 key F11
 expect-js !!document.querySelector(".stage.full")
+# The catalog holds this photo's shutter as a decimal, "0.0004".
+expect-js document.querySelector(".hud-s span")?.textContent === "1/2500 s"
 key Escape
 expect-js !document.querySelector(".stage.full")
 click Full screen (F11)
