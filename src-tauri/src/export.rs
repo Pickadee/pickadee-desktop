@@ -1,6 +1,7 @@
 //! Export to: photos go to a program the user picks, Pickadee naming none itself. The list is
 //! the programs on this computer that say they open the photos' file type (the ones Windows recommends
-//! under "Open with"), then the ones the user chose by hand. Exporting keeps the photos.
+//! under "Open with", without the viewers and Paint that come with it), then the ones the user chose
+//! by hand, whatever they are. Exporting keeps the photos.
 //!
 //! A photo with a denoised version (the DNG the hand-off found for it) sends that one, unless the
 //! user said Original for the program: the choice is remembered per program, with how often it was
@@ -478,7 +479,21 @@ mod shell {
         }
     }
 
-    /// The handlers Windows recommends for `ext` (".arw"), in its order.
+    /// Photos, Photos Legacy, Paint and Paint 3D, by their package: their names are translated, and
+    /// Photos goes by "Photo Viewer" too.
+    const WITH_WINDOWS: &[&str] = &["Microsoft.Windows.Photos", "Microsoft.PhotosLegacy", "Microsoft.Paint", "Microsoft.MSPaint"];
+
+    /// Whether a handler is one of Windows' own viewers or Paint, no place to send keepers. `icon` is
+    /// where its icon is, which names a store app's package ("@{Microsoft.Paint_11.2…?ms-resource…}");
+    /// `path` is its file, for the ones that were programs before they were store apps.
+    pub(super) fn comes_with_windows(icon: &str, path: &Path) -> bool {
+        let package = icon.strip_prefix("@{").and_then(|i| i.split('_').next()).unwrap_or_default();
+        let file = path.file_name().and_then(|n| n.to_str()).unwrap_or_default();
+        WITH_WINDOWS.iter().any(|p| p.eq_ignore_ascii_case(package))
+            || ["mspaint.exe", "PhotoViewer.dll"].iter().any(|f| f.eq_ignore_ascii_case(file))
+    }
+
+    /// The handlers Windows recommends for `ext` (".arw"), in its order, without its own viewers.
     fn recommended(ext: &str) -> Vec<(IAssocHandler, Found)> {
         let mut out = Vec::new();
         // SAFETY: plain shell calls; every string they return is freed by `take`.
@@ -494,7 +509,9 @@ mod shell {
                 let name = h.GetUIName().map(take).unwrap_or_default();
                 // The handler's own name is its executable's path, or just a name for a store app.
                 let path = PathBuf::from(h.GetName().map(take).unwrap_or_default());
-                if name.is_empty() {
+                let (mut icon, mut index) = (PWSTR::null(), 0);
+                let icon = h.GetIconLocation(&mut icon, &mut index).map(|()| take(icon)).unwrap_or_default();
+                if name.is_empty() || comes_with_windows(&icon, &path) {
                     continue;
                 }
                 // A store app's executable (under WindowsApps) can't be started by its path: its
@@ -789,6 +806,38 @@ mod tests {
         assert_eq!((by("Photos").uses, by("Photos").decided, by("Photos").id.as_str()), (1, false, "app:photos"));
         assert!(by("rawtherapee").chosen && !by("rawtherapee").denoiser);
         assert_eq!(by("Adobe Lightroom").id, r"c:\program files\adobe\adobe lightroom cc\lightroom.exe");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn the_viewers_that_come_with_windows_are_known_in_any_language() {
+        for (icon, path) in [
+            ("@{Microsoft.Windows.Photos_2608.1401.21.0_x64__8wekyb3d8bbwe?ms-resource://Microsoft.Windows.Photos/a.png}", "Photo Viewer"),
+            ("@{Microsoft.PhotosLegacy_2024.11090.26001.0_x64__8wekyb3d8bbwe?ms-resource://a.png}", "Photos (ancienne version)"),
+            ("@{Microsoft.Paint_11.2609.441.0_x64__8wekyb3d8bbwe?ms-resource://a.png}", "Paint"),
+            (r"C:\Windows\System32\mspaint.exe", r"C:\Windows\System32\mspaint.exe"),
+            ("", r"C:\Program Files\Windows Photo Viewer\PhotoViewer.dll"),
+        ] {
+            assert!(shell::comes_with_windows(icon, Path::new(path)), "{path}");
+        }
+        for (icon, path) in [
+            (r"C:\Program Files\Adobe\Adobe Lightroom CC\lightroom.exe", r"C:\Program Files\Adobe\Adobe Lightroom CC\lightroom.exe"),
+            // Another maker's store app, and one whose package only starts like Windows' own.
+            ("@{SerifEuropeLtd.AffinityPhoto2_2.5.0.0_x64__844sdzfcmm7k0?ms-resource://a.png}", "Photos"),
+            ("@{Microsoft.PaintStudio_1.0.0.0_x64__8wekyb3d8bbwe?ms-resource://a.png}", "Paint Studio"),
+            ("", ""),
+        ] {
+            assert!(!shell::comes_with_windows(icon, Path::new(path)), "{path}");
+        }
+    }
+
+    #[test]
+    fn a_program_chosen_by_hand_is_listed_even_when_it_comes_with_windows() {
+        let paint = PathBuf::from(r"C:\Windows\System32\mspaint.exe");
+        let memory = Memory { chosen: vec![paint.clone()], ..Memory::default() };
+        let list = programs(&[found("Capture One", None)], &memory, |_| true);
+        let (f, _) = list.iter().find(|(_, p)| p.chosen).expect("the chosen one");
+        assert_eq!((list.len(), f.exe.as_ref()), (2, Some(&paint)));
     }
 
     #[test]

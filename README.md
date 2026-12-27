@@ -100,7 +100,7 @@ Press <kbd>?</kbd> on a photo to see them all.
 | Photos | JPEG, HEIF (Windows needs an HEVC decoder to show HEIF) |
 | Videos | MP4, MOV |
 
-What is read of each camera's raws is checked on the public samples of [raw.pixls.us](https://raw.pixls.us/): the results are in [cameras.tsv](crates/pickadee-raw/tests/cameras.tsv). Fujifilm raws from an X-Trans sensor and Nikon raws saved with High efficiency compression show the camera's own JPEG for now.
+What is read of each camera's raws is checked on the public samples of [raw.pixls.us](https://raw.pixls.us/): the results are in [cameras.tsv](crates/pickadee-raw/tests/cameras.tsv). Fujifilm raws from an X-Trans sensor and Nikon raws saved with High efficiency compression are shown and judged on the camera's own JPEG for now.
 
 If your camera's raws don't open, please [open an issue](https://github.com/Pickadee/pickadee-desktop/issues) with its model.
 

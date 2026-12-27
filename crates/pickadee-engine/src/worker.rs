@@ -7,10 +7,12 @@
 //! `embedded` for a job that only embeds a photo for scene search (`scene::to_embed`). Stdout
 //! carries nothing else; the worker ends when stdin closes.
 
+use std::borrow::Cow;
 use std::io::{BufRead, Write};
 use std::path::PathBuf;
 
 use anyhow::{Context, Result};
+use pickadee_raw::CfaImage;
 use serde::{Deserialize, Serialize};
 
 use crate::facts::Facts;
@@ -204,29 +206,54 @@ pub fn answer(job: &Job, models: &mut Models) -> Message {
     }
 }
 
-/// The facts of one photo, read from its raw (or its HEIF, `preview::as_sensor`), through the pipeline.
+/// The narrowest camera's picture (its long side) sharpness is read on. Fujifilm's cameras before the X-T3 keep
+/// one of 1920 pixels: on real pairs of a raw and its JPEG, pictures of 1900 to 2300 pixels put the eyes of a
+/// burst in the raws' order as well as full-size ones do. Narrower ones were not measured.
+pub const MIN_PICTURE: u32 = 1900;
+
+/// What a photo is measured on: its sensor data, or the camera's own picture (`preview::as_sensor`), with that
+/// picture, for a HEIF and for a raw of a camera or a compression Pickadee can't decode. A damaged raw is an
+/// error, as is one with no JPEG in it: the decoder's own.
+fn measured_on(bytes: &[u8]) -> Result<(CfaImage, Option<Cow<'_, [u8]>>)> {
+    if pickadee_raw::is_heif(bytes) {
+        let jpeg = pickadee_raw::full_jpeg_in(bytes)?;
+        return Ok((preview::as_sensor(&jpeg)?, Some(jpeg)));
+    }
+    let why = match pickadee_raw::decode(bytes) {
+        Ok(img) => return Ok((img.cropped(), None)),
+        Err(e) if pickadee_raw::damaged(&e) => return Err(e),
+        Err(e) => e,
+    };
+    // Said in these words, so the photo isn't tried again at every start (`retry_passing_failures`).
+    let Ok(jpeg) = pickadee_raw::full_jpeg_in(bytes) else { return Err(why.context("no JPEG in it either")) };
+    let Ok(mut img) = preview::as_sensor(&jpeg) else { return Err(why.context("no JPEG in it either")) };
+    // Stored as the sensor read it, unlike a HEIF's.
+    img.orientation = pickadee_raw::read_metadata_any(bytes).ok().and_then(|m| m.orientation).unwrap_or(1);
+    Ok((img, Some(jpeg)))
+}
+
+/// The facts of one photo, read from what it is `measured_on`, through the pipeline.
 /// With a detector, the subject and eye facts too: a missing or unreadable preview or a failed model
 /// leaves those facts out, not an error. With `pack`, the photo's small pictures are kept as well, the
 /// inset at the eye the cull grid shows: the mark, else the one just measured. One that can't be made is made later by
 /// the app or left out; the facts never fail for it.
 pub fn analyse(job: &Job, models: &mut Models) -> Result<Facts> {
     let bytes = std::fs::read(&job.path).with_context(|| format!("reading {}", job.path.display()))?;
-    let heif = pickadee_raw::is_heif(&bytes).then(|| pickadee_raw::full_jpeg_in(&bytes)).transpose();
-    let heif = heif.with_context(|| format!("decoding {}", job.path.display()))?;
-    let img = match &heif {
-        Some(jpeg) => preview::as_sensor(jpeg),
-        None => pickadee_raw::decode(&bytes).map(|img| img.cropped()),
-    }
-    .with_context(|| format!("decoding {}", job.path.display()))?;
+    let (img, jpeg) = measured_on(&bytes).with_context(|| format!("decoding {}", job.path.display()))?;
     let mut facts = pipeline::analyse(models, &job.path, &bytes, &img, job.af, job.eye, job.species)
         .map(|(f, _)| f)
         .context("the raw is not a Bayer image")?;
-    if heif.is_some() {
+    if jpeg.is_some() {
+        facts.on_jpeg = true;
         // Read against the noise of a raw (`suggest::frame_detail`), which the camera has taken out here.
         facts.detail_peak = None;
+        if img.width.max(img.height) < MIN_PICTURE as usize {
+            // Its animal, its species and where its eye is still hold.
+            (facts.lap_subject, facts.lap_background, facts.lap_eye) = (None, None, None);
+        }
     }
     if let Some(p) = job.pack.as_ref().filter(|_| models.gpu_error.is_none()) {
-        let _ = pack::from_raw(&Places::new(&p.cache), job.id, &bytes, heif.as_deref(), p.orientation, job.eye.or(facts.eye));
+        let _ = pack::from_raw(&Places::new(&p.cache), job.id, &bytes, jpeg.as_deref(), p.orientation, job.eye.or(facts.eye));
     }
     Ok(facts)
 }
@@ -331,6 +358,74 @@ mod tests {
         match answer(&embed, &mut Models::none()) {
             Message::Embedded { id: 3, embedded: None, error: Some(e) } => assert_eq!(e, "no scene model"),
             other => panic!("{other:?}"),
+        }
+    }
+
+    /// A raw of a camera no decoder knows, its JPEG `jpeg` inside, held as the EXIF `orientation` says.
+    fn unknown_raw(jpeg: &[u8], orientation: u32) -> Vec<u8> {
+        let make = b"Nobody\0\0";
+        let entries = if jpeg.is_empty() { 2 } else { 4 };
+        let make_at = 8 + 2 + entries * 12 + 4;
+        let mut out = b"II*\0\x08\0\0\0".to_vec();
+        out.extend((entries as u16).to_le_bytes());
+        let mut entry = |tag: u16, kind: u16, count: usize, value: u32| {
+            out.extend(tag.to_le_bytes());
+            out.extend(kind.to_le_bytes());
+            out.extend((count as u32).to_le_bytes());
+            out.extend(value.to_le_bytes());
+        };
+        entry(0x010F, 2, make.len(), make_at as u32);
+        entry(0x0112, 3, 1, orientation);
+        if !jpeg.is_empty() {
+            entry(0x0201, 4, 1, (make_at + make.len()) as u32);
+            entry(0x0202, 4, 1, jpeg.len() as u32);
+        }
+        out.extend([0; 4]);
+        out.extend(make);
+        out.extend(jpeg);
+        out
+    }
+
+    #[test]
+    fn a_raw_nothing_decodes_is_measured_on_its_jpeg() {
+        let striped = |w: u32| {
+            let img = image::RgbImage::from_fn(w, w * 2 / 3, |x, _| image::Rgb([if x / 2 % 2 == 0 { 40 } else { 200 }; 3]));
+            let mut jpeg = Vec::new();
+            image::codecs::jpeg::JpegEncoder::new_with_quality(&mut jpeg, 95).encode_image(&img).unwrap();
+            jpeg
+        };
+        let dir = tempfile::tempdir().unwrap();
+        let measure = |name: &str, raw: Vec<u8>| {
+            let path = dir.path().join(name);
+            std::fs::write(&path, raw).unwrap();
+            analyse(&Job::photo(1, path, None, Some((0.5, 0.5)), false), &mut Models::none())
+        };
+        let jpeg = striped(MIN_PICTURE);
+        let (img, _) = measured_on(&unknown_raw(&jpeg, 8)).unwrap();
+        assert_eq!((img.width as u32, img.orientation), (MIN_PICTURE, 8), "turned as the camera was held");
+        let f = measure("a.RAW", unknown_raw(&jpeg, 1)).unwrap();
+        assert!(f.on_jpeg && f.lap_eye.is_some_and(|v| v > 0.0) && f.detail_peak.is_none(), "{f:?}");
+
+        let f = measure("b.RAW", unknown_raw(&striped(MIN_PICTURE - 2), 1)).unwrap();
+        assert_eq!((f.on_jpeg, f.eye, f.lap_eye), (true, Some((0.5, 0.5)), None), "too small for its sharpness");
+
+        let none = format!("{:#}", measure("c.RAW", unknown_raw(b"", 1)).unwrap_err());
+        assert!(none.starts_with("decoding ") && none.contains("no JPEG in it either"), "{none}");
+    }
+
+    /// With the public samples downloaded: Fujifilm's X-Trans and Nikon's High efficiency raws, which nothing
+    /// here decodes, are measured on the JPEG inside.
+    #[test]
+    fn fujifilm_and_nikon_raws_nothing_decodes_are_measured() {
+        let files = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/dev/rawpixls/files");
+        for camera in ["Fujifilm/X-T5", "Nikon/Z 9"] {
+            let Ok(mut samples) = std::fs::read_dir(files.join(camera)) else {
+                eprintln!("no sample of {camera}, skipping");
+                continue;
+            };
+            let path = samples.next().unwrap().unwrap().path();
+            let f = analyse(&Job::photo(1, path, None, Some((0.5, 0.5)), false), &mut Models::none()).unwrap();
+            assert!(f.on_jpeg && f.lap_full > 0.0 && f.lap_eye.is_some(), "{camera}: {f:?}");
         }
     }
 

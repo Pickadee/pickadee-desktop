@@ -1,15 +1,18 @@
-"""The two lists of the help page `start/cameras`, from the table of public samples:
+"""The three lists of the help page `start/cameras`, from the table of public samples:
 
     python tools/rawpixls/cameras_page.py
 
-First the cameras whose raw reads in full, then those that show the camera's own JPEG at 1:1. Only the formats
-Pickadee takes, and only camera makers: a phone or a drone is one line of the page, not a list."""
+First the cameras whose raw reads in full, then those that show the camera's own JPEG at 1:1: large enough to
+judge sharpness on, then too small for it. Only the formats Pickadee takes, and only camera makers: a phone or
+a drone is one line of the page, not a list."""
 import collections
 import pathlib
 import re
 import sys
 
-RAW = pathlib.Path(__file__).resolve().parents[2] / "crates/pickadee-raw"
+CRATES = pathlib.Path(__file__).resolve().parents[2] / "crates"
+RAW = CRATES / "pickadee-raw"
+MIN_PICTURE = int(re.search(r"MIN_PICTURE: u32 = (\d+)", (CRATES / "pickadee-engine/src/worker.rs").read_text(encoding="utf-8"))[1])
 FORMATS = re.findall(r'"(\w+)"', re.search(r"RAW_EXTENSIONS.*?;", (RAW / "src/lib.rs").read_text(encoding="utf-8"), re.S)[0])
 MAKERS = ["Canon", "Fujifilm", "Leica", "Nikon", "Olympus", "OM System", "Panasonic", "Pentax", "Ricoh", "Samsung", "Sony"]
 ROMAN = {"2": "II", "3": "III", "4": "IV", "5": "V", "6": "VI", "7": "VII"}
@@ -32,7 +35,7 @@ def order(name):
     return [int(p) if p.isdigit() else p.lower() for p in re.split(r"(\d+)", name)]
 
 
-full, jpeg = collections.defaultdict(set), collections.defaultdict(set)
+full, large, small_only = (collections.defaultdict(set) for _ in range(3))
 for line in (RAW / "tests/cameras.tsv").read_text(encoding="utf-8").splitlines()[1:]:
     name, _, _, _, _, small, big, sensor = line.split("\t")
     maker, camera = name.split(" - ")[:2]
@@ -42,13 +45,16 @@ for line in (RAW / "tests/cameras.tsv").read_text(encoding="utf-8").splitlines()
     if name.rsplit(".", 1)[1].upper() not in FORMATS or maker not in MAKERS or phone or "CHDK" in name:
         continue
     if "FAILED" not in small + big:
-        (jpeg if "FAILED" in sensor else full)[maker].add(sold_as(maker, camera))
+        kind = full if "FAILED" not in sensor else large if max(map(int, big.split("x"))) >= MIN_PICTURE else small_only
+        kind[maker].add(sold_as(maker, camera))
 
 sys.stdout.reconfigure(encoding="utf-8", newline="\n")
-left = {maker: jpeg[maker] - full[maker] for maker in MAKERS}
+
 for maker in MAKERS:
     print(f"### {maker}\n\n{', '.join(sorted(full[maker], key=order))}\n")
-print("| Maker | Cameras |\n| --- | --- |")
-for maker in MAKERS:
-    if left[maker]:
-        print(f"| {maker} | {', '.join(sorted(left[maker], key=order))} |")
+for title, of, better in [("Judged on the camera's JPEG", large, [full]), ("Sharpness not judged", small_only, [full, large])]:
+    print(f"## {title}\n\n| Maker | Cameras |\n| --- | --- |")
+    for maker in MAKERS:
+        if left := of[maker].difference(*(b[maker] for b in better)):
+            print(f"| {maker} | {', '.join(sorted(left, key=order))} |")
+    print()

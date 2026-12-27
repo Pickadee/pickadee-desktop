@@ -125,6 +125,10 @@ pub struct Facts {
     /// the raw's metadata (`facts` sees only the sensor data). None when unknown.
     #[serde(default)]
     pub iso: Option<u32>,
+    /// Measured on the camera's own picture, not on sensor data (`worker::measured_on`): it is judged by
+    /// lines of its own (`suggest`). False in older facts, a HEIF's too.
+    #[serde(default)]
+    pub on_jpeg: bool,
 }
 
 impl Serialize for Facts {

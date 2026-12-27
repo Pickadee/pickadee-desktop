@@ -1049,8 +1049,6 @@ const EXPORT_FOUND: [string, string, boolean][] = [
   ["lightroom", "Adobe Lightroom", false],
   ["pureraw", "DxO PureRAW 6", true],
   ["fastraw", "Fast RAW Viewer", false],
-  ["app:photos", "Photos", false],
-  ["app:photos legacy", "Photos Legacy", false],
 ];
 const exportMemory = new Map<string, { uses: number; version: ExportVersion | null }>(
   new URLSearchParams(location.search).get("export") === "new"

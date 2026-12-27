@@ -23,8 +23,14 @@
 //! Pickadee Training learns lines from the user's reject reasons
 //! and writes them to `thresholds.json` in the data folder: they take the built-in ones' place.
 //!
+//! A photo measured on the camera's JPEG (`Facts::on_jpeg`) has built-in lines of its own
+//! (`thresholds-jpeg.json`): the camera has taken the noise out and sharpened, so a soft part measures
+//! far lower against a sharp one than on a raw.
+//!
 //! On top of these comes what the user chose in Settings (`Choice`): how sharp a frame must
 //! be against its burst's sharpest to stay a keep, and to earn each star. Nothing until they do.
+
+use std::sync::LazyLock;
 
 use serde::{Deserialize, Serialize};
 
@@ -256,6 +262,14 @@ impl Thresholds {
     pub fn to_file(&self) -> serde_json::Result<Vec<u8>> {
         serde_json::to_vec_pretty(&LinesFile { engine: crate::ENGINE.into(), lines: self.clone() })
     }
+}
+
+/// The lines of photos measured on the camera's JPEG, in the format of `Thresholds`.
+fn jpeg_lines() -> &'static [Threshold] {
+    static LINES: LazyLock<Thresholds> = LazyLock::new(|| {
+        serde_json::from_str(include_str!("../thresholds-jpeg.json")).expect("thresholds-jpeg.json is valid")
+    });
+    &LINES.checks
 }
 
 /// `thresholds.json` in the data folder: the built-in file's format, and the engine.
@@ -564,7 +578,7 @@ fn against_pick(f: &Facts, pick: &Facts) -> String {
 
 fn assess(f: &Frame, t: &Thresholds) -> Assessment {
     let (mut fails, mut doubts, mut why) = (Vec::<String>::new(), Vec::<String>::new(), Vec::new());
-    for th in &t.checks {
+    for th in if f.facts.on_jpeg { jpeg_lines() } else { &t.checks } {
         let Some(c) = CHECKS.iter().find(|c| c.name == th.check) else { continue };
         let Some(v) = (c.measure)(f) else { continue };
         let into = if v < th.reject_below {
@@ -1220,6 +1234,26 @@ mod tests {
         let t = Thresholds::builtin();
         assert!(t.checks.iter().all(|c| CHECKS.iter().any(|k| k.name == c.check)), "{t:?}");
         assert!(t.checks.iter().all(|c| c.reject_below <= c.unsure_below));
+    }
+
+    /// Training's lines come from raws: they never judge a photo measured on the camera's JPEG.
+    #[test]
+    fn a_photo_measured_on_the_cameras_jpeg_has_lines_of_its_own() {
+        let known = |name: &str| CHECKS.iter().any(|c| c.name == name);
+        assert!(jpeg_lines().iter().all(|l| known(&l.check) && l.reject_below <= l.unsure_below));
+        let line = |lines: &[Threshold], name: &str| lines.iter().find(|l| l.check == name).unwrap().reject_below;
+        let (raw, jpeg) = (Thresholds::builtin(), jpeg_lines());
+        // An eye between the two lines: too soft for a raw, not for a JPEG.
+        let (high, low) = (line(&raw.checks, "eye_vs_subject"), line(jpeg, "eye_vs_subject"));
+        assert!(low < high, "a JPEG's soft parts measure lower: {low} {high}");
+        let on = |on_jpeg: bool, eye: f64| {
+            let f = Facts { on_jpeg, ..facts(10.0, Some(10.0 * eye)) };
+            assess_burst(&[Some(&f)], &raw)[0].as_ref().unwrap().suggestion.verdict
+        };
+        let between = (low + high) / 2.0;
+        assert_eq!(on(false, between), Verdict::Reject);
+        assert_ne!(on(true, between), Verdict::Reject);
+        assert_eq!(on(true, low / 2.0), Verdict::Reject);
     }
 
     #[test]

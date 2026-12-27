@@ -1,0 +1,59 @@
+{
+  "source": "1053 photos decided by the user, 456 keepers with an animal, five cameras: each raw's own full-size JPEG measured at 100%, 60% and 35% of its width, the lowest line of the three (0.9x the lowest keeper; the keepers' 5%); the true/false checks and unclipped as in thresholds.json (2026-12-27)",
+  "checks": [
+    {
+      "check": "subject_vs_best",
+      "reject_below": 0.00999,
+      "unsure_below": 0.06835,
+      "keepers": 73
+    },
+    {
+      "check": "eye_vs_subject",
+      "reject_below": 0.00033,
+      "unsure_below": 0.07994,
+      "keepers": 418
+    },
+    {
+      "check": "subject_vs_background",
+      "reject_below": 0.05731,
+      "unsure_below": 0.62805,
+      "keepers": 454
+    },
+    {
+      "check": "af_on_subject",
+      "reject_below": 0.0,
+      "unsure_below": 1.0,
+      "keepers": 39
+    },
+    {
+      "check": "subject_found",
+      "reject_below": 0.0,
+      "unsure_below": 1.0,
+      "keepers": 41
+    },
+    {
+      "check": "inside_frame",
+      "reject_below": 0.0,
+      "unsure_below": 0.0,
+      "keepers": 40
+    },
+    {
+      "check": "eye_seen",
+      "reject_below": 0.0,
+      "unsure_below": 0.0,
+      "keepers": 40
+    },
+    {
+      "check": "unclipped",
+      "reject_below": 0.6085617118853551,
+      "unsure_below": 0.9083256810529537,
+      "keepers": 40
+    },
+    {
+      "check": "subject_level",
+      "reject_below": 0.00264,
+      "unsure_below": 0.02151,
+      "keepers": 456
+    }
+  ]
+}

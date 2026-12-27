@@ -232,12 +232,17 @@ impl Library {
     /// away), or was a HEIF photo with no decoder on this computer (the user can add Windows' own).
     /// A file that doesn't decode stays failed, except the A7R VI's lossy compressed raws
     /// (Sony ARW 6) that an older build refused: only the old decoder names that mode, so
-    /// these rows go once. Returns how many wait again.
+    /// these rows go once. So do those of a sensor or a compression Pickadee doesn't decode, now
+    /// measured on the camera's JPEG: with none in the file, the worker's error says so, and stays.
+    /// Returns how many wait again.
     pub fn retry_passing_failures(&self, engine: &str) -> Result<usize> {
         Ok(self.conn.execute(
             "DELETE FROM engine_results WHERE engine = ?1 AND status = 'failed'
                AND (error = ?2 OR error LIKE 'reading %' OR error LIKE 'decoding %, mode: ''arw6''%'
-                    OR error LIKE '%no HEIF decoder on this %')",
+                    OR error LIKE '%no HEIF decoder on this %'
+                    OR (error LIKE 'decoding %' AND error NOT LIKE '%no JPEG in it either%'
+                        AND (error LIKE '%unsupported sensor layout%' OR error LIKE '%not a colour-filter-array image%'
+                             OR error LIKE '%NEF compression % is not supported%')))",
             params![engine, CRASHED],
         )?)
     }
@@ -696,4 +701,21 @@ mod tests {
         assert!(lib.engine_job(ids[0], E).unwrap().is_some(), "this build decodes the mode: tried again");
         assert!(lib.engine_job(ids[1], E).unwrap().is_none(), "a camera the decoder doesn't know stays failed");
     }
+    #[test]
+    fn a_raw_measured_on_its_jpeg_since_waits_again_once() {
+        let (lib, _, _, ids) = setup();
+        let old = [
+            "Fujifilm X-T5: unsupported sensor layout GGRGGB with 1 values per pixel",
+            "Sony DSC-RX1RM3: not a colour-filter-array image",
+            "rawler could not decode the file: NEF compression Some(HighEfficency) is not supported",
+        ];
+        for (id, why) in ids.iter().zip(old) {
+            lib.save_engine_result(*id, E, &EngineResult::Failed(format!(r"decoding D:\x\1.RAF: {why}")), None).unwrap();
+        }
+        let none = format!(r"decoding D:\x\2.RAF: no JPEG in it either: {}", old[0]);
+        lib.save_engine_result(ids[3], E, &EngineResult::Failed(none), None).unwrap();
+        assert_eq!(lib.retry_passing_failures(E).unwrap(), 3);
+        assert!(lib.engine_job(ids[3], E).unwrap().is_none(), "nothing to measure it on: not tried at every start");
+    }
+
 }
