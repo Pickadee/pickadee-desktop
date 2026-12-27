@@ -1,0 +1,56 @@
+# The videos are laid out as the photos: the clips in the left column, the details and the verdict at the right.
+runs: mock
+query: ?screen=cull&event=1
+
+expect Group by
+key v
+# The column is open at first, the clips under its filters in shooting order; the details start folded.
+expect-js document.querySelectorAll("aside.col [data-clip]").length === 12 && document.querySelectorAll("[data-clip]").length === 12
+expect-js !!document.querySelector("aside.edge-r[aria-label=Details]")
+expect-js !!(window.at = () => document.querySelector("[data-clip][aria-current]")?.dataset.clip)
+expect-js at() === "2"
+shot videos-folded
+click Show the details
+expect-js !!document.querySelector("aside.insp") && document.querySelector("aside.insp .fn").textContent.endsWith(".MP4")
+# The current clip stays in view as the arrows go down the list.
+key ArrowDown
+key ArrowDown
+key ArrowDown
+expect-js at() === "5"
+expect-js (() => { const l = document.querySelector("[aria-label=Clips]").getBoundingClientRect(), c = document.querySelector("[data-clip][aria-current]").getBoundingClientRect(); return Math.abs((c.top + c.bottom) / 2 - (l.top + l.bottom) / 2) < 3; })()
+shot videos-details
+# A verdict from the panel goes on to the next undecided clip.
+click Keep K
+expect-js at() === "8"
+expect-js document.querySelector("[data-clip='5']").getAttribute("aria-label").includes("kept")
+key x
+expect-js at() === "11"
+key ctrl+z
+expect-js at() === "8"
+# Move to _Rejects is there with Rejected picked, as in the grid.
+expect-js !document.querySelector(".vbody .gfoot")
+click Rejected4
+expect-js document.querySelectorAll("aside.col [data-clip]").length === 4 && document.querySelector(".vbody .gfoot").innerText.includes("Move 2 to _Rejects")
+shot videos-rejected
+click All12
+expect-js !document.querySelector(".vbody .gfoot")
+# A thumbnail found missing further down leaves the list where the user scrolled it.
+sleep 500
+expect-js !!(window.list = document.querySelector("[aria-label=Clips]")) && (list.scrollTop = list.scrollHeight, window.was = list.scrollTop, window.then = performance.now(), list.querySelector("[data-clip='12'] img").dispatchEvent(new Event("error")), was > 0)
+expect-js performance.now() - then > 500 && list.scrollTop === was && !list.querySelector("[data-clip='12'] img")
+# Folding the column folds the clips with it; the arrows still go from clip to clip.
+click Hide this column
+expect-js !!document.querySelector("aside.edge[aria-label=Views]") && !document.querySelector("[data-clip]")
+expect-js !!(window.was = document.querySelector("aside.insp .fn").textContent)
+key ArrowDown
+expect-js document.querySelector("aside.insp .fn").textContent !== was
+# The details are the photo's own panel, open there too; the videos' column fold is their own.
+click Photo
+expect-js !!document.querySelector("aside.insp [aria-label=Species]")
+click Grid
+expect-js !!document.querySelector("aside.col") && !!(window.old = true) && (setTimeout(() => location.reload(), 50), true)
+expect-js !window.old && !!document.querySelector("aside.col")
+key v
+expect-js !!document.querySelector("aside.edge[aria-label=Views]") && !!document.querySelector("aside.insp") && !document.querySelector("[data-clip]")
+click Show the column
+expect-js document.querySelectorAll("aside.col [data-clip]").length === 12

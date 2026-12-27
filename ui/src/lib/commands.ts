@@ -252,14 +252,14 @@ export const CULL: readonly Command[] = [
     id: "panel.show",
     label: "Show a panel",
     views: ["photo", "grid", "videos"],
-    params: { panel: { type: "text", about: "Which; details and frames are the photo view's", of: ["column", "details", "frames"] } },
+    params: { panel: { type: "text", about: "Which; the grid has no details, and frames are the photo view's", of: ["column", "details", "frames"] } },
     run: (h, p) => void h.setPanel(p.panel, false),
   },
   {
     id: "panel.hide",
     label: "Hide a panel",
     views: ["photo", "grid", "videos"],
-    params: { panel: { type: "text", about: "Which; details and frames are the photo view's", of: ["column", "details", "frames"] } },
+    params: { panel: { type: "text", about: "Which; the grid has no details, and frames are the photo view's", of: ["column", "details", "frames"] } },
     run: (h, p) => void h.setPanel(p.panel, true),
   },
   {

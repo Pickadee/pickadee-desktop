@@ -191,7 +191,25 @@
       "query": "?screen=cull&event=1&scenario=tabs8",
       "steps": ["click:Videos", "wait:900"],
       "expect": [
-        { "name": "Beside the videos too the sidebar is its thin column, and covers nothing", "js": "(() => { const s = document.querySelector('aside.side').getBoundingClientRect(), c = document.querySelector('.screen').getBoundingClientRect(); return s.width === 64 && Math.abs(c.left - s.right) < 1 && document.querySelectorAll('aside.side .kid').length === 8; })()" }
+        { "name": "Beside the videos too the sidebar is its thin column, and covers nothing", "js": "(() => { const s = document.querySelector('aside.side').getBoundingClientRect(), c = document.querySelector('.screen').getBoundingClientRect(); return s.width === 64 && Math.abs(c.left - s.right) < 1 && document.querySelectorAll('aside.side .kid').length === 8; })()" },
+        { "name": "The clips are in the left column, as the photo's bursts are, and nowhere else", "js": "(() => { const c = document.querySelector('aside.col').getBoundingClientRect(), r = [...document.querySelectorAll('[data-clip]')].map(e => e.getBoundingClientRect()); return r.length > 0 && r.every(b => b.left >= c.left && b.right <= c.right); })()" },
+        { "name": "The details start folded, as the photo's do", "js": "!!document.querySelector('aside.edge-r[aria-label=Details]')" }
+      ]
+    },
+    {
+      "name": "cull-videos-details",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Videos", "wait:600", "click:Show the details", "wait:400"],
+      "expect": [
+        { "name": "The clip's facts and verdict are in the details at the right, as the photo's are", "js": "(() => { const d = document.querySelector('aside.insp'), p = document.querySelector('.vplayer').getBoundingClientRect(); return Math.abs(d.getBoundingClientRect().left - p.right) < 2 && /Keep[\\s\\S]*Reject/.test(d.innerText) && !document.querySelector('.vplayer').innerText.includes('Reject'); })()" }
+      ]
+    },
+    {
+      "name": "cull-videos-rejected",
+      "query": "?screen=cull&event=1",
+      "steps": ["click:Videos", "wait:600", "click:Rejected4", "wait:400"],
+      "expect": [
+        { "name": "Moving the rejects is there with Rejected picked, as in the grid", "js": "/Move \\d+ to _Rejects/.test(document.querySelector('.gfoot')?.innerText ?? '')" }
       ]
     },
     {

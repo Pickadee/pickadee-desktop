@@ -79,7 +79,7 @@ key l
 expect-js on("Loop (L)")
 click Loop (L)
 expect-js !on("Loop (L)")
-expect-js !!(window.clip = () => document.querySelector(".vt.on").dataset.clip)
+expect-js !!(window.clip = () => document.querySelector("[data-clip][aria-current]").dataset.clip)
 expect-js !!(window.was = clip())
 key ArrowDown
 expect-js clip() !== was

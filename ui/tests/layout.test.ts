@@ -31,6 +31,9 @@ assert.deepEqual(sanitize({ v: 3, tile: 150, railHidden: false, inspHidden: fals
 // The grid's column: shown until the user hides it.
 assert.equal(sanitize({ v }).gridRailHidden, false);
 assert.equal(sanitize({ v, gridRailHidden: true }).gridRailHidden, true);
+// The videos' too, on its own.
+assert.equal(sanitize({ v, railHidden: true, gridRailHidden: true }).clipRailHidden, false);
+assert.equal(sanitize({ v, clipRailHidden: true }).clipRailHidden, true);
 // Sizes saved for the layout before this one are left out; what was hidden, and the grid's, stay.
 assert.deepEqual(sanitize({ rail: 232, insp: 330, tile: 150, piles: 400, keep: 0.5, stripHidden: true, gridSize: "l" }), { ...DEFAULTS, stripHidden: true, gridSize: "l" });
 

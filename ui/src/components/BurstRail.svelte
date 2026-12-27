@@ -9,6 +9,7 @@
   // frame decided, or all but those the engine couldn't measure: burstDone) is dimmed.
   import { tick } from "svelte";
   import { thumbUrl, type PhotoAssessment, type PhotoSummary } from "../lib/api";
+  import { centre } from "../lib/centre";
   import { FILTERS, matches, pileCounts, type Filter } from "../lib/cull";
   import { thumbFailed, unreadable } from "../lib/unreadable.svelte";
   import { cantRead } from "../lib/format";
@@ -62,20 +63,6 @@
     if (row) tick().then(() => centre(row));
   });
 
-  /** Room is left past the first and the last burst only when the current one needs it to be in the middle. */
-  function centre(row: HTMLElement) {
-    const list = row.parentElement;
-    if (!list) return;
-    const first = list.firstElementChild as HTMLElement;
-    const last = list.lastElementChild as HTMLElement;
-    // Both measured before either is set: the padding over the list moves every row.
-    const middle = row.offsetTop + row.offsetHeight / 2;
-    const above = middle - first.offsetTop;
-    const below = last.offsetTop + last.offsetHeight - middle;
-    list.style.paddingTop = `${Math.max(5, list.clientHeight / 2 - above)}px`;
-    list.style.paddingBottom = `${Math.max(8, list.clientHeight / 2 - below)}px`;
-    row.scrollIntoView({ block: "center" });
-  }
 </script>
 
 {#if lost}

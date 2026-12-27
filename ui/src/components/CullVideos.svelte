@@ -1,8 +1,9 @@
 <script lang="ts">
-  // The Videos view of an event (video review design, §3–5), ported from the approved board
-  // (CullVideos.dc.html): the filters and a minimum rating on top, the selected clip playing on the
-  // left with its facts and its decision under it, the event's clips by shoot day on the right, and
-  // the footer's counts with Move N to _Rejects. Selecting a clip starts it playing; a verdict (K, X,
+  // The Videos view of an event (video review design, §3–5), laid out as the photo view (the board
+  // CullVideosLeft): the event's clips are in Cull's column (ClipRail, given by `rail`), the selected
+  // one plays in the middle over its playback bar, and its facts and decision are in the details at
+  // the right (ClipInspector). The footer's Move N to _Rejects shows with Rejected picked, as the
+  // grid's does. Selecting a clip starts it playing; a verdict (K, X,
   // the buttons, stars on a clip not yet kept) selects the next undecided clip the filters show, while
   // stars on a kept clip and Clear stay on it. Rejecting keeps a clip's stars. The proxy plays when
   // the clip has one and the choice is Proxy (remembered on this computer); a file that fails falls back to
@@ -10,13 +11,15 @@
   // doesn't answer, playback waits and nothing says it can't play. A clip with no thumbnail gets a
   // frame taken the first time it plays. Cull passes its keys here (`key`) while the view shows, and
   // Ctrl+Z / Ctrl+Shift+Z to `undo`: they take back the event's clip decisions, never its photos'.
-  import { onDestroy, onMount, tick, untrack } from "svelte";
+  import { onDestroy, onMount, untrack, type Snippet } from "svelte";
   import * as api from "../lib/api";
   import type { VideoSummary } from "../lib/api";
   import type { Params } from "../lib/commands";
-  import { longDay, shortDay, size } from "../lib/format";
+  import { longDay, size } from "../lib/format";
+  import { layout } from "../lib/layout.svelte";
   import { storage } from "../lib/storage.svelte";
-  import { applyVideo, clipDays, mmss, nextUndecided, shownClips, SPEEDS, videoCounts, type VideoChange, type VideoFilter } from "../lib/videos";
+  import ClipInspector from "./ClipInspector.svelte";
+  import { applyVideo, mmss, nextUndecided, shownClips, SPEEDS, videoCounts, type VideoChange, type VideoFilter } from "../lib/videos";
 
   interface Props {
     event: number;
@@ -28,8 +31,10 @@
     oncounts?: (c: { all: number; kept: number; rejected: number; undecided: number }) => void;
     /** Runs one of Cull's commands (commands.ts): what the buttons do. */
     oncommand: (id: string, params?: Params) => void;
+    /** Cull's details, folded or open with the given inside: the photo view's own panel. */
+    details: Snippet<[Snippet]>;
   }
-  let { event, onchanged, filter = $bindable(), minStars = $bindable(), oncounts, oncommand }: Props = $props();
+  let { event, onchanged, filter = $bindable(), minStars = $bindable(), oncounts, oncommand, details }: Props = $props();
 
   type Source = "proxy" | "original";
   const SOURCE_KEY = "pickadee.videoSource";
@@ -69,7 +74,6 @@
   let picture = $state<string | null>(null);
   let note = $state<{ lines: string[]; error: boolean } | null>(null);
   let busy = $state(false);
-  let menuOpen = $state(false);
   /** Clips whose thumbnail the cache doesn't have (the tile showed a placeholder). */
   let noThumb = $state(new Set<number>());
   /** A tile's image asked for again after its frame was kept, by clip. */
@@ -115,7 +119,6 @@
   const shown = $derived(shownClips(clips, filter, minStars));
   const counts = $derived(videoCounts(clips));
   $effect(() => oncounts?.({ all: counts.all, kept: counts.keep, rejected: counts.reject, undecided: counts.undecided }));
-  const days = $derived(clipDays(shown));
   const current = $derived(clips.find((c) => c.id === selected) ?? null);
   /** The rejects Move N to _Rejects can move: Pickadee's own, still in the event. Found ones stay where
    * they are (marked only), so they never count here; the title bar's Rejected has them. */
@@ -124,10 +127,7 @@
   /** The clip's length: the element's once it knows it, else the catalog's. */
   const lengthMs = $derived(duration > 0 ? duration * 1000 : (current?.durationMs ?? null));
 
-
-  let listEl = $state<HTMLElement | undefined>();
   let scrubEl = $state<HTMLElement | undefined>();
-  let moreEl = $state<HTMLElement | undefined>();
   let gone = false;
 
   // ----- Loading and selecting ------------------------------------------------------------------
@@ -180,15 +180,17 @@
     tried = new Set();
     format = null;
     picture = null;
-    menuOpen = false;
     load(c, c.hasProxy && source === "proxy" ? "proxy" : "original", 0, true);
+    // Looked for here too: with the column folded no tile tells that the thumbnail is missing.
+    const thumb = new Image();
+    thumb.onerror = () => noImage(id);
+    thumb.src = thumbOf(id);
     api
       .videoFormat(id)
       .then((f) => {
         if (selected === id) format = f;
       })
       .catch(() => {});
-    tick().then(() => listEl?.querySelector(`[data-clip="${id}"]`)?.scrollIntoView({ block: "nearest" }));
   }
 
   /** Puts one of the clip's files in the player, at `from` seconds, playing or not. */
@@ -600,11 +602,10 @@
     }
   }
 
-  // ----- The clip's menu ---------------------------------------------------------------------------
+  // ----- The clip outside Pickadee ---------------------------------------------------------------------------
 
   /** The clip in Explorer or in the default player; null, else why not (it shows too). */
   function outsideApp(open: (video: number) => Promise<void>): Promise<string | null> {
-    menuOpen = false;
     if (!current) return Promise.resolve("No clip is on screen.");
     return open(current.id).then(
       () => null,
@@ -617,24 +618,24 @@
     return outsideApp(api.openVideoInPlayer);
   }
 
-  /** A click outside the menu closes it. */
+  /** A click outside the speeds closes them. */
   function outside(e: PointerEvent) {
-    if (menuOpen && moreEl && !moreEl.contains(e.target as Node)) menuOpen = false;
     if (speedOpen && speedEl && !speedEl.contains(e.target as Node)) speedOpen = false;
   }
 
   // ----- Keys (spec §3) ----------------------------------------------------------------------------
 
   /** Keys that decide the clip on screen: one per press, never held. */
-  // What Cull's commands do here (commands.ts, VideoHost): Esc closes the menus, then leaves full screen.
+  // What Cull's commands do here (commands.ts, VideoHost): Esc closes the speeds, then leaves full screen.
   export const clip = () => current?.id ?? null;
   export const playable = () => !!player && !cantPlay;
-  export const canBack = () => menuOpen || speedOpen || full;
+  export const canBack = () => speedOpen || full;
   export function back() {
-    if (!menuOpen && !speedOpen) setFull(false);
-    menuOpen = false;
+    if (!speedOpen) setFull(false);
     speedOpen = false;
   }
+  /** What Cull's column lists (ClipRail). */
+  export const rail = () => ({ clips: shown, total: clips.length, loaded, current: selected, noThumb, thumbOf, onnothumb: noImage });
   export const reject = () => decide({ kind: "verdict", verdict: "reject" });
   export const rate = giveStars;
   export const toggleFull = () => void setFull(!full);
@@ -666,12 +667,16 @@
   /** "Sat 28 Nov 2026, 08:48:42", from the camera's own clock. */
   const when = (c: VideoSummary) => (c.captured ? `${longDay(c.captured.slice(0, 10))}, ${c.captured.slice(11, 19)}` : "");
   const facts = (c: VideoSummary) => [using === "proxy" ? "Proxy" : "Original", format ?? picture, size(c.size), c.camera, c.lens].filter(Boolean).join(" · ");
-  const keptMark = (c: VideoSummary) => (c.stars ? "★".repeat(c.stars) : "Kept");
-  const tileLabel = (c: VideoSummary) => [stem(c), c.captured?.slice(11, 19), mmss(c.durationMs)].filter(Boolean).join(", ");
+  /** Said in the details; over the clip when they aren't on screen, as the photo view's. */
+  const noteOver = $derived(layout.inspHidden || full);
   const position = $derived(lengthMs ? Math.min(100, (at * 1000 * 100) / lengthMs) : 0);
 </script>
 
 <svelte:window onpointerdown={outside} />
+
+{#snippet about()}
+  <ClipInspector clip={current} plays={current?.hasProxy && !cantPlay ? using : null} format={format ?? picture} note={noteOver ? null : note} {oncommand} />
+{/snippet}
 
 <div class="vbody">
   <!-- What it shows (All, Undecided, Kept, Rejected, the rating) is picked in Cull's column. -->
@@ -724,6 +729,9 @@
                 ></span
               >{/if}
           </div>
+        {/if}
+        {#if note && noteOver}
+          <div class="vnote" class:error={note.error} role="status">{#each note.lines as line, i (i)}<p>{line}</p>{/each}</div>
         {/if}
       </div>
 
@@ -875,12 +883,6 @@
               <span class="vvol-knob" style:left="calc({muted ? 0 : volume * 100}% - 5px)"></span>
             </div>
           </div>
-          {#if current?.hasProxy && !cantPlay && !full}
-            <div class="vsrc" role="group" aria-label="Plays">
-              <button type="button" class:on={using === "proxy"} aria-pressed={using === "proxy"} onclick={() => oncommand("video.source", { source: "proxy" })}>Proxy</button>
-              <button type="button" class:on={using === "original"} aria-pressed={using === "original"} onclick={() => oncommand("video.source", { source: "original" })}>Original</button>
-            </div>
-          {/if}
           <button class="vi" type="button" aria-label={full ? "Leave full screen (F, Esc)" : "Full screen (F)"} title={full ? "Leave full screen (F, Esc)" : "Full screen (F)"} onclick={() => oncommand("view.fullScreen")}>
             {#if full}
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
@@ -895,111 +897,19 @@
         </div>
       </div>
 
-      <div class="vfacts">
-        <div class="vfacts-t">
-          {#if current}
-            <span class="vname"><b>{stem(current)}</b>{#if current.captured}<span class="vwhen">{` · ${when(current)}`}</span>{/if}</span>
-            <span class="vfmt">{facts(current)}</span>
-          {/if}
-        </div>
-        {#if current}
-          <div class="vdec">
-            <div class="vstars" role="group" aria-label="Stars">
-              {#each [1, 2, 3, 4, 5] as n (n)}
-                {@const on = current.stars >= n}
-                <button type="button" class:on aria-label="{n} {n === 1 ? 'star' : 'stars'} ({n})" aria-pressed={on} onclick={() => (current.stars === n ? oncommand("photo.unrate") : oncommand("photo.rate", { stars: n }))}
-                  ><svg width="17" height="17" viewBox="0 0 24 24" fill={on ? "currentColor" : "none"} stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"
-                    ><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"></path></svg
-                  ></button
-                >
-              {/each}
-            </div>
-            {#if inRejects}
-              <button class="vd" type="button" title="Back into the event's Video folder, kept" onclick={() => oncommand("photo.keep")}>Restore <kbd class="vk">K</kbd></button>
-            {:else}
-              <button class="vd keep" class:on={current.verdict === "keep"} type="button" aria-pressed={current.verdict === "keep"} onclick={() => oncommand("photo.keep")}>Keep <kbd class="vk">K</kbd></button>
-            {/if}
-            <button class="vd rej" class:on={current.verdict === "reject"} type="button" aria-pressed={current.verdict === "reject"} onclick={() => oncommand("photo.reject")}
-              >Reject <kbd class="vk">X</kbd></button
-            >
-            <button class="vclear" type="button" onclick={() => oncommand("photo.clear")}>Clear</button>
-            <div class="vmore" bind:this={moreEl}>
-              <button
-                class="vmore-b"
-                type="button"
-                aria-label="More for this clip"
-                title="Show in folder, Open in the default player"
-                aria-haspopup="menu"
-                aria-expanded={menuOpen}
-                onclick={() => (menuOpen = !menuOpen)}
-                ><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
-                  ><circle cx="5.5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="18.5" cy="12" r="1.7"></circle></svg
-                ></button
-              >
-              {#if menuOpen}
-                <div class="vmenu" role="menu" aria-label="This clip">
-                  <button class="vmenu-i" type="button" role="menuitem" onclick={() => oncommand("photo.showInFolder")}>Show in folder</button>
-                  <button class="vmenu-i" type="button" role="menuitem" onclick={() => oncommand("clip.openInPlayer")}>Open in the default player</button>
-                </div>
-              {/if}
-            </div>
-          </div>
-        {/if}
-      </div>
     </section>
 
-    <!-- The clips, by shoot day, in shooting order. -->
-    <section class="vlist" aria-label="Clips">
-      <div class="vscroll" bind:this={listEl}>
-        {#if loaded && shown.length === 0}
-          <p class="vempty">{clips.length === 0 ? "No videos." : "No videos here."}</p>
-        {/if}
-        {#each days as d (d.day)}
-          <div class="vday">
-            <span class="vday-l">{d.day ? shortDay(d.day) : "No date"}</span>
-            <span class="vday-n">{d.clips.length}</span>
-          </div>
-          <div class="vgrid">
-            {#each d.clips as c (c.id)}
-              {@const on = c.id === selected}
-              <button class="vt" class:on type="button" data-clip={c.id} aria-pressed={on} aria-label={tileLabel(c)} onclick={() => oncommand("clip.show", { clip: c.id })}>
-                <span class="vt-img">
-                  {#if !noThumb.has(c.id)}
-                    <img alt="" src={thumbOf(c.id)} class:rej={c.verdict === "reject"} onerror={() => noImage(c.id)} />
-                  {:else}
-                    <span class="vt-none"></span>
-                  {/if}
-                  {#if c.verdict === "keep"}
-                    <span class="vt-kept"><span class="vt-dot"></span>{keptMark(c)}</span>
-                  {:else if c.verdict === "reject"}
-                    <span class="vt-rej"
-                      ><svg width="10" height="10" viewBox="0 0 24 24" fill="none" aria-hidden="true"
-                        ><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"></path></svg
-                      ></span
-                    >
-                  {/if}
-                  <span class="vt-dur">{mmss(c.durationMs)}</span>
-                </span>
-                <span class="vt-time">{c.captured?.slice(11, 16) ?? ""}</span>
-              </button>
-            {/each}
-          </div>
-        {/each}
-      </div>
-    </section>
+    {@render details(about)}
   </div>
 
   <!-- Move N to _Rejects: the rejected clips Pickadee imported, each with its proxy and sidecar, into
-       _Rejects\Video of their device folder. Clips found in hand-made folders are marked only: not
+       _Rejects\Video of their device folder; with Rejected picked, as in the grid. Clips found in hand-made folders are marked only: not
        counted on the button (an event of found clips reads "Move 0", dimmed), named in the move's note. -->
-  <footer class="gfoot">
-    <div class="gf-t" role="status">
-      {#if note}
-        {#each note.lines as line, i (i)}<span class="gf-hint" class:error={note.error}>{line}</span>{/each}
-      {/if}
-    </div>
-    <button class="btn vmove" type="button" disabled={busy || rejectsHere.length === 0} onclick={() => oncommand("rejects.move")}>Move {rejectsHere.length} to _Rejects</button>
-  </footer>
+  {#if filter === "reject"}
+    <footer class="gfoot">
+      <button class="btn btn-primary" type="button" disabled={busy || rejectsHere.length === 0} onclick={() => oncommand("rejects.move")}>Move {rejectsHere.length} to _Rejects</button>
+    </footer>
+  {/if}
 </div>
 
 <style>
@@ -1007,15 +917,13 @@
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
+    min-width: 0;
     flex-direction: column;
-    gap: 12px;
-    padding: 12px 16px 0;
   }
   .vmain {
     flex: 1 1 0;
     min-height: 0;
     display: flex;
-    gap: 16px;
   }
   .vplayer {
     flex: 1 1 auto;
@@ -1023,13 +931,11 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
   }
   .vstage {
     position: relative;
     flex: 1 1 0;
     min-height: 0;
-    border-radius: 10px;
     background: #070605;
     overflow: hidden;
     display: grid;
@@ -1078,16 +984,49 @@
     font-size: 13px;
   }
 
+  /* As Cull's `.pile-note`. */
+  .vnote {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    top: 12px;
+    transform: translateX(-50%);
+    box-sizing: border-box;
+    width: max-content;
+    max-width: calc(100% - 120px);
+    padding: 6px 14px;
+    border-radius: 16px;
+    border: 1px solid var(--line-3);
+    background: color-mix(in srgb, var(--ground) 92%, transparent);
+    color: var(--text);
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .vnote p {
+    margin: 0;
+  }
+  .vnote.error {
+    border-color: color-mix(in srgb, var(--reject) 60%, transparent);
+    color: var(--reject);
+  }
+
   /* The bar: the position across the player, the buttons under it (board CullVideoControls). */
   .vbar {
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
     gap: 2px;
+    padding: 4px 12px 6px;
+    background: var(--panel);
+    border-top: 1px solid var(--line);
   }
   .vctl {
     flex: 0 0 auto;
     display: flex;
+    /* Between two wide panels, what doesn't fit goes on a second row. */
+    flex-wrap: wrap;
     align-items: center;
     gap: 4px;
   }
@@ -1255,18 +1194,13 @@
     position: fixed;
     inset: 0;
     z-index: 100000;
-    gap: 0;
     background: #000;
   }
   .vplayer.full .vstage {
-    border-radius: 0;
     background: #000;
   }
   .vplayer.full .vstage video {
     background: #000;
-  }
-  .vplayer.full .vfacts {
-    display: none;
   }
   .vtop {
     position: absolute;
@@ -1303,6 +1237,7 @@
     right: 0;
     bottom: 0;
     gap: 6px;
+    border: 0;
     padding: 48px 24px 16px;
     background: linear-gradient(rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.78));
     transition: opacity 0.25s;
@@ -1411,47 +1346,6 @@
   .vmute:hover {
     color: var(--text);
   }
-  .vsrc {
-    flex: 0 0 auto;
-    display: inline-flex;
-    padding: 3px;
-    border-radius: 9px;
-    background: var(--card);
-    border: 1px solid var(--line-2);
-  }
-  .vsrc button {
-    min-height: 26px;
-    padding: 0 10px;
-    border-radius: 6px;
-    border: 0;
-    background: transparent;
-    color: var(--faint);
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-  }
-  .vsrc button.on {
-    background: var(--line-2);
-    color: var(--text);
-  }
-
-  .vfacts {
-    flex: 0 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 16px;
-    padding: 10px 0 12px;
-    border-top: 1px solid var(--line);
-  }
-  .vfacts-t {
-    flex: 1 1 260px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    line-height: 1.3;
-  }
   .vname {
     font-size: 13px;
     white-space: nowrap;
@@ -1528,245 +1422,28 @@
   .vd.on .vk {
     color: inherit;
   }
-  .vclear {
-    min-height: 36px;
-    padding: 0 10px;
-    border-radius: 9px;
-    border: 0;
-    background: transparent;
-    color: var(--muted);
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-  .vclear:hover,
-  .vmore-b:hover {
-    color: var(--text);
-  }
-  .vmore {
-    position: relative;
-  }
-  .vmore-b {
-    display: grid;
-    place-items: center;
-    width: 32px;
-    height: 36px;
-    padding: 0;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-  }
-  /* The clip's menu: above its button, as the grid footer's Move to (EventGrid.svelte). */
-  .vmenu {
-    position: absolute;
-    right: 0;
-    bottom: calc(100% + 8px);
-    z-index: 20;
-    width: max-content;
-    box-sizing: border-box;
-    padding: 6px;
-    border-radius: 12px;
-    background: var(--card);
-    border: 1px solid var(--line-3);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
-  }
-  .vmenu-i {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    min-height: 34px;
-    padding: 0 10px;
-    border: 0;
-    border-radius: 8px;
-    background: transparent;
-    color: var(--text);
-    font-size: 13px;
-    text-align: left;
-    white-space: nowrap;
-    cursor: pointer;
-  }
-  .vmenu-i:hover {
-    background: var(--hover);
-  }
-
-  .vlist {
-    flex: 0 0 440px;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-  }
-  .vscroll {
-    flex: 1 1 0;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 2px 4px 12px;
-    margin: 0 -4px;
-    scrollbar-width: thin;
-    scrollbar-color: #362f29 transparent;
-  }
-  .vempty {
-    margin: 4px 0;
-    font-size: 13px;
-    color: var(--faint);
-  }
-  .vday {
-    display: flex;
-    align-items: baseline;
-    gap: 8px;
-    margin: 4px 0 8px;
-  }
-  .vday-l {
-    font: 600 13px/1.2 var(--display);
-  }
-  .vday-n {
-    font: 500 11px/1 var(--mono);
-    color: var(--faint);
-  }
-  .vgrid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-  .vt {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    min-width: 0;
-    padding: 0;
-    border: 0;
-    background: none;
-    color: var(--text);
-    text-align: left;
-    cursor: pointer;
-  }
-  .vt-img {
-    position: relative;
-    display: block;
-    width: 100%;
-    border-radius: 7px;
-    overflow: hidden;
-    background: #070605;
-  }
-  .vt.on .vt-img {
-    box-shadow: 0 0 0 2px var(--accent);
-  }
-  .vt-img img,
-  .vt-none {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-  }
-  .vt-img img.rej {
-    opacity: 0.45;
-  }
-  .vt-kept {
-    position: absolute;
-    top: 5px;
-    left: 5px;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    height: 18px;
-    box-sizing: border-box;
-    padding: 0 6px;
-    border-radius: 999px;
-    background: rgba(14, 12, 11, 0.78);
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--text);
-  }
-  .vt-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--keep);
-  }
-  .vt-rej {
-    position: absolute;
-    top: 5px;
-    left: 5px;
-    display: grid;
-    place-items: center;
-    width: 18px;
-    height: 18px;
-    border-radius: 999px;
-    background: rgba(14, 12, 11, 0.78);
-    color: #f49480;
-  }
-  .vt-dur {
-    position: absolute;
-    right: 5px;
-    bottom: 5px;
-    padding: 1px 5px;
-    border-radius: 5px;
-    background: rgba(14, 12, 11, 0.78);
-    font: 500 11px/1.4 var(--mono);
-    color: var(--text);
-  }
-  .vt-time {
-    font: 500 11.5px/1.2 var(--mono);
-    color: var(--faint);
-  }
-  .vt.on .vt-time {
-    color: var(--text);
-  }
-
-  /* The footer: the grid's (EventGrid.svelte), its line as the board's. */
+  /* The footer: the grid's (EventGrid.svelte). */
   .gfoot {
     flex: 0 0 auto;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px 12px;
-    margin: 0 -16px;
+    justify-content: flex-end;
     padding: 12px 16px;
     background: var(--panel);
     border-top: 1px solid var(--line);
   }
-  .gf-t {
-    flex: 1 1 320px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    font-size: 13px;
-    color: var(--text);
-  }
-  .gf-hint {
-    font-size: 12px;
-    color: var(--faint);
-  }
-  .gf-hint.error {
-    color: var(--reject);
-  }
-  .vmove {
-    border-color: color-mix(in srgb, var(--reject) 45%, transparent);
-    background: transparent;
-    color: var(--reject);
-  }
-  .vmove:disabled {
-    opacity: 0.4;
+  .gfoot .btn:disabled {
+    opacity: 0.45;
     cursor: default;
   }
-
-  /* In a narrow window the list gives the player room: two columns, and the player's controls fit
-     their row; beside the open sidebar too they go on a second one rather than under the list. */
-  @container event (max-width: 1160px) {
-    .vctl {
-      flex-wrap: wrap;
+  @media (max-width: 1100px) {
+    .gfoot .btn {
+      padding: 0 13px;
     }
+  }
+
+  @container event (max-width: 1160px) {
     .vsep {
       display: none;
-    }
-    .vlist {
-      flex-basis: 300px;
-    }
-    .vgrid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 </style>

@@ -445,10 +445,12 @@ Open the **Videos** view of an event, watch each clip, then press `K` to keep it
 ## Decide
 
 1. Click **Videos**, or press `V` in the grid.
-2. A selected clip starts playing.
+2. Pick a clip in the left column, under the filters. It starts playing.
 3. Press `K` or `X`. The next undecided clip is selected.
 
-Press `1` to `5` to keep a clip with stars, or `0` to remove them. Rejecting a clip keeps its stars. **Clear** makes it undecided again. `Ctrl` + `Z` undoes a clip decision.
+Press `1` to `5` to keep a clip with stars, or `0` to remove them. Rejecting a clip keeps its stars. The button beside the stars makes it undecided again. `Ctrl` + `Z` undoes a clip decision.
+
+The clip's facts, its stars, **Keep** and **Reject** are in the details panel at the right, as for a photo. If it is folded, click the arrows at the right edge to open it. There you also choose between the **Proxy** (a lighter copy for playback) and the **Original**.
 
 ## Playback keys
 
@@ -468,7 +470,7 @@ Press `1` to `5` to keep a clip with stars, or `0` to remove them. Rejecting a c
 
 ## Move the rejects
 
-Click the move button under the clips. It names the number of clips, for example **Move 3 to _Rejects**. Each clip moves with its sidecar (its small details file) and its proxy (a lighter copy for playback), if it has them. Clips found in folders you made yourself are only marked, and stay where they are.
+Choose **Rejected** in the left column, then click the button at the bottom right. It names the number of clips, for example **Move 3 to _Rejects**. Each clip moves with its sidecar (its small details file) and its proxy, if it has them. Clips found in folders you made yourself are only marked, and stay where they are.
 
 To bring back a moved clip, select it and press `K`, or click **Restore**.
 "##),
@@ -756,7 +758,7 @@ A reject is a photo you marked as not worth keeping.
 2. Choose **Rejected** in the left column. The size of the rejects shows at the bottom.
 3. With no photos selected, press **Move N to _Rejects**, where N is the number of photos.
 
-For videos, open the **Videos** view (`V`) and press **Move N to _Rejects** there. This moves the videos that Pickadee imported.
+For videos, open the **Videos** view (`V`), choose **Rejected** and press **Move N to _Rejects** there. This moves the videos that Pickadee imported.
 
 ## Delete them
 
@@ -839,7 +841,7 @@ If the photo had been moved, its files go back to the folder that holds `_Reject
 
 ## Bring a video back
 
-Open the **Videos** view (`V`), select the clip and press **Restore** (`K`).
+Open the **Videos** view (`V`), select the clip and press `K`, or click **Restore** in the details panel.
 
 ## Good to know
 

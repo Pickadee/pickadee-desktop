@@ -32,7 +32,7 @@
   // inspector otherwise. A photo opened from the life list (`router.focus`) is shown first
   // instead of the checkpoint's.
   // Developer switch: `?keys=…` presses keys once the screen has loaded (see devkeys.ts).
-  import { onDestroy, onMount, tick, untrack } from "svelte";
+  import { onDestroy, onMount, tick, untrack, type Snippet } from "svelte";
   import * as api from "../lib/api";
   import { REASONS, type Change, type Checkpoint, type EventCard, type ImportDone, type ImportProgress, type PhotoAssessment, type PhotoSummary, type Suggestion } from "../lib/api";
   import {
@@ -85,6 +85,7 @@
   import { noiseReduction } from "../lib/viewer/noise.svelte";
   import type { SensorFrame } from "../lib/viewer/pipeline";
   import BurstRail from "../components/BurstRail.svelte";
+  import ClipRail from "../components/ClipRail.svelte";
   import ViewColumn from "../components/ViewColumn.svelte";
   import Icon from "../components/Icon.svelte";
   import Inspector from "../components/Inspector.svelte";
@@ -264,10 +265,11 @@
     const n = exporter.note;
     if (n && view === "photo") untrack(() => showNote(n.text, n.error));
   });
-  /** The grid's column and the photo's are each remembered. */
-  const colKey = $derived(view === "grid" ? "gridRailHidden" : "railHidden");
+  /** The grid's column, the videos' and the photo's are each remembered. */
+  const colKey = $derived(view === "grid" ? "gridRailHidden" : view === "videos" ? "clipRailHidden" : "railHidden");
+  const clipRail = $derived(view === "videos" ? cullVideos?.rail() : undefined);
   /** A panel hidden or shown by its own button, and remembered. */
-  function setPanel(k: "railHidden" | "gridRailHidden" | "stripHidden" | "inspHidden", hidden: boolean) {
+  function setPanel(k: "railHidden" | "gridRailHidden" | "clipRailHidden" | "stripHidden" | "inspHidden", hidden: boolean) {
     layout[k] = hidden;
     saveLayout();
   }
@@ -1347,18 +1349,38 @@
 <!-- Back from Explorer, maybe: files deleted there leave the event. -->
 <svelte:window onkeydown={key} onfocus={readFolder} />
 
+<!-- The details at the right of the photo and of the videos: folded to their edge, or `open` and dragged. -->
+{#snippet details(open: Snippet)}
+  {#if layout.inspHidden}
+    <aside class="edge-r" aria-label="Details">
+      <button class="panel-hide" type="button" title="Show the details" aria-label="Show the details" onclick={() => run("panel.show", { panel: "details" })}><Icon name="left" /></button>
+    </aside>
+  {:else}
+    <Splitter
+      axis="x"
+      label="Resize the details"
+      onstart={() => (dragFrom = layout.insp)}
+      ondrag={(d) => (layout.insp = clamp(dragFrom - d, LIMITS.insp))}
+      ondone={saveLayout}
+      onreset={() => resetSize("insp")}
+    />
+    {@render open()}
+  {/if}
+{/snippet}
+
 <div class="cull">
   {#if failure}<p class="failure" role="alert">{failure}</p>{/if}
 
   <div class="cull-row">
     <!-- The column: the views and what they show over every view, the bursts under them in
-         the photo view. Hidden, its edge keeps the button that brings it back and the views. -->
+         the photo view and the clips in the videos. Hidden, its edge keeps the button that brings it back and the views. -->
     {#if layout[colKey]}
       <ViewColumn edge onhide={() => run("panel.show", { panel: "column" })} />
     {:else}
       <aside class="col" style:--rail-w="{railW}px" aria-label="View">
         <ViewColumn onhide={() => run("panel.hide", { panel: "column" })} />
-        {#if view === "photo"}<BurstRail bursts={groups} {assess} current={burstIndex} {filter} {lost} hiding={hideUnreadable} onpick={(i) => run("burst.show", { burst: i + 1 })} onhide={() => run("filter.unreadable")} />{/if}
+        {#if view === "photo"}<BurstRail bursts={groups} {assess} current={burstIndex} {filter} {lost} hiding={hideUnreadable} onpick={(i) => run("burst.show", { burst: i + 1 })} onhide={() => run("filter.unreadable")} />
+        {:else if clipRail}<ClipRail {...clipRail} onpick={(clip) => run("clip.show", { clip })} />{/if}
       </aside>
       <Splitter
         axis="x"
@@ -1371,7 +1393,9 @@
     {/if}
   <div class="cull-main">
   {#if view === "videos"}
-    {#key clipsRead}<CullVideos bind:this={cullVideos} oncommand={run} {event} onchanged={refreshCard} bind:filter={clipFilter} bind:minStars={clipStars} oncounts={(c) => (clipCounts = c)} />{/key}
+    <div class="body" style:--insp-w="{layout.insp}px">
+      {#key clipsRead}<CullVideos bind:this={cullVideos} oncommand={run} {event} onchanged={refreshCard} bind:filter={clipFilter} bind:minStars={clipStars} oncounts={(c) => (clipCounts = c)} {details} />{/key}
+    </div>
   {:else if view === "grid"}
     <EventGrid
       bind:this={eventGrid}
@@ -1556,21 +1580,8 @@
         </div>
         </main>
 
-    {#if !layout.inspHidden}
-      <Splitter
-        axis="x"
-        label="Resize the details"
-        onstart={() => (dragFrom = layout.insp)}
-        ondrag={(d) => (layout.insp = clamp(dragFrom - d, LIMITS.insp))}
-        ondone={saveLayout}
-        onreset={() => resetSize("insp")}
-      />
-    {/if}
-    {#if layout.inspHidden}
-      <aside class="edge-r" aria-label="Details">
-        <button class="panel-hide" type="button" title="Show the details" aria-label="Show the details" onclick={() => run("panel.show", { panel: "details" })}><Icon name="left" /></button>
-      </aside>
-    {:else if current}
+    {#snippet about()}
+    {#if current}
       <Inspector
         photo={current}
         assessment={currentAssessment}
@@ -1597,6 +1608,8 @@
     {:else}
       <aside class="noinsp"></aside>
     {/if}
+    {/snippet}
+    {@render details(about)}
       </div>
 
       {#if layout.stripHidden && burst.length}

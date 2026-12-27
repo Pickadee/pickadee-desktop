@@ -15,6 +15,8 @@ export interface CullLayout {
   railHidden: boolean;
   /** The column in the grid, which has its own state. */
   gridRailHidden: boolean;
+  /** The column in the videos, open until the user folds it: it holds their only list. */
+  clipRailHidden: boolean;
   stripHidden: boolean;
   inspHidden: boolean;
   /** Cull shows the picks grid (hand-off spec 2026-11-18 §5) instead of the photo and its piles. */
@@ -30,7 +32,7 @@ export type GridGroup = "scenes" | "bursts" | "singles";
 /** Each grid tile size's least width, px (the tiles share the row's width). */
 export const GRID_SIZES: Record<GridSize, number> = { s: 120, m: 176, l: 260 };
 
-export const DEFAULTS: CullLayout = { rail: null, insp: 232, tile: 120, railHidden: true, gridRailHidden: false, stripHidden: false, inspHidden: true, picks: false, gridSize: "m", gridGroup: "scenes" };
+export const DEFAULTS: CullLayout = { rail: null, insp: 232, tile: 120, railHidden: true, gridRailHidden: false, clipRailHidden: false, stripHidden: false, inspHidden: true, picks: false, gridSize: "m", gridGroup: "scenes" };
 
 /** The layout the sizes were saved for: those of an older one (a 232 px rail; a column without
  * its filters) are left out. Before 4, an open column or details could be the default and not
@@ -68,6 +70,7 @@ export function sanitize(raw: unknown): CullLayout {
     tile: num("tile") ?? DEFAULTS.tile,
     railHidden: !opened("railHidden"),
     gridRailHidden: o.gridRailHidden === true,
+    clipRailHidden: o.clipRailHidden === true,
     stripHidden: o.stripHidden === true,
     inspHidden: !opened("inspHidden"),
     picks: o.picks === true,
