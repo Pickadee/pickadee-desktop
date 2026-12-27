@@ -11,7 +11,7 @@ For anything that touches a screen. The rules in the root
 - **Panels wait for the user.** No panel or drawer opens by itself. One the user opens or folds stays that way, in the next event and after a restart.
 - **Keep the photo clear.** Marks on it stay light: corners rather than full boxes, details on hover, never a layer that hides the picture.
 - **One job per screen.** The cull view is for culling that event; the life list is for looking up species. Leave out what serves another screen.
-- **Consistent everywhere.** One concept gets the same word, control and place in every view ("All, Kept, Rejected" in the grid, the photo and the videos alike). A fold or hide button sits on the part it hides, in the same spot each time. Filters look different from actions.
+- **Consistent everywhere.** One concept gets the same word, control and place in every view ("All, Kept, Rejected" in the grid, the photo and the videos alike). Lists sit on the same side in the photo, the grid and the videos, and a layout change to one view goes to the others in the same work. A fold or hide button sits on the part it hides, in the same spot each time. Filters look different from actions.
 - **Nothing lost in a redesign.** Keep every piece of information, view and behaviour a screen had unless removing it was asked for, and check that earlier requests for that screen still hold.
 - **Never wipe input.** When a form changes (New becomes Join), what the user typed or chose stays.
 - **Generic words.** No software brands built in, nothing about one person's setup: "library", not "NAS".
