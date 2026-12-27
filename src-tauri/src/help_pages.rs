@@ -847,7 +847,7 @@ Related: [How do I get disk space back?](/docs/space/free-space)
 "##),
 ("start/cameras", r##"---
 title: Which cameras does Pickadee read?
-description: The cameras whose raw files Pickadee has been checked with, by maker, and those that show the camera's own JPEG at 1:1 for now.
+description: The cameras whose raw files Pickadee has been checked with, by maker, and those whose photos are shown and judged on the camera's own JPEG for now.
 ---
 
 # Which cameras does Pickadee read?
@@ -908,17 +908,29 @@ A1, A1 II, A7, A7 II, A7 III, A7 IV, A7 V, A7C, A7C II, A7CR, A7R, A7R II, A7R I
 
 Their DNG files read too, but many hold no JPEG and have no thumbnail for now.
 
-## The camera's JPEG at 1:1
+## Judged on the camera's JPEG
 
-These show the picture the camera stored inside the raw, not the sensor's data. Pickadee can't analyse them yet: they are marked **not analysed**, with no suggestion and no species name. You decide each one yourself with `K` or `X`.
+Pickadee can't decode these raws yet. It shows the picture the camera stored inside the file, finds the animal and its eye on it, names the species and makes its suggestions from it.
+
+That picture is often smaller than the photo: 4416 pixels wide for a Fujifilm X-T5, whose photos are 7728 wide, and 1920 for an X-T2. An eye that is slightly out of focus can look sharp on it, so check your best frames in your raw software. Pickadee is also more careful with these photos: it marks a soft one as unsure and seldom suggests a reject.
 
 | Maker | Cameras |
 | --- | --- |
-| Fujifilm | DBP for GX680, FinePix S2Pro, FinePix S3Pro, FinePix S5Pro, FinePix S100FS, FinePix S5000, FinePix S5200, FinePix S6000fd, FinePix S6500fd, FinePix S7000, FinePix S9500, FinePix S9600, X20, X30, X70, X100F, X100T, X100V, X100VI, X-E1, X-E2, X-E2S, X-E3, X-E4, X-E5, X-H1, X-H2, X-H2S, X-M1, X-M5, X-Pro1, X-Pro2, X-Pro3, X-S10, X-S20, X-T1, X-T2, X-T3, X-T4, X-T5, X-T10, X-T20, X-T30, X-T30 II, X-T30 III, X-T50, XQ1, XQ2 |
-| Leica | M Monochrom (Typ 246) |
+| Fujifilm | X20, X30, X70, X100F, X100T, X100V, X100VI, X-E1, X-E2, X-E2S, X-E3, X-E4, X-E5, X-H1, X-H2, X-H2S, X-M1, X-M5, X-Pro1, X-Pro2, X-Pro3, X-S10, X-S20, X-T1, X-T2, X-T3, X-T4, X-T5, X-T10, X-T20, X-T30, X-T30 II, X-T30 III, X-T50, XQ1, XQ2 |
 | Nikon | Z 5II, Z 6III, Z 9, Z 50II, Z f |
 | Pentax | K-3 Mark III Monochrome |
 | Sony | FX2, RX1R III |
+
+## Sharpness not judged
+
+The picture stored in these raws is less than 1900 pixels wide, too small to tell which frame is sharp. Pickadee still looks for the animal and names its species, but leaves sharpness to you.
+
+| Maker | Cameras |
+| --- | --- |
+| Fujifilm | DBP for GX680, FinePix S2Pro, FinePix S3Pro, FinePix S5Pro, FinePix S100FS, FinePix S5000, FinePix S5200, FinePix S6000fd, FinePix S6500fd, FinePix S7000, FinePix S9500, FinePix S9600 |
+| Leica | M Monochrom (Typ 246) |
+
+## Why these cameras
 
 The Fujifilm cameras have an X-Trans or an older Super CCD sensor. The two monochrome cameras have a sensor without colours. The Nikon files were saved with High efficiency compression, and the Sony files at a size smaller than the sensor. Raws saved another way may read in full on those cameras, as they do on the Z 8.
 
@@ -964,7 +976,7 @@ HEIF photos need an HEVC decoder in Windows. Pickadee does not include one, and 
 
 The [list of cameras](/docs/start/cameras) names those Pickadee was checked with.
 
-When Pickadee can't decode a raw's sensor data yet, it shows the picture the camera stored inside the file, with a note naming the camera. The 1:1 view is then that picture and not the sensor's data. This is the case for Fujifilm cameras with an X-Trans sensor, for raws saved smaller than the sensor (Canon's mRAW and sRAW, Sony's smaller sizes), and for Nikon raws saved with High efficiency compression. Those photos are marked **not analysed**: Pickadee makes no suggestion for them, and you decide each one yourself with `K` or `X`.
+When Pickadee can't decode a raw's sensor data yet, it shows the picture the camera stored inside the file, with a note naming the camera. The 1:1 view is then that picture and not the sensor's data. This is the case for Fujifilm cameras with an X-Trans sensor, for raws saved smaller than the sensor (Canon's mRAW and sRAW, Sony's smaller sizes), and for Nikon raws saved with High efficiency compression. Pickadee judges those photos on that picture too. When it is less than 1900 pixels wide, as on Fujifilm's FinePix cameras, Pickadee names the animal but does not judge how sharp it is.
 
 A few raws hold no JPEG at all, and have no thumbnail for now: Canon raws taken with HDR PQ on, and the DNG files of some phones and action cameras.
 
