@@ -831,6 +831,9 @@ pub struct FactsView {
     /// The eye window's side in sensor pixels (2 per green cell).
     pub eye_window_px: Option<f64>,
     pub clipped_subject: Option<f64>,
+    /// Judged on the camera's own picture, not on sensor data; `small_jpeg`: too small to judge its sharpness.
+    pub on_jpeg: bool,
+    pub small_jpeg: bool,
 }
 
 impl FactsView {
@@ -848,6 +851,8 @@ impl FactsView {
             eye: f.eye.map(|(x, y)| [x, y]),
             eye_window_px: f.eye_window.map(|w| w as f64 * 2.0),
             clipped_subject: f.clipped_subject,
+            on_jpeg: f.on_jpeg,
+            small_jpeg: f.small_jpeg,
         }
     }
 }

@@ -247,7 +247,8 @@ pub fn analyse(job: &Job, models: &mut Models) -> Result<Facts> {
         facts.on_jpeg = true;
         // Read against the noise of a raw (`suggest::frame_detail`), which the camera has taken out here.
         facts.detail_peak = None;
-        if img.width.max(img.height) < MIN_PICTURE as usize {
+        facts.small_jpeg = img.width.max(img.height) < MIN_PICTURE as usize;
+        if facts.small_jpeg {
             // Its animal, its species and where its eye is still hold.
             (facts.lap_subject, facts.lap_background, facts.lap_eye) = (None, None, None);
         }
@@ -404,10 +405,11 @@ mod tests {
         let (img, _) = measured_on(&unknown_raw(&jpeg, 8)).unwrap();
         assert_eq!((img.width as u32, img.orientation), (MIN_PICTURE, 8), "turned as the camera was held");
         let f = measure("a.RAW", unknown_raw(&jpeg, 1)).unwrap();
-        assert!(f.on_jpeg && f.lap_eye.is_some_and(|v| v > 0.0) && f.detail_peak.is_none(), "{f:?}");
+        assert!(f.on_jpeg && !f.small_jpeg && f.lap_eye.is_some_and(|v| v > 0.0) && f.detail_peak.is_none(), "{f:?}");
 
         let f = measure("b.RAW", unknown_raw(&striped(MIN_PICTURE - 2), 1)).unwrap();
-        assert_eq!((f.on_jpeg, f.eye, f.lap_eye), (true, Some((0.5, 0.5)), None), "too small for its sharpness");
+        assert!(f.on_jpeg && f.small_jpeg);
+        assert_eq!((f.eye, f.lap_eye), (Some((0.5, 0.5)), None), "too small for its sharpness");
 
         let none = format!("{:#}", measure("c.RAW", unknown_raw(b"", 1)).unwrap_err());
         assert!(none.starts_with("decoding ") && none.contains("no JPEG in it either"), "{none}");

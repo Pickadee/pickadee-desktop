@@ -17,7 +17,7 @@
   import { threatOf } from "../lib/threatened";
   import { threatened } from "../lib/threatened.svelte";
   import ThreatMark from "./ThreatMark.svelte";
-  import { shotAt } from "../lib/format";
+  import { jpegTag, shotAt } from "../lib/format";
   import Icon from "./Icon.svelte";
   import { failureText, pileTile, shownPile, suggestionLabel } from "../lib/cull";
 
@@ -85,6 +85,7 @@
   let exportBtn: HTMLButtonElement | undefined;
 
   const facts = $derived(assessment?.facts ?? null);
+  const jpeg = $derived(jpegTag(photo.name, facts));
   const a = $derived(assessment?.assessment ?? null);
   const s = $derived(a?.suggestion ?? null);
   const pct = (v: number) => Math.min(100, Math.round(v * 100));
@@ -188,7 +189,8 @@
     <div class="file">
       <button class="panel-hide" type="button" title="Hide the details" aria-label="Hide the details" onclick={onhide}><Icon name="right" /></button>
       <span class="fn" title={photo.name}>{photo.original}</span>
-      <i class="raw" class:wait={!raw} role="img" title={raw ? `Raw, ${raw}` : "Camera preview, until the raw is read"} aria-label={raw ? "Raw" : "Camera preview"}></i>
+      {#if jpeg}<span class="jpeg" title={jpeg.title}>{jpeg.text}</span>
+      {:else}<i class="raw" class:wait={!raw} role="img" title={raw ? `Raw, ${raw}` : "Camera preview, until the raw is read"} aria-label={raw ? "Raw" : "Camera preview"}></i>{/if}
     </div>
     <div class="zoom" role="group" aria-label="Zoom (Z)">
       <button class:on={zoom === "fit"} type="button" aria-pressed={zoom === "fit"} onclick={() => onzoom(false)}>Fit</button>
@@ -238,7 +240,8 @@
           >
         {/each}
       </div>
-      {#if sharp !== null}<span class="sharp" title="Eye sharpness, against the burst's sharpest"><Icon name="eye" size={14} />{pct(sharp)}%</span>{/if}
+      {#if sharp !== null}<span class="sharp" title="Eye sharpness, against the burst's sharpest"><Icon name="eye" size={14} />{pct(sharp)}%</span>
+      {:else if jpeg && facts?.smallJpeg && facts.eye && burstSize > 1}<span class="sharp" title="The JPEG is too small to judge sharpness"><Icon name="eye" size={14} />–</span>{/if}
       {#if photo.verdict !== "undecided"}
         <button class="undo" type="button" title="Clear the decision" aria-label="Clear the decision" onclick={() => ondecide({ kind: "clear" })}><Icon name="undo" size={15} /></button>
       {/if}
@@ -393,6 +396,17 @@
   }
   .raw.wait {
     background: var(--faint);
+  }
+  /* In the square's place: no raw will come. */
+  .jpeg {
+    flex: none;
+    margin-left: auto;
+    padding: 3px 5px;
+    border: 1px solid var(--line-3);
+    border-radius: 4px;
+    font-size: 12px;
+    line-height: 1.2;
+    color: var(--muted);
   }
   .zoom {
     display: flex;

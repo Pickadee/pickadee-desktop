@@ -48,6 +48,25 @@
       ]
     },
     {
+      "name": "cull-jpeg",
+      "query": "?screen=cull&event=1&jpeg",
+      "steps": ["click:Photo", "wait:600", "click:Show the details", "wait:400"],
+      "expect": [
+        { "name": "A raw judged on the camera's JPEG has a tag by its file name, in the square's place", "js": "document.querySelector('.insp .file .jpeg')?.textContent === 'JPEG' && !document.querySelector('.insp .file .raw')" },
+        { "name": "The whole file name shows beside the tag", "js": "(() => { const n = document.querySelector('.insp .fn'); return n.scrollWidth <= n.clientWidth; })()" },
+        { "name": "Nothing over the photo says the camera isn't supported", "js": "!/not supported/.test(document.body.innerText)" }
+      ]
+    },
+    {
+      "name": "cull-jpeg-small",
+      "query": "?screen=cull&event=1&jpeg=small",
+      "steps": ["click:Photo", "wait:600", "click:Show the details", "wait:400"],
+      "expect": [
+        { "name": "One too small to judge sharpness says Small JPEG, and gives no sharpness", "js": "document.querySelector('.insp .file .jpeg')?.textContent === 'Small JPEG' && document.querySelector('.insp .sharp')?.textContent.trim() === '\u2013'" },
+        { "name": "The whole file name shows beside the tag", "js": "(() => { const n = document.querySelector('.insp .fn'); return n.scrollWidth <= n.clientWidth; })()" }
+      ]
+    },
+    {
       "name": "cull-burst-first",
       "query": "?screen=cull&event=1",
       "steps": ["click:Photo", "wait:600", "click:Show the column", "wait:400", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "key:ArrowUp", "wait:400"],

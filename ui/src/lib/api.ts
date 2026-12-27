@@ -606,6 +606,9 @@ export interface FactsView {
   eye: [number, number] | null;
   eyeWindowPx: number | null;
   clippedSubject: number | null;
+  /** Judged on the camera's own picture, not on sensor data; `smallJpeg`: too small to judge its sharpness. */
+  onJpeg: boolean;
+  smallJpeg: boolean;
 }
 
 export interface PhotoAssessment {

@@ -910,7 +910,7 @@ Their DNG files read too, but many hold no JPEG and have no thumbnail for now.
 
 ## Judged on the camera's JPEG
 
-Pickadee can't decode these raws yet. It shows the picture the camera stored inside the file, finds the animal and its eye on it, names the species and makes its suggestions from it.
+Pickadee can't decode these raws yet. It shows the picture the camera stored inside the file, finds the animal and its eye on it, names the species and makes its suggestions from it. In the details panel, these photos have a **JPEG** tag by the file name.
 
 That picture is often smaller than the photo: 4416 pixels wide for a Fujifilm X-T5, whose photos are 7728 wide, and 1920 for an X-T2. An eye that is slightly out of focus can look sharp on it, so check your best frames in your raw software. Pickadee is also more careful with these photos: it marks a soft one as unsure and seldom suggests a reject.
 
@@ -923,7 +923,7 @@ That picture is often smaller than the photo: 4416 pixels wide for a Fujifilm X-
 
 ## Sharpness not judged
 
-The picture stored in these raws is less than 1900 pixels wide, too small to tell which frame is sharp. Pickadee still looks for the animal and names its species, but leaves sharpness to you.
+The picture stored in these raws is less than 1900 pixels wide, too small to tell which frame is sharp. Pickadee still looks for the animal and names its species, but leaves sharpness to you. The tag on these photos reads **Small JPEG**.
 
 | Maker | Cameras |
 | --- | --- |
@@ -976,7 +976,7 @@ HEIF photos need an HEVC decoder in Windows. Pickadee does not include one, and 
 
 The [list of cameras](/docs/start/cameras) names those Pickadee was checked with.
 
-When Pickadee can't decode a raw's sensor data yet, it shows the picture the camera stored inside the file, with a note naming the camera. The 1:1 view is then that picture and not the sensor's data. This is the case for Fujifilm cameras with an X-Trans sensor, for raws saved smaller than the sensor (Canon's mRAW and sRAW, Sony's smaller sizes), and for Nikon raws saved with High efficiency compression. Pickadee judges those photos on that picture too. When it is less than 1900 pixels wide, as on Fujifilm's FinePix cameras, Pickadee names the animal but does not judge how sharp it is.
+When Pickadee can't decode a raw's sensor data yet, it shows the picture the camera stored inside the file, and the details panel has a **JPEG** tag by the file name. The 1:1 view is then that picture and not the sensor's data. This is the case for Fujifilm cameras with an X-Trans sensor, for raws saved smaller than the sensor (Canon's mRAW and sRAW, Sony's smaller sizes), and for Nikon raws saved with High efficiency compression. Pickadee judges those photos on that picture too. When it is less than 1900 pixels wide, as on Fujifilm's FinePix cameras, the tag reads **Small JPEG**: Pickadee names the animal but does not judge how sharp it is.
 
 A few raws hold no JPEG at all, and have no thumbnail for now: Canon raws taken with HDR PQ on, and the DNG files of some phones and action cameras.
 

@@ -1201,7 +1201,8 @@ const FAILED_BURST = 6;
  * (`NO_EYE_BURST`), so it has no eye window nor crop. Two doubts stay for the Unsure filter: the
  * single of burst index 5 is Unsure (cut off, 3★, Keep pile), and the pick of the 19-frame burst
  * (index 7) is a doubted pick (Unsure, overexposed, 4★, Keep pile, pick, rank 1). The last frame of
- * the 7-frame burst (index 6) failed: no facts, no rank.
+ * the 7-frame burst (index 6) failed: no facts, no rank. With `?jpeg` they are raws judged on the
+ * camera's JPEG, with `?jpeg=small` on one too small for their sharpness.
  */
 function egretAssessments(): PhotoAssessment[] {
   const bursts = new Map<number, PhotoSummary[]>();
@@ -1218,6 +1219,8 @@ function egretAssessments(): PhotoAssessment[] {
     eye: EYE,
     eyeWindowPx: 160,
     clippedSubject: 0.004,
+    onJpeg: params.has("jpeg"),
+    smallJpeg: params.get("jpeg") === "small",
   });
   const out: PhotoAssessment[] = [];
   [...bursts.values()].forEach((frames, b) => {
@@ -1286,6 +1289,7 @@ function egretAssessments(): PhotoAssessment[] {
   return out.map((a) => {
     if (remeasuring.has(a.photo)) return { photo: a.photo, status: "waiting", assessment: null, facts: null };
     const eye = egretList.find((p) => p.id === a.photo)?.eye ?? null;
+    if (a.facts?.smallJpeg && a.assessment) a.assessment = { ...a.assessment, subjectVsBest: null, eyeVsBest: null, eyeVsSubject: null, subjectVsBackground: null };
     return a.facts && eye ? { ...a, facts: { ...a.facts, eye, eyeWindowPx: a.facts.eyeWindowPx ?? 120 } } : a;
   });
 }

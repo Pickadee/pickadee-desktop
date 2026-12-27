@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { ago, alreadyThere, cantRead, hours, media } from "../src/lib/format.ts";
+import { ago, alreadyThere, cantRead, hours, jpegTag, media, unsupported } from "../src/lib/format.ts";
 
 // A card's or a day's photos and videos in one phrase (video import): the videos only when there
 // are some, so a card without videos reads as before. The qualifier ("new") goes on the first noun
@@ -47,3 +47,13 @@ assert.equal(ago("2026-11-07T12:00:00Z", at), "2 days ago");
 // A file Pickadee can't read: the camera when that is what isn't supported.
 assert.equal(cantRead("unreadable: ILCE-7RM6 isn't supported yet: Pickadee can't decode a.ARW"), "ILCE-7RM6 not supported");
 assert.equal(cantRead("unreadable: a.jpg is a HEIC image saved as .jpg"), "can't read");
+assert.equal(unsupported("unreadable: X-T5 isn't supported yet: Pickadee can't decode a.RAF"), "X-T5");
+assert.equal(unsupported("unreadable: a.ARW (ILCE-1) can't be decoded: the file may be damaged"), null, "a damaged raw keeps its note on the photo");
+
+// The tag of a raw judged on the camera's JPEG. A HEIF is judged on a picture too, but that is the photo itself.
+const judged = (onJpeg: boolean, smallJpeg = false) => ({ onJpeg, smallJpeg });
+assert.equal(jpegTag("a.RAF", judged(true))?.text, "JPEG");
+assert.equal(jpegTag("a.RAF", judged(true, true))?.text, "Small JPEG");
+assert.equal(jpegTag("a.ARW", judged(false)), null);
+assert.equal(jpegTag("a.RAF", null), null, "not analysed yet");
+assert.equal(jpegTag("a.HIF", judged(true)), null);

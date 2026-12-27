@@ -129,6 +129,9 @@ pub struct Facts {
     /// lines of its own (`suggest`). False in older facts, a HEIF's too.
     #[serde(default)]
     pub on_jpeg: bool,
+    /// That picture was too small to read sharpness on (`worker::MIN_PICTURE`).
+    #[serde(default)]
+    pub small_jpeg: bool,
 }
 
 impl Serialize for Facts {

@@ -1,0 +1,9 @@
+# A raw Pickadee can't decode is judged on the camera's JPEG: a tag by its file name says so, nothing over the photo.
+runs: mock
+query: ?screen=cull&event=1&jpeg
+
+click Photo
+click Show the details
+expect-js document.querySelector(".insp .file .jpeg")?.textContent === "JPEG" && !document.querySelector(".insp .file .raw")
+expect-not not supported
+shot tag

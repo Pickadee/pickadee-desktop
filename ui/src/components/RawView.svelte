@@ -23,7 +23,7 @@
 
   import { onDestroy, onMount, untrack, type Snippet } from "svelte";
   import { inApp, type PhotoSummary } from "../lib/api";
-  import { cantRead } from "../lib/format";
+  import { cantRead, isHeif, unsupported } from "../lib/format";
   import { unreadable } from "../lib/unreadable.svelte";
   import { eyeState, insetLeft, sameEye } from "../lib/cull";
   import {
@@ -435,7 +435,7 @@
    * is hidden rather than left under the new one's name, and this says why.
    */
   let failed = $state<string | null>(null);
-  /** The camera whose raw can't be decoded, while its own JPEG is on screen. */
+  /** A damaged raw, while its JPEG is on screen. A camera not decoded yet is told by the tag in the details (`jpegTag`). */
   let note = $state<string | null>(null);
 
   /** A load's failure in words: the NAS away (protocol.rs's OFFLINE), or what went wrong. */
@@ -542,7 +542,7 @@
         t.firstPaintMs ??= t.rawOnScreenMs;
         record({ what: "raw", ms: performance.now() - start, source: r.source });
       });
-    const raw = (inApp && /\.(hif|heic|heif)$/i.test(p.name) ? picture() : sensor())
+    const raw = (inApp && isHeif(p.name) ? picture() : sensor())
       .catch((e) => {
         t.rawError = String(e);
         rawWhy = failureText(e);
@@ -558,7 +558,7 @@
     if (drawn !== p.id && firstError !== null) {
       failed = failureText(firstError);
       if (failed.startsWith("unreadable:")) unreadable[p.id] = failed;
-    } else if (rawWhy.startsWith("unreadable:")) note = cantRead(rawWhy);
+    } else if (rawWhy.startsWith("unreadable:") && !unsupported(rawWhy)) note = cantRead(rawWhy);
     ontimings?.(t);
   }
 

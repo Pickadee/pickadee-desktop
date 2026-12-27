@@ -109,6 +109,20 @@ export function hours(first: string | null, last: string | null): string {
 /** What a tile or a rail row says of a file Pickadee can't read, from the host's reason
  * (unreadable.rs): the camera when that is what isn't supported. */
 export function cantRead(reason: string): string {
-  const model = /^unreadable: (.+?) isn't supported yet/.exec(reason)?.[1];
+  const model = unsupported(reason);
   return model ? `${model} not supported` : "can't read";
+}
+
+/** The camera of a raw Pickadee can't decode yet, from the host's reason; null for any other reason. */
+export const unsupported = (reason: string) => /^unreadable: (.+?) isn't supported yet/.exec(reason)?.[1] ?? null;
+
+/** A HEIF photo: it has no raw, its own picture is the photo. */
+export const isHeif = (name: string) => /\.(hif|heic|heif)$/i.test(name);
+
+/** The tag by the file name of a raw shown and judged on the camera's JPEG; null for any other photo. */
+export function jpegTag(name: string, facts: { onJpeg: boolean; smallJpeg: boolean } | null): { text: string; title: string } | null {
+  if (!facts?.onJpeg || isHeif(name)) return null;
+  return facts.smallJpeg
+    ? { text: "Small JPEG", title: "The camera's JPEG, too small to judge sharpness" }
+    : { text: "JPEG", title: "Shown and judged on the camera's JPEG" };
 }
